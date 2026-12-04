@@ -1,0 +1,6 @@
+{
+  "name": "howmuchactually",
+  "private": true,
+  "description": "HowMuchActually.com UK mockup",
+  "scripts": { "test": "node --test tests/engine.test.js", "serve": "python3 -m http.server 8080" }
+}

@@ -1,0 +1,69 @@
+# HowMuchActually.com: UK mockup (v0.1)
+
+Static, clickable mockup of the UK site from the 4 Dec 2026 brief. Plain HTML, CSS and JS so it can be reviewed and deployed today. The production build moves to Astro (see "Next steps"); the calculation engine and tariff data are written to carry straight over.
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| `uk/index.html` | Homepage: hero and search, January 2027 bill-change calculator, popular tools, flagship "What does my home cost to run?", comparisons, categories, guides, trust strip |
+| `uk/home-energy/air-fryer-vs-oven/` | Example calculator page using the brief's page pattern (answer first, tool, assumptions, when the answer changes, method, sources) |
+| `assets/js/engine.js` | Pure calculation functions. No rounding until display |
+| `assets/js/tariffs.js` | Versioned price-cap data with effective dates and source |
+| `assets/css/site.css` | Design tokens and components |
+| `tests/engine.test.js` | Unit tests from the brief's acceptance checklist |
+
+Links to pages not built yet show a "Mockup: next on the build list" notice instead of a 404.
+
+## Run it
+
+```bash
+npm run serve      # http://localhost:8080/uk/
+npm test           # node 18+
+```
+
+Deploys to Netlify as-is (`netlify.toml` sets `/` → `/uk/` and a strict CSP).
+
+## Design decisions
+
+Colours are taken from the logo, then toned for long reading:
+
+- Navy `#0B1B3F`: headings, navigation, primary buttons
+- Red `#C8102E`: wordmark emphasis, price-rise flags, key figures. Used sparingly so the site doesn't read as alarming
+- Orange `#F57C00`: underlines, icons, decoration only. It fails contrast as text, so `#B45309` is used where orange text is needed
+- Warm cream `#FBF2E4` hero and `#FAF8F4` page background, from the brief
+
+The brief's teal `#164E48` is not used because it clashes with the logo. Manrope is self-hosted (variable, latin subset).
+
+The two Drive illustrations had a fake transparency grid baked in. Backgrounds were removed and they're exported as WebP.
+
+## Tariff data and updates
+
+`assets/js/tariffs.js` holds GB-average Direct Debit price-cap rates from Ofgem, checked 4 Dec 2026:
+
+| | 1 Oct to 31 Dec 2026 | 1 Jan to 31 Mar 2027 |
+|---|---|---|
+| Electricity unit | 26.32p/kWh | 32.69p/kWh |
+| Electricity standing | 54.83p/day | 54.77p/day |
+| Gas unit | 7.97p/kWh | 10.96p/kWh |
+| Gas standing | 29.68p/day | 29.65p/day |
+
+Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which reproduces Ofgem's £1,723 and £2,166 to within £1. Next cap is published by 23 Feb 2027 for April to June: add a new entry, don't overwrite.
+
+## Calculation notes
+
+- The brief's flagship table lists the air fryer at £4.93. Correct rounding of £4.935 is £4.94. The £75.03 total is right. A float-rounding guard in `formatMoney` handles this, and a test covers it.
+- Air fryer vs oven uses an **estimated** 60% thermostat duty cycle after preheat. This is labelled on the page and should be replaced with measured data when there's time.
+
+## Outstanding
+
+- [ ] Move to Astro + TypeScript islands; shared header and footer as components
+- [ ] Regional rates (14 GB regions) and payment-method options
+- [ ] Remaining launch tools: appliance, electric heater, gas vs electric heating, heated airer vs tumble dryer, dehumidifier, electric blanket, fixed vs variable, standalone home running costs page
+- [ ] Gas oven option on air fryer vs oven
+- [ ] Mobile: sticky result summary on long calculator pages
+- [ ] Shareable link and local save for the flagship tool
+- [ ] About, How we calculate, Sources, Contact, Privacy, Cookies, Accessibility pages
+- [ ] Real photography of UK homes (brief asks for it; current art is illustration only)
+- [ ] Keyword validation in Keyword Planner and Trends before adding URLs. No keyword data in this repo has been verified
+- [ ] Confirm domain ownership, renewal and trademark status
