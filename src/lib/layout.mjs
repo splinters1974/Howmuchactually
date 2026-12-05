@@ -3,7 +3,9 @@ import { CALCS, IMPACT } from '../data/calculators.mjs';
 
 export const SITE = 'https://howmuchactually.com/';
 export const CHECKED = '4 Dec 2026';
-const PREVIEW = process.env.PREVIEW === '1'; // claude.ai preview can't resolve folder URLs
+const PREVIEW = process.env.PREVIEW === '1';
+// MOCKUP ONLY: keeps every page out of search engines on any host (GitHub Pages ignores netlify.toml). Set to false at launch.
+const NOINDEX = true; // claude.ai preview can't resolve folder URLs
 
 export function linker(path) {
   const depth = path.split('/').filter(Boolean).length;
@@ -86,7 +88,7 @@ export function page({ path, title, description, body, scripts = [], active = ''
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE}assets/img/logo-full.webp">
 <meta name="theme-color" content="#0B1B3F">
-<link rel="icon" href="${L('assets/img/favicon.png')}" type="image/png">
+${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${L('assets/img/favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="${L('assets/img/apple-touch-icon.png')}">
 <link rel="preload" href="${L('assets/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${L('assets/css/site.css')}">
