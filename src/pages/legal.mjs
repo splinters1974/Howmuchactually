@@ -73,11 +73,11 @@ export const privacy = page({
   <table class="period-table" style="max-width:640px"><thead><tr><th>Name</th><th>What it does</th><th>How long</th></tr></thead><tbody>
     <tr><td><code>hma-finder</code></td><td>Remembers your answers to "Find my savings" so your top picks are there next time.</td><td>Until you clear it</td></tr>
     <tr><td><code>hma-finder-off</code></td><td>Remembers that you asked us not to save your answers.</td><td>Until you clear it</td></tr>
-    <tr><td><code>hma-area</code></td><td>Remembers the region and payment method you chose in "Prices for", so calculators show your rates.</td><td>Until you clear it</td></tr>
+    <tr><td><code>hma-area</code></td><td>Remembers where you live and how you pay, if you change them in a calculator, so every calculator uses your prices.</td><td>Until you clear it</td></tr>
     <tr><td><code>hma-home</code></td><td>Your "My home" details (area, tariff, rates, yearly use, fix end date), so calculators start with your figures. Saved only when you press Save.</td><td>Until you press "Forget my details" or clear it</td></tr>
     <tr><td><code>hma-subs</code></td><td>Your subscription list, if you tick "Remember my list on this device".</td><td>Until you untick it or clear it</td></tr>
   </tbody></table>
-  <p>These only store what you've asked the site to remember, so we don't ask for consent first. None of it is sent to us. You can remove it at any time: untick "Remember my answers on this device" under the finder, set "Prices for" back to GB average and Direct Debit, press "Forget my details" on My home, untick "Remember my list" on the subscription calculator, or clear your browser's site data.</p>
+  <p>These only store what you've asked the site to remember, so we don't ask for consent first. None of it is sent to us. You can remove it at any time: untick "Remember my answers on this device" under the finder, set the area back to "Not sure" and Direct Debit, press "Forget my details" on My home, untick "Remember my list" on the subscription calculator, or clear your browser's site data.</p>
   <h2>Share links, PDFs and reminders</h2>
   <ul>
     <li><strong>Share or save link.</strong> Puts the figures you entered into the part of the web address after the # sign. Browsers don't send that part to websites, so we never receive it. Anyone you send the link to can see those figures, so think before you share a link containing personal details, such as subscription names.</li>

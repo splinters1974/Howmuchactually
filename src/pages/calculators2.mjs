@@ -14,7 +14,7 @@ calcPage({
   title: 'How much will my energy bill go up in January 2027? UK calculator',
   description: 'See your energy bill at October 2026 and January 2027 price cap rates for your region and payment method, for the year and for the January to March quarter.',
   h1: 'How much will my energy bill go up?',
-  answer: "<strong>For a typical home paying by Direct Debit, energy goes up from £1,723 to £2,166 a year from 1 January. That's about £37 more a month.</strong> We know that's a worry. Your own rise depends on how much you use, where you live and how you pay, so set your area at the top of the page and put in the figures from your bill to see what it means for you.",
+  answer: "<strong>For a typical home paying by Direct Debit, energy goes up from £1,723 to £2,166 a year from 1 January. That's about £37 more a month.</strong> We know that's a worry. Your own rise depends on how much you use, where you live and how you pay, so tell us where you live and how you pay, and put in the figures from your bill, to see what it means for you.",
   photo: 'photo-smart-meter-720', photoAlt: 'Smart energy display on a kitchen worktop',
   inputs: `<fieldset><legend>Your yearly use</legend><p class="hint" style="margin-top:0">We've started you off with a typical home. Your annual statement or your supplier's app will show how much you really use, in kWh.</p>
       <div class="form-row">${field('e', 'Electricity', 2500, 'kWh', { step: 50 })}${field('g', 'Gas', 9500, 'kWh', { step: 50 })}</div>

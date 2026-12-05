@@ -139,12 +139,21 @@
     const reg = bar.querySelector('#area-region'), pay = bar.querySelector('#area-pay'), note = bar.querySelector('[data-area-note]');
     reg.value = T.area.region; pay.value = T.area.pay;
     const root = document.documentElement.dataset.root || '';
+    const summary = bar.querySelector('[data-area-summary]'), toggle = bar.querySelector('[data-area-toggle]'), body = bar.querySelector('.price-set-body');
+    const PAYS = { dd: 'paying by Direct Debit', sc: 'paying when the bill arrives', pp: 'on a prepayment meter' };
+    const where = () => T.area.region === 'gb' ? 'an average home in Great Britain' : T.area.region === 'ni' ? 'Northern Ireland (using GB averages)' : 'a home in ' + T.REGIONS[Number(T.area.region)];
     const setNote = () => {
-      note.classList.toggle('quiet', !shared && !usedHome && T.area.region !== 'ni');
-      if (shared) { note.innerHTML = 'You\'re looking at a result someone shared. <a href="' + location.pathname + '">Start with your own</a>'; return; }
-      if (usedHome) { note.innerHTML = 'We\'re using the home details you saved. <a href="' + root + 'uk/my-home/' + (document.documentElement.dataset.preview === '1' ? 'index.html' : '') + '">Change them</a>'; return; }
-      note.textContent = T.area.region === 'ni' ? "The price cap doesn't cover Northern Ireland, so we're showing GB averages. For a more accurate answer, choose 'From my bill' and put in your own price." : "These are Ofgem's price cap rates for your area. The figures in the text use GB averages.";
+      if (summary) summary.textContent = where() + ', ' + PAYS[T.area.pay];
+      let html = '';
+      if (shared) html = 'You\'re looking at a result someone shared with you. <a href="' + location.pathname + '">Start with your own figures</a>';
+      else if (usedHome) html = 'We\'re using the home details you saved. <a href="' + root + 'uk/my-home/' + (document.documentElement.dataset.preview === '1' ? 'index.html' : '') + '">Change them</a>';
+      else if (T.area.region === 'ni') html = "The price cap doesn't cover Northern Ireland, so we're using GB averages. For a closer answer, choose 'From my bill' below and put in your own price.";
+      note.innerHTML = html; note.hidden = !html;
     };
+    if (toggle) toggle.addEventListener('click', () => {
+      const open = body.hidden; body.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); toggle.textContent = open ? 'Done' : 'Change';
+      if (open) reg.focus();
+    });
     const apply = () => {
       T.setArea(reg.value, pay.value);
       try { if (T.area.region === 'gb' && T.area.pay === 'dd') localStorage.removeItem('hma-area'); else localStorage.setItem('hma-area', JSON.stringify(T.area)); } catch (e) { /* storage unavailable */ }

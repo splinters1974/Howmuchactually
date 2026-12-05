@@ -1,4 +1,4 @@
-import { page, toolCard, finder, CHECKED } from '../lib/layout.mjs';
+import { page, toolCard, finder, priceSetting, CHECKED } from '../lib/layout.mjs';
 import { CALCS, AREAS, byId } from '../data/calculators.mjs';
 
 const svg = {
@@ -15,7 +15,7 @@ export const home = page({
   title: 'How Much, Actually? Free UK cost calculators and comparisons',
   description: 'Free calculators and straightforward comparisons for everyday spending. See what your appliances, heating and energy bills actually cost you, using current UK rates.',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'How Much, Actually?', url: 'https://howmuchactually.com/uk/' },
-  scripts: ['home.js'], area: true,
+  scripts: ['home.js'],
   body: (L) => `
 <section class="hero">
   <div class="wrap hero-grid">
@@ -87,11 +87,12 @@ export const home = page({
             <tr><td>Gas standing</td><td data-rl="current" data-fuel="gas" data-field="standing">29.68p/day</td><td data-rl="next" data-fuel="gas" data-field="standing">29.65p/day</td></tr>
           </tbody>
         </table>
-        <p class="feature-note">From Ofgem, checked ${CHECKED}. You can change your area and how you pay at the top of the page. The price cap covers England, Scotland and Wales, and if you're on a fixed deal it won't affect you until your deal ends. Gas prices include 5% VAT, and there's no VAT on electricity from 1 October 2026 to 30 June 2027.</p>
+        <p class="feature-note">From Ofgem, checked ${CHECKED}. You can change your area and how you pay in the calculator. The price cap covers England, Scotland and Wales, and if you're on a fixed deal it won't affect you until your deal ends. Gas prices include 5% VAT, and there's no VAT on electricity from 1 October 2026 to 30 June 2027.</p>
         <a class="btn btn-light" href="${L(byId['fixed-vs-variable-tariff'].path)}">Would fixing help?</a>
       </div>
       <div class="feature-calc" data-bill-calc>
         <h3>Your bill, before and after</h3>
+        ${priceSetting()}
         <p class="hint">We've started you off with a typical home. If you've got a bill handy, swap in your own figures and the answer will be much closer to yours.</p>
         <div class="form-row">
           <div><label for="bc-e">Electricity per year</label><div class="input-unit"><input id="bc-e" type="number" inputmode="decimal" min="0" step="50" value="2500"><span>kWh</span></div><div class="field-error" aria-live="polite"></div></div>

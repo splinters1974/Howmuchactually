@@ -26,14 +26,6 @@
   <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <main id="main">
-<div class="area-bar" data-area><div class="wrap area-inner">
-    <span class="area-label">Prices for</span>
-    <label class="sr-only" for="area-region">Your area</label>
-    <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
-    <label class="sr-only" for="area-pay">How you pay</label>
-    <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
-  </div></div>
 
 
 <section class="hero">
@@ -131,11 +123,24 @@
             <tr><td>Gas standing</td><td data-rl="current" data-fuel="gas" data-field="standing">29.68p/day</td><td data-rl="next" data-fuel="gas" data-field="standing">29.65p/day</td></tr>
           </tbody>
         </table>
-        <p class="feature-note">From Ofgem, checked 4 Dec 2026. You can change your area and how you pay at the top of the page. The price cap covers England, Scotland and Wales, and if you're on a fixed deal it won't affect you until your deal ends. Gas prices include 5% VAT, and there's no VAT on electricity from 1 October 2026 to 30 June 2027.</p>
+        <p class="feature-note">From Ofgem, checked 4 Dec 2026. You can change your area and how you pay in the calculator. The price cap covers England, Scotland and Wales, and if you're on a fixed deal it won't affect you until your deal ends. Gas prices include 5% VAT, and there's no VAT on electricity from 1 October 2026 to 30 June 2027.</p>
         <a class="btn btn-light" href="../uk/home-energy/fixed-vs-variable-energy/">Would fixing help?</a>
       </div>
       <div class="feature-calc" data-bill-calc>
         <h3>Your bill, before and after</h3>
+        <div class="price-set" data-area data-no-share>
+    <p class="price-set-line"><span>We're using prices for <strong data-area-summary>an average home in Great Britain, paying by Direct Debit</strong>.</span>
+      <button type="button" class="link-btn" data-area-toggle aria-expanded="false" aria-controls="price-set-body">Change</button></p>
+    <div class="price-set-body" id="price-set-body" hidden>
+      <p class="hint" style="margin:0 0 4px">Energy prices vary a little depending on where you live and how you pay, so this makes the answer closer to your bill.</p>
+      <div class="form-row">
+        <div><label for="area-region">Where do you live?</label><select id="area-region"><option value="gb">Not sure (use the GB average)</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select></div>
+        <div><label for="area-pay">How do you pay for your energy?</label><select id="area-pay"><option value="dd">By Direct Debit</option><option value="sc">When the bill arrives</option><option value="pp">With a prepayment meter</option></select></div>
+      </div>
+      <p class="hint" style="margin:0">Prepayment costs slightly less per unit than Direct Debit, and paying when the bill arrives costs a bit more. We'll remember your choice on this device.</p>
+    </div>
+    <p class="price-set-note" data-area-note hidden></p>
+  </div>
         <p class="hint">We've started you off with a typical home. If you've got a bill handy, swap in your own figures and the answer will be much closer to yours.</p>
         <div class="form-row">
           <div><label for="bc-e">Electricity per year</label><div class="input-unit"><input id="bc-e" type="number" inputmode="decimal" min="0" step="50" value="2500"><span>kWh</span></div><div class="field-error" aria-live="polite"></div></div>

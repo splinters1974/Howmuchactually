@@ -97,7 +97,6 @@ ${ld}
 <body${festive ? ' data-festive' : ''}>
 ${header(L, active)}
 <main id="main">
-${area ? areaBar() : ''}
 ${crumbs ? `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([n, p], i) => i === crumbs.length - 1 ? `<li aria-current="page">${n}</li>` : `<li><a href="${L(p)}">${n}</a></li>`).join('')}</ol></nav></div>` : ''}
 ${typeof body === 'function' ? body(L) : body}
 </main>
@@ -124,7 +123,7 @@ const EXPLAIN = `<details class="explain"><summary>New to kWh and standing charg
 export function calcPage(o) {
   const c = o.calc;
   return page({
-    path: c.path, title: o.title, description: o.description, active: o.active || AREAS[c.area].nav, scripts: [o.script], area: o.areaBar !== false, festive: !!o.festive,
+    path: c.path, title: o.title, description: o.description, active: o.active || AREAS[c.area].nav, scripts: [o.script], festive: !!o.festive,
     crumbs: [['Home', 'uk/'], [AREAS[c.area].name, AREAS[c.area].path], [o.crumb, c.path]],
     jsonld: o.faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: o.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : null,
     body: (L) => `<div class="wrap">
@@ -138,7 +137,7 @@ export function calcPage(o) {
     ${o.photo ? `<img class="calc-photo" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
   </div>
   <div class="calc-layout" data-calc="${c.id}">
-    <form class="card calc-panel" novalidate>${o.inputs}<p class="field-error" data-err aria-live="polite"></p></form>
+    <form class="card calc-panel" novalidate>${o.areaBar !== false ? priceSetting() : ''}${o.inputs}<p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result">${o.result}</aside>
   </div>
   <div class="prose section" style="padding-top:56px">
@@ -198,13 +197,20 @@ export const impactBadge = (c) => `<span class="impact impact-${c.impact}">${IMP
 // Site-wide "Prices for" bar: region and payment method. Choice is applied to every calculator on the page.
 export const REGION_OPTIONS = '<option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option>';
 
-export function areaBar() {
-  return `<div class="area-bar" data-area><div class="wrap area-inner">
-    <span class="area-label">Prices for</span>
-    <label class="sr-only" for="area-region">Your area</label>
-    <select id="area-region">${REGION_OPTIONS}</select>
-    <label class="sr-only" for="area-pay">How you pay</label>
-    <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
-  </div></div>`;
+// "Prices for" setting: a plain sentence at the top of each energy calculator, with two questions behind "Change".
+// Keeps the ids kit.js expects (#area-region, #area-pay, [data-area-note]).
+export function priceSetting() {
+  return `<div class="price-set" data-area data-no-share>
+    <p class="price-set-line"><span>We're using prices for <strong data-area-summary>an average home in Great Britain, paying by Direct Debit</strong>.</span>
+      <button type="button" class="link-btn" data-area-toggle aria-expanded="false" aria-controls="price-set-body">Change</button></p>
+    <div class="price-set-body" id="price-set-body" hidden>
+      <p class="hint" style="margin:0 0 4px">Energy prices vary a little depending on where you live and how you pay, so this makes the answer closer to your bill.</p>
+      <div class="form-row">
+        <div><label for="area-region">Where do you live?</label><select id="area-region">${REGION_OPTIONS.replace('>GB average<', ">Not sure (use the GB average)<")}</select></div>
+        <div><label for="area-pay">How do you pay for your energy?</label><select id="area-pay"><option value="dd">By Direct Debit</option><option value="sc">When the bill arrives</option><option value="pp">With a prepayment meter</option></select></div>
+      </div>
+      <p class="hint" style="margin:0">Prepayment costs slightly less per unit than Direct Debit, and paying when the bill arrives costs a bit more. We'll remember your choice on this device.</p>
+    </div>
+    <p class="price-set-note" data-area-note hidden></p>
+  </div>`;
 }

@@ -26,20 +26,12 @@
   <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <main id="main">
-<div class="area-bar" data-area><div class="wrap area-inner">
-    <span class="area-label">Prices for</span>
-    <label class="sr-only" for="area-region">Your area</label>
-    <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
-    <label class="sr-only" for="area-pay">How you pay</label>
-    <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
-  </div></div>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Energy bill increase</li></ol></nav></div>
 <div class="wrap">
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">How much will my energy bill go up?</h1>
-      <div class="answer-box"><strong>For a typical home paying by Direct Debit, energy goes up from £1,723 to £2,166 a year from 1 January. That's about £37 more a month.</strong> We know that's a worry. Your own rise depends on how much you use, where you live and how you pay, so set your area at the top of the page and put in the figures from your bill to see what it means for you.</div>
+      <div class="answer-box"><strong>For a typical home paying by Direct Debit, energy goes up from £1,723 to £2,166 a year from 1 January. That's about £37 more a month.</strong> We know that's a worry. Your own rise depends on how much you use, where you live and how you pay, so tell us where you live and how you pay, and put in the figures from your bill, to see what it means for you.</div>
       <div class="page-meta"><span>Prices checked 4 Dec 2026</span><span>From Ofgem's price cap</span></div>
       <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
   <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
@@ -49,7 +41,19 @@
     <img class="calc-photo" src="../../../assets/img/photo-smart-meter-720.webp" alt="Smart energy display on a kitchen worktop" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="energy-bill-increase">
-    <form class="card calc-panel" novalidate><fieldset><legend>Your yearly use</legend><p class="hint" style="margin-top:0">We've started you off with a typical home. Your annual statement or your supplier's app will show how much you really use, in kWh.</p>
+    <form class="card calc-panel" novalidate><div class="price-set" data-area data-no-share>
+    <p class="price-set-line"><span>We're using prices for <strong data-area-summary>an average home in Great Britain, paying by Direct Debit</strong>.</span>
+      <button type="button" class="link-btn" data-area-toggle aria-expanded="false" aria-controls="price-set-body">Change</button></p>
+    <div class="price-set-body" id="price-set-body" hidden>
+      <p class="hint" style="margin:0 0 4px">Energy prices vary a little depending on where you live and how you pay, so this makes the answer closer to your bill.</p>
+      <div class="form-row">
+        <div><label for="area-region">Where do you live?</label><select id="area-region"><option value="gb">Not sure (use the GB average)</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select></div>
+        <div><label for="area-pay">How do you pay for your energy?</label><select id="area-pay"><option value="dd">By Direct Debit</option><option value="sc">When the bill arrives</option><option value="pp">With a prepayment meter</option></select></div>
+      </div>
+      <p class="hint" style="margin:0">Prepayment costs slightly less per unit than Direct Debit, and paying when the bill arrives costs a bit more. We'll remember your choice on this device.</p>
+    </div>
+    <p class="price-set-note" data-area-note hidden></p>
+  </div><fieldset><legend>Your yearly use</legend><p class="hint" style="margin-top:0">We've started you off with a typical home. Your annual statement or your supplier's app will show how much you really use, in kWh.</p>
       <div class="form-row"><div><label for="e">Electricity</label><div class="input-unit"><input id="e" type="number" inputmode="decimal" min="0" step="50" value="2500"><span>kWh</span></div></div><div><label for="g">Gas</label><div class="input-unit"><input id="g" type="number" inputmode="decimal" min="0" step="50" value="9500"><span>kWh</span></div></div></div>
       <label class="check"><input type="checkbox" id="nogas"> My home doesn't have gas</label></fieldset>
     <fieldset><legend>Your January to March use</legend><p class="hint" style="margin-top:0">To start with, we've used a quarter of your yearly figure. Most homes use a lot more in winter, though, so if you've got last winter's bill, put those numbers in instead.</p>

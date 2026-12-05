@@ -265,7 +265,7 @@ calcPage({
     <ul class="bars num" data-out="bars"></ul>
     <div class="result-panel" style="margin-top:12px" data-out="recon" hidden></div>
     <p class="hint" style="margin-top:12px">We've worked out each appliance at full power, so these are the most they're likely to cost. Add your yearly use from your bill and we'll show what's missing, like the fridge, lights and things on standby.</p>`,
-  changes: `<ul><li>Heating and drying take over in winter, so the same home can easily cost twice as much in January as in July.</li><li>How you pay makes a small difference. Change it in the bar at the top of the page to see prepayment or paying on receipt of a bill.</li></ul>`,
+  changes: `<ul><li>Heating and drying take over in winter, so the same home can easily cost twice as much in January as in July.</li><li>How you pay makes a small difference. Tap "Change" at the top of the calculator to see prepayment, or paying when the bill arrives.</li></ul>`,
   method: "<p>For each appliance, we multiply its power in kilowatts by the hours a month and by your electricity price per kWh. For gas, we multiply the kWh by the gas price. Standing charges are the daily charge times 30.4 days. If you choose January's prices, gas follows too. If you enter your own electricity price, we use today's gas price.</p>",
   related: ['appliance-running-costs', 'fixed-vs-variable-tariff']
 })

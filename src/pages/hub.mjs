@@ -32,7 +32,7 @@ export const method = page({
   <h2>The basic sum</h2>
   <p>Almost everything comes back to one calculation. Take the watts, divide by 1,000 to get kilowatts, and multiply by the hours it's on. That gives you the kWh it uses. Then multiply by the price you pay for each kWh. A 2,000W heater on for four hours uses 8 kWh, so at 27p a kWh that's £2.16.</p>
   <h2>The prices we use</h2>
-  <p>Unless you tell us otherwise, we use Ofgem's price cap for Direct Debit customers, averaged across England, Scotland and Wales. You can pick your own area at the top of each calculator, or put in the price from your bill, which will always be more accurate.</p>
+  <p>Unless you tell us otherwise, we use Ofgem's price cap for Direct Debit customers, averaged across England, Scotland and Wales. You can choose your own area in each calculator, or put in the price from your bill, which will always be more accurate.</p>
   <table class="period-table num" style="max-width:560px"><thead><tr><th>Rate</th><th>To 31 Dec 2026</th><th>From 1 Jan 2027</th></tr></thead><tbody>
     <tr><td>Electricity unit</td><td>26.32p/kWh</td><td>32.69p/kWh</td></tr><tr><td>Electricity standing</td><td>54.83p/day</td><td>54.77p/day</td></tr>
     <tr><td>Gas unit</td><td>7.97p/kWh</td><td>10.96p/kWh</td></tr><tr><td>Gas standing</td><td>29.68p/day</td><td>29.65p/day</td></tr></tbody></table>

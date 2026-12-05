@@ -563,3 +563,14 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .explain { margin-top: 14px; font-size: .94rem; max-width: 62ch; }
 .explain summary { cursor: pointer; font-weight: 700; color: var(--navy-900); text-decoration: underline; text-underline-offset: 3px; }
 .explain p { margin: 10px 0 0; color: var(--ink); }
+/* "Prices for" setting inside each energy calculator */
+.price-set { margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: var(--navy-50); border: 1px solid var(--navy-100); font-size: .95rem; }
+.price-set-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.price-set-line strong { color: var(--navy-900); }
+.price-set .link-btn { font-weight: 800; color: var(--navy-900); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 6px 2px; cursor: pointer; font: inherit; font-weight: 800; min-height: 32px; }
+.price-set-body { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--navy-100); }
+.price-set-body .form-row { margin: 10px 0; }
+.price-set-note { margin: 8px 0 0; font-size: .9rem; color: var(--ink); }
+.price-set-note a { font-weight: 700; }
+.feature-calc .price-set { margin-top: 10px; }
+@media print { .price-set-body, .price-set .link-btn { display: none !important; } }
