@@ -50,7 +50,7 @@ calcPage({
   title: 'How much does an electric heater cost to run? UK calculator',
   description: 'Running costs for 1kW, 2kW and 3kW electric heaters per hour, day and winter, at current and January 2027 UK rates.',
   h1: 'How much does an electric heater cost to run?',
-  answer: '<strong>A 2kW heater costs about 53p an hour at today\'s cap, and 65p from 1 January.</strong> Every plug-in electric heater turns 1 kWh into 1 kWh of heat, so the type matters less than its wattage and how long it runs.',
+  answer: '<strong>A 2kW heater costs about 53p an hour at the October to December cap, and 65p from 1 January.</strong> Every plug-in electric heater turns 1 kWh into 1 kWh of heat, so the type matters less than its wattage and how long it runs.',
   photo: 'thumb-thermostat', photoAlt: 'Hand adjusting a wall thermostat',
   inputs: `${rateField('rate')}
     <fieldset><legend>Your heater</legend>
@@ -91,8 +91,8 @@ calcPage({
   photo: 'thumb-heat-pump', photoAlt: 'Air source heat pump outside a brick house',
   inputs: `<fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend>
       <div class="segmented" role="radiogroup">
-        <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">Now</label>
-        <input type="radio" name="period" id="p-jan" value="next"><label for="p-jan">From 1 Jan</label>
+        <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">Oct–Dec 2026</label>
+        <input type="radio" name="period" id="p-jan" value="next"><label for="p-jan">Jan–Mar 2027</label>
         <input type="radio" name="period" id="p-own" value="own"><label for="p-own">My own</label>
       </div>
       <div class="own-rate form-row" hidden>
@@ -113,7 +113,7 @@ calcPage({
       </div>
       <div class="form-row">${field('hours', 'Hours a day', 5, 'hrs', { step: 0.5 })}</div>
     </fieldset>`,
-  result: `<span class="tag" data-out="rate-label">Now</span>
+  result: `<span class="tag" data-out="rate-label">Oct–Dec 2026</span>
     <h3 style="margin:10px 0 6px;font-size:1rem">Cost of 1 kWh of heat</h3>
     <ul class="bars num" data-out="perkwh"></ul>
     <h3 style="margin:18px 0 6px;font-size:1rem">Your scenario, per day</h3>
@@ -195,7 +195,7 @@ calcPage({
 calcPage({
   calc: byId['air-fryer-vs-oven'], crumb: 'Air fryer vs oven', script: 'air-fryer.js',
   title: 'Is an air fryer cheaper to run than an oven? Calculator | How Much, Actually?',
-  description: "Compare the cost of cooking the same meal in an air fryer and an oven, using your own appliance and today's or January 2027 UK energy rates.",
+  description: "Compare the cost of cooking the same meal in an air fryer and an oven, using your own appliance and October 2026 or January 2027 UK energy rates.",
   h1: 'Is an air fryer cheaper to run than an oven?',
   answer: '<strong>Usually yes, for one or two portions.</strong> An air fryer heats a small space quickly, so it uses less electricity per meal. If you\'re filling the oven, or would need two or three air fryer batches, the gap shrinks and can flip.',
   photo: 'thumb-air-fryer', photoAlt: 'Air fryer with chips at 180°C',

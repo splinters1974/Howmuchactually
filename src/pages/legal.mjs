@@ -1,0 +1,97 @@
+import { page } from '../lib/layout.mjs';
+
+// Operator details: fill in once the company is set up. Placeholders are highlighted on the page until then.
+export const OPERATOR = {
+  name: '<span class="ph">[Company name] Ltd</span>',
+  number: '<span class="ph">[Company number]</span>',
+  office: '<span class="ph">[Registered office address]</span>',
+  email: '<span class="ph">[hello@howmuchactually.com]</span>',
+  updated: '5 December 2026'
+};
+const O = OPERATOR;
+const draft = '<p class="draft-note"><strong>Draft for legal review.</strong> Highlighted details are placeholders until the operating company is set up. This page should be checked by a solicitor before launch.</p>';
+const wrap = (h1, body) => `<div class="wrap prose legal" style="padding-bottom:48px"><h1 class="calc-h1">${h1}</h1>${draft}${body}<p class="hint">Last updated ${O.updated}.</p></div>`;
+
+export const about = page({
+  path: 'uk/about/', title: 'About us | How Much, Actually?', description: 'Who runs How Much, Actually?, how we stay independent, and how to contact us or report a mistake.',
+  crumbs: [['Home', 'uk/'], ['About us', 'uk/about/']],
+  body: () => wrap('About us', `
+  <p class="hero-lede">Free calculators that answer three questions about everyday UK costs: how much does it cost, which is cheaper, and is it worth it?</p>
+  <h2>Independence</h2>
+  <p>We don't sell energy, appliances, heat pumps or solar panels, and we aren't paid when you switch supplier or buy anything. If that ever changes, for example through advertising or affiliate links, we'll label it clearly on every page where it applies, and it won't change how we calculate.</p>
+  <h2>How we work</h2>
+  <ul><li>Every calculator shows its formula, its assumptions and its sources.</li><li>Figures we've estimated are labelled as estimates, and you can change them.</li><li>Every page shows when its rates were last checked.</li></ul>
+  <p>The detail is on our <a href="../how-we-calculate/">How we calculate</a> page.</p>
+  <h2 id="contact">Contact and corrections</h2>
+  <p>Spotted a mistake or an out-of-date figure? Tell us and we'll check it, fix it if we're wrong, and note the change on the page. Email ${O.email}.</p>
+  <h2>Who runs this site</h2>
+  <dl><dt>Operator</dt><dd>${O.name}</dd><dt>Company number</dt><dd>${O.number}, registered in England and Wales</dd><dt>Registered office</dt><dd>${O.office}</dd><dt>Email</dt><dd>${O.email}</dd></dl>`)
+});
+
+export const terms = page({
+  path: 'uk/terms/', title: 'Terms of use | How Much, Actually?', description: 'The terms that apply when you use How Much, Actually? calculators and guides.',
+  crumbs: [['Home', 'uk/'], ['Terms of use', 'uk/terms/']],
+  body: () => wrap('Terms of use', `
+  <p>These terms apply when you use howmuchactually.com. By using the site you accept them. If you don't, please don't use the site.</p>
+  <h2>1. Who we are</h2>
+  <p>The site is run by ${O.name} (company number ${O.number}), whose registered office is ${O.office}. Contact us at ${O.email}.</p>
+  <h2>2. What the site is for</h2>
+  <p>Our calculators and guides give general estimates to help you understand everyday costs. They are not financial, legal, tax, engineering or safety advice, and they don't take account of your full circumstances.</p>
+  <p>Before you make a decision that matters, such as switching or fixing a tariff, or buying a heat pump, solar panels or an appliance, check the figures with your supplier, a qualified installer or an independent adviser. For safe use of any appliance, follow the manufacturer's instructions.</p>
+  <h2>3. Accuracy</h2>
+  <p>We work hard to get things right. We use named sources, show our formulas, label estimates and date-stamp our rates. But prices change, regional and personal circumstances differ, and the results depend on the figures you enter. We can't promise that any result will match your actual bills or savings.</p>
+  <h2>4. Our liability to you</h2>
+  <p>The site is free and is provided as it is. We are not responsible for any loss you suffer because you relied on a result or guide on this site, including loss of savings, profit or money spent on a purchase.</p>
+  <p>Nothing in these terms limits or excludes our liability for death or personal injury caused by our negligence, for fraud or fraudulent misrepresentation, or for anything else that the law doesn't allow us to limit or exclude. Your rights as a consumer are not affected.</p>
+  <h2>5. Links to other sites</h2>
+  <p>We link to sources such as Ofgem and to other organisations. We don't control those sites and aren't responsible for their content. A link is not an endorsement, and our use of others' figures doesn't mean they endorse us.</p>
+  <h2>6. Our content</h2>
+  <p>The site's design, text and calculators belong to us. You may use them for your own personal, non-commercial purposes and share links to them. Please don't copy substantial parts of the site, or our calculators, for commercial use without our permission. Ofgem price cap data is Crown copyright and used under the Open Government Licence v3.0.</p>
+  <h2>7. Using the site properly</h2>
+  <p>Don't misuse the site, for example by trying to break into it, overload it or scrape it at scale.</p>
+  <h2>8. Changes</h2>
+  <p>We may update these terms. The date at the bottom shows when they last changed. We may also change, suspend or withdraw any part of the site.</p>
+  <h2>9. Law</h2>
+  <p>These terms are governed by the law of England and Wales. If you live in Scotland or Northern Ireland, you can also bring proceedings in your local courts.</p>`)
+});
+
+export const privacy = page({
+  path: 'uk/privacy/', title: 'Privacy and cookies | How Much, Actually?', description: 'What information How Much, Actually? collects, what we store on your device, and your rights.',
+  crumbs: [['Home', 'uk/'], ['Privacy and cookies', 'uk/privacy/']],
+  body: () => wrap('Privacy and cookies', `
+  <p class="hero-lede">Short version: you don't need an account, we don't ask for your name or email, and the numbers you type into our calculators stay in your browser.</p>
+  <h2>Who is responsible for your data</h2>
+  <p>${O.name} is the data controller. Contact: ${O.email}.</p>
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>What you type into calculators.</strong> The calculations run in your browser. We don't receive or store the figures you enter.</li>
+    <li><strong>Server logs.</strong> Like any website, our hosting provider automatically records technical details such as your IP address, browser type and the pages requested. These are used to keep the site running and secure, are kept for a limited time, and aren't used to identify you. Our legal basis is our legitimate interest in running a secure website.</li>
+    <li><strong>If you email us.</strong> We use your email and message to reply, and keep them only as long as needed to deal with your query.</li>
+  </ul>
+  <p>We don't sell personal information, and we don't currently use analytics or advertising tracking. If we add either, we'll update this page first and ask for your consent where the law requires it.</p>
+  <h2 id="cookies">Cookies and storage on your device</h2>
+  <p>We don't set any cookies. A few features use your browser's local storage instead:</p>
+  <table class="period-table" style="max-width:640px"><thead><tr><th>Name</th><th>What it does</th><th>How long</th></tr></thead><tbody>
+    <tr><td><code>hma-finder</code></td><td>Remembers your answers to "Find my savings" so your top picks are there next time.</td><td>Until you clear it</td></tr>
+    <tr><td><code>hma-finder-off</code></td><td>Remembers that you asked us not to save your answers.</td><td>Until you clear it</td></tr>
+  </tbody></table>
+  <p>These only make the site work the way you've chosen, so we don't ask for consent first. You can opt out at any time: untick "Remember my answers on this device" under the finder, or clear your browser's site data.</p>
+  <p>The "Copy a link to these settings" button on the home running costs calculator puts your settings into the web address itself, so you can share them. Nothing is stored on our side.</p>
+  <h2>Who we share data with</h2>
+  <p>Only our hosting provider, ${'<span class="ph">[hosting provider, e.g. Netlify]</span>'}, which processes server logs for us under contract. Where this involves transfer outside the UK, it's covered by appropriate safeguards.</p>
+  <h2>Your rights</h2>
+  <p>You have rights over your personal data, including to access it, correct it, ask us to delete it and object to how we use it. Email us to use them. If you're unhappy with how we've handled your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</p>`)
+});
+
+export const accessibility = page({
+  path: 'uk/accessibility/', title: 'Accessibility | How Much, Actually?', description: 'How we make How Much, Actually? usable for everyone, and how to tell us about problems.',
+  crumbs: [['Home', 'uk/'], ['Accessibility', 'uk/accessibility/']],
+  body: () => wrap('Accessibility', `
+  <p>We want everyone to be able to use this site. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+  <h2>What we've built in</h2>
+  <ul><li>Calculators are built from standard form controls that work with a keyboard, with a visible focus outline.</li><li>Results areas are marked so screen readers announce changes.</li><li>Colours were chosen with contrast in mind, and results are always given in words and numbers, not colour alone.</li><li>Layouts adapt to small screens.</li><li>Animation is reduced if your device asks for it.</li></ul>
+  <h2>Known limitations</h2>
+  <p>We haven't yet tested the site against WCAG in full or had an independent audit, so there may be problems we don't know about. Some bar charts are visual summaries of numbers that are also shown in text or tables.</p>
+  <h2>Tell us about a problem</h2>
+  <p>If something doesn't work for you, email ${O.email} and say which page and what happened. We'll aim to reply within five working days.</p>`)
+});

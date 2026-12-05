@@ -37,8 +37,8 @@
   </div>
   <div class="calc-layout" data-calc="heat-pump-worth-it">
     <form class="card calc-panel" novalidate><fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend><div class="segmented" role="radiogroup">
-      <input type="radio" name="period" id="p-jan" value="next" checked><label for="p-jan">From 1 Jan</label>
-      <input type="radio" name="period" id="p-now" value="current"><label for="p-now">Now</label>
+      <input type="radio" name="period" id="p-jan" value="next" checked><label for="p-jan">Jan–Mar 2027</label>
+      <input type="radio" name="period" id="p-now" value="current"><label for="p-now">Oct–Dec 2026</label>
       <input type="radio" name="period" id="p-own" value="own"><label for="p-own">My own</label></div>
       <div class="own-rate form-row" hidden><div><label for="period-own-val">Electricity</label><div class="input-unit"><input id="period-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="32.69"><span>p/kWh</span></div><p class="hint field-hint">A heat pump tariff can be much lower</p></div><div><label for="gas-own">Gas or oil</label><div class="input-unit"><input id="gas-own" type="number" inputmode="decimal" min="0" step="0.01" value="10.96"><span>p/kWh</span></div></div></div></fieldset>
     <fieldset><legend>Your heating now</legend><div class="form-row"><div><label for="fuel">Fuel</label><select id="fuel"><option value="gas" selected>Mains gas</option><option value="oil">Oil or LPG (off the gas grid)</option></select></div><div><label for="use">Fuel used a year</label><div class="input-unit"><input id="use" type="number" inputmode="decimal" min="0" step="100" value="9500"><span>kWh</span></div><p class="hint field-hint">From your bill. 9,500 is Ofgem's typical gas use</p></div></div>
@@ -47,7 +47,7 @@
       <label class="check"><input type="checkbox" id="replacing"> My boiler needs replacing anyway</label>
       <div class="form-row"><div><label for="newboiler">Cost of a new boiler</label><div class="input-unit"><input id="newboiler" type="number" inputmode="decimal" min="0" step="100" value="3700"><span>£</span></div><p class="hint field-hint">Energy Saving Trust average</p></div></div>
       <label class="check"><input type="checkbox" id="disconnect" checked> I'd drop gas completely (no gas standing charge)</label></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
-    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">From 1 Jan</span><p class="verdict" data-out="verdict">–</p>
+    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">Jan–Mar 2027</span><p class="verdict" data-out="verdict">–</p>
     <div class="cost-split num"><div data-box="a"><div class="label">Boiler, per year</div><div class="val" data-out="now">–</div></div><div data-box="b"><div class="label">Heat pump, per year</div><div class="val" data-out="hp">–</div></div></div>
     <div class="result-panel" style="margin-top:14px"><div style="font-size:.8rem;font-weight:700;color:var(--muted)">UPFRONT AND PAYBACK</div><div data-out="pay" style="font-weight:650"></div></div></aside>
   </div>
@@ -66,10 +66,11 @@
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
       <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
     <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/home-running-costs/">What does my home cost to run</a></li><li><a href="../../../uk/home-energy/fixed-vs-variable-tariff/">Should I fix my energy tariff</a></li><li><a href="../../../uk/home-energy/economy-7/">Is Economy 7 worth it for me</a></li><li><a href="../../../uk/home-energy/electric-heater-running-costs/">How much does an electric heater cost to run</a></li><li><a href="../../../uk/home-energy/gas-vs-electric-heating/">Is gas or electric heating cheaper</a></li><li><a href="../../../uk/home-energy/electric-blanket-vs-heating/">Electric blanket or heating the room</a></li><li><a href="../../../uk/home-energy/">All home &amp; energy</a></li></ul></div>
-    <div><h4>About</h4><ul><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="#" data-pending="/uk/about/">About us</a></li><li><a href="#" data-pending="/uk/contact/">Contact</a></li></ul></div>
-    <div><h4>Legal</h4><ul><li><a href="#" data-pending="/uk/privacy/">Privacy</a></li><li><a href="#" data-pending="/uk/cookies/">Cookies</a></li><li><a href="#" data-pending="/uk/accessibility/">Accessibility</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>
 <script src="../../../assets/js/engine.js"></script>

@@ -5,6 +5,16 @@
   const preview = document.documentElement.dataset.preview === '1';
   const url = (p) => { let [a, h] = p.split('#'); if (preview && (a === '' || a.endsWith('/'))) a += 'index.html'; return root + a + (h ? '#' + h : ''); };
 
+  // Safety net: if the price data has expired, say so on every page until it's updated
+  const T = window.HMA_TARIFFS;
+  if (T && T.stale) {
+    const main = document.getElementById('main');
+    const bar = document.createElement('div');
+    bar.className = 'stale-banner'; bar.setAttribute('role', 'status');
+    bar.textContent = `Heads up: the price cap rates on this page ran until ${T.next.label.split(' to ')[1]}. New rates now apply. Use "My own" and enter the rate from your bill for an accurate answer.`;
+    if (main) main.prepend(bar);
+  }
+
   const btn = document.querySelector('[data-menu]');
   const nav = document.getElementById('main-nav');
   if (btn && nav) {

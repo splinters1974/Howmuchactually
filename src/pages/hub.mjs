@@ -9,7 +9,7 @@ export const hub = page({
   body: (L) => `<div class="wrap">
   <div class="hub-hero">
     <div><h1 class="calc-h1">Home &amp; energy calculators</h1>
-      <p class="hero-lede" style="margin:12px 0 0">What things really cost to run in a UK home, at today's price cap and January's. Every figure is editable.</p>
+      <p class="hero-lede" style="margin:12px 0 0">What things really cost to run in a UK home, at the October to December price cap and January's. Every figure is editable.</p>
       <div class="page-meta"><span>Rates checked ${CHECKED}</span><span>${CALCS.length} calculators</span><span>Your top picks are highlighted</span></div></div>
     <img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="Kitchen with a smart energy display on the worktop" width="720" height="405" class="hub-photo">
   </div>

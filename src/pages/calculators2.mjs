@@ -14,8 +14,8 @@ calcPage({
   title: 'How much does it cost to charge a phone, iPad or laptop? UK',
   description: 'The cost to charge your phone, tablet, laptop, watch, e-bike and other devices per charge and per year, at current and January 2027 UK rates.',
   h1: 'How much does it cost to charge my devices?',
-  answer: '<strong>A phone charged every day costs about £1.70 a year at today\'s rate.</strong> Tablets and laptops cost a few pounds a year. Only big batteries, like e-bikes and e-scooters, add up to more, and even they cost far less per mile than fuel.',
-  photo: 'photo-family-bills-720', photoAlt: 'A family round a laptop at the kitchen table',
+  answer: '<strong>A phone charged every day costs about £1.70 a year at the October to December 2026 rate.</strong> Tablets and laptops cost a few pounds a year. Only big batteries, like e-bikes and e-scooters, add up to more, and even they cost far less per mile than fuel.',
+  photo: 'photo-kitchen-720', photoAlt: 'Kitchen worktop with a kettle',
   inputs: `${rateField('rate')}
     <fieldset><legend>Your devices</legend>
       <p class="hint" style="margin-top:0">For each device: battery size, charges a week, and how much of the battery you refill each time. Battery sizes are typical examples; your device's spec sheet lists its battery in Wh (watt-hours).</p>
@@ -57,7 +57,7 @@ calcPage({
   answer: '<strong>A full roast for the family costs a couple of pounds in energy.</strong> The oven is the biggest part, because the meat is in for hours. Cooking sides in an air fryer or microwave, rather than a second oven, trims a little more.',
   photo: 'photo-family-kitchen-720', photoAlt: 'A family together at the kitchen table',
   inputs: `<fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend><div class="segmented" role="radiogroup">
-      <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">25 Dec · current cap</label>
+      <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">25 Dec · Oct–Dec cap</label>
       <input type="radio" name="period" id="p-own" value="own"><label for="p-own">My own</label></div>
       <div class="own-rate form-row" hidden>${field('period-own-val', 'Electricity', 26.32, 'p/kWh', { step: 0.01 })}${field('gas-own', 'Gas', 7.97, 'p/kWh', { step: 0.01 })}</div></fieldset>
     <fieldset><legend>Oven</legend><div class="form-row three">${sel('ov-fuel', 'Fuel', [['e', 'Electric', 1], ['g', 'Gas']])}${field('ov-kw', 'Power', 2.4, 'kW', { step: 0.1 })}${field('ov-h', 'Hours on', 4, 'hrs', { step: 0.25, hint: 'Meat plus roasties' })}</div></fieldset>
@@ -127,13 +127,13 @@ calcPage({
   answer: '<strong>The microwave is usually cheapest per dish, and the oven the dearest.</strong> Gas is cheaper per kWh than electricity, so a gas hob or oven costs less to run than its electric twin, even though it wastes more heat. Set your own cooking times below.',
   photo: 'thumb-gas-hob', photoAlt: 'Pan on a lit gas hob',
   inputs: `<fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend><div class="segmented" role="radiogroup">
-      <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">Now</label>
-      <input type="radio" name="period" id="p-jan" value="next"><label for="p-jan">From 1 Jan</label>
+      <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">Oct–Dec 2026</label>
+      <input type="radio" name="period" id="p-jan" value="next"><label for="p-jan">Jan–Mar 2027</label>
       <input type="radio" name="period" id="p-own" value="own"><label for="p-own">My own</label></div>
       <div class="own-rate form-row" hidden>${field('period-own-val', 'Electricity', 26.32, 'p/kWh', { step: 0.01 })}${field('gas-own', 'Gas', 7.97, 'p/kWh', { step: 0.01 })}</div></fieldset>
     <fieldset><legend>Your cooking methods</legend><p class="hint" style="margin-top:0">Example times for a main meal. Change them to match what you cook; untick what you don't have.</p>${rowsBox('data-rows')}</fieldset>
     <fieldset><legend>How often</legend><div class="form-row">${field('per-week', 'Meals a week', 7, 'meals', { step: 1 })}</div></fieldset>`,
-  result: `<span class="tag" data-out="rate-label">Now</span><p class="verdict" data-out="verdict">–</p><ul class="bars num" data-out="bars"></ul><p class="hint" style="margin-top:12px" data-out="year"></p>`,
+  result: `<span class="tag" data-out="rate-label">Oct–Dec 2026</span><p class="verdict" data-out="verdict">–</p><ul class="bars num" data-out="bars"></ul><p class="hint" style="margin-top:12px" data-out="year"></p>`,
   changes: `<ul><li><strong>Batch cooking.</strong> A full oven spreads the cost over several meals.</li><li><strong>Combining.</strong> Part-cooking potatoes in the microwave before crisping them in the oven or air fryer cuts the time on the expensive appliance.</li><li><strong>Kettle first.</strong> Boiling water in the kettle and pouring it into the pan is usually quicker and cheaper than heating it on an electric ring.</li></ul>`,
   method: '<p>Each method: power (kW) × minutes ÷ 60 × the share of time at full power (the % column). Thermostat appliances (ovens, air fryers, slow cookers) and hobs on a simmer don\'t draw full power all the time; the percentages are estimates you can change. Gas appliances use the gas rate; the rest use electricity.</p>',
   related: ['air-fryer-vs-oven', 'christmas-dinner']
@@ -175,8 +175,8 @@ calcPage({
   answer: '<strong>On average UK prices, a heat pump costs about the same to run as a gas boiler.</strong> The case is strongest when your boiler needs replacing anyway, when you can drop your gas standing charge, or with a heat pump tariff. The £7,500 grant does most of the work on the upfront cost.',
   photo: 'thumb-heat-pump', photoAlt: 'Air source heat pump outside a brick house',
   inputs: `<fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend><div class="segmented" role="radiogroup">
-      <input type="radio" name="period" id="p-jan" value="next" checked><label for="p-jan">From 1 Jan</label>
-      <input type="radio" name="period" id="p-now" value="current"><label for="p-now">Now</label>
+      <input type="radio" name="period" id="p-jan" value="next" checked><label for="p-jan">Jan–Mar 2027</label>
+      <input type="radio" name="period" id="p-now" value="current"><label for="p-now">Oct–Dec 2026</label>
       <input type="radio" name="period" id="p-own" value="own"><label for="p-own">My own</label></div>
       <div class="own-rate form-row" hidden>${field('period-own-val', 'Electricity', 32.69, 'p/kWh', { step: 0.01, hint: 'A heat pump tariff can be much lower' })}${field('gas-own', 'Gas or oil', 10.96, 'p/kWh', { step: 0.01 })}</div></fieldset>
     <fieldset><legend>Your heating now</legend><div class="form-row">${sel('fuel', 'Fuel', [['gas', 'Mains gas', 1], ['oil', 'Oil or LPG (off the gas grid)']])}${field('use', 'Fuel used a year', 9500, 'kWh', { step: 100, hint: "From your bill. 9,500 is Ofgem's typical gas use" })}</div>
@@ -185,7 +185,7 @@ calcPage({
       <label class="check"><input type="checkbox" id="replacing"> My boiler needs replacing anyway</label>
       <div class="form-row">${field('newboiler', 'Cost of a new boiler', 3700, '£', { step: 100, hint: 'Energy Saving Trust average' })}</div>
       <label class="check"><input type="checkbox" id="disconnect" checked> I'd drop gas completely (no gas standing charge)</label></fieldset>`,
-  result: `<span class="tag" data-out="rate-label">From 1 Jan</span><p class="verdict" data-out="verdict">–</p>
+  result: `<span class="tag" data-out="rate-label">Jan–Mar 2027</span><p class="verdict" data-out="verdict">–</p>
     <div class="cost-split num"><div data-box="a"><div class="label">Boiler, per year</div><div class="val" data-out="now">–</div></div><div data-box="b"><div class="label">Heat pump, per year</div><div class="val" data-out="hp">–</div></div></div>
     <div class="result-panel" style="margin-top:14px"><div style="font-size:.8rem;font-weight:700;color:var(--muted)">UPFRONT AND PAYBACK</div><div data-out="pay" style="font-weight:650"></div></div>`,
   changes: `<ul><li><strong>Heat pump tariffs.</strong> Some suppliers sell electricity for heat pumps at well below the cap rate, which can turn a small saving into a large one. Enter it under "My own".</li><li><strong>A good installation.</strong> SCOP depends on design: radiator sizes and flow temperature matter. A SCOP of 3.5 instead of 2.8 cuts running costs by a fifth.</li><li><strong>Off-gas homes.</strong> Oil and LPG homes can get £9,000 until 31 March 2027, and often save more.</li></ul>`,

@@ -12,9 +12,13 @@
   const out = box.querySelector('[data-picks]');
   const KEY = 'hma-finder';
 
+  const remember = box.querySelector('[data-remember]');
+  const OFF = 'hma-finder-off';
+  try { if (localStorage.getItem(OFF)) remember.checked = false; } catch (e) { /* ignore */ }
+  remember.addEventListener('change', () => { try { if (remember.checked) { localStorage.removeItem(OFF); } else { localStorage.removeItem(KEY); localStorage.setItem(OFF, '1'); } } catch (e) { /* ignore */ } });
   function answers() {
     const a = new Set();
-    box.querySelectorAll('input:checked').forEach((i) => a.add(i.value));
+    box.querySelectorAll('input:checked:not([data-remember])').forEach((i) => a.add(i.value));
     return a;
   }
   function rank(a) {
@@ -27,9 +31,9 @@
   }
   function render() {
     const a = answers();
-    try { localStorage.setItem(KEY, JSON.stringify([...a])); } catch (e) { /* storage unavailable */ }
+    try { if (remember.checked) localStorage.setItem(KEY, JSON.stringify([...a])); } catch (e) { /* storage unavailable */ }
     const picks = rank(a).slice(0, 3);
-    box.querySelector('[data-picks-title]').textContent = a.size ? 'Your top three' : 'Most useful right now';
+    box.querySelector('[data-picks-title]').textContent = a.size ? 'Your top three' : 'Good places to start';
     out.innerHTML = picks.map(({ c, why }, i) => `
       <a class="pick" href="${url(c.path)}">
         <span class="pick-n">${i + 1}</span>
@@ -40,9 +44,9 @@
     // Mark picks on the hub list, if present
     document.querySelectorAll('[data-calc-row]').forEach((el) => el.classList.toggle('is-pick', picks.some((p) => p.c.path === el.dataset.calcRow)));
   }
-  try { (JSON.parse(localStorage.getItem(KEY)) || []).forEach((v) => { const i = box.querySelector(`input[value="${v}"]`); if (i) i.checked = true; }); } catch (e) { /* ignore */ }
+  try { if (remember.checked) (JSON.parse(localStorage.getItem(KEY)) || []).forEach((v) => { const i = box.querySelector(`input[value="${v}"]`); if (i) i.checked = true; }); } catch (e) { /* ignore */ }
   box.addEventListener('change', render);
   box.querySelector('[data-jump]')?.addEventListener('click', () => { const a = box.querySelector('[data-answers]'); a.scrollIntoView({ behavior: 'smooth', block: 'start' }); a.focus({ preventScroll: true }); });
-  box.querySelector('[data-reset]')?.addEventListener('click', () => { box.querySelectorAll('input').forEach((i) => { i.checked = false; }); render(); });
+  box.querySelector('[data-reset]')?.addEventListener('click', () => { box.querySelectorAll('input:not([data-remember])').forEach((i) => { i.checked = false; }); render(); });
   render();
 })();

@@ -30,8 +30,8 @@ export function rateField(name, { label = 'Your electricity rate', fuel = 'elect
   return `<fieldset class="rate-field" data-rate="${name}" data-fuel="${fuel}">
     <legend>${label}</legend>
     <div class="segmented" role="radiogroup">
-      <input type="radio" name="${name}" id="${name}-now" value="current" checked><label for="${name}-now">Now · ${now}</label>
-      <input type="radio" name="${name}" id="${name}-jan" value="next"><label for="${name}-jan">From 1 Jan · ${jan}</label>
+      <input type="radio" name="${name}" id="${name}-now" value="current" checked><label for="${name}-now">Oct–Dec · ${now}</label>
+      <input type="radio" name="${name}" id="${name}-jan" value="next"><label for="${name}-jan">Jan–Mar · ${jan}</label>
       <input type="radio" name="${name}" id="${name}-own" value="own"><label for="${name}-own">My own</label>
     </div>
     <div class="own-rate" hidden><label for="${name}-own-val">Unit rate from your bill</label>
@@ -61,10 +61,11 @@ function footer(L) {
     <div><img class="footer-logo" src="${L('assets/img/logo-dark.webp')}" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
       <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
     <div><h4>Calculators</h4><ul>${calcs.map((c) => `<li><a href="${L(c.path)}">${c.q.replace(/\?$/, '')}</a></li>`).join('')}<li><a href="${L('uk/home-energy/')}">All home &amp; energy</a></li></ul></div>
-    <div><h4>About</h4><ul><li><a href="${L('uk/how-we-calculate/')}">How we calculate</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="#" data-pending="/uk/about/">About us</a></li><li><a href="#" data-pending="/uk/contact/">Contact</a></li></ul></div>
-    <div><h4>Legal</h4><ul><li><a href="#" data-pending="/uk/privacy/">Privacy</a></li><li><a href="#" data-pending="/uk/cookies/">Cookies</a></li><li><a href="#" data-pending="/uk/accessibility/">Accessibility</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we calculate</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="${L('uk/terms/')}">Terms of use</a></li><li><a href="${L('uk/privacy/')}">Privacy</a></li><li><a href="${L('uk/privacy/#cookies')}">Cookies and storage</a></li><li><a href="${L('uk/accessibility/')}">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>`;
 }
@@ -174,9 +175,10 @@ export function finder({ heading = 'Find what\'s worth your time', intro = 'Thre
       <div class="finder-actions"><button type="button" class="btn btn-primary finder-jump" data-jump>See my top three ↓</button><button type="button" class="link-btn" data-reset>Clear answers</button></div>
     </div>
     <div class="finder-a" aria-live="polite" tabindex="-1" data-answers>
-      <h3 data-picks-title>Most useful right now</h3>
+      <h3 data-picks-title>Good places to start</h3>
       <div class="picks" data-picks></div>
-      <p class="hint" style="margin:12px 0 0">Ranked by how much money is usually at stake for homes like yours. Nothing you tick leaves your device.</p>
+      <p class="hint" style="margin:12px 0 0">A rough guide, not advice: we rank by our estimate of the money usually at stake for homes like yours. Your answers stay on this device.</p>
+      <label class="check" style="font-size:.88rem;font-weight:600"><input type="checkbox" data-remember checked> Remember my answers on this device</label>
     </div>
   </div>`;
 }

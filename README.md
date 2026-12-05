@@ -1,4 +1,4 @@
-# HowMuchActually.com: UK mockup (v0.3)
+# HowMuchActually.com: UK mockup (v0.4)
 
 Static, clickable mockup of the UK site from the 4 Dec 2026 brief. Plain HTML, CSS and JS so it can be reviewed and deployed today. The production build moves to Astro (see "Next steps"); the calculation engine and tariff data are written to carry straight over.
 
@@ -95,3 +95,24 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 ## Finder logic
 
 Each calculator has a base score plus weights for answers (heating type, what you own, your goal). The top three by total score show with the reason attached to the answer that lifted them most. Christmas calculators get +2 in December. Answers are kept in the visitor's browser only (localStorage). To change the ranking, edit `score` in `src/data/calculators.mjs` and rebuild.
+
+## Before launch: legal checklist
+
+Not legal advice. Have a solicitor review the drafts in `src/pages/legal.mjs`.
+
+- [ ] Set up the operating company; fill in `OPERATOR` in `src/pages/legal.mjs` (name, number, registered office, email). Highlighted placeholders show until then
+- [ ] Name the hosting provider in the privacy page
+- [ ] Solicitor review of Terms of use, Privacy and cookies, About, Accessibility
+- [ ] Owner: check the outside-interests clause in your employment contract and decide whether to disclose the site to your employer, given the heat pump and solar calculators
+- [ ] Confirm the image generator's licence allows commercial use. `Family_Bills` (both versions) carries a generator watermark and has been removed from the site; don't reuse it
+- [ ] Price data: add the April to June 2027 cap when Ofgem publishes it (by 23 Feb 2027). Labels are dated, pickers switch to Jan to Mar automatically on 1 Jan, and every page shows a warning from 1 Apr 2027 if `assets/js/tariffs.js` hasn't been updated
+- [ ] Water rates in shower and washing calculators are Thames Water 2026/27; refresh each April
+- [ ] If you add analytics, ads or affiliate links: update the privacy page first, add consent where needed, and label any commercial relationship on the pages it affects. The About page's independence statement must stay true
+- [ ] Mortgage, salary or other money calculators (later phases): get advice on FCA financial promotion rules first
+
+## What changed for legal risk (v0.4)
+
+- Every price label is dated ("Oct–Dec 2026", "Jan–Mar 2027") instead of "Now", so nothing becomes false when the cap changes
+- Finder wording now says it's a rough guide based on our estimates, not data; answers can be kept off the device (opt-out)
+- Ofgem Open Government Licence attribution in the footer; third-party figures marked as not implying endorsement
+- Footer and terms say results are estimates, not financial or professional advice

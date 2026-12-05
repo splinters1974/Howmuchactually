@@ -448,3 +448,14 @@ details.faq p { margin: 4px 0 12px; color: var(--muted); }
 .finder-a { scroll-margin-top: 90px; }
 .finder-a:focus { outline: none; }
 @media (max-width: 900px) { .finder-jump { display: inline-flex; width: 100%; } .chip-opt span { min-height: 40px; padding: 0 13px; font-size: .9rem; } }
+.stale-banner { background: var(--red-50); color: var(--red-700); border-bottom: 1px solid #F5C2CA; padding: 12px var(--gutter); font-weight: 650; font-size: .95rem; text-align: center; }
+.footer-licence { font-size: .8rem; color: #9FB0D3; margin: 14px 0 0; }
+.footer-licence a { font-size: .8rem; display: inline; padding: 0; text-decoration: underline; }
+.draft-note { background: var(--orange-50); border: 1px dashed var(--orange-500); border-radius: var(--r-sm); padding: 12px 16px; font-size: .92rem; margin: 0 0 20px; }
+.legal h2 { font-size: 1.35rem; }
+.legal dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; }
+.legal dt { font-weight: 750; color: var(--navy-900); }
+.legal dd { margin: 0; }
+.ph { background: #FFF3BF; padding: 0 4px; border-radius: 4px; font-weight: 650; }
+.legal dd, .legal td, .legal p { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .legal dl { grid-template-columns: 1fr; gap: 2px; } .legal dd { margin-bottom: 10px; } }

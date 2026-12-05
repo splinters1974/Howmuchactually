@@ -68,5 +68,8 @@
     out(root, 'table', rows.map(([l, k]) => `<tr><td>${l}</td>${costs.map((c) => `<td>${m(c * k)}</td>`).join('')}</tr>`).join(''));
   }
 
+  // From 1 Jan 2027 default every rate picker to the Jan–Mar period
+  if (T.active === 'next') document.querySelectorAll('input[type=radio][value=next]').forEach((r) => { r.checked = true; });
+
   window.HMA.kit = { num, rate, period, bind, out, m, anyNull, table, T };
 })();
