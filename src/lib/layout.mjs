@@ -51,7 +51,7 @@ function header(L, active) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="${L('uk/')}" aria-label="How Much, Actually? home"><img src="${L('assets/img/logo-wordmark.webp')}" alt="How Much, Actually?" width="137" height="58"></a>
-  <nav class="main-nav" id="main-nav" aria-label="Main">${nav.map(([h, t, k]) => `<a href="${L(h)}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="nav-home" href="${L('uk/my-home/')}"${active === 'my-home' ? ' aria-current="page"' : ''}>${icons.home}<span>My home</span><span class="nav-home-dot" data-home-dot hidden></span></a></nav>
+  <nav class="main-nav" id="main-nav" aria-label="Main"><form class="header-search nav-search" role="search" data-search>${icons.search}<label class="sr-only" for="ms">Search calculators</label><input id="ms" type="search" placeholder="Search, e.g. tumble dryer" autocomplete="off"></form>${nav.map(([h, t, k]) => `<a href="${L(h)}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="nav-home" href="${L('uk/my-home/')}"${active === 'my-home' ? ' aria-current="page"' : ''}>${icons.home}<span>My home</span><span class="nav-home-dot" data-home-dot hidden></span></a></nav>
   <form class="header-search" role="search" data-search>${icons.search}<label class="sr-only" for="hs">Search calculators</label><input id="hs" type="search" placeholder="Search calculators" autocomplete="off"></form>
   <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span>${icons.menu}</button>
 </div></header>`;

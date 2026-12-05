@@ -606,3 +606,12 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .segmented .seg-t { font-weight: 700; }
 .segmented .seg-p { font-size: .82rem; font-weight: 600; opacity: .85; }
 @media (max-width: 600px) { .hero-photo { aspect-ratio: 2 / 1; } .hero { padding-bottom: 32px; } }
+
+/* ---------- Pass 2: usability and accessibility ---------- */
+/* Unticked rows stay readable (contrast) but look set aside */
+.appliance.off, .row-item.off { opacity: 1; background: var(--paper); border-style: dashed; }
+.appliance.off .input-unit input, .row-item.off .input-unit input { background: var(--paper); }
+.reset-btn { flex-basis: 100%; background: none; border: 0; padding: 6px 0 0; font: inherit; font-size: .9rem; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.reset-btn:hover { color: var(--navy-900); }
+.nav-search { display: none; }
+@media (max-width: 760px) { .main-nav .nav-search { display: block; width: 100%; margin: 4px 0 10px; } .main-nav .nav-search .search-results { min-width: 0; left: 0; right: 0; } }

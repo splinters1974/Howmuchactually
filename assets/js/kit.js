@@ -30,12 +30,35 @@
     const run = () => {
       const res = fn();
       if (err) err.textContent = typeof res === 'string' ? res : res === false ? 'Please check the boxes in red. They need a number of zero or more.' : '';
+      autoCheck(root);
     };
     root.addEventListener('input', run);
     root.addEventListener('change', run);
     root.querySelector('form')?.addEventListener('submit', (e) => e.preventDefault());
     run();
     stickyBar(root);
+  }
+
+  // Gentle check for typing slips: a figure ten times bigger than where we started is usually an extra zero.
+  // The sums still run; we just say so in the result, beside the answer.
+  function autoCheck(root) {
+    if (root.querySelector('[data-out="check"]')) return; // page has its own checks
+    const card = root.querySelector('.result-card'); if (!card) return;
+    let note = card.querySelector('[data-auto-check]');
+    if (!note) {
+      note = document.createElement('p'); note.className = 'check-note'; note.setAttribute('data-auto-check', ''); note.setAttribute('role', 'status');
+      const v = card.querySelector('[data-out="verdict"]'); (v ? v : card.firstElementChild).insertAdjacentElement('afterend', note);
+    }
+    const odd = [...root.querySelectorAll('form input[type=number]')].filter((el) => {
+      if (el.closest('[hidden]') || el.disabled) return false;
+      const d = parseFloat(el.defaultValue), v = parseFloat(el.value);
+      return d > 0 && v >= d * 10;
+    });
+    if (!odd.length) { note.textContent = ''; return; }
+    const lab = (el) => (root.querySelector(`label[for="${el.id}"]`)?.textContent || 'one of your figures').trim().toLowerCase();
+    note.textContent = odd.length === 1
+      ? `Your figure for "${lab(odd[0])}" is much higher than usual. If that's right, no problem. If not, check for an extra zero.`
+      : `A few of your figures are much higher than usual (${odd.slice(0, 3).map(lab).join(', ')}). If they're right, no problem. If not, check for an extra zero.`;
   }
 
   // Phones: keep the headline result visible while editing long forms
@@ -172,11 +195,19 @@
   function addActions(root) {
     const card = root.querySelector('.result-card'); if (!card || card.querySelector('.result-actions')) return;
     const box = document.createElement('div'); box.className = 'result-actions';
-    box.innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-act="pdf">Download PDF</button><button type="button" class="btn btn-ghost btn-sm" data-act="share">Share or save link</button>';
+    box.innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-act="pdf">Download PDF</button><button type="button" class="btn btn-ghost btn-sm" data-act="share">Share or save link</button><button type="button" class="link-btn reset-btn" data-act="reset">Start again with our figures</button>';
     card.appendChild(box);
     box.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-act]'); if (!b) return;
       const form = root.querySelector('form') || root;
+      if (b.dataset.act === 'reset') {
+        if (location.hash) { location.href = location.href.split('#')[0]; return; }
+        const keep = [...form.querySelectorAll('[data-no-share] select')].map((el) => [el, el.value]);
+        form.reset(); keep.forEach(([el, v]) => { el.value = v; });
+        form.querySelectorAll('.own-rate').forEach((d) => { d.hidden = true; });
+        root.dispatchEvent(new Event('input')); window.HMA.say('Back to our starting figures.');
+        return;
+      }
       const url = location.href.split('#')[0] + '#' + encodeInputs(form);
       if (b.dataset.act === 'share') {
         const title = document.querySelector('h1')?.textContent.trim() || document.title;

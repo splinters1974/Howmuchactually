@@ -106,3 +106,23 @@ export const myHome = page({
   </div>
 </div>`
 });
+
+export const notFound = page({
+  path: 'uk/page-not-found/', active: '', title: "Sorry, we can't find that page | How Much, Actually?",
+  description: "The page you were looking for isn't here.",
+  body: (L) => `<div class="wrap" style="padding:48px 0 64px;max-width:720px">
+  <h1 class="calc-h1">Sorry, we can't find that page</h1>
+  <p class="hero-lede" style="margin:12px 0 24px">It may have moved, or the link might have a typo in it. Try searching for what you wanted to work out.</p>
+  <form class="big-search" role="search" data-search style="max-width:560px">
+    <label class="sr-only" for="q404">What would you like to work out?</label>
+    <input id="q404" type="search" placeholder="What would you like to work out?" autocomplete="off">
+    <button class="btn btn-primary" type="submit">Find it</button>
+  </form>
+  <p style="margin-top:28px">Or start from one of these:</p>
+  <ul class="myhome-links" style="max-width:560px">
+    <li><a href="${L('uk/')}">The homepage</a></li>
+    <li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li>
+    <li><a href="${L('uk/home-energy/energy-bill-increase/')}">How much will my energy bill go up?</a></li>
+  </ul>
+</div>`
+});
