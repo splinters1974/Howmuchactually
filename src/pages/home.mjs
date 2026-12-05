@@ -15,7 +15,7 @@ export const home = page({
   title: 'How Much, Actually? Free UK cost calculators and comparisons',
   description: 'Free calculators and straightforward comparisons for everyday spending. See what your appliances, heating and energy bills actually cost you, using current UK rates.',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'How Much, Actually?', url: 'https://howmuchactually.com/uk/' },
-  scripts: ['home.js'],
+  scripts: ['home.js'], area: true,
   body: (L) => `
 <section class="hero">
   <div class="wrap hero-grid">
@@ -58,16 +58,16 @@ export const home = page({
         <h2 id="jan-h">What will it cost to run your home in 2027?</h2>
         <p>Ofgem's cap rises 26% for a typical home paying by Direct Debit. That's a headline, not your bill. What you pay depends on how much you use, where you live and how you pay.</p>
         <table class="rate-table num">
-          <caption class="sr-only">Price cap unit rates and standing charges, GB average, Direct Debit</caption>
-          <thead><tr><th scope="col">GB average, Direct Debit</th><th scope="col">Oct–Dec 2026</th><th scope="col">Jan–Mar 2027</th></tr></thead>
+          <caption class="sr-only">Price cap unit rates and standing charges for the area chosen above</caption>
+          <thead><tr><th scope="col" data-area-name>GB average, Direct Debit</th><th scope="col">Oct–Dec 2026</th><th scope="col">Jan–Mar 2027</th></tr></thead>
           <tbody>
-            <tr><td>Electricity unit</td><td>26.32p/kWh</td><td>32.69p <span class="up">+24%</span></td></tr>
-            <tr><td>Electricity standing</td><td>54.83p/day</td><td>54.77p/day</td></tr>
-            <tr><td>Gas unit</td><td>7.97p/kWh</td><td>10.96p <span class="up">+38%</span></td></tr>
-            <tr><td>Gas standing</td><td>29.68p/day</td><td>29.65p/day</td></tr>
+            <tr><td>Electricity unit</td><td data-rl="current" data-suffix="/kWh">26.32p/kWh</td><td><span data-rl="next">32.69p</span> <span class="up" data-pct="electricity">+24%</span></td></tr>
+            <tr><td>Electricity standing</td><td data-rl="current" data-field="standing">54.83p/day</td><td data-rl="next" data-field="standing">54.77p/day</td></tr>
+            <tr><td>Gas unit</td><td data-rl="current" data-fuel="gas" data-suffix="/kWh">7.97p/kWh</td><td><span data-rl="next" data-fuel="gas">10.96p</span> <span class="up" data-pct="gas">+38%</span></td></tr>
+            <tr><td>Gas standing</td><td data-rl="current" data-fuel="gas" data-field="standing">29.68p/day</td><td data-rl="next" data-fuel="gas" data-field="standing">29.65p/day</td></tr>
           </tbody>
         </table>
-        <p class="feature-note">Source: Ofgem, checked ${CHECKED}. England, Scotland and Wales only. Gas includes 5% VAT; electricity has no VAT from 1 Oct 2026 to 30 Jun 2027. Fixed tariffs aren't affected by the cap.</p>
+        <p class="feature-note">Source: Ofgem, checked ${CHECKED}. Change your area and payment method at the top of the page. England, Scotland and Wales only. Gas includes 5% VAT; electricity has no VAT from 1 Oct 2026 to 30 Jun 2027. Fixed tariffs aren't affected by the cap.</p>
         <a class="btn btn-light" href="${L(byId['fixed-vs-variable-tariff'].path)}">Should I fix instead?</a>
       </div>
       <div class="feature-calc" data-bill-calc>
@@ -108,8 +108,8 @@ export const home = page({
       <div class="flagship-main" data-flagship>
         <fieldset style="border:0;padding:0;margin:0 0 6px"><legend class="sr-only">Electricity rate</legend>
           <div class="segmented" role="radiogroup">
-            <input type="radio" name="fl-rate" id="fl-now" value="current" checked><label for="fl-now">Oct–Dec · 26.32p</label>
-            <input type="radio" name="fl-rate" id="fl-jan" value="next"><label for="fl-jan">Jan–Mar · 32.69p</label>
+            <input type="radio" name="fl-rate" id="fl-now" value="current" checked><label for="fl-now">Oct–Dec · <span data-rl="current">26.32p</span></label>
+            <input type="radio" name="fl-rate" id="fl-jan" value="next"><label for="fl-jan">Jan–Mar · <span data-rl="next">32.69p</span></label>
             <input type="radio" name="fl-rate" id="fl-own" value="own"><label for="fl-own">My own</label>
           </div>
         </fieldset>
@@ -160,9 +160,9 @@ export const home = page({
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Practical guides</div><h2 id="g-h">Five minutes, then you'll know</h2></div></div>
     <div class="grid grid-3">
-      <a class="card guide-card" href="#jan-2027"><img src="${L('assets/img/thumb-savings.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>The January price cap rise, in plain English</h3><p>What's changing, who it affects and what you can still control.</p><div class="guide-meta">5 min read · Draft</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>The January price cap rise, in plain English</h3><p>What's changing, who it affects and what you can still control.</p><div class="guide-meta">5 min read</div></div></a>
       <a class="card guide-card" href="#" data-pending="/uk/guides/dry-clothes-indoors/"><img src="${L('assets/img/photo-appliances-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Laundry</span><h3>Drying clothes indoors in winter: what it really costs</h3><p>Airer, dryer, dehumidifier or radiator. The honest trade-offs, damp included.</p><div class="guide-meta">6 min read · Draft</div></div></a>
-      <a class="card guide-card" href="#" data-pending="/uk/guides/cost-of-cooking-christmas-dinner/"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h3>What does Christmas dinner cost to cook?</h3><p>Oven, hob and air fryer, worked through for a full table and for two.</p><div class="guide-meta">4 min read · Draft</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h3>What does Christmas dinner cost to cook?</h3><p>Electric and gas cookers worked through for six, plus the lights.</p><div class="guide-meta">4 min read</div></div></a>
     </div>
   </div>
 </section>

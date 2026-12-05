@@ -56,6 +56,21 @@
     const gas = noGas ? 0 : num(root, 'gas');
     if (p === null || gas === null) return false;
     const rows = items.filter((r) => r[3] && r[1] >= 0 && r[2] >= 0).map(([n, w, h]) => [n, applianceCost({ watts: w, hours: h, pencePerKwh: p }).pounds]);
+    // Reconcile listed appliances with the bill, if given (avoids double counting)
+    const recon = root.querySelector('[data-out="recon"]');
+    const billEl = root.querySelector('#billkwh');
+    const listedKwhMonth = items.filter((r) => r[3]).reduce((s, [, w, h]) => s + (w >= 0 && h >= 0 ? w / 1000 * h : 0), 0);
+    if (billEl.value !== '' && Number(billEl.value) >= 0) {
+      const billMonth = Number(billEl.value) / 12;
+      const gap = billMonth - listedKwhMonth;
+      recon.hidden = false;
+      if (gap >= 0) {
+        rows.push(['Everything else (from your bill)', gap * p / 100]);
+        recon.innerHTML = `Your list accounts for <strong>${Math.round(listedKwhMonth)} kWh</strong> of the <strong>${Math.round(billMonth)} kWh</strong> a month on your bill. The other ${Math.round(gap)} kWh (fridge, lights, standby and so on) is added as "Everything else".`;
+      } else {
+        recon.innerHTML = `Your list adds up to <strong>${Math.round(listedKwhMonth)} kWh</strong> a month, more than the ${Math.round(billMonth)} kWh on your bill. Some hours are probably too high, or something is counted twice. Thermostats also mean appliances rarely run at full power.`;
+      }
+    } else { recon.hidden = true; }
     if (!noGas && gas > 0) rows.push(['Gas (heating, hot water, hob)', gas * tariff.gas.unit / 100]);
     if (root.querySelector('#standing').checked) rows.push(['Standing charges', 30.4 * (tariff.electricity.standing + (noGas ? 0 : tariff.gas.standing)) / 100]);
     rows.sort((a, b) => b[1] - a[1]);

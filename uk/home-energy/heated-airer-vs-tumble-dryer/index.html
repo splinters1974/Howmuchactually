@@ -21,11 +21,19 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="../../../uk/" aria-label="How Much, Actually? home"><img src="../../../assets/img/logo-wordmark.webp" alt="How Much, Actually?" width="137" height="58"></a>
-  <nav class="main-nav" id="main-nav" aria-label="Main"><a href="../../../uk/home-energy/" aria-current="page">Home &amp; energy</a><a href="../../../uk/home-energy/home-running-costs/">Home running costs</a><a href="../../../uk/how-we-calculate/">How we calculate</a></nav>
+  <nav class="main-nav" id="main-nav" aria-label="Main"><a href="../../../uk/home-energy/" aria-current="page">Home &amp; energy</a><a href="../../../uk/home-energy/home-running-costs/">Home running costs</a><a href="../../../uk/guides/">Guides</a><a href="../../../uk/how-we-calculate/">How we calculate</a></nav>
   <form class="header-search" role="search" data-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525C72" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr-only" for="hs">Search calculators</label><input id="hs" type="search" placeholder="Search calculators" autocomplete="off"></form>
   <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <main id="main">
+<div class="area-bar" data-area><div class="wrap area-inner">
+    <span class="area-label">Prices for</span>
+    <label class="sr-only" for="area-region">Your area</label>
+    <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
+    <label class="sr-only" for="area-pay">How you pay</label>
+    <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
+    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+  </div></div>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Heated airer vs tumble dryer</li></ol></nav></div>
 <div class="wrap">
   <div class="calc-hero with-photo">
@@ -40,8 +48,8 @@
     <form class="card calc-panel" novalidate><fieldset class="rate-field" data-rate="rate" data-fuel="electricity">
     <legend>Your electricity rate</legend>
     <div class="segmented" role="radiogroup">
-      <input type="radio" name="rate" id="rate-now" value="current" checked><label for="rate-now">Oct–Dec · 26.32p</label>
-      <input type="radio" name="rate" id="rate-jan" value="next"><label for="rate-jan">Jan–Mar · 32.69p</label>
+      <input type="radio" name="rate" id="rate-now" value="current" checked><label for="rate-now">Oct–Dec · <span data-rl="current" data-fuel="electricity">26.32p</span></label>
+      <input type="radio" name="rate" id="rate-jan" value="next"><label for="rate-jan">Jan–Mar · <span data-rl="next" data-fuel="electricity">32.69p</span></label>
       <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">My own</label>
     </div>
     <div class="own-rate" hidden><label for="rate-own-val">Unit rate from your bill</label>
@@ -50,12 +58,15 @@
     <fieldset><legend>Heated airer</legend><div class="form-row"><div><label for="aw">Power</label><div class="input-unit"><input id="aw" type="number" inputmode="decimal" min="0" step="10" value="250"><span>W</span></div><p class="hint field-hint">Typically 200W to 300W</p></div><div><label for="ah">Hours per load</label><div class="input-unit"><input id="ah" type="number" inputmode="decimal" min="0" step="0.5" value="6"><span>hrs</span></div></div></div></fieldset>
     <fieldset><legend>Tumble dryers: energy per full load</legend><div class="form-row three"><div><label for="vent">Vented</label><div class="input-unit"><input id="vent" type="number" inputmode="decimal" min="0" step="0.1" value="5.3"><span>kWh</span></div></div><div><label for="cond">Condenser</label><div class="input-unit"><input id="cond" type="number" inputmode="decimal" min="0" step="0.1" value="5.2"><span>kWh</span></div></div><div><label for="hp">Heat pump</label><div class="input-unit"><input id="hp" type="number" inputmode="decimal" min="0" step="0.1" value="2.2"><span>kWh</span></div></div></div><p class="hint" style="margin:0">Examples for a 9kg machine. Your energy label shows yours.</p></fieldset>
     <fieldset><legend>Dehumidifier</legend><div class="form-row"><div><label for="dw">Power</label><div class="input-unit"><input id="dw" type="number" inputmode="decimal" min="0" step="10" value="220"><span>W</span></div></div><div><label for="dh">Hours per load</label><div class="input-unit"><input id="dh" type="number" inputmode="decimal" min="0" step="0.5" value="7"><span>hrs</span></div></div></div></fieldset>
+    <fieldset><legend>Extra heating when drying indoors</legend>
+      <p class="hint" style="margin-top:0">Drying indoors can mean running the heating more, or longer. Leave at 0 if it doesn't change.</p>
+      <div class="form-row"><div><label for="xheat">Extra heat per load</label><div class="input-unit"><input id="xheat" type="number" inputmode="decimal" min="0" step="0.5" value="0"><span>kWh</span></div><p class="hint field-hint">e.g. a 2kW heater for an hour is 2 kWh</p></div><div><label for="xfuel">Heated by</label><select id="xfuel"><option value="g">Gas central heating</option><option value="e">Electric heating</option></select></div></div></fieldset>
     <fieldset><legend>How often</legend><div class="form-row"><div><label for="loads">Loads a week</label><div class="input-unit"><input id="loads" type="number" inputmode="decimal" min="0" step="1" value="4"><span>loads</span></div></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">At 26.32p/kWh</span><p class="verdict" data-out="verdict">–</p><ul class="bars num" data-out="bars"></ul><table class="period-table num"><thead><tr><th scope="col">Period</th><th scope="col">Cheapest</th><th scope="col">Dearest</th></tr></thead><tbody data-out="table"></tbody></table></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
     <h2>When the answer changes</h2><ul><li><strong>Damp.</strong> An airer adds moisture to the room. Running a dehumidifier alongside it, or opening a window, adds cost but cuts mould risk.</li><li><strong>Half loads.</strong> Dryers use less on smaller loads, but not proportionally less. Full loads are best value.</li><li><strong>A good spin.</strong> A 1,400rpm spin leaves less water in your clothes, so every method costs less.</li></ul>
-    <h2 id="method">How we calculate</h2><p>Airer and dehumidifier: power (kW) × hours × rate. Tumble dryers: kWh per full load × rate. Dryer figures are full cotton loads from manufacturer examples; real cycles vary with load and programme.</p>
+    <h2 id="method">How we calculate</h2><p>Airer and dehumidifier: power (kW) × hours × rate, plus any extra heating you enter (gas at 85% boiler efficiency, or electricity). Tumble dryers: kWh per full load × rate. Dryer figures are full cotton loads from manufacturer examples; real cycles vary with load and programme.</p>
     <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://www.currys.co.uk/techtalk/kitchen-and-home/appliances-advice/run-tumble-dryer-cost.html" rel="noopener">Currys: example kWh per load for 9kg vented, condenser and heat pump dryers</a></li></ul>
     
     <h2>Related</h2>
@@ -67,7 +78,7 @@
   <div class="footer-grid">
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
       <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
-    <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/home-running-costs/">What does my home cost to run</a></li><li><a href="../../../uk/home-energy/fixed-vs-variable-tariff/">Should I fix my energy tariff</a></li><li><a href="../../../uk/home-energy/economy-7/">Is Economy 7 worth it for me</a></li><li><a href="../../../uk/home-energy/electric-heater-running-costs/">How much does an electric heater cost to run</a></li><li><a href="../../../uk/home-energy/gas-vs-electric-heating/">Is gas or electric heating cheaper</a></li><li><a href="../../../uk/home-energy/electric-blanket-vs-heating/">Electric blanket or heating the room</a></li><li><a href="../../../uk/home-energy/">All home &amp; energy</a></li></ul></div>
+    <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/home-running-costs/">What does my home cost to run</a></li><li><a href="../../../uk/home-energy/energy-bill-increase/">How much will my energy bill go up</a></li><li><a href="../../../uk/home-energy/fixed-vs-variable-energy/">Should I fix my energy tariff</a></li><li><a href="../../../uk/home-energy/economy-7/">Is Economy 7 worth it for me</a></li><li><a href="../../../uk/home-energy/electric-heater-running-costs/">How much does an electric heater cost to run</a></li><li><a href="../../../uk/home-energy/gas-vs-electric-heating/">Is gas or electric heating cheaper</a></li><li><a href="../../../uk/home-energy/">All home &amp; energy</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>

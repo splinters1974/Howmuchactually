@@ -163,10 +163,13 @@ calcPage({
     <fieldset><legend>Heated airer</legend><div class="form-row">${field('aw', 'Power', 250, 'W', { step: 10, hint: 'Typically 200W to 300W' })}${field('ah', 'Hours per load', 6, 'hrs', { step: 0.5 })}</div></fieldset>
     <fieldset><legend>Tumble dryers: energy per full load</legend><div class="form-row three">${field('vent', 'Vented', 5.3, 'kWh', { step: 0.1 })}${field('cond', 'Condenser', 5.2, 'kWh', { step: 0.1 })}${field('hp', 'Heat pump', 2.2, 'kWh', { step: 0.1 })}</div><p class="hint" style="margin:0">Examples for a 9kg machine. Your energy label shows yours.</p></fieldset>
     <fieldset><legend>Dehumidifier</legend><div class="form-row">${field('dw', 'Power', 220, 'W', { step: 10 })}${field('dh', 'Hours per load', 7, 'hrs', { step: 0.5 })}</div></fieldset>
+    <fieldset><legend>Extra heating when drying indoors</legend>
+      <p class="hint" style="margin-top:0">Drying indoors can mean running the heating more, or longer. Leave at 0 if it doesn't change.</p>
+      <div class="form-row">${field('xheat', 'Extra heat per load', 0, 'kWh', { step: 0.5, hint: 'e.g. a 2kW heater for an hour is 2 kWh' })}<div><label for="xfuel">Heated by</label><select id="xfuel"><option value="g">Gas central heating</option><option value="e">Electric heating</option></select></div></div></fieldset>
     <fieldset><legend>How often</legend><div class="form-row">${field('loads', 'Loads a week', 4, 'loads', { step: 1 })}</div></fieldset>`,
   result: `${resultHead()}<ul class="bars num" data-out="bars"></ul>${periodTable(['Cheapest', 'Dearest'])}`,
   changes: `<ul><li><strong>Damp.</strong> An airer adds moisture to the room. Running a dehumidifier alongside it, or opening a window, adds cost but cuts mould risk.</li><li><strong>Half loads.</strong> Dryers use less on smaller loads, but not proportionally less. Full loads are best value.</li><li><strong>A good spin.</strong> A 1,400rpm spin leaves less water in your clothes, so every method costs less.</li></ul>`,
-  method: '<p>Airer and dehumidifier: power (kW) × hours × rate. Tumble dryers: kWh per full load × rate. Dryer figures are full cotton loads from manufacturer examples; real cycles vary with load and programme.</p>',
+  method: '<p>Airer and dehumidifier: power (kW) × hours × rate, plus any extra heating you enter (gas at 85% boiler efficiency, or electricity). Tumble dryers: kWh per full load × rate. Dryer figures are full cotton loads from manufacturer examples; real cycles vary with load and programme.</p>',
   sources: ext('https://www.currys.co.uk/techtalk/kitchen-and-home/appliances-advice/run-tumble-dryer-cost.html', 'Currys: example kWh per load for 9kg vented, condenser and heat pump dryers'),
   related: ['dehumidifier-running-costs', 'home-running-costs']
 }),
@@ -227,16 +230,16 @@ calcPage({
       <div class="form-row">${field('fe', 'Electricity unit', 32.69, 'p/kWh', { step: 0.01 })}${field('fes', 'Electricity standing', 54.77, 'p/day', { step: 0.01 })}</div>
       <div class="form-row">${field('fg', 'Gas unit', 10.96, 'p/kWh', { step: 0.01 })}${field('fgs', 'Gas standing', 29.65, 'p/day', { step: 0.01 })}</div>
       <div class="form-row">${field('exit', 'Exit fee per fuel', 0, '£', { step: 5 })}</div></fieldset>
-    <fieldset><legend>Your guess for the cap from April</legend>
-      <label for="chg">Change from January's level: <strong data-out="chg-label">0%</strong></label>
-      <input id="chg" type="range" min="-30" max="30" step="1" value="0" class="range">
-      <p class="hint" style="margin:4px 0 0">This is your assumption. We don't forecast prices.</p></fieldset>`,
+    <fieldset><legend>What might the cap do from April?</legend>
+      <p class="hint" style="margin-top:0">Three scenarios, as a change from January's level. These are examples to test against, not forecasts. Change them to suit your view.</p>
+      <div class="form-row three">${field('lo', 'Low', -10, '%', { step: 1, min: -100 })}${field('base', 'Middle', 0, '%', { step: 1, min: -100 })}${field('hi', 'High', 10, '%', { step: 1, min: -100 })}</div></fieldset>`,
   result: `<span class="tag">12 months from 1 Jan 2027</span><p class="verdict" data-out="verdict">–</p>
-    <div class="cost-split num"><div data-box="f"><div class="label">Fixed deal</div><div class="val" data-out="fixed">–</div></div><div data-box="v"><div class="label">Price cap</div><div class="val" data-out="variable">–</div></div></div>
+    <div class="cost-split num"><div data-box="f"><div class="label">Fixed deal</div><div class="val" data-out="fixed">–</div></div><div data-box="v"><div class="label">Price cap, middle</div><div class="val" data-out="variable">–</div></div></div>
+    <table class="period-table num"><thead><tr><th scope="col">Cap from April</th><th scope="col">Price cap</th><th scope="col">vs fixed</th></tr></thead><tbody data-out="scen"></tbody></table>
     <div class="result-panel" style="margin-top:14px"><div class="label" style="font-size:.8rem;font-weight:700;color:var(--muted)">BREAK-EVEN</div><div data-out="be" style="font-weight:700"></div></div>
     <p class="hint" style="margin-top:12px" data-out="exit-note"></p>`,
   changes: `<ul><li><strong>Winter-heavy use.</strong> We spread your use evenly over the year. Most homes use more in January to March, when prices are already known, which slightly reduces the effect of your April guess.</li><li><strong>Exit fees.</strong> If you might move or switch, an exit fee can wipe out a small saving.</li><li><strong>Certainty has value.</strong> Some people fix to make budgeting easier, even at a small premium.</li></ul>`,
-  method: '<p>Price cap cost = January to March at the published cap, then April to December at January\'s level adjusted by your assumed change, applied to unit rates and standing charges. Fixed cost = 12 months at your quoted rates. Use is spread evenly by month. Break-even is the April change where the two totals match.</p>',
+  method: '<p>Price cap cost = January to March at the published cap, then April to December at January\'s level adjusted by your assumed change, applied to unit rates and standing charges. Fixed cost = 12 months at your quoted rates. Use is spread evenly by month. We show three scenarios for the cap from April (low, middle, high) because nobody can know it in advance. Break-even is the April change where the two totals match.</p>',
   related: ['home-running-costs', 'gas-vs-electric-heating']
 }),
 
@@ -254,11 +257,14 @@ calcPage({
     <fieldset><legend>Gas and standing charges</legend>
       <div class="form-row">${field('gas', 'Gas used this month', 790, 'kWh', { step: 10, hint: "Typical is about 790 a month across the year; winter months are higher" })}</div>
       <label class="check"><input type="checkbox" id="standing" checked> Include standing charges</label>
-      <label class="check"><input type="checkbox" id="nogas"> My home has no gas</label></fieldset>`,
+      <label class="check"><input type="checkbox" id="nogas"> My home has no gas</label></fieldset>
+    <fieldset><legend>Check against your bill (optional)</legend>
+      <div class="form-row">${field('billkwh', 'Electricity you use a year', '', 'kWh', { step: 50, hint: 'From your bill or supplier app. We\'ll show what your list leaves out' })}</div></fieldset>`,
   result: `<span class="tag" data-out="rate-label">At 26.32p/kWh</span>
     <div class="total-box" style="margin-top:12px"><div><small>Estimated this month</small><div class="big num" data-out="month">–</div></div><div style="text-align:right"><small>Per year at this rate</small><div class="num" style="font-size:1.3rem;font-weight:800" data-out="year">–</div></div></div>
     <ul class="bars num" data-out="bars"></ul>
-    <p class="hint" style="margin-top:12px">Appliances at full rated power for the hours entered, so an upper estimate. Fridges, lighting and anything you haven't listed aren't included.</p>
+    <div class="result-panel" style="margin-top:12px" data-out="recon" hidden></div>
+    <p class="hint" style="margin-top:12px">Appliances at full rated power for the hours entered, so an upper estimate. Add your yearly use from your bill to see what your list leaves out (fridge, lighting, standby).</p>
     <button type="button" class="btn btn-ghost" style="width:100%;margin-top:6px" data-copy>Copy a link to these settings</button>`,
   changes: `<ul><li><strong>Season.</strong> Heating and drying dominate in winter, so the same home can cost twice as much in January as in July.</li><li><strong>Payment method.</strong> These are Direct Debit cap rates. Prepayment and standard credit differ slightly.</li></ul>`,
   method: '<p>Each appliance: power (kW) × hours per month × electricity rate. Gas: kWh × gas unit rate. Standing charges: daily charge × 30.4 days. Gas rates follow your choice of period (now or from January); your own electricity rate uses the current gas rate.</p>',

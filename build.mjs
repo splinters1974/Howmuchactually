@@ -11,7 +11,8 @@ const { pages2 } = await import('./src/pages/calculators2.mjs');
 const pages = [...p1, ...pages2];
 
 const { about, terms, privacy, accessibility } = await import('./src/pages/legal.mjs');
-const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method, 'uk/about/': about, 'uk/terms/': terms, 'uk/privacy/': privacy, 'uk/accessibility/': accessibility };
+const { janGuide, xmasGuide, guidesIndex } = await import('./src/pages/guides.mjs');
+const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method, 'uk/about/': about, 'uk/terms/': terms, 'uk/privacy/': privacy, 'uk/accessibility/': accessibility, 'uk/guides/': guidesIndex, 'uk/guides/january-2027-energy-price-cap/': janGuide, 'uk/guides/cost-of-cooking-christmas-dinner/': xmasGuide };
 CALCS.filter((c) => !c.path.includes('#')).forEach((c, i) => { files[c.path] = pages.find((p) => p.includes(`<link rel="canonical" href="${SITE}${c.path}">`)); });
 
 for (const [path, html] of Object.entries(files)) {

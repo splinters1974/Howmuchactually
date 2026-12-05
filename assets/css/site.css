@@ -459,3 +459,13 @@ details.faq p { margin: 4px 0 12px; color: var(--muted); }
 .ph { background: #FFF3BF; padding: 0 4px; border-radius: 4px; font-weight: 650; }
 .legal dd, .legal td, .legal p { overflow-wrap: anywhere; }
 @media (max-width: 560px) { .legal dl { grid-template-columns: 1fr; gap: 2px; } .legal dd { margin-bottom: 10px; } }
+.area-bar { background: var(--navy-50); border-bottom: 1px solid var(--navy-100); }
+.area-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 8px; padding-bottom: 8px; }
+.area-label { font-weight: 800; font-size: .88rem; color: var(--navy-900); }
+.area-bar select { width: auto; min-height: 40px; padding: 6px 36px 6px 12px; font-size: .92rem; font-weight: 650; border-radius: 999px; background-color: #fff; }
+.area-note { font-size: .82rem; color: var(--muted); flex-basis: 100%; }
+@media (min-width: 900px) { .area-note { flex-basis: auto; margin-left: 6px; } }
+@media (max-width: 480px) { .area-bar select { flex: 1 1 140px; } }
+
+.guide-photo { width: 100%; height: auto; border-radius: 14px; margin: 20px 0 8px; }
+.guide .period-table { margin: 14px 0; }

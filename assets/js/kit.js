@@ -68,8 +68,32 @@
     out(root, 'table', rows.map(([l, k]) => `<tr><td>${l}</td>${costs.map((c) => `<td>${m(c * k)}</td>`).join('')}</tr>`).join(''));
   }
 
+  // Area bar: region and payment method
+  const fmt = (v, kind) => kind === 'unit' ? `${v}p` : `${v}p/day`;
+  function paintRates() {
+    document.querySelectorAll('[data-rl]').forEach((el) => {
+      const p = T[el.dataset.rl]; const f = el.dataset.fuel || 'electricity'; const k = el.dataset.field || 'unit';
+      el.textContent = fmt(p[f][k], k) + (el.dataset.suffix || '');
+    });
+  }
+  const bar = document.querySelector('[data-area]');
+  if (bar) {
+    const reg = bar.querySelector('#area-region'), pay = bar.querySelector('#area-pay'), note = bar.querySelector('[data-area-note]');
+    reg.value = T.area.region; pay.value = T.area.pay;
+    const setNote = () => { note.textContent = T.area.region === 'ni' ? "The price cap doesn't cover Northern Ireland. We show GB averages; choose 'My own' and enter the rate from your bill." : 'Ofgem price cap rates for your area. Figures in the text use GB averages.'; };
+    const apply = () => {
+      T.setArea(reg.value, pay.value);
+      try { if (T.area.region === 'gb' && T.area.pay === 'dd') localStorage.removeItem('hma-area'); else localStorage.setItem('hma-area', JSON.stringify(T.area)); } catch (e) { /* storage unavailable */ }
+      setNote(); paintRates();
+      document.querySelectorAll('[data-calc],[data-bill-calc],[data-flagship]').forEach((el) => el.dispatchEvent(new Event('input', { bubbles: false })));
+    };
+    reg.addEventListener('change', apply); pay.addEventListener('change', apply);
+    setNote();
+  }
+  paintRates();
+
   // From 1 Jan 2027 default every rate picker to the Jan–Mar period
   if (T.active === 'next') document.querySelectorAll('input[type=radio][value=next]').forEach((r) => { r.checked = true; });
 
-  window.HMA.kit = { num, rate, period, bind, out, m, anyNull, table, T };
+  window.HMA.kit = { num, rate, period, bind, out, m, anyNull, table, T, paintRates };
 })();

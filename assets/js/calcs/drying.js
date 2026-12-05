@@ -1,14 +1,17 @@
 /* Heated airer vs tumble dryers vs dehumidifier */
 (function () {
-  const { kit } = window.HMA; const { num, rate, bind, out, m, anyNull, table } = kit;
+  const { kit } = window.HMA; const { num, rate, bind, out, m, anyNull, table, T } = kit;
   const root = document.querySelector('[data-calc]');
   bind(root, () => {
-    const v = { p: rate(root, 'rate'), aw: num(root, 'aw'), ah: num(root, 'ah'), vent: num(root, 'vent'), cond: num(root, 'cond'), hp: num(root, 'hp'), dw: num(root, 'dw'), dh: num(root, 'dh'), loads: num(root, 'loads') };
+    const v = { p: rate(root, 'rate'), aw: num(root, 'aw'), ah: num(root, 'ah'), vent: num(root, 'vent'), cond: num(root, 'cond'), hp: num(root, 'hp'), dw: num(root, 'dw'), dh: num(root, 'dh'), loads: num(root, 'loads'), xh: num(root, 'xheat') };
     if (anyNull(v)) return false;
     const r = v.p / 100;
+    const gasHeat = root.querySelector('#xfuel').value === 'g';
+    const per = kit.period(root, 'rate'); const gasP = T[per === 'own' ? 'current' : per].gas.unit;
+    const extra = v.xh * (gasHeat ? gasP / 0.85 : v.p) / 100;
     const rows = [
-      ['Heated airer', v.aw / 1000 * v.ah * r],
-      ['Dehumidifier', v.dw / 1000 * v.dh * r],
+      ['Heated airer', v.aw / 1000 * v.ah * r + extra],
+      ['Dehumidifier', v.dw / 1000 * v.dh * r + extra],
       ['Heat pump dryer', v.hp * r],
       ['Condenser dryer', v.cond * r],
       ['Vented dryer', v.vent * r]

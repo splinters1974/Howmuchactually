@@ -8,6 +8,31 @@ const rowsBox = (attr) => `<div class="row-list" ${attr}></div>`;
 
 export const pages2 = [
 
+// ENERGY BILL INCREASE
+calcPage({
+  calc: byId['energy-bill-increase'], crumb: 'Energy bill increase', script: 'calcs/bill.js',
+  title: 'How much will my energy bill go up in January 2027? UK calculator',
+  description: 'See your energy bill at October 2026 and January 2027 price cap rates for your region and payment method, for the year and for the January to March quarter.',
+  h1: 'How much will my energy bill go up?',
+  answer: '<strong>For a typical home paying by Direct Debit, the cap rises from £1,723 to £2,166 a year from 1 January, about £37 a month.</strong> Your change depends on your use, your region and how you pay. Set those at the top and enter the figures from your bill.',
+  photo: 'photo-smart-meter-720', photoAlt: 'Smart energy display on a kitchen worktop',
+  inputs: `<fieldset><legend>Your yearly use</legend><p class="hint" style="margin-top:0">Starts at Ofgem's typical use. Your bill or supplier app shows your annual kWh.</p>
+      <div class="form-row">${field('e', 'Electricity', 2500, 'kWh', { step: 50 })}${field('g', 'Gas', 9500, 'kWh', { step: 50 })}</div>
+      <label class="check"><input type="checkbox" id="nogas"> My home doesn't have gas</label></fieldset>
+    <fieldset><legend>Your January to March use</legend><p class="hint" style="margin-top:0">We start with a quarter of your yearly use. Most homes use more in winter, so if you have last winter's bill, enter those figures.</p>
+      <div class="form-row">${field('qe', 'Electricity', 625, 'kWh', { step: 10 })}${field('qg', 'Gas', 2375, 'kWh', { step: 10 })}</div></fieldset>`,
+  result: `<span class="tag" data-out="area">GB average, Direct Debit</span><p class="verdict" data-out="verdict">–</p>
+    <div class="cost-split num"><div><div class="label">Per year at Oct–Dec rates</div><div class="val" data-out="before">–</div></div><div><div class="label">Per year at Jan–Mar rates</div><div class="val" data-out="after">–</div></div></div>
+    <table class="period-table num"><thead><tr><th scope="col">Per year</th><th scope="col">Oct–Dec</th><th scope="col">Jan–Mar</th><th scope="col">Change</th></tr></thead><tbody data-out="table"></tbody></table>
+    <h3 style="margin:18px 0 6px;font-size:1rem">The January to March quarter</h3>
+    <div class="cost-split num"><div><div class="label">At October's rates</div><div class="val" data-out="q-old">–</div></div><div><div class="label">What you'll pay</div><div class="val" data-out="q-new">–</div></div></div>
+    <div class="result-panel" style="margin-top:10px" data-out="q-diff"></div>`,
+  changes: `<ul><li><strong>Fixed tariffs.</strong> If you're on a fixed deal, your rates don't change on 1 January. <a href="../fixed-vs-variable-energy/">Check whether fixing now makes sense</a>.</li><li><strong>Winter use.</strong> The yearly figure assumes January's rates for a whole year. The quarter view is closer to what you'll actually pay this winter.</li><li><strong>Northern Ireland.</strong> The cap doesn't apply. Use your supplier's rates.</li></ul>`,
+  method: '<p>Yearly cost = kWh × unit rate + 365 × daily standing charge, for each fuel. Quarter cost = your January to March kWh × unit rate + 90 days of standing charges. Rates are the Ofgem price cap for the area and payment method you choose; gas includes 5% VAT and electricity has no VAT from 1 October 2026 to 30 June 2027.</p>',
+  sources: ext('https://www.ofgem.gov.uk/sites/default/files/2026-11/energy-price-cap-levels-1-January-to-31-March-2027.pdf', 'Ofgem: price cap levels by region, 1 January to 31 March 2027') + ext('https://www.ofgem.gov.uk/sites/default/files/2026-08/17a-PDF-Cap-Tables.pdf', 'Ofgem: price cap levels by region, 1 October to 31 December 2026') + ext('https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027', 'Ofgem: changes to the cap from 1 January 2027'),
+  related: ['fixed-vs-variable-tariff', 'home-running-costs']
+}),
+
 // DEVICE CHARGING
 calcPage({
   calc: byId['device-charging'], crumb: 'Device charging costs', script: 'calcs/devices.js',

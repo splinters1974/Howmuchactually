@@ -32,8 +32,8 @@ export function rateField(name, { label = 'Your electricity rate', fuel = 'elect
   return `<fieldset class="rate-field" data-rate="${name}" data-fuel="${fuel}">
     <legend>${label}</legend>
     <div class="segmented" role="radiogroup">
-      <input type="radio" name="${name}" id="${name}-now" value="current" checked><label for="${name}-now">Oct–Dec · ${now}</label>
-      <input type="radio" name="${name}" id="${name}-jan" value="next"><label for="${name}-jan">Jan–Mar · ${jan}</label>
+      <input type="radio" name="${name}" id="${name}-now" value="current" checked><label for="${name}-now">Oct–Dec · <span data-rl="current" data-fuel="${fuel}">${now}</span></label>
+      <input type="radio" name="${name}" id="${name}-jan" value="next"><label for="${name}-jan">Jan–Mar · <span data-rl="next" data-fuel="${fuel}">${jan}</span></label>
       <input type="radio" name="${name}" id="${name}-own" value="own"><label for="${name}-own">My own</label>
     </div>
     <div class="own-rate" hidden><label for="${name}-own-val">Unit rate from your bill</label>
@@ -46,7 +46,7 @@ export function field(id, label, value, unit, { step = 'any', hint = '', min = 0
 }
 
 function header(L, active) {
-  const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/home-energy/home-running-costs/', 'Home running costs', 'home-running-costs'], ['uk/how-we-calculate/', 'How we calculate', 'method']];
+  const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/home-energy/home-running-costs/', 'Home running costs', 'home-running-costs'], ['uk/guides/', 'Guides', 'guides'], ['uk/how-we-calculate/', 'How we calculate', 'method']];
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="${L('uk/')}" aria-label="How Much, Actually? home"><img src="${L('assets/img/logo-wordmark.webp')}" alt="How Much, Actually?" width="137" height="58"></a>
@@ -72,7 +72,7 @@ function footer(L) {
 <div class="toast" role="status" data-toast></div>`;
 }
 
-export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null }) {
+export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null, area = false }) {
   const L = linker(path);
   const crumbLd = crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + p })) };
   const ld = [crumbLd, jsonld].filter(Boolean).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
@@ -97,6 +97,7 @@ ${ld}
 <body>
 ${header(L, active)}
 <main id="main">
+${area ? areaBar() : ''}
 ${crumbs ? `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([n, p], i) => i === crumbs.length - 1 ? `<li aria-current="page">${n}</li>` : `<li><a href="${L(p)}">${n}</a></li>`).join('')}</ol></nav></div>` : ''}
 ${typeof body === 'function' ? body(L) : body}
 </main>
@@ -117,7 +118,7 @@ ${scripts.map((s) => `<script src="${L('assets/js/' + s)}"></script>`).join('\n'
 export function calcPage(o) {
   const c = o.calc;
   return page({
-    path: c.path, title: o.title, description: o.description, active: o.active || 'hub', scripts: [o.script],
+    path: c.path, title: o.title, description: o.description, active: o.active || 'hub', scripts: [o.script], area: true,
     crumbs: [['Home', 'uk/'], ['Home & energy', 'uk/home-energy/'], [o.crumb, c.path]],
     jsonld: o.faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: o.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : null,
     body: (L) => `<div class="wrap">
@@ -186,3 +187,15 @@ export function finder({ heading = 'Find what\'s worth your time', intro = 'Thre
 }
 
 export const impactBadge = (c) => `<span class="impact impact-${c.impact}">${IMPACT[c.impact]}</span>`;
+
+// Site-wide "Prices for" bar: region and payment method. Choice is applied to every calculator on the page.
+export function areaBar() {
+  return `<div class="area-bar" data-area><div class="wrap area-inner">
+    <span class="area-label">Prices for</span>
+    <label class="sr-only" for="area-region">Your area</label>
+    <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
+    <label class="sr-only" for="area-pay">How you pay</label>
+    <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
+    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+  </div></div>`;
+}

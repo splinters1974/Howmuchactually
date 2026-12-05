@@ -93,3 +93,20 @@ test('solar: self-use capped at household use; rest exported', () => {
   assert.equal(r.gen, 3400); assert.equal(r.self, 1000); assert.equal(r.exp, 2400);
   close(r.total, 300 + 240);
 });
+
+test('regional data: 14-region Direct Debit average equals Ofgem GB averages, both periods', () => {
+  const avg = (p, i) => T.GB[p].dd[i];
+  close(avg('current', 0), 26.32, 0.005); close(avg('current', 1), 54.83, 0.005);
+  close(avg('current', 2), 7.97, 0.005); close(avg('current', 3), 29.68, 0.005);
+  close(avg('next', 0), 32.69, 0.005); close(avg('next', 1), 54.77, 0.005);
+  close(avg('next', 2), 10.96, 0.005); close(avg('next', 3), 29.65, 0.005);
+});
+
+test('setArea swaps rates; GB Direct Debit restores the averages', () => {
+  T.setArea('7', 'dd'); // London
+  assert.equal(T.next.electricity.unit, 33.08);
+  T.setArea('gb', 'pp');
+  assert.ok(T.next.electricity.unit < 32.69); // prepayment cheaper per kWh
+  T.setArea('gb', 'dd');
+  assert.equal(T.next.electricity.unit, 32.69); assert.equal(T.current.gas.standing, 29.68);
+});

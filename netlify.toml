@@ -6,6 +6,16 @@
   to = "/uk/"
   status = 301
 
+[[redirects]]
+  from = "/uk/home-energy/fixed-vs-variable-tariff/*"
+  to = "/uk/home-energy/fixed-vs-variable-energy/"
+  status = 301
+
+[[redirects]]
+  from = "/uk/home-energy/electric-blanket-vs-heating/*"
+  to = "/uk/home-energy/electric-blanket-running-costs/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

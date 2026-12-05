@@ -35,7 +35,14 @@
         : `That's about <strong>${formatMoney(-perMonth)}</strong> less a month.`;
     }
     [e, g, noGas].forEach((el) => el.addEventListener('input', run));
+    bc.addEventListener('input', run);
     run();
+    // Area-dependent labels on the rate table
+    const paintTable = () => {
+      document.querySelectorAll('[data-pct]').forEach((el) => { const f = el.dataset.pct; const pc = (T.next[f].unit / T.current[f].unit - 1) * 100; el.textContent = `${pc >= 0 ? '+' : ''}${Math.round(pc)}%`; });
+      const nm = document.querySelector('[data-area-name]'); if (nm) nm.textContent = T.areaLabel();
+    };
+    paintTable(); bc.addEventListener('input', paintTable);
   }
 
   // ---------- Flagship: home running costs ----------

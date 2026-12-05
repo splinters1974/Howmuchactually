@@ -74,8 +74,9 @@ export const privacy = page({
   <table class="period-table" style="max-width:640px"><thead><tr><th>Name</th><th>What it does</th><th>How long</th></tr></thead><tbody>
     <tr><td><code>hma-finder</code></td><td>Remembers your answers to "Find my savings" so your top picks are there next time.</td><td>Until you clear it</td></tr>
     <tr><td><code>hma-finder-off</code></td><td>Remembers that you asked us not to save your answers.</td><td>Until you clear it</td></tr>
+    <tr><td><code>hma-area</code></td><td>Remembers the region and payment method you chose in "Prices for", so calculators show your rates.</td><td>Until you clear it</td></tr>
   </tbody></table>
-  <p>These only make the site work the way you've chosen, so we don't ask for consent first. You can opt out at any time: untick "Remember my answers on this device" under the finder, or clear your browser's site data.</p>
+  <p>These only make the site work the way you've chosen, so we don't ask for consent first. Your region is only saved when you change it. You can opt out at any time: untick "Remember my answers on this device" under the finder, set "Prices for" back to GB average and Direct Debit (which deletes it), or clear your browser's site data.</p>
   <p>The "Copy a link to these settings" button on the home running costs calculator puts your settings into the web address itself, so you can share them. Nothing is stored on our side.</p>
   <h2>Who we share data with</h2>
   <p>Only our hosting provider, ${'<span class="ph">[hosting provider, e.g. Netlify]</span>'}, which processes server logs for us under contract. Where this involves transfer outside the UK, it's covered by appropriate safeguards.</p>

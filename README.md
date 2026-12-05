@@ -1,4 +1,4 @@
-# HowMuchActually.com: UK mockup (v0.4)
+# HowMuchActually.com: UK mockup (v0.5)
 
 Static, clickable mockup of the UK site from the 4 Dec 2026 brief. Plain HTML, CSS and JS so it can be reviewed and deployed today. The production build moves to Astro (see "Next steps"); the calculation engine and tariff data are written to carry straight over.
 
@@ -109,6 +109,15 @@ Not legal advice. Have a solicitor review the drafts in `src/pages/legal.mjs`.
 - [ ] Water rates in shower and washing calculators are Thames Water 2026/27; refresh each April
 - [ ] If you add analytics, ads or affiliate links: update the privacy page first, add consent where needed, and label any commercial relationship on the pages it affects. The About page's independence statement must stay true
 - [ ] Mortgage, salary or other money calculators (later phases): get advice on FCA financial promotion rules first
+
+## What changed in v0.5
+
+- Regional rates: all 14 GB regions plus Direct Debit, standard credit and prepayment, from Ofgem's cap tables. The area bar on every calculator saves the choice in the browser (`hma-area`).
+- New page: energy bill increase (`/uk/home-energy/energy-bill-increase/`), replacing the homepage anchor.
+- Cleaner URLs: fixed vs variable and electric blanket pages moved, with 301s in `netlify.toml`.
+- Home running costs can reconcile against your real yearly kWh. Fixed vs variable shows low, base and high scenarios. Drying includes the extra heating an airer needs.
+- Guides: `/uk/guides/`, the January 2027 price cap guide and the Christmas dinner cost guide, linked from the homepage and nav.
+- Still to do: Phase 2/3 calculators, the drying-indoors guide, accessibility and speed audits, Search Console, keyword checks. April 2027 rates due by 23 Feb 2027.
 
 ## What changed for legal risk (v0.4)
 
