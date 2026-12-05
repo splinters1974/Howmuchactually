@@ -69,15 +69,22 @@ export const privacy = page({
     <li><strong>If you email us.</strong> We use your email and message to reply, and keep them only as long as needed to deal with your query.</li>
   </ul>
   <p>We don't sell personal information, and we don't currently use analytics or advertising tracking. If we add either, we'll update this page first and ask for your consent where the law requires it.</p>
-  <h2 id="cookies">Cookies and storage on your device</h2>
+  <h2 id="cookies">Cookies and storage on your device</h2><span id="storage"></span>
   <p>We don't set any cookies. A few features use your browser's local storage instead:</p>
   <table class="period-table" style="max-width:640px"><thead><tr><th>Name</th><th>What it does</th><th>How long</th></tr></thead><tbody>
     <tr><td><code>hma-finder</code></td><td>Remembers your answers to "Find my savings" so your top picks are there next time.</td><td>Until you clear it</td></tr>
     <tr><td><code>hma-finder-off</code></td><td>Remembers that you asked us not to save your answers.</td><td>Until you clear it</td></tr>
     <tr><td><code>hma-area</code></td><td>Remembers the region and payment method you chose in "Prices for", so calculators show your rates.</td><td>Until you clear it</td></tr>
+    <tr><td><code>hma-home</code></td><td>Your "My home" details (area, tariff, rates, yearly use, fix end date), so calculators start with your figures. Saved only when you press Save.</td><td>Until you press "Forget my details" or clear it</td></tr>
+    <tr><td><code>hma-subs</code></td><td>Your subscription list, if you tick "Remember my list on this device".</td><td>Until you untick it or clear it</td></tr>
   </tbody></table>
-  <p>These only make the site work the way you've chosen, so we don't ask for consent first. Your region is only saved when you change it. You can opt out at any time: untick "Remember my answers on this device" under the finder, set "Prices for" back to GB average and Direct Debit (which deletes it), or clear your browser's site data.</p>
-  <p>The "Copy a link to these settings" button on the home running costs calculator puts your settings into the web address itself, so you can share them. Nothing is stored on our side.</p>
+  <p>These only store what you've asked the site to remember, so we don't ask for consent first. None of it is sent to us. You can remove it at any time: untick "Remember my answers on this device" under the finder, set "Prices for" back to GB average and Direct Debit, press "Forget my details" on My home, untick "Remember my list" on the subscription calculator, or clear your browser's site data.</p>
+  <h2>Share links, PDFs and reminders</h2>
+  <ul>
+    <li><strong>Share or save link.</strong> Puts the figures you entered into the part of the web address after the # sign. Browsers don't send that part to websites, so we never receive it. Anyone you send the link to can see those figures, so think before you share a link containing personal details, such as subscription names.</li>
+    <li><strong>Download PDF.</strong> Your report is built inside your browser and saved straight to your device. Nothing is uploaded.</li>
+    <li><strong>Calendar reminders.</strong> These are calendar files made in your browser. We don't collect your email or send you anything.</li>
+  </ul>
   <h2>Who we share data with</h2>
   <p>Only our hosting provider, ${'<span class="ph">[hosting provider, e.g. Netlify]</span>'}, which processes server logs for us under contract. Where this involves transfer outside the UK, it's covered by appropriate safeguards.</p>
   <h2>Your rights</h2>

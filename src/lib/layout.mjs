@@ -1,5 +1,5 @@
 // Shared page shell. Every page is generated through page(); nothing is hand-copied.
-import { CALCS, IMPACT } from '../data/calculators.mjs';
+import { CALCS, IMPACT, AREAS } from '../data/calculators.mjs';
 
 export const SITE = 'https://howmuchactually.com/';
 export const CHECKED = '4 Dec 2026';
@@ -22,6 +22,7 @@ export function linker(path) {
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export const icons = {
+  home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>',
   search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525C72" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
@@ -46,23 +47,22 @@ export function field(id, label, value, unit, { step = 'any', hint = '', min = 0
 }
 
 function header(L, active) {
-  const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/home-energy/home-running-costs/', 'Home running costs', 'home-running-costs'], ['uk/guides/', 'Guides', 'guides'], ['uk/how-we-calculate/', 'How we calculate', 'method']];
+  const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/money/', 'Money &amp; bills', 'money'], ['uk/car/', 'Car &amp; travel', 'car'], ['uk/guides/', 'Guides', 'guides']];
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="${L('uk/')}" aria-label="How Much, Actually? home"><img src="${L('assets/img/logo-wordmark.webp')}" alt="How Much, Actually?" width="137" height="58"></a>
-  <nav class="main-nav" id="main-nav" aria-label="Main">${nav.map(([h, t, k]) => `<a href="${L(h)}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <nav class="main-nav" id="main-nav" aria-label="Main">${nav.map(([h, t, k]) => `<a href="${L(h)}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="nav-home" href="${L('uk/my-home/')}"${active === 'my-home' ? ' aria-current="page"' : ''}>${icons.home}<span>My home</span><span class="nav-home-dot" data-home-dot hidden></span></a></nav>
   <form class="header-search" role="search" data-search>${icons.search}<label class="sr-only" for="hs">Search calculators</label><input id="hs" type="search" placeholder="Search calculators" autocomplete="off"></form>
   <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span>${icons.menu}</button>
 </div></header>`;
 }
 
 function footer(L) {
-  const calcs = CALCS.filter((c) => !c.path.includes('#')).slice(0, 6);
   return `<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="${L('assets/img/logo-dark.webp')}" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
       <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
-    <div><h4>Calculators</h4><ul>${calcs.map((c) => `<li><a href="${L(c.path)}">${c.q.replace(/\?$/, '')}</a></li>`).join('')}<li><a href="${L('uk/home-energy/')}">All home &amp; energy</a></li></ul></div>
+    <div><h4>Calculators</h4><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we calculate</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="${L('uk/terms/')}">Terms of use</a></li><li><a href="${L('uk/privacy/')}">Privacy</a></li><li><a href="${L('uk/privacy/#cookies')}">Cookies and storage</a></li><li><a href="${L('uk/accessibility/')}">Accessibility</a></li></ul></div>
   </div>
@@ -118,15 +118,15 @@ ${scripts.map((s) => `<script src="${L('assets/js/' + s)}"></script>`).join('\n'
 export function calcPage(o) {
   const c = o.calc;
   return page({
-    path: c.path, title: o.title, description: o.description, active: o.active || 'hub', scripts: [o.script], area: true, festive: !!o.festive,
-    crumbs: [['Home', 'uk/'], ['Home & energy', 'uk/home-energy/'], [o.crumb, c.path]],
+    path: c.path, title: o.title, description: o.description, active: o.active || AREAS[c.area].nav, scripts: [o.script], area: o.areaBar !== false, festive: !!o.festive,
+    crumbs: [['Home', 'uk/'], [AREAS[c.area].name, AREAS[c.area].path], [o.crumb, c.path]],
     jsonld: o.faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: o.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : null,
     body: (L) => `<div class="wrap">
   <div class="calc-hero${o.photo ? ' with-photo' : ''}">
     <div>
       <h1 class="calc-h1">${o.h1}</h1>
       <div class="answer-box">${o.answer}</div>
-      <div class="page-meta"><span>Rates checked ${CHECKED}</span><span>Source: Ofgem price cap</span><span>${o.metaNote || 'Estimates, not lab measurements'}</span></div>
+      <div class="page-meta">${o.meta || `<span>Rates checked ${CHECKED}</span><span>Source: Ofgem price cap</span>`}${o.meta && !o.metaNote ? '' : `<span>${o.metaNote || 'Estimates, not lab measurements'}</span>`}</div>
     </div>
     ${o.photo ? `<img class="calc-photo" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
   </div>
@@ -137,7 +137,7 @@ export function calcPage(o) {
   <div class="prose section" style="padding-top:56px">
     ${o.changes ? `<h2>When the answer changes</h2>${o.changes}` : ''}
     <h2 id="method">How we calculate</h2>${o.method}
-    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>${o.sources || ''}</ul>
+    <h2 id="sources">Sources</h2><ul>${o.ofgem === false ? '' : `<li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>`}${o.sources || ''}</ul>
     ${o.faq ? `<h2>Common questions</h2>${o.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}` : ''}
     <h2>Related</h2>
     <div class="grid grid-2" style="margin-top:8px">${(o.related || []).map((id) => relatedCard(L, id)).join('')}</div>
@@ -189,11 +189,13 @@ export function finder({ heading = 'Find what\'s worth your time', intro = 'Thre
 export const impactBadge = (c) => `<span class="impact impact-${c.impact}">${IMPACT[c.impact]}</span>`;
 
 // Site-wide "Prices for" bar: region and payment method. Choice is applied to every calculator on the page.
+export const REGION_OPTIONS = '<option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option>';
+
 export function areaBar() {
   return `<div class="area-bar" data-area><div class="wrap area-inner">
     <span class="area-label">Prices for</span>
     <label class="sr-only" for="area-region">Your area</label>
-    <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
+    <select id="area-region">${REGION_OPTIONS}</select>
     <label class="sr-only" for="area-pay">How you pay</label>
     <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
     <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>

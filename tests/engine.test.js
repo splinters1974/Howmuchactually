@@ -110,3 +110,22 @@ test('setArea swaps rates; GB Direct Debit restores the averages', () => {
   T.setArea('gb', 'dd');
   assert.equal(T.next.electricity.unit, 32.69); assert.equal(T.current.gas.standing, 29.68);
 });
+
+test('car: 10,000 miles at 45mpg and 160p/l; EV at 3.5 mi/kWh charged at home only', () => {
+  const r = E.carRunningCost({ miles: 10000, mpg: 45, pencePerLitre: 160, milesPerKwh: 3.5, homeShare: 1, publicShare: 0, rapidShare: 0, homePence: 25, publicPence: 54, rapidPence: 82, chargeLoss: 0.1 });
+  close(r.litres, 10000 / 45 * 4.54609, 1e-9);
+  close(r.fuel, r.litres * 1.6, 1e-9);           // about £1,616
+  close(r.ev, 10000 / 3.5 * 1.1 * 0.25, 1e-9);    // about £786
+  assert.ok(r.saving > 800 && r.saving < 850);
+});
+
+test('car: charging shares must add to 100%, zero mpg rejected', () => {
+  assert.throws(() => E.carRunningCost({ miles: 1, mpg: 40, pencePerLitre: 1, milesPerKwh: 3, homeShare: 0.5, publicShare: 0.2, rapidShare: 0.2, homePence: 1, publicPence: 1, rapidPence: 1 }));
+  assert.throws(() => E.carRunningCost({ miles: 1, mpg: 0, pencePerLitre: 1, milesPerKwh: 3, homeShare: 1, publicShare: 0, rapidShare: 0, homePence: 1, publicPence: 1, rapidPence: 1 }));
+});
+
+test('subscriptions: weekly, monthly and yearly normalised; unused flagged', () => {
+  const r = E.subscriptionTotals([{ name: 'A', price: 10, every: 'month', use: 'yes' }, { name: 'B', price: 52, every: 'year', use: 'no' }, { name: 'C', price: 2, every: 'week', use: 'rarely' }, { name: 'D', price: NaN, every: 'month', use: 'no' }]);
+  close(r.year, 120 + 52 + 104, 1e-9); close(r.cancelYear, 156, 1e-9);
+  assert.equal(r.rows.length, 3); assert.equal(r.rows[0].name, 'A');
+});

@@ -1,5 +1,5 @@
 import { page, toolCard, finder, CHECKED } from '../lib/layout.mjs';
-import { CALCS, CLUSTERS, byId } from '../data/calculators.mjs';
+import { CALCS, AREAS, byId } from '../data/calculators.mjs';
 
 const svg = {
   check: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -28,10 +28,10 @@ export const home = page({
         <button class="btn btn-primary" type="submit">Calculate your costs</button>
       </form>
       <div class="chips"><span>Try:</span>
-        <a class="chip" href="${L(byId['electric-heater-running-costs'].path)}">Electric heater</a>
-        <a class="chip" href="${L(byId['air-fryer-vs-oven'].path)}">Air fryer</a>
+        <a class="chip" href="${L(byId['energy-bill-increase'].path)}">January bill</a>
         <a class="chip" href="${L(byId['heated-airer-vs-tumble-dryer'].path)}">Drying clothes</a>
-        <a class="chip" href="${L(byId['fixed-vs-variable-tariff'].path)}">Should I fix?</a>
+        <a class="chip" href="${L(byId['subscription-audit'].path)}">Subscriptions</a>
+        <a class="chip" href="${L(byId['ev-vs-petrol'].path)}">Electric car</a>
       </div>
     </div>
     <div class="hero-art">
@@ -44,9 +44,29 @@ export const home = page({
   </div>
 </section>
 
-<section class="section" id="popular" aria-label="Find my savings">
+<section class="section" style="padding-bottom:0" aria-label="My home">
+  <div class="wrap">
+    <div class="home-strip" data-home-strip>
+      <div class="home-strip-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></div>
+      <p data-home-text><strong>Make every answer yours.</strong> Save your area, tariff and yearly use once, and each calculator starts with your figures. Stored only on this device.</p>
+      <a class="btn btn-primary" href="${L('uk/my-home/')}" data-home-btn>Set up My home</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="areas-h">
+  <div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">What do you want to work out?</h2></div></div>
+    <div class="grid grid-3 area-cards">${Object.entries(AREAS).map(([k, a]) => { const cs = CALCS.filter((c) => c.area === k); const top = cs.filter((c) => c.impact === 'big').concat(cs.filter((c) => c.impact !== 'big')).slice(0, 3); return `<div class="card area-card">
+      <h3><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></h3><p class="area-count">${cs.length} calculator${cs.length === 1 ? '' : 's'}</p>
+      <ul>${top.map((c) => `<li><a href="${L(c.path)}">${c.q}</a></li>`).join('')}${(a.soon || []).slice(0, 3 - top.length).map((t) => `<li class="soon-item">${t} <span>Coming soon</span></li>`).join('')}</ul>
+      <a class="link-arrow" href="${L(a.path)}">See all</a></div>`; }).join('')}</div>
+  </div>
+</section>
+
+<section class="section" id="popular" style="padding-top:0" aria-label="Find my savings">
   <div class="wrap">${finder()}
-    <p style="margin:16px 4px 0"><a class="link-arrow" href="${L('uk/home-energy/')}">Or browse all ${CALCS.length} calculators</a></p>
+    <p style="margin:16px 4px 0"><a class="link-arrow" href="${L('uk/all-calculators/')}">Or see all ${CALCS.length} calculators, A to Z</a></p>
   </div>
 </section>
 
@@ -94,74 +114,11 @@ export const home = page({
 
 
 
-<section class="section" style="padding-top:0" aria-labelledby="fl-h">
-  <div class="wrap">
-    <div class="card flagship">
-      <div class="flagship-side">
-        <div class="eyebrow">Our flagship tool</div>
-        <h2 id="fl-h">What does my home cost to run?</h2>
-        <p>Tick what you use, tell us roughly how long, and see which appliances cost you most. No account, no email.</p>
-        <img src="${L('assets/img/photo-appliances-720.webp')}" width="720" height="405" alt="Open-plan kitchen with an air fryer, washing machine and clothes airer" class="side-photo" loading="lazy">
-        <a class="btn btn-primary" href="${L(byId['home-running-costs'].path)}" style="margin-top:18px">Open the full version</a>
-        <p class="hint" style="margin-top:10px">The full version adds gas, standing charges, your own appliances and a shareable link.</p>
-      </div>
-      <div class="flagship-main" data-flagship>
-        <fieldset style="border:0;padding:0;margin:0 0 6px"><legend class="sr-only">Electricity rate</legend>
-          <div class="segmented" role="radiogroup">
-            <input type="radio" name="fl-rate" id="fl-now" value="current" checked><label for="fl-now">Oct–Dec · <span data-rl="current">26.32p</span></label>
-            <input type="radio" name="fl-rate" id="fl-jan" value="next"><label for="fl-jan">Jan–Mar · <span data-rl="next">32.69p</span></label>
-            <input type="radio" name="fl-rate" id="fl-own" value="own"><label for="fl-own">My own</label>
-          </div>
-        </fieldset>
-        <div id="fl-own-wrap" hidden style="margin-top:12px;max-width:220px"><label for="fl-own-rate">Your unit rate</label><div class="input-unit"><input id="fl-own-rate" type="number" inputmode="decimal" min="0" step="0.01" value="26.32"><span>p/kWh</span></div></div>
-        <div class="appliance-list" data-appliances></div>
-        <div class="total-box" aria-live="polite">
-          <div><small>Selected appliances, per month</small><div class="big num" data-out="month">–</div></div>
-          <div style="text-align:right"><small>Per year</small><div class="num" style="font-size:1.3rem;font-weight:800" data-out="year">–</div></div>
-        </div>
-        <ul class="bars num" data-bars aria-label="Cost per month by appliance, highest first"></ul>
-        <p class="hint" style="margin-top:14px">Full rated power for the hours entered, so an upper estimate. Excludes standing charges.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0" aria-labelledby="big-h">
-  <div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">Big decisions, and this month</div><h2 id="big-h">Is it worth it?</h2></div>
-      <p>The two biggest home energy purchases, and two quick checks for December.</p></div>
-    <div class="grid grid-4">${['heat-pump-worth-it', 'solar-panels-worth-it', 'christmas-lights', 'christmas-dinner'].map((id) => toolCard(L, byId[id])).join('')}</div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="banner banner-photo">
-      <div class="banner-copy">
-        <div class="eyebrow">Built for UK homes</div>
-        <h2>Your home, not an average one</h2>
-        <p>Flat or semi, renting or paying a mortgage, living alone or in a busy house. Every calculator starts with sensible UK defaults, then lets you change all of them.</p>
-        <a class="btn btn-ghost" href="${L(byId['home-running-costs'].path)}">Start with your home</a>
-      </div>
-      <img src="${L('assets/img/photo-home-heating-1200.webp')}" width="1200" height="675" alt="Living room with a radiator, smart thermostat and log burner" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0" aria-labelledby="cat-h">
-  <div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">Explore</div><h2 id="cat-h">Browse by topic</h2></div></div>
-    <div class="topic-row">${CLUSTERS.map(([k, t]) => `<a class="topic" href="${L('uk/home-energy/#' + k)}">${t}<span>${CALCS.filter((c) => c.cluster === k).length}</span></a>`).join('')}</div>
-    <p class="hint" style="margin-top:14px">Motoring, money and property calculators are coming in 2027.</p>
-  </div>
-</section>
-
 <section class="section" style="padding-top:0" aria-labelledby="g-h">
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Practical guides</div><h2 id="g-h">Five minutes, then you'll know</h2></div></div>
-    <div class="grid grid-3">
+    <div class="grid grid-2">
       <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>The January price cap rise, in plain English</h3><p>What's changing, who it affects and what you can still control.</p><div class="guide-meta">5 min read</div></div></a>
-      <a class="card guide-card" href="#" data-pending="/uk/guides/dry-clothes-indoors/"><img src="${L('assets/img/photo-appliances-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Laundry</span><h3>Drying clothes indoors in winter: what it really costs</h3><p>Airer, dryer, dehumidifier or radiator. The honest trade-offs, damp included.</p><div class="guide-meta">6 min read · Draft</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h3>What does Christmas dinner cost to cook?</h3><p>Electric and gas cookers worked through for six, plus the lights.</p><div class="guide-meta">4 min read</div></div></a>
     </div>
   </div>

@@ -28,8 +28,8 @@
   function bind(root, fn) {
     const err = root.querySelector('[data-err]');
     const run = () => {
-      const ok = fn() !== false;
-      if (err) err.textContent = ok ? '' : 'Check the highlighted boxes: numbers of zero or more only.';
+      const res = fn();
+      if (err) err.textContent = typeof res === 'string' ? res : res === false ? 'Check the highlighted boxes: numbers of zero or more only.' : '';
     };
     root.addEventListener('input', run);
     root.addEventListener('change', run);
@@ -68,6 +68,64 @@
     out(root, 'table', rows.map(([l, k]) => `<tr><td>${l}</td>${costs.map((c) => `<td>${m(c * k)}</td>`).join('')}</tr>`).join(''));
   }
 
+
+  // ---------- My home (saved only when the user presses Save on /uk/my-home/) ----------
+  // Shape: { v:1, region, pay, gas, tariff:'cap'|'fixed', own:{eUnit,eSc,gUnit,gSc}, kwh:{e,g}, fixEnd, saved }
+  function readHome() { try { const h = JSON.parse(localStorage.getItem('hma-home') || 'null'); return h && h.v === 1 ? h : null; } catch (e) { return null; } }
+  const home = readHome();
+
+  // ---------- Share links: inputs travel in the #hash, which browsers never send to a server ----------
+  function controls(form) { return [...form.querySelectorAll('input,select,textarea')].filter((el) => (el.id || el.name) && !el.closest('[data-no-share]')); }
+  function encodeInputs(form) {
+    const p = new URLSearchParams(); p.set('v', '1');
+    controls(form).forEach((el) => {
+      if (el.type === 'radio') { if (el.checked && !el.defaultChecked) p.set(el.name, el.value); return; }
+      if (el.type === 'checkbox') { if (el.checked !== el.defaultChecked) p.set(el.id, el.checked ? '1' : '0'); return; }
+      if (el.tagName === 'SELECT') { const d = [...el.options].find((o) => o.defaultSelected) || el.options[0]; if (d && el.value !== d.value) p.set(el.id, el.value); return; }
+      if (el.value !== el.defaultValue) p.set(el.id, el.value);
+    });
+    if (T.area.region !== 'gb' || T.area.pay !== 'dd') { p.set('area', T.area.region); p.set('pay', T.area.pay); }
+    return p.toString();
+  }
+  function applyInputs(form, p) {
+    p.forEach((val, key) => {
+      if (key === 'v' || key === 'area' || key === 'pay') return;
+      const radio = form.querySelector(`input[type=radio][name="${CSS.escape(key)}"][value="${CSS.escape(val)}"]`);
+      if (radio) { radio.checked = true; return; }
+      const el = form.querySelector('#' + CSS.escape(key));
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = val === '1'; else el.value = val;
+    });
+  }
+  function shareParams() {
+    const h = location.hash.slice(1);
+    if (!/(^|&)v=1(&|$)/.test(h)) return null;
+    return new URLSearchParams(h);
+  }
+
+  // Prefill order: shared link, then saved home, then page defaults
+  const calcRoot = document.querySelector('[data-calc], [data-bill-calc]');
+  const shared = shareParams();
+  let usedHome = false;
+  if (shared && shared.get('area')) T.setArea(shared.get('area'), shared.get('pay'));
+  if (calcRoot) {
+    const form = calcRoot.querySelector('form') || calcRoot;
+    if (shared) applyInputs(form, shared);
+    else if (home) {
+      const set = (id, v) => { const el = form.querySelector('#' + id); if (el && v != null && v !== '') { if (el.type === 'checkbox') el.checked = !!v; else el.value = v; usedHome = true; } };
+      if (home.kwh) { set('e', home.kwh.e); set('billkwh', home.kwh.e); if (home.gas !== false) set('g', home.kwh.g); }
+      if (home.gas === false) set('nogas', true);
+      if (home.tariff === 'fixed' && home.own) {
+        form.querySelectorAll('[data-rate]').forEach((fs) => {
+          const v = fs.dataset.fuel === 'gas' ? home.own.gUnit : home.own.eUnit;
+          if (!v) return;
+          const own = fs.querySelector('input[value=own]'); const box = fs.querySelector('.own-rate input');
+          if (own && box) { own.checked = true; box.value = v; usedHome = true; }
+        });
+      }
+    }
+  }
+
   // Area bar: region and payment method
   const fmt = (v, kind) => kind === 'unit' ? `${v}p` : `${v}p/day`;
   function paintRates() {
@@ -80,7 +138,13 @@
   if (bar) {
     const reg = bar.querySelector('#area-region'), pay = bar.querySelector('#area-pay'), note = bar.querySelector('[data-area-note]');
     reg.value = T.area.region; pay.value = T.area.pay;
-    const setNote = () => { note.textContent = T.area.region === 'ni' ? "The price cap doesn't cover Northern Ireland. We show GB averages; choose 'My own' and enter the rate from your bill." : 'Ofgem price cap rates for your area. Figures in the text use GB averages.'; };
+    const root = document.documentElement.dataset.root || '';
+    const setNote = () => {
+      note.classList.toggle('quiet', !shared && !usedHome && T.area.region !== 'ni');
+      if (shared) { note.innerHTML = 'Showing a shared result. <a href="' + location.pathname + '">Start again</a>'; return; }
+      if (usedHome) { note.innerHTML = 'Using your saved home details. <a href="' + root + 'uk/my-home/' + (document.documentElement.dataset.preview === '1' ? 'index.html' : '') + '">Change them</a>'; return; }
+      note.textContent = T.area.region === 'ni' ? "The price cap doesn't cover Northern Ireland. We show GB averages; choose 'My own' and enter the rate from your bill." : 'Ofgem price cap rates for your area. Figures in the text use GB averages.';
+    };
     const apply = () => {
       T.setArea(reg.value, pay.value);
       try { if (T.area.region === 'gb' && T.area.pay === 'dd') localStorage.removeItem('hma-area'); else localStorage.setItem('hma-area', JSON.stringify(T.area)); } catch (e) { /* storage unavailable */ }
@@ -93,7 +157,45 @@
   paintRates();
 
   // From 1 Jan 2027 default every rate picker to the Jan–Mar period
-  if (T.active === 'next') document.querySelectorAll('input[type=radio][value=next]').forEach((r) => { r.checked = true; });
+  if (T.active === 'next' && !shared) document.querySelectorAll('input[type=radio][value=next]').forEach((r) => { if (!r.closest('[data-rate]')?.querySelector('input[value=own]:checked')) r.checked = true; });
 
-  window.HMA.kit = { num, rate, period, bind, out, m, anyNull, table, T, paintRates };
+  // ---------- Result actions: share link and PDF report, added to every calculator ----------
+  function addActions(root) {
+    const card = root.querySelector('.result-card'); if (!card || card.querySelector('.result-actions')) return;
+    const box = document.createElement('div'); box.className = 'result-actions';
+    box.innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-act="pdf">Download PDF</button><button type="button" class="btn btn-ghost btn-sm" data-act="share">Share or save link</button>';
+    card.appendChild(box);
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const form = root.querySelector('form') || root;
+      const url = location.href.split('#')[0] + '#' + encodeInputs(form);
+      if (b.dataset.act === 'share') {
+        const title = document.querySelector('h1')?.textContent.trim() || document.title;
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title, url }); return; } catch (err) { if (err.name === 'AbortError') return; } }
+        try { await navigator.clipboard.writeText(url); window.HMA.say('Link copied. It opens this result with your numbers.'); }
+        catch (err) { history.replaceState(null, '', url); window.HMA.say('Link is in the address bar. Copy or bookmark it.'); }
+        return;
+      }
+      b.disabled = true; const label = b.textContent; b.textContent = 'Making your PDF…';
+      try { await loadScript('vendor/jspdf.umd.min.js'); await loadScript('report.js'); await window.HMA.report(root, url); }
+      catch (err) { window.HMA.say("Sorry, the PDF didn't work. Try again, or use your browser's Print option."); console.warn(err); }
+      finally { b.disabled = false; b.textContent = label; }
+    });
+  }
+  function loadScript(rel) {
+    const src = (document.documentElement.dataset.root || '') + 'assets/js/' + rel;
+    if (document.querySelector(`script[src="${src}"]`)) return Promise.resolve();
+    return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+  document.querySelectorAll('[data-calc]').forEach(addActions);
+
+  // Homepage strip: acknowledge saved home details
+  const strip = document.querySelector('[data-home-strip]');
+  if (strip && home) {
+    strip.classList.add('saved');
+    strip.querySelector('[data-home-text]').innerHTML = '<strong>Welcome back.</strong> Calculators are using your saved home details: ' + T.areaLabel() + (home.kwh && home.kwh.e ? ', ' + Number(home.kwh.e).toLocaleString('en-GB') + ' kWh electricity a year' : '') + '.';
+    strip.querySelector('[data-home-btn]').textContent = 'Edit My home';
+  }
+
+  window.HMA.kit = { num, rate, period, bind, out, m, anyNull, table, T, paintRates, home, readHome, encodeInputs, shared, loadScript };
 })();

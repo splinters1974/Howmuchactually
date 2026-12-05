@@ -8,13 +8,21 @@
     ['Air fryer', 1500, 12.5, 1], ['Electric blanket', 100, 90, 1], ['Kettle', 3000, 6, 1], ['Electric oven', 2000, 15, 1],
     ['Washing machine', 2000, 12, 0], ['Dishwasher', 1800, 15, 0], ['TV', 100, 120, 0], ['Desktop PC', 250, 80, 0]
   ];
-  // Restore shared settings from ?s=
+  // The appliance list travels in a hidden field so the site-wide share link and PDF can carry it.
+  // Older ?s= links still work.
+  const state = document.createElement('div'); state.hidden = true;
+  state.innerHTML = '<input type="text" id="items" aria-hidden="true" tabindex="-1">';
+  root.querySelector('form').appendChild(state);
+  const stateInput = state.firstChild;
   try {
-    const s = new URLSearchParams(location.search).get('s');
-    if (s) items = JSON.parse(decodeURIComponent(atob(s)));
+    const shared = kit.shared && kit.shared.get('items');
+    const old = new URLSearchParams(location.search).get('s');
+    if (shared) items = JSON.parse(shared); else if (old) items = JSON.parse(decodeURIComponent(atob(old)));
   } catch (e) { /* ignore bad links */ }
+  const defaults = JSON.stringify(items);
+  stateInput.defaultValue = kit.shared && kit.shared.get('items') ? '' : defaults;
 
-  const list = root.querySelector('[data-appliances]');
+  const list = root.querySelector('[data-appliances]'); list.setAttribute('data-no-share', '');
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function render() {
     list.innerHTML = items.map(([n, w, h, on], i) => `
@@ -38,16 +46,22 @@
     });
   }
 
-  root.querySelector('[data-copy]').addEventListener('click', async (e) => {
+  // Tidy rows for the PDF report
+  root.reportInputs = () => {
     sync();
-    const url = location.origin + location.pathname + '?s=' + btoa(encodeURIComponent(JSON.stringify(items)));
-    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; }
-    catch (err) { e.target.textContent = 'Copy failed: select the address bar instead'; }
-    setTimeout(() => { e.target.textContent = 'Copy a link to these settings'; }, 2500);
-  });
+    const r = [];
+    const fs = root.querySelector('[data-rate="rate"]'); const sel = fs.querySelector('input:checked');
+    r.push(['Your electricity rate', sel.value === 'own' ? root.querySelector('#rate-own-val').value + 'p per kWh (your own)' : fs.querySelector(`label[for="${sel.id}"]`).textContent.replace(/\s+/g, ' ').trim()]);
+    items.filter((x) => x[3]).forEach(([n, w, h]) => r.push([n, `${w} W for ${h} hours a month`]));
+    const noGas = root.querySelector('#nogas').checked;
+    r.push(['Gas used this month', noGas ? 'No gas' : root.querySelector('#gas').value + ' kWh']);
+    r.push(['Standing charges included', root.querySelector('#standing').checked ? 'Yes' : 'No']);
+    const b = root.querySelector('#billkwh').value; if (b !== '') r.push(['Electricity on your bill a year', b + ' kWh']);
+    return r;
+  };
 
   bind(root, () => {
-    sync();
+    sync(); stateInput.value = JSON.stringify(items);
     const p = rate(root, 'rate');
     const sel = period(root, 'rate');
     const tariff = sel === 'next' ? T.next : T.current;

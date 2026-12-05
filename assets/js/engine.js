@@ -121,6 +121,35 @@
     return { gen, self, exp, saving: self * importPence / 100, exportIncome: exp * exportPence / 100, total: (self * importPence + exp * exportPence) / 100 };
   }
 
+  // Car running costs: petrol or diesel vs electric, energy only (no tax, insurance, servicing or depreciation)
+  const LITRES_PER_GALLON = 4.54609; // UK gallon
+  function carRunningCost({ miles, mpg, pencePerLitre, milesPerKwh, homeShare, publicShare, rapidShare, homePence, publicPence, rapidPence, chargeLoss = 0.1 }) {
+    assertInputs({ miles, mpg, pencePerLitre, milesPerKwh, homeShare, publicShare, rapidShare, homePence, publicPence, rapidPence, chargeLoss });
+    if (mpg === 0 || milesPerKwh === 0) throw new RangeError('efficiency must be above zero');
+    const shareTotal = homeShare + publicShare + rapidShare;
+    if (Math.abs(shareTotal - 1) > 1e-6) throw new RangeError('charging shares must add up to 100%');
+    const litres = miles / mpg * LITRES_PER_GALLON;
+    const fuel = litres * pencePerLitre / 100;
+    const kwhAtWheels = miles / milesPerKwh;
+    const homeKwh = kwhAtWheels * homeShare * (1 + chargeLoss); // home charging losses paid at the meter
+    const pubKwh = kwhAtWheels * publicShare, rapKwh = kwhAtWheels * rapidShare; // public kWh are metered at the charger
+    const ev = (homeKwh * homePence + pubKwh * publicPence + rapKwh * rapidPence) / 100;
+    return { fuel, ev, litres, kwh: homeKwh + pubKwh + rapKwh, saving: fuel - ev, fuelPerMile: miles ? fuel / miles : 0, evPerMile: miles ? ev / miles : 0 };
+  }
+
+  // Subscriptions: normalise to monthly and yearly; 'unused' and 'rarely' rows flagged as candidates to cancel
+  const PER_YEAR = { week: 52, month: 12, quarter: 4, year: 1 };
+  function subscriptionTotals(items) {
+    let month = 0, cancel = 0;
+    const rows = items.filter((x) => isValidNumber(x.price) && PER_YEAR[x.every]).map((x) => {
+      const yearly = x.price * PER_YEAR[x.every];
+      month += yearly / 12;
+      if (x.use === 'no' || x.use === 'rarely') cancel += yearly;
+      return { ...x, yearly };
+    }).sort((a, b) => b.yearly - a.yearly);
+    return { rows, month, year: month * 12, cancelYear: cancel };
+  }
+
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -131,7 +160,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -59,8 +59,23 @@ export const CALCS = [
     score: { base: 1, goal_xmas: 8 }, why: { goal_xmas: 'Usually pennies a day for LEDs. Old filament lights cost much more.', base: 'Seasonal: worth a quick check this month.' } },
   { id: 'christmas-dinner', path: 'uk/home-energy/cost-of-cooking-christmas-dinner/', q: 'What does Christmas dinner cost to cook?', short: 'Oven, hob, air fryer and microwave, for the whole table.', tag: 'Christmas', cluster: 'christmas', impact: 'small', thumb: 'photo-family-kitchen-720', seasonal: true,
     keys: ['christmas dinner', 'turkey', 'roast', 'christmas'],
-    score: { base: 0, goal_xmas: 8 }, why: { goal_xmas: 'See what the big day costs to cook, oven to microwave.', base: 'Seasonal: worth a quick check this month.' } }
+    score: { base: 0, goal_xmas: 8 }, why: { goal_xmas: 'See what the big day costs to cook, oven to microwave.', base: 'Seasonal: worth a quick check this month.' } },
+  // ---- Money & bills ----
+  { id: 'subscription-audit', area: 'money', path: 'uk/money/subscription-cost-calculator/', q: 'Which subscriptions should I cancel?', short: 'List what you pay for, mark what you use, and see what to cut first.', tag: 'Money', cluster: 'subscriptions', impact: 'medium', thumb: 'thumb-savings',
+    keys: ['subscription', 'subscriptions', 'cancel', 'streaming', 'gym', 'direct debit', 'standing order', 'monthly payments', 'apps', 'membership', 'netflix', 'spotify', 'disney'],
+    score: { base: 2, goal_cut: 4 }, why: { base: 'Most people pay for at least one thing they no longer use.', goal_cut: 'Cancelling one unused subscription often beats a month of switching lights off.' } },
+  // ---- Car & travel ----
+  { id: 'ev-vs-petrol', area: 'car', path: 'uk/car/electric-vs-petrol-car-running-costs/', q: 'Is an electric car cheaper to run than petrol?', short: 'Fuel against charging at home and on the road, per mile and per year.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-solar-home',
+    keys: ['electric car', 'ev', 'petrol', 'diesel', 'charging', 'charge', 'car', 'mpg', 'miles', 'fuel', 'running costs'],
+    score: { base: 1, goal_buy: 3 }, why: { base: 'Running costs can differ by hundreds of pounds a year.', goal_buy: 'Weighing up your next car? Start with what it costs to run.' } }
 ];
+CALCS.forEach((c) => { if (!c.area) c.area = 'home-energy'; });
+
+export const AREAS = {
+  'home-energy': { name: 'Home & energy', path: 'uk/home-energy/', nav: 'hub' },
+  money: { name: 'Money & bills', path: 'uk/money/', nav: 'money', soon: ['TV and broadband: what you really pay', 'Phone contract or SIM-only?'] },
+  car: { name: 'Car & travel', path: 'uk/car/', nav: 'car', soon: ['Lease, PCP or buy outright?', 'What does my car cost a mile?'] }
+};
 
 export const byId = Object.fromEntries(CALCS.map((c) => [c.id, c]));
 
@@ -70,7 +85,9 @@ export const CLUSTERS = [
   ['water', 'Hot water and laundry'],
   ['kitchen', 'Cooking, appliances and gadgets'],
   ['upgrades', 'Is it worth it?'],
-  ['christmas', 'Christmas']
+  ['christmas', 'Christmas'],
+  ['subscriptions', 'Subscriptions and regular payments'],
+  ['motoring', 'Running a car']
 ];
 
 export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small but quick' };

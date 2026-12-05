@@ -1,4 +1,4 @@
-# HowMuchActually.com: UK mockup (v0.5)
+# HowMuchActually.com: UK mockup (v0.6)
 
 Static, clickable mockup of the UK site from the 4 Dec 2026 brief. Plain HTML, CSS and JS so it can be reviewed and deployed today. The production build moves to Astro (see "Next steps"); the calculation engine and tariff data are written to carry straight over.
 
@@ -109,6 +109,19 @@ Not legal advice. Have a solicitor review the drafts in `src/pages/legal.mjs`.
 - [ ] Water rates in shower and washing calculators are Thames Water 2026/27; refresh each April
 - [ ] If you add analytics, ads or affiliate links: update the privacy page first, add consent where needed, and label any commercial relationship on the pages it affects. The About page's independence statement must stay true
 - [ ] Mortgage, salary or other money calculators (later phases): get advice on FCA financial promotion rules first
+
+## What changed in v0.6
+
+- **My home** (`/uk/my-home/`): area, tariff, rates, yearly use and fix end date, saved in the browser only when the user presses Save (`hma-home`). Every calculator prefills from it; the area bar says so.
+- **Share or save link** on every calculator: inputs go in the URL hash (`#v=1&...`), which browsers never send to the server. Shared links override My home.
+- **Download PDF** on every calculator: branded A4 report built in the browser with jsPDF 4.2.1 (MIT, `assets/js/vendor/`, loaded only on click). Reads inputs, result, method and sources from the page; calculators with dynamic lists provide `root.reportInputs()`.
+- **Calendar reminders** (`data-ics` buttons): April price cap news, six weeks before a fix ends, review subscriptions.
+- **Navigation by area of life:** Home & energy, Money & bills, Car & travel, Guides, plus My home. New hubs and an A to Z page.
+- **Search:** handles misspellings, everyday words and synonyms; shows area and a one-line summary; arrow keys work.
+- **Homepage** cut from nine sections to seven: My home strip and area cards replace the flagship mini, "Is it worth it?", banner and topic list.
+- **New calculators:** electric vs petrol running costs, subscription audit (list saved only if ticked, `hma-subs`).
+- Privacy page covers the new storage, share links, PDFs and reminders.
+- Next 10 calculators: see ROADMAP.md.
 
 ## What changed in v0.5
 

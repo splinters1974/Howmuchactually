@@ -25,6 +25,6 @@
     out(root, 'q-diff', `This winter quarter costs about <strong>${m(qNew - qOld, { whole: true })}</strong> more than it would at October's rates.`);
     const rows = [['Electricity units', r.before.electricity.usage, r.after.electricity.usage], ['Electricity standing', r.before.electricity.standing, r.after.electricity.standing]];
     if (!noGas) rows.push(['Gas units', r.before.gas.usage, r.after.gas.usage], ['Gas standing', r.before.gas.standing, r.after.gas.standing]);
-    out(root, 'table', rows.map(([l, a, b]) => `<tr><td>${l}</td><td>${m(a, { whole: true })}</td><td>${m(b, { whole: true })}</td><td>${m(b - a, { whole: true })}</td></tr>`).join(''));
+    out(root, 'table', rows.map(([l, a, b]) => `<tr><td>${l}</td><td>${m(a, { whole: true })}</td><td>${m(b, { whole: true })}</td><td>${Math.abs(b - a) < 0.5 ? '£0' : (b > a ? '+' : '') + m(b - a, { whole: true })}</td></tr>`).join(''));
   });
 })();

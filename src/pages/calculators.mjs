@@ -264,8 +264,7 @@ calcPage({
     <div class="total-box" style="margin-top:12px"><div><small>Estimated this month</small><div class="big num" data-out="month">–</div></div><div style="text-align:right"><small>Per year at this rate</small><div class="num" style="font-size:1.3rem;font-weight:800" data-out="year">–</div></div></div>
     <ul class="bars num" data-out="bars"></ul>
     <div class="result-panel" style="margin-top:12px" data-out="recon" hidden></div>
-    <p class="hint" style="margin-top:12px">Appliances at full rated power for the hours entered, so an upper estimate. Add your yearly use from your bill to see what your list leaves out (fridge, lighting, standby).</p>
-    <button type="button" class="btn btn-ghost" style="width:100%;margin-top:6px" data-copy>Copy a link to these settings</button>`,
+    <p class="hint" style="margin-top:12px">Appliances at full rated power for the hours entered, so an upper estimate. Add your yearly use from your bill to see what your list leaves out (fridge, lighting, standby).</p>`,
   changes: `<ul><li><strong>Season.</strong> Heating and drying dominate in winter, so the same home can cost twice as much in January as in July.</li><li><strong>Payment method.</strong> These are Direct Debit cap rates. Prepayment and standard credit differ slightly.</li></ul>`,
   method: '<p>Each appliance: power (kW) × hours per month × electricity rate. Gas: kWh × gas unit rate. Standing charges: daily charge × 30.4 days. Gas rates follow your choice of period (now or from January); your own electricity rate uses the current gas rate.</p>',
   related: ['appliance-running-costs', 'fixed-vs-variable-tariff']
