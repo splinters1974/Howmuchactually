@@ -1,3 +1,6 @@
+# MOCKUP ONLY: blocks all crawling. At launch replace with:
+# User-agent: *
+# Allow: /
+# Sitemap: https://howmuchactually.com/sitemap.xml
 User-agent: *
-Allow: /
-Sitemap: https://howmuchactually.com/sitemap.xml
+Disallow: /
