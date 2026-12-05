@@ -110,6 +110,13 @@ Not legal advice. Have a solicitor review the drafts in `src/pages/legal.mjs`.
 - [ ] If you add analytics, ads or affiliate links: update the privacy page first, add consent where needed, and label any commercial relationship on the pages it affects. The About page's independence statement must stay true
 - [ ] Mortgage, salary or other money calculators (later phases): get advice on FCA financial promotion rules first
 
+## What changed in v0.8 (overnight review)
+
+- Design: rate pickers redesigned (equal columns, period over price) so "From my bill" is never cut off on phones; coloured area cards with icons; transparent footer logo; result tags in sentence case; tighter page rhythm; shorter hero photo on phones.
+- Usability: every calculator now flags figures ten times above where we started (likely an extra zero); "Start again with our figures" on every result; search inside the mobile menu; proper 404 page (`404.html`, `uk/page-not-found/`); unticked rows stay readable; scrolling over a number box no longer changes it.
+- Accessibility: automated axe check (WCAG 2.1 AA) across all pages now reports no issues.
+- Content: date-aware homepage (switches to past tense from 1 Jan, swaps the Christmas guide for a new-year money check from 27 Dec); "How we work things out" covers pay, contracts and cars with sources; accessibility statement updated.
+
 ## What changed in v0.7
 
 - Money & bills: TV and broadband true cost (two-year cost of staying, switching at contract end or now, with contract-end reminder), phone contract or SIM-only, and pay rise take-home (2026/27 Income Tax for the UK and Scotland, National Insurance, pension, salary sacrifice, student loans).

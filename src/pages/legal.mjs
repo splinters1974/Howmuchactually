@@ -96,9 +96,9 @@ export const accessibility = page({
   body: () => wrap('Accessibility', `
   <p>We want everyone to be able to use this site. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
   <h2>What we've built in</h2>
-  <ul><li>Calculators are built from standard form controls that work with a keyboard, with a visible focus outline.</li><li>Results areas are marked so screen readers announce changes.</li><li>Colours were chosen with contrast in mind, and results are always given in words and numbers, not colour alone.</li><li>Layouts adapt to small screens.</li><li>Animation is reduced if your device asks for it.</li></ul>
+  <ul><li>Calculators are built from standard form controls that work with a keyboard, with a visible focus outline.</li><li>We check every page with an automated accessibility tool (axe) against WCAG 2.1 AA and fix what it finds.</li><li>Results areas are marked so screen readers announce changes.</li><li>Colours were chosen with contrast in mind, and results are always given in words and numbers, not colour alone.</li><li>Layouts adapt to small screens.</li><li>Animation is reduced if your device asks for it.</li></ul>
   <h2>Known limitations</h2>
-  <p>We haven't yet tested the site against WCAG in full or had an independent audit, so there may be problems we don't know about. Some bar charts are visual summaries of numbers that are also shown in text or tables.</p>
+  <p>Automated tools only catch some problems, and we haven't yet had an independent audit or testing with people who use assistive technology, so there may be problems we don't know about. Some bar charts are visual summaries of numbers that are also shown in text or tables.</p>
   <h2>Tell us about a problem</h2>
   <p>If something doesn't work for you, email ${O.email} and say which page and what happened. We'll aim to reply within five working days.</p>`)
 });

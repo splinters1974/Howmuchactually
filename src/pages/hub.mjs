@@ -23,14 +23,14 @@ export const hub = page({
 
 export const method = page({
   path: 'uk/how-we-calculate/', active: 'method',
-  title: 'How we calculate | How Much, Actually?',
+  title: "How we work things out | How Much, Actually?",
   description: 'The formulas, data sources and assumptions behind every How Much, Actually? calculator.',
-  crumbs: [['Home', 'uk/'], ['How we calculate', 'uk/how-we-calculate/']],
+  crumbs: [['Home', 'uk/'], ['How we work things out', 'uk/how-we-calculate/']],
   body: () => `<div class="wrap prose" style="padding-bottom:40px">
-  <h1 class="calc-h1">How we calculate</h1>
+  <h1 class="calc-h1">How we work things out</h1>
   <p class="hero-lede">We'd like you to be able to check our working, so here it is: the sums, where our figures come from, and the guesses we've had to make. Wherever we've guessed, we say so on the page, and you can change it.</p>
   <h2>The basic sum</h2>
-  <p>Almost everything comes back to one calculation. Take the watts, divide by 1,000 to get kilowatts, and multiply by the hours it's on. That gives you the kWh it uses. Then multiply by the price you pay for each kWh. A 2,000W heater on for four hours uses 8 kWh, so at 27p a kWh that's £2.16.</p>
+  <p>Almost everything comes back to one calculation. Take the watts, divide by 1,000 to get kilowatts, and multiply by the hours it's on. That gives you the kWh it uses. Then multiply by the price you pay for each kWh. A 2,000W heater on for four hours uses 8 kWh, so at 26.32p a kWh that's about £2.11.</p>
   <h2>The prices we use</h2>
   <p>Unless you tell us otherwise, we use Ofgem's price cap for Direct Debit customers, averaged across England, Scotland and Wales. You can choose your own area in each calculator, or put in the price from your bill, which will always be more accurate.</p>
   <table class="period-table num" style="max-width:560px"><thead><tr><th>Rate</th><th>To 31 Dec 2026</th><th>From 1 Jan 2027</th></tr></thead><tbody>
@@ -44,15 +44,24 @@ export const method = page({
     <li>We assume a heat pump gives you 2.8 units of heat for every unit of electricity. That's the UK average, and well-fitted ones do better.</li>
     <li>Our tumble dryer figures are manufacturer examples for a 9kg machine. The energy label on yours will be more accurate.</li>
   </ul>
+  <h2>Money, pay and contracts</h2>
+  <p>Our pay rise calculator uses the 2026 to 2027 Income Tax, National Insurance and student loan figures published on gov.uk, including Scotland's own tax bands. We check them every April, when they change.</p>
+  <p>For TV, broadband, phones and subscriptions, we don't keep anyone's prices. They change too often for us to keep them right, so these calculators use the figures from your own bill or quote. Contracts taken out since 17 January 2025 have to show any price rises in pounds and pence, which makes this easier.</p>
+  <h2>Cars</h2>
+  <p>For electric against petrol, we start with the UK average petrol price from the AA and average public charging prices from Zapmap, and we check them every month. Home charging uses the price cap for your area, or the price from your bill.</p>
   <h2>Rounding</h2>
   <p>We do the sums with every decimal place and only round what you see, to the nearest penny. Because totals are rounded separately, the rows might occasionally add up to a penny more or less than the total.</p>
-  <h2 id="sources">Sources</h2>
+  <h2 id="sources">Where our figures come from</h2>
   <ul>
     <li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: price cap unit rates and standing charges</a></li>
     <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027" rel="noopener">Ofgem: changes to the cap, 1 January to 31 March 2027</a></li>
     <li><a href="https://octopus.energy/heat-pump-hub/" rel="noopener">Octopus Energy: typical gas boiler efficiency</a></li>
     <li><a href="https://ovoenergy.com/guides/energy-guides/air-source-heat-pump-efficiency" rel="noopener">OVO: UK average heat pump SCOP</a></li>
     <li><a href="https://www.currys.co.uk/techtalk/kitchen-and-home/appliances-advice/run-tumble-dryer-cost.html" rel="noopener">Currys: tumble dryer energy per load</a></li>
+    <li><a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" rel="noopener">gov.uk: rates and thresholds for employers, 2026 to 2027</a></li>
+    <li><a href="https://www.gov.uk/scottish-rate-income-tax" rel="noopener">gov.uk: Income Tax in Scotland</a></li>
+    <li><a href="https://www.ofcom.org.uk/phones-and-broadband/saving-money/telecoms-price-rises-what-are-your-rights" rel="noopener">Ofcom: telecoms price rises, what are your rights?</a></li>
+    <li><a href="https://www.zapmap.com/charging-price-index/" rel="noopener">Zapmap: public charging price index</a></li>
   </ul>
   <h2>Whose side we're on</h2>
   <p>We don't sell energy, and we don't earn anything if you switch. If that ever changes, we'll tell you on the page.</p>

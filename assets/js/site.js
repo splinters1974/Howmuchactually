@@ -38,6 +38,11 @@
     clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 3200);
   }
   window.HMA.say = say;
+
+  // Date-aware content: <el data-until="YYYY-MM-DD"> hides after that day, <el data-from="YYYY-MM-DD" hidden> shows from it (UK time)
+  const todayUK = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+  document.querySelectorAll('[data-until]').forEach((el) => { if (todayUK > el.dataset.until) el.hidden = true; });
+  document.querySelectorAll('[data-from]').forEach((el) => { if (todayUK >= el.dataset.from) el.hidden = false; });
   try { if (localStorage.getItem('hma-home')) document.querySelectorAll('[data-home-dot]').forEach((d) => { d.hidden = false; }); } catch (e) { /* ignore */ }
 
   // Calendar reminders: <button data-ics data-date="YYYY-MM-DD" data-title="..." data-desc="..." data-url="...">

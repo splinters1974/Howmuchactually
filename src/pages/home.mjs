@@ -76,8 +76,8 @@ export const home = page({
   <div class="wrap">
     <div class="feature">
       <div>
-        <div class="eyebrow">Energy prices go up on 1 January 2027</div>
-        <h2 id="jan-h">What will January's price rise mean for you?</h2>
+        <div class="eyebrow"><span data-until="2026-12-31">Energy prices go up on 1 January 2027</span><span data-from="2027-01-01" hidden>Energy prices went up on 1 January 2027</span></div>
+        <h2 id="jan-h"><span data-until="2026-12-31">What will January's price rise mean for you?</span><span data-from="2027-01-01" hidden>What does January's price rise mean for you?</span></h2>
         <p>Ofgem's price cap goes up 26% for a typical home paying by Direct Debit. That's the figure you'll hear on the news, but your own bill could be quite a bit higher or lower, depending on how much you use, where you live and how you pay. Here's how the prices are changing, and a quick way to see your own.</p>
         <table class="rate-table num">
           <caption class="sr-only">Price cap unit rates and standing charges for the area chosen above</caption>
@@ -122,7 +122,8 @@ export const home = page({
     <div class="section-head"><div><div class="eyebrow">Guides</div><h2 id="g-h">Worth a read this month</h2></div></div>
     <div class="grid grid-2">
       <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>January's energy price rise, explained</h3><p>What's changing, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read</div></div></a>
-      <a class="card guide-card" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h3>What does Christmas dinner cost to cook?</h3><p>We worked it out for a family of six, on an electric cooker and a gas one, plus the lights.</p><div class="guide-meta">4 min read</div></div></a>
+      <a class="card guide-card" data-until="2026-12-26" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h3>What does Christmas dinner cost to cook?</h3><p>We worked it out for a family of six, on an electric cooker and a gas one, plus the lights.</p><div class="guide-meta">4 min read</div></div></a>
+      <a class="card guide-card" data-from="2026-12-27" hidden href="${L('uk/money/subscription-cost-calculator/')}"><img src="${L('assets/img/thumb-savings.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag green">New year</span><h3>A ten-minute money check for the new year</h3><p>Go through your subscriptions, then your phone and broadband contracts. Most people find at least one thing they no longer need.</p><div class="guide-meta">Start with your subscriptions</div></div></a>
     </div>
   </div>
 </section>
