@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB" data-root="../../../" data-preview="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas vs electric heating: which is cheaper? UK calculator</title>
+<meta name="description" content="Compare the cost of a kWh of heat from a gas boiler, a plug-in electric heater and a heat pump, and test heating one room versus the whole house.">
+<link rel="canonical" href="https://howmuchactually.com/uk/home-energy/gas-vs-electric-heating/">
+<meta property="og:title" content="Gas vs electric heating: which is cheaper? UK calculator">
+<meta property="og:description" content="Compare the cost of a kWh of heat from a gas boiler, a plug-in electric heater and a heat pump, and test heating one room versus the whole house.">
+<meta property="og:image" content="https://howmuchactually.com/assets/img/logo-full.webp">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="icon" href="../../../assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://howmuchactually.com/uk/"},{"@type":"ListItem","position":2,"name":"Home & energy","item":"https://howmuchactually.com/uk/home-energy/"},{"@type":"ListItem","position":3,"name":"Gas vs electric heating","item":"https://howmuchactually.com/uk/home-energy/gas-vs-electric-heating/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it cheaper to heat one room with an electric heater?","acceptedAnswer":{"@type":"Answer","text":"Often yes, if the rest of the house can stay cold. Per kWh of heat, electricity costs far more, but you buy far fewer kWh."}},{"@type":"Question","name":"Are heat pumps cheaper to run than gas boilers?","acceptedAnswer":{"@type":"Answer","text":"On these default numbers, slightly cheaper per kWh of heat at January prices. With a better SCOP or a heat pump tariff, the gap widens."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../../../uk/" aria-label="How Much, Actually? home"><img src="../../../assets/img/logo-wordmark.webp" alt="How Much, Actually?" width="137" height="58"></a>
+  <nav class="main-nav" id="main-nav" aria-label="Main"><a href="../../../uk/home-energy/" aria-current="page">Home &amp; energy</a><a href="../../../uk/home-energy/home-running-costs/">Home running costs</a><a href="../../../uk/how-we-calculate/">How we calculate</a></nav>
+  <form class="header-search" role="search" data-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525C72" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr-only" for="hs">Search calculators</label><input id="hs" type="search" placeholder="Search calculators" autocomplete="off"></form>
+  <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Gas vs electric heating</li></ol></nav></div>
+<div class="wrap">
+  <div class="calc-hero with-photo">
+    <div>
+      <h1 class="calc-h1">Is gas or electric heating cheaper?</h1>
+      <div class="answer-box"><strong>Per unit of heat, a gas boiler or a heat pump costs well under half as much as a plug-in electric heater.</strong> But heating one room electrically can still beat heating the whole house with gas. It comes down to how much of the house you need warm.</div>
+      <div class="page-meta"><span>Rates checked 4 Dec 2026</span><span>Source: Ofgem price cap</span><span>Estimates, not lab measurements</span></div>
+    </div>
+    <img class="calc-photo" src="../../../assets/img/thumb-heat-pump.webp" alt="Air source heat pump outside a brick house" width="408" height="304">
+  </div>
+  <div class="calc-layout" data-calc="gas-vs-electric-heating">
+    <form class="card calc-panel" novalidate><fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend>
+      <div class="segmented" role="radiogroup">
+        <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">Now</label>
+        <input type="radio" name="period" id="p-jan" value="next"><label for="p-jan">From 1 Jan</label>
+        <input type="radio" name="period" id="p-own" value="own"><label for="p-own">My own</label>
+      </div>
+      <div class="own-rate form-row" hidden>
+        <div><label for="period-own-val">Electricity</label><div class="input-unit"><input id="period-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="26.32"><span>p/kWh</span></div></div>
+        <div><label for="gas-own">Gas</label><div class="input-unit"><input id="gas-own" type="number" inputmode="decimal" min="0" step="0.01" value="7.97"><span>p/kWh</span></div></div>
+      </div>
+    </fieldset>
+    <fieldset><legend>Efficiency</legend>
+      <div class="form-row">
+        <div><label for="boiler">Gas boiler</label><div class="input-unit"><input id="boiler" type="number" inputmode="decimal" min="0" step="1" value="85"><span>%</span></div><p class="hint field-hint">Typical in real homes</p></div>
+        <div><label for="scop">Heat pump SCOP</label><div class="input-unit"><input id="scop" type="number" inputmode="decimal" min="0" step="0.1" value="2.8"><span>x</span></div><p class="hint field-hint">UK average; good installs reach 3.5+</p></div>
+      </div>
+    </fieldset>
+    <fieldset><legend>One room or the whole house?</legend>
+      <div class="form-row">
+        <div><label for="room">Plug-in heater for one room</label><div class="input-unit"><input id="room" type="number" inputmode="decimal" min="0" step="0.1" value="2"><span>kW</span></div></div>
+        <div><label for="house">Whole-house heat needed</label><div class="input-unit"><input id="house" type="number" inputmode="decimal" min="0" step="0.5" value="6"><span>kW</span></div><p class="hint field-hint">Estimate: a typical semi on a cold day</p></div>
+      </div>
+      <div class="form-row"><div><label for="hours">Hours a day</label><div class="input-unit"><input id="hours" type="number" inputmode="decimal" min="0" step="0.5" value="5"><span>hrs</span></div></div></div>
+    </fieldset><p class="field-error" data-err aria-live="polite"></p></form>
+    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">Now</span>
+    <h3 style="margin:10px 0 6px;font-size:1rem">Cost of 1 kWh of heat</h3>
+    <ul class="bars num" data-out="perkwh"></ul>
+    <h3 style="margin:18px 0 6px;font-size:1rem">Your scenario, per day</h3>
+    <ul class="bars num" data-out="scenario"></ul>
+    <p class="verdict" style="font-size:1.08rem;margin-top:14px" data-out="verdict">–</p></aside>
+  </div>
+  <div class="prose section" style="padding-top:56px">
+    <h2>When the answer changes</h2><ul><li><strong>Room size and insulation.</strong> A draughty room needs more than 2kW to stay warm, which moves the maths towards central heating.</li><li><strong>Smart radiator valves.</strong> Turning off radiators in empty rooms cuts whole-house gas use, closing the gap with one-room heating.</li><li><strong>Heat pump tariffs.</strong> Cheaper overnight or heat-pump-specific electricity rates can make heat pumps much cheaper than gas.</li></ul>
+    <h2 id="method">How we calculate</h2><p>Cost of 1 kWh of heat = fuel price ÷ efficiency. Gas boilers turn roughly 85% of the gas into heat. Plug-in heaters turn 100% of electricity into heat. Heat pumps move heat from outside, delivering several kWh of heat per kWh of electricity (the SCOP). Scenario cost = heat needed (kW) × hours ÷ efficiency × price. Whole-house heat demand varies hugely; replace the 6kW estimate if you know yours.</p>
+    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://octopus.energy/heat-pump-hub/" rel="noopener">Octopus Energy: typical UK gas boiler efficiency of 85%</a></li><li><a href="https://ovoenergy.com/guides/energy-guides/air-source-heat-pump-efficiency" rel="noopener">OVO: UK average heat pump SCOP of 2.8</a></li></ul>
+    <h2>Common questions</h2><details class="faq"><summary>Is it cheaper to heat one room with an electric heater?</summary><p>Often yes, if the rest of the house can stay cold. Per kWh of heat, electricity costs far more, but you buy far fewer kWh.</p></details><details class="faq"><summary>Are heat pumps cheaper to run than gas boilers?</summary><p>On these default numbers, slightly cheaper per kWh of heat at January prices. With a better SCOP or a heat pump tariff, the gap widens.</p></details>
+    <h2>Related</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/electric-heater-running-costs/"><h3>How much does an electric heater cost to run?</h3><p>Fan, oil-filled or convector, by the hour, day and season.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/electric-blanket-vs-heating/"><h3>Electric blanket or heating the room?</h3><p>What each costs a night, and over a winter.</p><span class="link-arrow">Open</span></a></div>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
+      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+    <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/home-running-costs/">What does my home cost to run</a></li><li><a href="../../../uk/home-energy/appliance-running-costs/">What does any appliance cost to run</a></li><li><a href="../../../uk/home-energy/electric-heater-running-costs/">How much does an electric heater cost to run</a></li><li><a href="../../../uk/home-energy/gas-vs-electric-heating/">Is gas or electric heating cheaper</a></li><li><a href="../../../uk/home-energy/electric-blanket-vs-heating/">Electric blanket or heating the room</a></li><li><a href="../../../uk/home-energy/heated-airer-vs-tumble-dryer/">Heated airer or tumble dryer: which is cheaper</a></li><li><a href="../../../uk/home-energy/">All home &amp; energy</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="#" data-pending="/uk/about/">About us</a></li><li><a href="#" data-pending="/uk/contact/">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#" data-pending="/uk/privacy/">Privacy</a></li><li><a href="#" data-pending="/uk/cookies/">Cookies</a></li><li><a href="#" data-pending="/uk/accessibility/">Accessibility</a></li></ul></div>
+  </div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only. Check your own bill and supplier.</span></div>
+</div></footer>
+<div class="toast" role="status" data-toast></div>
+<script src="../../../assets/js/engine.js"></script>
+<script src="../../../assets/js/tariffs.js"></script>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/kit.js"></script>
+<script src="../../../assets/js/calcs/gas-vs-electric.js"></script>
+</body>
+</html>

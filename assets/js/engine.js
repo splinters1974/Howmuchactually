@@ -54,6 +54,35 @@
     return kw * (preheatMins / 60 + (cookMins / 60) * duty);
   }
 
+
+  // Cost of one useful kWh of heat: fuel price divided by efficiency (boiler ~0.85, resistive 1.0, heat pump COP ~3)
+  function heatCostPence({ pencePerKwh, efficiency }) {
+    assertInputs({ pencePerKwh, efficiency });
+    if (efficiency === 0) throw new RangeError('efficiency must be above zero');
+    return pencePerKwh / efficiency;
+  }
+
+  // Fixed vs variable over a term. Variable: first `capMonths` at the known cap, the rest at known cap x (1 + change).
+  // Usage spread evenly across months (stated on the page). Returns totals and the break-even change.
+  function fixedVsVariable({ elecKwh, gasKwh, hasGas, fixed, cap, termMonths = 12, capMonths = 3, change = 0, exitFee = 0 }) {
+    assertInputs({ elecKwh, gasKwh, termMonths, capMonths, exitFee });
+    const fuels = hasGas ? ['electricity', 'gas'] : ['electricity'];
+    const kwh = { electricity: elecKwh, gas: gasKwh };
+    const share = (m) => m / 12;
+    const days = (m) => 365 * m / 12;
+    let F = 0, A = 0, B = 0;
+    const known = Math.min(capMonths, termMonths), rest = termMonths - known;
+    for (const f of fuels) {
+      F += kwh[f] * share(termMonths) * fixed[f].unit / 100 + days(termMonths) * fixed[f].standing / 100;
+      A += kwh[f] * share(known) * cap[f].unit / 100 + days(known) * cap[f].standing / 100;
+      const restBase = kwh[f] * share(rest) * cap[f].unit / 100 + days(rest) * cap[f].standing / 100;
+      A += restBase; B += restBase;
+    }
+    const variable = A + B * change;
+    const breakEven = B > 0 ? (F - A) / B : null;
+    return { fixed: F, variable, breakEven, diff: variable - F };
+  }
+
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -64,7 +93,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

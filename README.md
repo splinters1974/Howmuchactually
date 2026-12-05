@@ -1,4 +1,4 @@
-# HowMuchActually.com: UK mockup (v0.1)
+# HowMuchActually.com: UK mockup (v0.2)
 
 Static, clickable mockup of the UK site from the 4 Dec 2026 brief. Plain HTML, CSS and JS so it can be reviewed and deployed today. The production build moves to Astro (see "Next steps"); the calculation engine and tariff data are written to carry straight over.
 
@@ -6,8 +6,11 @@ Static, clickable mockup of the UK site from the 4 Dec 2026 brief. Plain HTML, C
 
 | Path | What it is |
 |---|---|
+| `build.mjs`, `src/` | **Edit here.** Node build (no dependencies) that generates every page in `uk/` from shared layout, page definitions and `src/data/calculators.mjs`. Run `npm run build` after any change |
 | `uk/index.html` | Homepage: hero and search, January 2027 bill-change calculator, popular tools, flagship "What does my home cost to run?", comparisons, categories, guides, trust strip |
-| `uk/home-energy/air-fryer-vs-oven/` | Example calculator page using the brief's page pattern (answer first, tool, assumptions, when the answer changes, method, sources) |
+| `uk/home-energy/` | Hub plus all 10 launch calculators: home running costs, bill increase (homepage), appliance, electric heater, gas vs electric heating, blanket vs heating, airer vs tumble dryer, dehumidifier, air fryer vs oven, fixed vs variable |
+| `uk/how-we-calculate/` | Formulas, rates, labelled estimates and sources |
+| `assets/js/kit.js`, `assets/js/calcs/` | Shared calculator helpers (rate picker, validation, sticky mobile result) and one small script per calculator |
 | `assets/js/engine.js` | Pure calculation functions. No rounding until display |
 | `assets/js/tariffs.js` | Versioned price-cap data with effective dates and source |
 | `assets/css/site.css` | Design tokens and components |
@@ -57,13 +60,23 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 
 ## Outstanding
 
-- [ ] Move to Astro + TypeScript islands; shared header and footer as components
+- [ ] Decide whether to move to Astro. The Node build now gives shared components; Astro adds islands and image handling but isn't needed yet
 - [ ] Regional rates (14 GB regions) and payment-method options
-- [ ] Remaining launch tools: appliance, electric heater, gas vs electric heating, heated airer vs tumble dryer, dehumidifier, electric blanket, fixed vs variable, standalone home running costs page
+- [x] All 10 launch calculators from the brief
+- [x] Sticky result bar on phones; shareable link on home running costs
 - [ ] Gas oven option on air fryer vs oven
-- [ ] Mobile: sticky result summary on long calculator pages
-- [ ] Shareable link and local save for the flagship tool
+- [ ] Tumble dryer and airer defaults are manufacturer examples (Currys); replace with averaged energy-label data
+- [ ] Photos are AI-generated. Decide on disclosure, and keep the corner watermark cropped from Family_Bills
 - [ ] About, How we calculate, Sources, Contact, Privacy, Cookies, Accessibility pages
-- [ ] Real photography of UK homes (brief asks for it; current art is illustration only)
 - [ ] Keyword validation in Keyword Planner and Trends before adding URLs. No keyword data in this repo has been verified
 - [ ] Confirm domain ownership, renewal and trademark status
+
+## Defaults and their sources
+
+| Default | Value | Source |
+|---|---|---|
+| Gas boiler efficiency | 85% | Octopus Energy (BEIS study figure) |
+| Heat pump SCOP | 2.8 | OVO, UK average |
+| Tumble dryer kWh per full load | vented 5.3, condenser 5.2, heat pump 2.2 | Currys, 9kg examples |
+| Thermostat duty cycle | 60% | Estimate, labelled on page |
+| Whole-house heat demand | 6kW | Estimate, labelled on page |

@@ -1,0 +1,157 @@
+// Shared page shell. Every page is generated through page(); nothing is hand-copied.
+import { CALCS } from '../data/calculators.mjs';
+
+export const SITE = 'https://howmuchactually.com/';
+export const CHECKED = '4 Dec 2026';
+const PREVIEW = process.env.PREVIEW === '1'; // claude.ai preview can't resolve folder URLs
+
+export function linker(path) {
+  const depth = path.split('/').filter(Boolean).length;
+  const pre = '../'.repeat(depth);
+  // to: site-relative ('uk/home-energy/') or with hash ('uk/#jan-2027')
+  return (to) => {
+    if (/^(https?:|#|mailto:)/.test(to)) return to;
+    let [p, h] = to.split('#');
+    if (PREVIEW && (p === '' || p.endsWith('/'))) p += 'index.html';
+    return pre + p + (h ? '#' + h : '');
+  };
+}
+
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export const icons = {
+  search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525C72" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+};
+
+export function rateField(name, { label = 'Your electricity rate', fuel = 'electricity' } = {}) {
+  const now = fuel === 'gas' ? '7.97p' : '26.32p';
+  const jan = fuel === 'gas' ? '10.96p' : '32.69p';
+  return `<fieldset class="rate-field" data-rate="${name}" data-fuel="${fuel}">
+    <legend>${label}</legend>
+    <div class="segmented" role="radiogroup">
+      <input type="radio" name="${name}" id="${name}-now" value="current" checked><label for="${name}-now">Now · ${now}</label>
+      <input type="radio" name="${name}" id="${name}-jan" value="next"><label for="${name}-jan">From 1 Jan · ${jan}</label>
+      <input type="radio" name="${name}" id="${name}-own" value="own"><label for="${name}-own">My own</label>
+    </div>
+    <div class="own-rate" hidden><label for="${name}-own-val">Unit rate from your bill</label>
+      <div class="input-unit"><input id="${name}-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="${parseFloat(now)}"><span>p/kWh</span></div></div>
+  </fieldset>`;
+}
+
+export function field(id, label, value, unit, { step = 'any', hint = '', min = 0 } = {}) {
+  return `<div><label for="${id}">${label}</label><div class="input-unit"><input id="${id}" type="number" inputmode="decimal" min="${min}" step="${step}" value="${value}"><span>${unit}</span></div>${hint ? `<p class="hint field-hint">${hint}</p>` : ''}</div>`;
+}
+
+function header(L, active) {
+  const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/home-energy/home-running-costs/', 'Home running costs', 'home-running-costs'], ['uk/how-we-calculate/', 'How we calculate', 'method']];
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="${L('uk/')}" aria-label="How Much, Actually? home"><img src="${L('assets/img/logo-wordmark.webp')}" alt="How Much, Actually?" width="137" height="58"></a>
+  <nav class="main-nav" id="main-nav" aria-label="Main">${nav.map(([h, t, k]) => `<a href="${L(h)}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <form class="header-search" role="search" data-search>${icons.search}<label class="sr-only" for="hs">Search calculators</label><input id="hs" type="search" placeholder="Search calculators" autocomplete="off"></form>
+  <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span>${icons.menu}</button>
+</div></header>`;
+}
+
+function footer(L) {
+  const calcs = CALCS.filter((c) => !c.path.includes('#')).slice(0, 6);
+  return `<footer class="site-footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><img class="footer-logo" src="${L('assets/img/logo-dark.webp')}" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
+      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+    <div><h4>Calculators</h4><ul>${calcs.map((c) => `<li><a href="${L(c.path)}">${c.q.replace(/\?$/, '')}</a></li>`).join('')}<li><a href="${L('uk/home-energy/')}">All home &amp; energy</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="${L('uk/how-we-calculate/')}">How we calculate</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="#" data-pending="/uk/about/">About us</a></li><li><a href="#" data-pending="/uk/contact/">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#" data-pending="/uk/privacy/">Privacy</a></li><li><a href="#" data-pending="/uk/cookies/">Cookies</a></li><li><a href="#" data-pending="/uk/accessibility/">Accessibility</a></li></ul></div>
+  </div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only. Check your own bill and supplier.</span></div>
+</div></footer>
+<div class="toast" role="status" data-toast></div>`;
+}
+
+export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null }) {
+  const L = linker(path);
+  const crumbLd = crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + p })) };
+  const ld = [crumbLd, jsonld].filter(Boolean).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
+  return `<!doctype html>
+<html lang="en-GB" data-root="${L('')}" data-preview="${PREVIEW ? 1 : 0}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE}${path}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE}assets/img/logo-full.webp">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="icon" href="${L('assets/img/favicon.png')}" type="image/png">
+<link rel="apple-touch-icon" href="${L('assets/img/apple-touch-icon.png')}">
+<link rel="preload" href="${L('assets/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${L('assets/css/site.css')}">
+${ld}
+</head>
+<body>
+${header(L, active)}
+<main id="main">
+${crumbs ? `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs.map(([n, p], i) => i === crumbs.length - 1 ? `<li aria-current="page">${n}</li>` : `<li><a href="${L(p)}">${n}</a></li>`).join('')}</ol></nav></div>` : ''}
+${typeof body === 'function' ? body(L) : body}
+</main>
+${footer(L)}
+<script src="${L('assets/js/engine.js')}"></script>
+<script src="${L('assets/js/tariffs.js')}"></script>
+<script src="${L('assets/js/search-index.js')}"></script>
+<script src="${L('assets/js/site.js')}"></script>
+<script src="${L('assets/js/kit.js')}"></script>
+${scripts.map((s) => `<script src="${L('assets/js/' + s)}"></script>`).join('\n')}
+</body>
+</html>
+`;
+}
+
+// Calculator page pattern from the brief: answer first, tool, result, when it changes, method, sources, related
+export function calcPage(o) {
+  const c = o.calc;
+  return page({
+    path: c.path, title: o.title, description: o.description, active: o.active || 'hub', scripts: [o.script],
+    crumbs: [['Home', 'uk/'], ['Home & energy', 'uk/home-energy/'], [o.crumb, c.path]],
+    jsonld: o.faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: o.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : null,
+    body: (L) => `<div class="wrap">
+  <div class="calc-hero${o.photo ? ' with-photo' : ''}">
+    <div>
+      <h1 class="calc-h1">${o.h1}</h1>
+      <div class="answer-box">${o.answer}</div>
+      <div class="page-meta"><span>Rates checked ${CHECKED}</span><span>Source: Ofgem price cap</span><span>${o.metaNote || 'Estimates, not lab measurements'}</span></div>
+    </div>
+    ${o.photo ? `<img class="calc-photo" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
+  </div>
+  <div class="calc-layout" data-calc="${c.id}">
+    <form class="card calc-panel" novalidate>${o.inputs}<p class="field-error" data-err aria-live="polite"></p></form>
+    <aside class="card result-card" aria-live="polite" aria-label="Result">${o.result}</aside>
+  </div>
+  <div class="prose section" style="padding-top:56px">
+    ${o.changes ? `<h2>When the answer changes</h2>${o.changes}` : ''}
+    <h2 id="method">How we calculate</h2>${o.method}
+    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>${o.sources || ''}</ul>
+    ${o.faq ? `<h2>Common questions</h2>${o.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}` : ''}
+    <h2>Related</h2>
+    <div class="grid grid-2" style="margin-top:8px">${(o.related || []).map((id) => relatedCard(L, id)).join('')}</div>
+  </div>
+</div>`
+  });
+}
+
+export function relatedCard(L, id) {
+  const c = CALCS.find((x) => x.id === id);
+  return `<a class="card tool-card" href="${L(c.path)}"><h3>${c.q}</h3><p>${c.short}</p><span class="link-arrow">Open</span></a>`;
+}
+
+export function toolCard(L, c, { thumb = true } = {}) {
+  return `<a class="card tool-card${thumb ? ' has-thumb' : ''}" href="${L(c.path)}">
+    ${thumb ? `<img class="tool-thumb" src="${L('assets/img/' + c.thumb + '.webp')}" alt="" width="408" height="304" loading="lazy">` : ''}
+    <div class="tool-body"><span class="tag${c.tag === 'January change' ? ' red' : c.tag === 'Flagship' ? ' orange' : ''}">${c.tag}</span>
+    <h3>${c.q}</h3><p>${c.short}</p><span class="link-arrow">Work it out</span></div></a>`;
+}
+
+// Standard result table for periodic costs
+export const periodTable = (cols) => `<table class="period-table num"><thead><tr><th scope="col">Period</th>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody data-out="table"></tbody></table>`;

@@ -3,7 +3,7 @@
   'use strict';
   const { cookingEnergyKwh, formatMoney, isValidNumber, penceToPounds } = window.HMA;
   const T = window.HMA_TARIFFS;
-  const root = document.querySelector('[data-cook]');
+  const root = document.querySelector('[data-calc]');
   if (!root) return;
   const $ = (s) => root.querySelector(s);
   const DUTY = 0.6; // estimated, labelled on the page
@@ -17,9 +17,7 @@
   }
 
   function run() {
-    const sel = root.querySelector('input[name="rate"]:checked').value;
-    $('#own-wrap').hidden = sel !== 'own';
-    const pence = sel === 'own' ? num('own-rate') : T[sel].electricity.unit;
+    const pence = window.HMA.kit.rate(root, 'rate');
     const v = { afW: num('af-w'), afP: num('af-p'), afC: num('af-c'), afB: num('af-b'), ovW: num('ov-w'), ovP: num('ov-p'), ovC: num('ov-c'), week: num('per-week') };
     const bad = pence === null || Object.values(v).some((x) => x === null);
     $('[data-err]').textContent = bad ? 'Check the highlighted boxes: numbers of zero or more only.' : '';

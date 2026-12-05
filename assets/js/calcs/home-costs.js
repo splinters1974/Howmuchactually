@@ -1,0 +1,67 @@
+/* What does my home cost to run? Full version with gas, standing charges, custom items and a shareable link */
+(function () {
+  const { kit, applianceCost } = window.HMA; const { num, rate, period, bind, out, m, T } = kit;
+  const root = document.querySelector('[data-calc]');
+  // Rated power; hours per month. Illustrative defaults, every one editable.
+  let items = [
+    ['Electric heater', 2000, 80, 1], ['Electric shower', 9000, 4.5, 1], ['Tumble dryer', 2500, 12, 1], ['Dehumidifier', 220, 100, 1],
+    ['Air fryer', 1500, 12.5, 1], ['Electric blanket', 100, 90, 1], ['Kettle', 3000, 6, 1], ['Electric oven', 2000, 15, 1],
+    ['Washing machine', 2000, 12, 0], ['Dishwasher', 1800, 15, 0], ['TV', 100, 120, 0], ['Desktop PC', 250, 80, 0]
+  ];
+  // Restore shared settings from ?s=
+  try {
+    const s = new URLSearchParams(location.search).get('s');
+    if (s) items = JSON.parse(decodeURIComponent(atob(s)));
+  } catch (e) { /* ignore bad links */ }
+
+  const list = root.querySelector('[data-appliances]');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function render() {
+    list.innerHTML = items.map(([n, w, h, on], i) => `
+      <div class="appliance appliance-3${on ? '' : ' off'}" data-i="${i}">
+        <label class="check"><input type="checkbox" ${on ? 'checked' : ''} data-on><span>${esc(n)}</span></label>
+        <div class="input-unit"><label class="sr-only" for="w${i}">${esc(n)} watts</label><input id="w${i}" type="number" inputmode="decimal" min="0" step="10" value="${w}" data-w><span>W</span></div>
+        <div class="input-unit"><label class="sr-only" for="h${i}">${esc(n)} hours per month</label><input id="h${i}" type="number" inputmode="decimal" min="0" step="0.5" value="${h}" data-h><span>hrs/mo</span></div>
+      </div>`).join('');
+  }
+  render();
+  root.querySelector('[data-add]').addEventListener('click', () => {
+    sync(); items.push(['My appliance', 1000, 10, 1]); render();
+    const last = list.lastElementChild; last.querySelector('span').outerHTML = '<input type="text" class="name-input" aria-label="Appliance name" value="My appliance" data-name>';
+    last.querySelector('[data-name]').focus(); last.querySelector('[data-name]').select(); root.dispatchEvent(new Event('input'));
+  });
+  function sync() {
+    list.querySelectorAll('.appliance').forEach((row) => {
+      const i = +row.dataset.i; const nm = row.querySelector('[data-name]');
+      items[i] = [nm ? nm.value || 'My appliance' : items[i][0], Number(row.querySelector('[data-w]').value), Number(row.querySelector('[data-h]').value), row.querySelector('[data-on]').checked ? 1 : 0];
+      row.classList.toggle('off', !items[i][3]);
+    });
+  }
+
+  root.querySelector('[data-copy]').addEventListener('click', async (e) => {
+    sync();
+    const url = location.origin + location.pathname + '?s=' + btoa(encodeURIComponent(JSON.stringify(items)));
+    try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; }
+    catch (err) { e.target.textContent = 'Copy failed: select the address bar instead'; }
+    setTimeout(() => { e.target.textContent = 'Copy a link to these settings'; }, 2500);
+  });
+
+  bind(root, () => {
+    sync();
+    const p = rate(root, 'rate');
+    const sel = period(root, 'rate');
+    const tariff = sel === 'next' ? T.next : T.current;
+    const noGas = root.querySelector('#nogas').checked;
+    root.querySelector('#gas').disabled = noGas;
+    const gas = noGas ? 0 : num(root, 'gas');
+    if (p === null || gas === null) return false;
+    const rows = items.filter((r) => r[3] && r[1] >= 0 && r[2] >= 0).map(([n, w, h]) => [n, applianceCost({ watts: w, hours: h, pencePerKwh: p }).pounds]);
+    if (!noGas && gas > 0) rows.push(['Gas (heating, hot water, hob)', gas * tariff.gas.unit / 100]);
+    if (root.querySelector('#standing').checked) rows.push(['Standing charges', 30.4 * (tariff.electricity.standing + (noGas ? 0 : tariff.gas.standing)) / 100]);
+    rows.sort((a, b) => b[1] - a[1]);
+    const total = rows.reduce((s, r) => s + r[1], 0); const max = rows[0] ? rows[0][1] : 1;
+    out(root, 'rate-label', `Electricity ${p}p · gas ${tariff.gas.unit}p`);
+    out(root, 'month', m(total)); out(root, 'year', m(total * 12, { whole: true }));
+    out(root, 'bars', rows.map(([n, c], i) => `<li><span>${esc(n)}</span><span class="track" aria-hidden="true"><span class="fill${i === 0 ? ' top' : ''}" style="width:${c / max * 100}%"></span></span><span class="v">${m(c)}</span></li>`).join(''));
+  });
+})();

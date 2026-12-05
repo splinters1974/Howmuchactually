@@ -47,3 +47,24 @@ test('cooking energy: preheat at full power, cook at duty cycle', () => {
   close(E.cookingEnergyKwh({ kw: 1.5, preheatMins: 3, cookMins: 18, duty: 0.6 }), 0.345);
   close(E.cookingEnergyKwh({ kw: 2.4, preheatMins: 12, cookMins: 30, duty: 0.6 }), 1.2);
 });
+
+test('heat cost per useful kWh: gas boiler 85%, heat pump COP 3, resistive heater', () => {
+  close(E.heatCostPence({ pencePerKwh: 10.96, efficiency: 0.85 }), 12.894117647058824);
+  close(E.heatCostPence({ pencePerKwh: 32.69, efficiency: 3 }), 10.896666666666667);
+  close(E.heatCostPence({ pencePerKwh: 32.69, efficiency: 1 }), 32.69);
+  assert.throws(() => E.heatCostPence({ pencePerKwh: 10, efficiency: 0 }), RangeError);
+});
+
+test('fixed vs variable: fixing at cap rates breaks even at 0% change', () => {
+  const r = E.fixedVsVariable({ elecKwh: 2500, gasKwh: 9500, hasGas: true, fixed: T.next, cap: T.next, change: 0 });
+  close(r.fixed, r.variable, 1e-6);
+  close(r.breakEven, 0, 1e-9);
+  // 12 months at January cap = Ofgem's £2,166 typical
+  assert.ok(Math.abs(r.fixed - 2166) < 1.5);
+});
+
+test('fixed vs variable: a 10% dearer fix needs the cap up ~13.3% from April to pay off', () => {
+  const dear = { electricity: { unit: 32.69 * 1.1, standing: 54.77 * 1.1 }, gas: { unit: 10.96 * 1.1, standing: 29.65 * 1.1 } };
+  const r = E.fixedVsVariable({ elecKwh: 2500, gasKwh: 9500, hasGas: true, fixed: dear, cap: T.next });
+  close(r.breakEven, 0.1 * 12 / 9, 1e-9);
+});
