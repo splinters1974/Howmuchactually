@@ -110,6 +110,12 @@ Not legal advice. Have a solicitor review the drafts in `src/pages/legal.mjs`.
 - [ ] If you add analytics, ads or affiliate links: update the privacy page first, add consent where needed, and label any commercial relationship on the pages it affects. The About page's independence statement must stay true
 - [ ] Mortgage, salary or other money calculators (later phases): get advice on FCA financial promotion rules first
 
+## What changed in v0.7
+
+- Money & bills: TV and broadband true cost (two-year cost of staying, switching at contract end or now, with contract-end reminder), phone contract or SIM-only, and pay rise take-home (2026/27 Income Tax for the UK and Scotland, National Insurance, pension, salary sacrifice, student loans).
+- Tax data lives in `TAX` in `assets/js/engine.js`. **Update every April** from gov.uk (Income Tax rates and allowances, Income Tax in Scotland, rates and thresholds for employers) and re-run the tests.
+- Engine: `contractCost`, `takeHome`, `payRise`, with tests (25 passing).
+
 ## Writing style
 
 All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household watching every pound. Read it before adding a page.

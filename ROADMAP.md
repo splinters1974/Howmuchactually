@@ -4,11 +4,11 @@ Ranked by likely demand, fit with the site and how hard the data is to keep accu
 
 | # | Calculator | Area | Why | Data to maintain |
 |---|---|---|---|---|
-| 1 | TV and broadband: what you really pay (Sky, Virgin, Freeview plus streaming) | Money & bills | Asked for; big monthly bills, contract price rises people forget | None: user enters their bill and contract rises |
-| 2 | Phone contract or SIM-only plus buying the handset | Money & bills | Common question; the answer is usually clear and surprising | None: user's own quotes |
+| 1 | TV and broadband (built v0.7): what you really pay (Sky, Virgin, Freeview plus streaming) | Money & bills | Asked for; big monthly bills, contract price rises people forget | None: user enters their bill and contract rises |
+| 2 | Phone contract (built v0.7) or SIM-only plus buying the handset | Money & bills | Common question; the answer is usually clear and surprising | None: user's own quotes |
 | 3 | Car lease, PCP or buy outright | Car & travel | Asked for; large sums | User's quotes. Totals only, no finance recommendations (FCA) |
 | 4 | What does my car really cost a mile? (fuel, tax, insurance, servicing, depreciation) | Car & travel | Repeat use; links to EV vs petrol | Fuel price only (AA/RAC monthly) |
-| 5 | How much of my pay rise will I actually keep? | Money & bills | Evergreen, high search interest, repeat each April | Income tax and NI bands each April (gov.uk, OGL) |
+| 5 | How much of my pay rise (built v0.7) will I actually keep? | Money & bills | Evergreen, high search interest, repeat each April | Income tax and NI bands each April (gov.uk, OGL) |
 | 6 | Water meter: will I save? | Home & energy | Bills rise each April; clear yes/no answer | Per-company charges each April |
 | 7 | Is a time-of-use or EV tariff worth it? | Home & energy | Uses our regional data; EV link | User's tariff rates |
 | 8 | Is it cheaper to leave the heating on low all day? | Home & energy | Perennial winter question | Needs a simple, defensible heat-loss model |

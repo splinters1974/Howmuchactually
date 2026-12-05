@@ -150,6 +150,56 @@
     return { rows, month, year: month * 12, cancelYear: cancel };
   }
 
+  // ---------- Contracts: monthly price with fixed £ rises (Ofcom: rises must be set out in pounds and pence) ----------
+  // Sums `months` monthly payments. The price rises by `rise` after `monthsToRise` months, then every 12 months.
+  function contractCost({ monthly, months, rise = 0, monthsToRise = 12, upfront = 0 }) {
+    assertInputs({ monthly, months, rise, monthsToRise, upfront });
+    let total = upfront, price = monthly;
+    const n = Math.round(months);
+    for (let i = 0; i < n; i++) {
+      if (rise && i >= monthsToRise && (i - monthsToRise) % 12 === 0) price += rise;
+      total += price;
+    }
+    return { total, endPrice: price };
+  }
+
+  // ---------- Take-home pay, 2026/27. Sources: gov.uk rates and thresholds for employers 2026 to 2027; gov.uk Income Tax in Scotland ----------
+  const TAX = {
+    year: '2026 to 2027',
+    personalAllowance: 12570, taperFrom: 100000,
+    // limits are on taxable income (after the Personal Allowance)
+    ruk: [[37700, 0.20], [125140, 0.40], [Infinity, 0.45]],
+    scot: [[3967, 0.19], [16956, 0.20], [31092, 0.21], [62430, 0.42], [125140, 0.45], [Infinity, 0.48]],
+    ni: { pt: 12570, uel: 50270, main: 0.08, upper: 0.02 },
+    loans: { plan1: [26900, 0.09], plan2: [29385, 0.09], plan4: [33795, 0.09], plan5: [25000, 0.09], pg: [21000, 0.06] }
+  };
+  function bandTax(taxable, bands) {
+    let tax = 0, lower = 0;
+    for (const [limit, rate] of bands) { if (taxable <= lower) break; tax += (Math.min(taxable, limit) - lower) * rate; lower = limit; }
+    return tax;
+  }
+  // gross: yearly salary. pensionPct: employee pension as % of salary, taken before tax (net pay or salary sacrifice).
+  // sacrifice: if true the pension also comes off before National Insurance. loans: array of plan keys.
+  function takeHome({ gross, scotland = false, pensionPct = 0, sacrifice = false, loans = [] }) {
+    assertInputs({ gross, pensionPct });
+    const pension = gross * pensionPct / 100;
+    const taxablePay = Math.max(0, gross - pension);
+    const allowance = Math.max(0, TAX.personalAllowance - Math.max(0, taxablePay - TAX.taperFrom) / 2);
+    const taxable = Math.max(0, taxablePay - allowance);
+    const tax = bandTax(taxable, scotland ? TAX.scot : TAX.ruk);
+    const niPay = sacrifice ? taxablePay : gross;
+    const ni = Math.max(0, Math.min(niPay, TAX.ni.uel) - TAX.ni.pt) * TAX.ni.main + Math.max(0, niPay - TAX.ni.uel) * TAX.ni.upper;
+    const loanPay = sacrifice ? taxablePay : gross;
+    const loan = loans.reduce((sum, k) => { const l = TAX.loans[k]; return l ? sum + Math.max(0, loanPay - l[0]) * l[1] : sum; }, 0);
+    const net = gross - pension - tax - ni - loan;
+    return { gross, pension, allowance, tax, ni, loan, net };
+  }
+  function payRise(before, after, opts) {
+    const a = takeHome({ ...opts, gross: before }), b = takeHome({ ...opts, gross: after });
+    const extraGross = after - before, extraNet = b.net - a.net;
+    return { a, b, extraGross, extraNet, keep: extraGross > 0 ? extraNet / extraGross : 0, extraPension: b.pension - a.pension };
+  }
+
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -160,7 +210,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

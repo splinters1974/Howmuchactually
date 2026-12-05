@@ -10,7 +10,8 @@ const { pages: p1 } = await import('./src/pages/calculators.mjs');
 const { pages2 } = await import('./src/pages/calculators2.mjs');
 const { pages3 } = await import('./src/pages/calculators3.mjs');
 const { moneyHub, carHub, allCalcs, myHome } = await import('./src/pages/areas.mjs');
-const pages = [...p1, ...pages2, ...pages3];
+const { pages4 } = await import('./src/pages/calculators4.mjs');
+const pages = [...p1, ...pages2, ...pages3, ...pages4];
 
 const { about, terms, privacy, accessibility } = await import('./src/pages/legal.mjs');
 const { janGuide, xmasGuide, guidesIndex } = await import('./src/pages/guides.mjs');

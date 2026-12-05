@@ -24,8 +24,8 @@ export const moneyHub = areaHub('money', {
   title: 'Money and bills calculators UK | How Much, Actually?',
   description: 'Free UK calculators for subscriptions and regular bills. See what you really pay each year and what to cut first.',
   h1: 'Money &amp; bills',
-  lede: "It's easy to lose track of the things that come out of your account every month. These calculators add them up over a year, using your own figures, so you can decide what's worth keeping.",
-  next: "We're working on what you really pay for TV and broadband over a whole contract, and whether a phone contract or SIM-only works out cheaper."
+  lede: "It's easy to lose track of the money that goes out every month, and hard to know what you'll really get when your pay goes up. These calculators use your own figures to give you an honest answer.",
+  next: "Coming soon: whether a water meter would save you money, and whether overtime is really worth it after tax."
 });
 
 export const carHub = areaHub('car', {

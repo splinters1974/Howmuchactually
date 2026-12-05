@@ -129,3 +129,34 @@ test('subscriptions: weekly, monthly and yearly normalised; unused flagged', () 
   close(r.year, 120 + 52 + 104, 1e-9); close(r.cancelYear, 156, 1e-9);
   assert.equal(r.rows.length, 3); assert.equal(r.rows[0].name, 'A');
 });
+
+test('contracts: £3 April rise after 4 months, 24 months', () => {
+  const r = E.contractCost({ monthly: 40, months: 24, rise: 3, monthsToRise: 4 });
+  // 4 x 40, 12 x 43, 8 x 46
+  close(r.total, 160 + 516 + 368, 1e-9); close(r.endPrice, 46, 1e-9);
+  close(E.contractCost({ monthly: 30, months: 12, upfront: 99 }).total, 459, 1e-9);
+});
+
+test('take-home 2026/27, England: £30k, £60k, £110k (tapered allowance)', () => {
+  let r = E.takeHome({ gross: 30000 });
+  close(r.tax, 3486, 1e-6); close(r.ni, 1394.4, 1e-6); close(r.net, 25119.6, 1e-6);
+  r = E.takeHome({ gross: 60000 });
+  close(r.tax, 11432, 1e-6); close(r.ni, 3210.6, 1e-6);
+  r = E.takeHome({ gross: 110000 });
+  close(r.allowance, 7570, 1e-6); close(r.tax, 33432, 1e-6);
+  close(E.takeHome({ gross: 130000 }).allowance, 0, 1e-9);
+});
+
+test('take-home 2026/27, Scotland £30k and the 100k trap', () => {
+  close(E.takeHome({ gross: 30000, scotland: true }).tax, 3451.07, 1e-6);
+  const r = E.payRise(100000, 110000, {});
+  close(r.keep, (10000 - (10000 * 0.4 + 5000 * 0.4) - 200) / 10000, 1e-9); // 38p in the pound
+});
+
+test('take-home: pension and student loan', () => {
+  const r = E.takeHome({ gross: 40000, pensionPct: 5, loans: ['plan2'] });
+  close(r.pension, 2000, 1e-9); close(r.tax, (38000 - 12570) * 0.2, 1e-6);
+  close(r.ni, (40000 - 12570) * 0.08, 1e-6); close(r.loan, (40000 - 29385) * 0.09, 1e-6);
+  const s = E.takeHome({ gross: 40000, pensionPct: 5, sacrifice: true });
+  close(s.ni, (38000 - 12570) * 0.08, 1e-6);
+});

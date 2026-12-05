@@ -64,6 +64,15 @@ export const CALCS = [
   { id: 'subscription-audit', area: 'money', path: 'uk/money/subscription-cost-calculator/', q: 'Which subscriptions should I cancel?', short: 'List what you pay for, mark what you use, and see what to cancel first.', tag: 'Money', cluster: 'subscriptions', impact: 'medium', thumb: 'thumb-savings',
     keys: ['subscription', 'subscriptions', 'cancel', 'streaming', 'gym', 'direct debit', 'standing order', 'monthly payments', 'apps', 'membership', 'netflix', 'spotify', 'disney'],
     score: { base: 2, goal_cut: 4 }, why: { base: 'Most of us pay for at least one thing we no longer use.', goal_cut: 'Cancelling one forgotten subscription can save more than months of switching lights off.' } },
+  { id: 'tv-broadband', area: 'money', path: 'uk/money/tv-and-broadband-cost/', q: 'What am I really paying for TV and broadband?', short: 'See what your package costs over the next year, and whether switching now or later would save you money.', tag: 'Money', cluster: 'contracts', impact: 'big', thumb: 'thumb-savings',
+    keys: ['tv', 'broadband', 'sky', 'virgin', 'virgin media', 'freeview', 'bt', 'talktalk', 'internet', 'wifi', 'package', 'bundle', 'contract', 'price rise', 'streaming', 'cancel'],
+    score: { base: 2, goal_cut: 4 }, why: { base: 'TV and broadband is one of the biggest monthly bills after energy.', goal_cut: 'Moving off an expensive package can save hundreds of pounds a year.' } },
+  { id: 'phone-contract', area: 'money', path: 'uk/money/phone-contract-or-sim-only/', q: 'Phone contract or SIM-only: which is cheaper?', short: 'Compare a phone contract with buying the handset and a SIM-only deal, over the whole contract.', tag: 'Money', cluster: 'contracts', impact: 'medium', thumb: 'thumb-savings',
+    keys: ['phone', 'mobile', 'sim only', 'sim-only', 'sim', 'contract', 'iphone', 'samsung', 'handset', 'upgrade', 'airtime', 'ee', 'o2', 'vodafone', 'three'],
+    score: { base: 1, goal_cut: 3, goal_buy: 3 }, why: { base: 'The gap is often several hundred pounds over two years.', goal_cut: 'Coming to the end of a phone contract is one of the easiest times to save.', goal_buy: 'Getting a new phone? Check this before you sign.' } },
+  { id: 'pay-rise', area: 'money', path: 'uk/money/pay-rise-take-home-calculator/', q: 'How much of my pay rise will I actually keep?', short: 'See what a pay rise really adds to your take-home pay, after tax, National Insurance, pension and student loan.', tag: 'Money', cluster: 'pay', impact: 'medium', thumb: 'thumb-savings',
+    keys: ['pay rise', 'payrise', 'salary', 'take home', 'take-home', 'tax', 'income tax', 'national insurance', 'ni', 'net pay', 'wage', 'promotion', 'bonus', 'student loan', '100k', 'scotland', 'scottish tax'],
+    score: { base: 1 }, why: { base: 'Useful any time a pay rise or a new job is on the table.' } },
   // ---- Car & travel ----
   { id: 'ev-vs-petrol', area: 'car', path: 'uk/car/electric-vs-petrol-car-running-costs/', q: 'Is an electric car cheaper to run than petrol?', short: 'Petrol against charging at home and on the road, per mile and per year.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-solar-home',
     keys: ['electric car', 'ev', 'petrol', 'diesel', 'charging', 'charge', 'car', 'mpg', 'miles', 'fuel', 'running costs'],
@@ -73,7 +82,7 @@ CALCS.forEach((c) => { if (!c.area) c.area = 'home-energy'; });
 
 export const AREAS = {
   'home-energy': { name: 'Home & energy', path: 'uk/home-energy/', nav: 'hub' },
-  money: { name: 'Money & bills', path: 'uk/money/', nav: 'money', soon: ['TV and broadband: what you really pay', 'Phone contract or SIM-only?'] },
+  money: { name: 'Money & bills', path: 'uk/money/', nav: 'money', soon: [] },
   car: { name: 'Car & travel', path: 'uk/car/', nav: 'car', soon: ['Lease, PCP or buy outright?', 'What does my car cost a mile?'] }
 };
 
@@ -87,6 +96,8 @@ export const CLUSTERS = [
   ['upgrades', 'Is it worth it?'],
   ['christmas', 'Christmas'],
   ['subscriptions', 'Subscriptions and regular payments'],
+  ['contracts', 'Phone, TV and broadband'],
+  ['pay', 'Work and pay'],
   ['motoring', 'Running a car']
 ];
 
