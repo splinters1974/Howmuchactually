@@ -80,9 +80,9 @@
       recon.hidden = false;
       if (gap >= 0) {
         rows.push(['Everything else (from your bill)', gap * p / 100]);
-        recon.innerHTML = `Your list accounts for <strong>${Math.round(listedKwhMonth)} kWh</strong> of the <strong>${Math.round(billMonth)} kWh</strong> a month on your bill. The other ${Math.round(gap)} kWh (fridge, lights, standby and so on) is added as "Everything else".`;
+        recon.innerHTML = `Your list covers <strong>${Math.round(listedKwhMonth)} kWh</strong> of the <strong>${Math.round(billMonth)} kWh</strong> a month on your bill. We've added the other ${Math.round(gap)} kWh as "Everything else". That's things like the fridge, lights and anything on standby.`;
       } else {
-        recon.innerHTML = `Your list adds up to <strong>${Math.round(listedKwhMonth)} kWh</strong> a month, more than the ${Math.round(billMonth)} kWh on your bill. Some hours are probably too high, or something is counted twice. Thermostats also mean appliances rarely run at full power.`;
+        recon.innerHTML = `Your list adds up to <strong>${Math.round(listedKwhMonth)} kWh</strong> a month, which is more than the ${Math.round(billMonth)} kWh on your bill. Some of the hours are probably a bit high, or something's been counted twice. Don't worry too much: things with thermostats rarely run at full power, so lists like this usually come out high.`;
       }
     } else { recon.hidden = true; }
     if (!noGas && gas > 0) rows.push(['Gas (heating, hot water, hob)', gas * tariff.gas.unit / 100]);

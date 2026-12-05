@@ -14,8 +14,8 @@
     const hour = applianceCost({ watts: v.w, hours: 1, pencePerKwh: v.p }).pounds;
     const day = hour * v.h, week = day * v.d;
     out(root, 'rate-label', `At ${v.p}p/kWh`);
-    out(root, 'verdict', `About <strong>${m(week * 52 / 12)}</strong> a month`);
+    out(root, 'verdict', `That's about <strong>${m(week * 52 / 12)}</strong> a month`);
     table(root, [['Per hour', 1], ['Per day of use', v.h], ['Per week', v.h * v.d], ['Per month', v.h * v.d * 52 / 12], ['Per year', v.h * v.d * 52]], [hour]);
-    out(root, 'kwh', `Uses ${Math.round(v.w / 1000 * v.h * v.d * 52).toLocaleString('en-GB')} kWh a year at full power.`);
+    out(root, 'kwh', `That's ${Math.round(v.w / 1000 * v.h * v.d * 52).toLocaleString('en-GB')} kWh a year if it runs at full power the whole time.`);
   });
 })();

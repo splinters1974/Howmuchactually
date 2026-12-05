@@ -19,7 +19,7 @@
     const rows = items.filter((r) => r[2] > 0).map(([n, w, c]) => { const kwhDay = w * c / 1000 * v.h; return [n, kwhDay * T.current.electricity.unit / 100, kwhDay * (v.d * T.current.electricity.unit + v.j * T.next.electricity.unit) / 100]; }).sort((a, b) => b[2] - a[2]);
     const day = rows.reduce((s, r) => s + r[1], 0), season = rows.reduce((s, r) => s + r[2], 0);
     out(root, 'day', m(day)); out(root, 'season', m(season));
-    out(root, 'verdict', season < 5 ? `About ${m(season)} for the whole season. Not worth worrying about.` : `About ${m(season)} for the season. Old or big displays are where the cost is.`);
+    out(root, 'verdict', season < 5 ? `About ${m(season)} for the whole season, so leave them on and enjoy them.` : `About ${m(season)} for the season. If you want to bring that down, swapping old bulbs for LEDs makes the biggest difference.`);
     const max = rows[0] ? rows[0][2] : 1;
     out(root, 'bars', rows.map(([n, , s]) => `<li><span>${esc(n)}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${max ? s / max * 100 : 0}%"></span></span><span class="v">${m(s)}</span></li>`).join(''));
   });

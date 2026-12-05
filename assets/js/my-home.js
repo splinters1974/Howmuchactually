@@ -30,13 +30,13 @@
   function show(h) {
     forget.hidden = !h;
     document.querySelectorAll('[data-home-dot]').forEach((d) => { d.hidden = !h; });
-    if (!h) { status.textContent = 'Not saved yet'; summary.textContent = 'Save your details and the calculators below will use them straight away.'; fixBtn.hidden = true; return; }
+    if (!h) { status.textContent = 'Not saved yet'; summary.textContent = 'Once you\'ve saved your details, these calculators will use them straight away.'; fixBtn.hidden = true; return; }
     const bits = [T.areaLabel()];
     bits.push(h.tariff === 'fixed' && h.own?.eUnit ? `fixed deal at ${h.own.eUnit}p electricity` : 'price cap rates');
     if (h.kwh?.e) bits.push(`${fmt(h.kwh.e)} kWh electricity`);
     if (h.gas === false) bits.push('no gas'); else if (h.kwh?.g) bits.push(`${fmt(h.kwh.g)} kWh gas`);
     status.textContent = 'Saved on this device';
-    summary.textContent = 'Calculators will use: ' + bits.join(', ') + '.';
+    summary.textContent = 'Your calculators will now start with: ' + bits.join(', ') + '.';
     const rd = h.tariff === 'fixed' ? reminderDate(h.fixEnd) : null;
     fixBtn.hidden = !rd; if (rd) fixBtn.dataset.date = rd;
   }
@@ -46,7 +46,7 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = ['mh-eu', 'mh-es', 'mh-gu', 'mh-gs', 'mh-ek', 'mh-gk'].map(numOrNull);
-    if (f.some((x) => !x.ok)) { err.textContent = 'Check the highlighted boxes: numbers of zero or more only.'; return; }
+    if (f.some((x) => !x.ok)) { err.textContent = 'Please check the boxes in red. They need a number of zero or more.'; return; }
     err.textContent = '';
     const [eu, es, gu, gs, ek, gk] = f.map((x) => x.v);
     const fixed = form.querySelector('input[name=mh-tariff]:checked').value === 'fixed';
@@ -56,12 +56,12 @@
       localStorage.setItem('hma-home', JSON.stringify(h));
       T.setArea(h.region, h.pay);
       if (h.region === 'gb' && h.pay === 'dd') localStorage.removeItem('hma-area'); else localStorage.setItem('hma-area', JSON.stringify(T.area));
-      show(h); say('Saved on this device. Calculators will use your details.');
-    } catch (x) { say("Your browser didn't let us save. Private browsing can block this."); }
+      show(h); say('Saved. Every calculator will now start with your figures.');
+    } catch (x) { say("Sorry, your browser wouldn't let us save. Private browsing can stop this."); }
   });
   forget.addEventListener('click', () => {
     try { localStorage.removeItem('hma-home'); localStorage.removeItem('hma-area'); } catch (x) { /* ignore */ }
-    T.setArea('gb', 'dd'); form.reset(); fill(null); sync(); show(null); say('Forgotten. Nothing about your home is stored now.');
+    T.setArea('gb', 'dd'); form.reset(); fill(null); sync(); show(null); say("Done. We've cleared your details from this device.");
   });
   fixBtn.addEventListener('click', () => ics({ date: fixBtn.dataset.date, title: 'Energy fix ends in 6 weeks', desc: 'Your fixed energy deal ends in about six weeks. Compare a new fix with the price cap before it rolls onto a standard tariff.', url: location.origin + location.pathname.replace(/my-home\/(index\.html)?$/, 'home-energy/fixed-vs-variable-energy/') }));
 

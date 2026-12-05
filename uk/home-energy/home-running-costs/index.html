@@ -32,62 +32,66 @@
     <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
     <label class="sr-only" for="area-pay">How you pay</label>
     <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
   </div></div>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Home running costs</li></ol></nav></div>
 <div class="wrap">
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">What does my home cost to run?</h1>
-      <div class="answer-box"><strong>Tick what you use and roughly how long.</strong> We rank every appliance by monthly cost, add gas and standing charges, and show where your money actually goes. Big heat producers (heaters, showers, dryers) nearly always top the list.</div>
-      <div class="page-meta"><span>Rates checked 4 Dec 2026</span><span>Source: Ofgem price cap</span><span>Estimates, not lab measurements</span></div>
+      <div class="answer-box"><strong>Tick the things you use and roughly how long they're on, and we'll show you where your money goes each month.</strong> We put everything in order from most to least expensive and add your gas and daily standing charges. In most homes, anything that makes heat, like a heater, an electric shower or a tumble dryer, ends up at the top.</div>
+      <div class="page-meta"><span>Prices checked 4 Dec 2026</span><span>From Ofgem's price cap</span></div>
+      <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>
     </div>
     <img class="calc-photo" src="../../../assets/img/photo-smart-meter-720.webp" alt="Smart energy display on a kitchen worktop" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="home-running-costs">
     <form class="card calc-panel" novalidate><fieldset class="rate-field" data-rate="rate" data-fuel="electricity">
-    <legend>Your electricity rate</legend>
+    <legend>Your electricity price</legend>
     <div class="segmented" role="radiogroup">
       <input type="radio" name="rate" id="rate-now" value="current" checked><label for="rate-now">Oct–Dec · <span data-rl="current" data-fuel="electricity">26.32p</span></label>
       <input type="radio" name="rate" id="rate-jan" value="next"><label for="rate-jan">Jan–Mar · <span data-rl="next" data-fuel="electricity">32.69p</span></label>
-      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">My own</label>
+      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">From my bill</label>
     </div>
-    <div class="own-rate" hidden><label for="rate-own-val">Unit rate from your bill</label>
+    <div class="own-rate" hidden><label for="rate-own-val">Your price per kWh (called the unit rate on your bill)</label>
       <div class="input-unit"><input id="rate-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="26.32"><span>p/kWh</span></div></div>
   </fieldset>
     <fieldset><legend>Appliances</legend><div class="appliance-list" data-appliances></div>
       <button type="button" class="btn btn-ghost" data-add style="min-height:42px">Add your own appliance</button></fieldset>
     <fieldset><legend>Gas and standing charges</legend>
-      <div class="form-row"><div><label for="gas">Gas used this month</label><div class="input-unit"><input id="gas" type="number" inputmode="decimal" min="0" step="10" value="790"><span>kWh</span></div><p class="hint field-hint">Typical is about 790 a month across the year; winter months are higher</p></div></div>
+      <div class="form-row"><div><label for="gas">Gas used this month</label><div class="input-unit"><input id="gas" type="number" inputmode="decimal" min="0" step="10" value="790"><span>kWh</span></div><p class="hint field-hint">A typical home averages about 790 a month over a year, but winter months are a lot higher</p></div></div>
       <label class="check"><input type="checkbox" id="standing" checked> Include standing charges</label>
       <label class="check"><input type="checkbox" id="nogas"> My home has no gas</label></fieldset>
     <fieldset><legend>Check against your bill (optional)</legend>
-      <div class="form-row"><div><label for="billkwh">Electricity you use a year</label><div class="input-unit"><input id="billkwh" type="number" inputmode="decimal" min="0" step="50" value=""><span>kWh</span></div><p class="hint field-hint">From your bill or supplier app. We'll show what your list leaves out</p></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
+      <div class="form-row"><div><label for="billkwh">Electricity you use a year</label><div class="input-unit"><input id="billkwh" type="number" inputmode="decimal" min="0" step="50" value=""><span>kWh</span></div><p class="hint field-hint">It's on your annual statement or in your supplier's app. We'll show what your list has missed</p></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">At 26.32p/kWh</span>
     <div class="total-box" style="margin-top:12px"><div><small>Estimated this month</small><div class="big num" data-out="month">–</div></div><div style="text-align:right"><small>Per year at this rate</small><div class="num" style="font-size:1.3rem;font-weight:800" data-out="year">–</div></div></div>
     <ul class="bars num" data-out="bars"></ul>
     <div class="result-panel" style="margin-top:12px" data-out="recon" hidden></div>
-    <p class="hint" style="margin-top:12px">Appliances at full rated power for the hours entered, so an upper estimate. Add your yearly use from your bill to see what your list leaves out (fridge, lighting, standby).</p></aside>
+    <p class="hint" style="margin-top:12px">We've worked out each appliance at full power, so these are the most they're likely to cost. Add your yearly use from your bill and we'll show what's missing, like the fridge, lights and things on standby.</p></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
-    <h2>When the answer changes</h2><ul><li><strong>Season.</strong> Heating and drying dominate in winter, so the same home can cost twice as much in January as in July.</li><li><strong>Payment method.</strong> These are Direct Debit cap rates. Prepayment and standard credit differ slightly.</li></ul>
-    <h2 id="method">How we calculate</h2><p>Each appliance: power (kW) × hours per month × electricity rate. Gas: kWh × gas unit rate. Standing charges: daily charge × 30.4 days. Gas rates follow your choice of period (now or from January); your own electricity rate uses the current gas rate.</p>
-    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li></ul>
+    <h2>What could change your answer</h2><ul><li>Heating and drying take over in winter, so the same home can easily cost twice as much in January as in July.</li><li>How you pay makes a small difference. Change it in the bar at the top of the page to see prepayment or paying on receipt of a bill.</li></ul>
+    <h2 id="method">How we worked it out</h2><p>For each appliance, we multiply its power in kilowatts by the hours a month and by your electricity price per kWh. For gas, we multiply the kWh by the gas price. Standing charges are the daily charge times 30.4 days. If you choose January's prices, gas follows too. If you enter your own electricity price, we use today's gas price.</p>
+    <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li></ul>
     
-    <h2>Related</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/appliance-running-costs/"><h3>What does any appliance cost to run?</h3><p>Enter the watts from the label and how long you use it.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/fixed-vs-variable-energy/"><h3>Should I fix my energy tariff?</h3><p>Compare a fixed quote with the price cap, and see where it breaks even.</p><span class="link-arrow">Open</span></a></div>
+    <h2>You might also want to check</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/appliance-running-costs/"><h3>What does any appliance cost to run?</h3><p>Put in the watts from the label and how long it's on, and we'll do the rest.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/fixed-vs-variable-energy/"><h3>Should I fix my energy tariff?</h3><p>Compare a fixed deal you've been offered with staying on the price cap.</p><span class="link-arrow">Take a look</span></a></div>
   </div>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/">Home &amp; energy</a></li><li><a href="../../../uk/money/">Money &amp; bills</a></li><li><a href="../../../uk/car/">Car &amp; travel</a></li><li><a href="../../../uk/all-calculators/">All calculators, A to Z</a></li><li><a href="../../../uk/my-home/">My home settings</a></li><li><a href="../../../uk/guides/">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>

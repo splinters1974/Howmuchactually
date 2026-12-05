@@ -16,14 +16,13 @@ export const about = page({
   path: 'uk/about/', title: 'About us | How Much, Actually?', description: 'Who runs How Much, Actually?, how we stay independent, and how to contact us or report a mistake.',
   crumbs: [['Home', 'uk/'], ['About us', 'uk/about/']],
   body: () => wrap('About us', `
-  <p class="hero-lede">Free calculators that answer three questions about everyday UK costs: how much does it cost, which is cheaper, and is it worth it?</p>
-  <h2>Independence</h2>
-  <p>We don't sell energy, appliances, heat pumps or solar panels, and we aren't paid when you switch supplier or buy anything. If that ever changes, for example through advertising or affiliate links, we'll label it clearly on every page where it applies, and it won't change how we calculate.</p>
+  <p class="hero-lede">We built this site because working out what things actually cost shouldn't need a spreadsheet. If you've ever wondered whether the tumble dryer is worth it, or what January's price rise means for your bill, this is for you.</p>
+  <h2>Whose side we're on</h2>
+  <p>Yours. We don't sell energy, appliances, heat pumps or solar panels, and nobody pays us when you switch supplier or buy something. If that ever changes, for example if we carry adverts or links that earn us money, we'll label them clearly on every page where they appear, and they won't change how we work anything out.</p>
   <h2>How we work</h2>
-  <ul><li>Every calculator shows its formula, its assumptions and its sources.</li><li>Figures we've estimated are labelled as estimates, and you can change them.</li><li>Every page shows when its rates were last checked.</li></ul>
-  <p>The detail is on our <a href="../how-we-calculate/">How we calculate</a> page.</p>
-  <h2 id="contact">Contact and corrections</h2>
-  <p>Spotted a mistake or an out-of-date figure? Tell us and we'll check it, fix it if we're wrong, and note the change on the page. Email ${O.email}.</p>
+  <p>Every calculator shows how it gets its answer and where its figures come from. When we've had to make a guess, we say so, and you can change it. Every page also tells you when we last checked the prices. If you'd like the detail, it's all on our <a href="../how-we-calculate/">how we work it out</a> page.</p>
+  <h2 id="contact">Spotted a mistake?</h2>
+  <p>Please tell us. We'll look into it, put it right if we've got it wrong, and note the change on the page. You can email us at ${O.email}.</p>
   <h2>Who runs this site</h2>
   <dl><dt>Operator</dt><dd>${O.name}</dd><dt>Company number</dt><dd>${O.number}, registered in England and Wales</dd><dt>Registered office</dt><dd>${O.office}</dd><dt>Email</dt><dd>${O.email}</dd></dl>`)
 });
@@ -59,7 +58,7 @@ export const privacy = page({
   path: 'uk/privacy/', title: 'Privacy and cookies | How Much, Actually?', description: 'What information How Much, Actually? collects, what we store on your device, and your rights.',
   crumbs: [['Home', 'uk/'], ['Privacy and cookies', 'uk/privacy/']],
   body: () => wrap('Privacy and cookies', `
-  <p class="hero-lede">Short version: you don't need an account, we don't ask for your name or email, and the numbers you type into our calculators stay in your browser.</p>
+  <p class="hero-lede">The short version: you don't need an account, we never ask for your name or email, and the numbers you type into our calculators stay on your phone or computer.</p>
   <h2>Who is responsible for your data</h2>
   <p>${O.name} is the data controller. Contact: ${O.email}.</p>
   <h2>What we collect</h2>

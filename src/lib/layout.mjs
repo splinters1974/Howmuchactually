@@ -27,7 +27,7 @@ export const icons = {
   menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
 
-export function rateField(name, { label = 'Your electricity rate', fuel = 'electricity' } = {}) {
+export function rateField(name, { label = 'Your electricity price', fuel = 'electricity' } = {}) {
   const now = fuel === 'gas' ? '7.97p' : '26.32p';
   const jan = fuel === 'gas' ? '10.96p' : '32.69p';
   return `<fieldset class="rate-field" data-rate="${name}" data-fuel="${fuel}">
@@ -35,9 +35,9 @@ export function rateField(name, { label = 'Your electricity rate', fuel = 'elect
     <div class="segmented" role="radiogroup">
       <input type="radio" name="${name}" id="${name}-now" value="current" checked><label for="${name}-now">Oct–Dec · <span data-rl="current" data-fuel="${fuel}">${now}</span></label>
       <input type="radio" name="${name}" id="${name}-jan" value="next"><label for="${name}-jan">Jan–Mar · <span data-rl="next" data-fuel="${fuel}">${jan}</span></label>
-      <input type="radio" name="${name}" id="${name}-own" value="own"><label for="${name}-own">My own</label>
+      <input type="radio" name="${name}" id="${name}-own" value="own"><label for="${name}-own">From my bill</label>
     </div>
-    <div class="own-rate" hidden><label for="${name}-own-val">Unit rate from your bill</label>
+    <div class="own-rate" hidden><label for="${name}-own-val">Your price per kWh (called the unit rate on your bill)</label>
       <div class="input-unit"><input id="${name}-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="${parseFloat(now)}"><span>p/kWh</span></div></div>
   </fieldset>`;
 }
@@ -61,12 +61,12 @@ function footer(L) {
   return `<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="${L('assets/img/logo-dark.webp')}" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we calculate</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="${L('uk/terms/')}">Terms of use</a></li><li><a href="${L('uk/privacy/')}">Privacy</a></li><li><a href="${L('uk/privacy/#cookies')}">Cookies and storage</a></li><li><a href="${L('uk/accessibility/')}">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>`;
@@ -115,6 +115,12 @@ ${scripts.map((s) => `<script src="${L('assets/js/' + s)}"></script>`).join('\n'
 }
 
 // Calculator page pattern from the brief: answer first, tool, result, when it changes, method, sources, related
+// Short plain-English explainer, shown once near the top of every energy calculator
+const EXPLAIN = `<details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>`;
+
 export function calcPage(o) {
   const c = o.calc;
   return page({
@@ -126,7 +132,8 @@ export function calcPage(o) {
     <div>
       <h1 class="calc-h1">${o.h1}</h1>
       <div class="answer-box">${o.answer}</div>
-      <div class="page-meta">${o.meta || `<span>Rates checked ${CHECKED}</span><span>Source: Ofgem price cap</span>`}${o.meta && !o.metaNote ? '' : `<span>${o.metaNote || 'Estimates, not lab measurements'}</span>`}</div>
+      <div class="page-meta">${o.meta || `<span>Prices checked ${CHECKED}</span><span>From Ofgem's price cap</span>`}${o.metaNote ? `<span>${o.metaNote}</span>` : ''}</div>
+      ${c.area === 'money' ? '' : EXPLAIN}
     </div>
     ${o.photo ? `<img class="calc-photo" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
   </div>
@@ -135,11 +142,11 @@ export function calcPage(o) {
     <aside class="card result-card" aria-live="polite" aria-label="Result">${o.result}</aside>
   </div>
   <div class="prose section" style="padding-top:56px">
-    ${o.changes ? `<h2>When the answer changes</h2>${o.changes}` : ''}
-    <h2 id="method">How we calculate</h2>${o.method}
-    <h2 id="sources">Sources</h2><ul>${o.ofgem === false ? '' : `<li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>`}${o.sources || ''}</ul>
-    ${o.faq ? `<h2>Common questions</h2>${o.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}` : ''}
-    <h2>Related</h2>
+    ${o.changes ? `<h2>What could change your answer</h2>${o.changes}` : ''}
+    <h2 id="method">How we worked it out</h2>${o.method}
+    <h2 id="sources">Where our figures come from</h2><ul>${o.ofgem === false ? '' : `<li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>`}${o.sources || ''}</ul>
+    ${o.faq ? `<h2>Questions people ask</h2>${o.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}` : ''}
+    <h2>You might also want to check</h2>
     <div class="grid grid-2" style="margin-top:8px">${(o.related || []).map((id) => relatedCard(L, id)).join('')}</div>
   </div>
 </div>`
@@ -148,7 +155,7 @@ export function calcPage(o) {
 
 export function relatedCard(L, id) {
   const c = CALCS.find((x) => x.id === id);
-  return `<a class="card tool-card" href="${L(c.path)}"><h3>${c.q}</h3><p>${c.short}</p><span class="link-arrow">Open</span></a>`;
+  return `<a class="card tool-card" href="${L(c.path)}"><h3>${c.q}</h3><p>${c.short}</p><span class="link-arrow">Take a look</span></a>`;
 }
 
 export function toolCard(L, c, { thumb = true } = {}) {
@@ -159,10 +166,10 @@ export function toolCard(L, c, { thumb = true } = {}) {
 }
 
 // Standard result table for periodic costs
-export const periodTable = (cols) => `<table class="period-table num"><thead><tr><th scope="col">Period</th>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody data-out="table"></tbody></table>`;
+export const periodTable = (cols) => `<table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">How often</span></th>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody data-out="table"></tbody></table>`;
 
 // "Find my savings": three questions, live top three. Used on the homepage and the hub.
-export function finder({ heading = 'Find what\'s worth your time', intro = 'Three quick taps and we\'ll point you at the few calculators that matter for your home, biggest likely saving first.' } = {}) {
+export function finder({ heading = 'Not sure where to start?', intro = "Answer three quick questions and we'll suggest the calculators most likely to save you money in your home, starting with the biggest." } = {}) {
   const chip = (type, name, value, label) => `<label class="chip-opt"><input type="${type}" name="${name}" value="${value}"><span>${label}</span></label>`;
   return `<div class="finder card" data-finder>
     <div class="finder-q">
@@ -180,8 +187,8 @@ export function finder({ heading = 'Find what\'s worth your time', intro = 'Thre
     <div class="finder-a" aria-live="polite" tabindex="-1" data-answers>
       <h3 data-picks-title>Good places to start</h3>
       <div class="picks" data-picks></div>
-      <p class="hint" style="margin:12px 0 0">A rough guide, not advice: we rank by our estimate of the money usually at stake for homes like yours. Your answers stay on this device.</p>
-      <label class="check" style="font-size:.88rem;font-weight:600"><input type="checkbox" data-remember checked> Remember my answers on this device</label>
+      <p class="hint" style="margin:12px 0 0">This is a rough guide rather than advice. We put calculators in order by how much money is usually at stake for homes like yours. Your answers stay on your phone or computer.</p>
+      <label class="check" style="font-size:.88rem;font-weight:600"><input type="checkbox" data-remember checked> Remember my answers next time</label>
     </div>
   </div>`;
 }
@@ -198,6 +205,6 @@ export function areaBar() {
     <select id="area-region">${REGION_OPTIONS}</select>
     <label class="sr-only" for="area-pay">How you pay</label>
     <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
   </div></div>`;
 }

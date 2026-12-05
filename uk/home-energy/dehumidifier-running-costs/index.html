@@ -32,27 +32,31 @@
     <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
     <label class="sr-only" for="area-pay">How you pay</label>
     <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
   </div></div>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Dehumidifier running costs</li></ol></nav></div>
 <div class="wrap">
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">How much does a dehumidifier cost to run?</h1>
-      <div class="answer-box"><strong>A typical compressor dehumidifier costs around 5p to 7p an hour.</strong> Desiccant models draw more power, but stay effective in cold rooms like garages and conservatories.</div>
-      <div class="page-meta"><span>Rates checked 4 Dec 2026</span><span>Source: Ofgem price cap</span><span>Estimates, not lab measurements</span></div>
+      <div class="answer-box"><strong>Most home dehumidifiers cost around 5p to 7p an hour to run.</strong> Desiccant ones use more electricity, but they keep working well in cold spaces like a garage or conservatory, where the usual kind struggles.</div>
+      <div class="page-meta"><span>Prices checked 4 Dec 2026</span><span>From Ofgem's price cap</span></div>
+      <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>
     </div>
     <img class="calc-photo" src="../../../assets/img/photo-appliances-720.webp" alt="Clothes drying on an airer near a washing machine" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="dehumidifier-running-costs">
     <form class="card calc-panel" novalidate><fieldset class="rate-field" data-rate="rate" data-fuel="electricity">
-    <legend>Your electricity rate</legend>
+    <legend>Your electricity price</legend>
     <div class="segmented" role="radiogroup">
       <input type="radio" name="rate" id="rate-now" value="current" checked><label for="rate-now">Oct–Dec · <span data-rl="current" data-fuel="electricity">26.32p</span></label>
       <input type="radio" name="rate" id="rate-jan" value="next"><label for="rate-jan">Jan–Mar · <span data-rl="next" data-fuel="electricity">32.69p</span></label>
-      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">My own</label>
+      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">From my bill</label>
     </div>
-    <div class="own-rate" hidden><label for="rate-own-val">Unit rate from your bill</label>
+    <div class="own-rate" hidden><label for="rate-own-val">Your price per kWh (called the unit rate on your bill)</label>
       <div class="input-unit"><input id="rate-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="26.32"><span>p/kWh</span></div></div>
   </fieldset>
     <fieldset><legend>Your dehumidifier</legend>
@@ -60,27 +64,27 @@
       <select id="type" data-preset><option value="220">Compressor, 12 to 20 litre (220W)</option><option value="160">Small compressor (160W)</option><option value="550">Desiccant (550W)</option><option value="300">Large compressor (300W)</option></select>
       <div class="form-row three" style="margin-top:14px"><div><label for="watts">Power</label><div class="input-unit"><input id="watts" type="number" inputmode="decimal" min="0" step="10" value="220"><span>W</span></div></div><div><label for="hours">Hours a day</label><div class="input-unit"><input id="hours" type="number" inputmode="decimal" min="0" step="0.5" value="8"><span>hrs</span></div></div><div><label for="days">Days a week</label><div class="input-unit"><input id="days" type="number" inputmode="decimal" min="0" step="1" value="7"><span>days</span></div></div></div>
     </fieldset><p class="field-error" data-err aria-live="polite"></p></form>
-    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">At 26.32p/kWh</span><p class="verdict" data-out="verdict">–</p><div class="cost-split num"><div><div class="label">Per hour</div><div class="val" data-out="hour">–</div></div><div><div class="label">Per month</div><div class="val" data-out="month">–</div></div></div><table class="period-table num"><thead><tr><th scope="col">Period</th><th scope="col">Cost</th></tr></thead><tbody data-out="table"></tbody></table></aside>
+    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">At 26.32p/kWh</span><p class="verdict" data-out="verdict">–</p><div class="cost-split num"><div><div class="label">Per hour</div><div class="val" data-out="hour">–</div></div><div><div class="label">Per month</div><div class="val" data-out="month">–</div></div></div><table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">How often</span></th><th scope="col">Cost</th></tr></thead><tbody data-out="table"></tbody></table></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
-    <h2>When the answer changes</h2><ul><li><strong>Humidistat.</strong> Many units stop once the room hits the target humidity, so they run less than the hours you set.</li><li><strong>Cold rooms.</strong> Compressor units lose efficiency below about 15°C. Desiccant units cost more per hour but keep working.</li><li><strong>Laundry mode.</strong> Pairing a dehumidifier with an airer is often cheaper than a vented or condenser dryer. <a href="../heated-airer-vs-tumble-dryer/">Compare drying methods</a>.</li></ul>
-    <h2 id="method">How we calculate</h2><p>Energy = power (kW) × hours. Cost = energy × unit rate. Rated power is the maximum; with a humidistat the real figure is lower.</p>
-    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li></ul>
+    <h2>What could change your answer</h2><ul><li>Many dehumidifiers switch themselves off once the room is dry enough, so they often run for fewer hours than you set.</li><li>The usual compressor type works less well below about 15°C. Desiccant ones cost more an hour but carry on working in the cold.</li><li>A dehumidifier with your washing on an airer is often cheaper than a vented or condenser dryer. <a href="../heated-airer-vs-tumble-dryer/">Compare ways of drying</a>.</li></ul>
+    <h2 id="method">How we worked it out</h2><p>We multiply the power in kilowatts by the hours it runs, then by your price per kWh. The power on the label is the most it will draw. If yours switches off when the room is dry, it'll cost less.</p>
+    <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li></ul>
     
-    <h2>Related</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/heated-airer-vs-tumble-dryer/"><h3>Heated airer or tumble dryer: which is cheaper?</h3><p>Airer, three kinds of dryer and a dehumidifier, per load.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/appliance-running-costs/"><h3>What does any appliance cost to run?</h3><p>Enter the watts from the label and how long you use it.</p><span class="link-arrow">Open</span></a></div>
+    <h2>You might also want to check</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/heated-airer-vs-tumble-dryer/"><h3>Heated airer or tumble dryer: which is cheaper?</h3><p>What it costs to dry a load on an airer, in a tumble dryer or with a dehumidifier.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/appliance-running-costs/"><h3>What does any appliance cost to run?</h3><p>Put in the watts from the label and how long it's on, and we'll do the rest.</p><span class="link-arrow">Take a look</span></a></div>
   </div>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/">Home &amp; energy</a></li><li><a href="../../../uk/money/">Money &amp; bills</a></li><li><a href="../../../uk/car/">Car &amp; travel</a></li><li><a href="../../../uk/all-calculators/">All calculators, A to Z</a></li><li><a href="../../../uk/my-home/">My home settings</a></li><li><a href="../../../uk/guides/">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>

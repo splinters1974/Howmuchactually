@@ -31,7 +31,7 @@
       out('after').textContent = formatMoney(r.after.total, { whole: true });
       const perMonth = r.diff / 12;
       out('headline').innerHTML = r.diff >= 0
-        ? `That's about <strong>${formatMoney(perMonth)}</strong> more a month (${(r.pct * 100).toFixed(0)}%) if January's rates applied all year.`
+        ? `If January's prices lasted all year, that's about <strong>${formatMoney(perMonth)}</strong> more a month (${(r.pct * 100).toFixed(0)}%).`
         : `That's about <strong>${formatMoney(-perMonth)}</strong> less a month.`;
     }
     [e, g, noGas].forEach((el) => el.addEventListener('input', run));

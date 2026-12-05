@@ -10,7 +10,7 @@
     const wk = v.h * v.d;
     out(root, 'rate-label', `At ${v.p}p/kWh`);
     out(root, 'hour', m(hour)); out(root, 'month', m(hour * wk * 52 / 12));
-    out(root, 'verdict', `${m(hour * v.h)} a day at ${v.h} hours.`);
+    out(root, 'verdict', `That's ${m(hour * v.h)} a day if it runs for ${v.h} hours.`);
     table(root, [['Per hour', 1], ['Per day', v.h], ['Per week', wk], ['Per month', wk * 52 / 12], ['Per year', wk * 52]], [hour]);
   });
 })();

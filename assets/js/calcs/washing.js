@@ -12,9 +12,9 @@
     const wash40 = v.wm * v.p / 100 + water(v.wl);
     out(root, 'rate-label', `At ${v.p}p/kWh`);
     out(root, 'wm', m(wash)); out(root, 'wm-year', m(wash * v.n * 52, { whole: true }));
-    out(root, 'verdict', `A wash costs ${m(wash)}, including ${metered ? 'water' : 'no water (unmetered)'}.`);
+    out(root, 'verdict', `Each wash costs about ${m(wash)}${metered ? ', including the water' : '. You\'re not on a water meter, so the water doesn\'t add anything'}.`);
     const s30 = (wash40 - (v.wm * 0.62 * v.p / 100 + water(v.wl))) * v.n * 52;
-    out(root, 'temp-save', f === 1 ? `Switching from 40°C to 30°C would save about <strong>${m(s30, { whole: s30 >= 10 })} a year</strong>.` : 'Already washing cool. Nice.');
+    out(root, 'temp-save', f === 1 ? `Washing at 30°C instead of 40°C would save about <strong>${m(s30, { whole: s30 >= 10 })} a year</strong>.` : "You're already washing cool, which keeps the cost down.");
     const gasHeat = root.querySelector('#hand-heat').value === 'g';
     const handKwh = hotWaterKwh({ litres: v.hl, riseC: 40 }) / (gasHeat ? 0.85 : 1);
     const hand = handKwh * (gasHeat ? T.current.gas.unit : v.p) / 100 + water(v.hl);

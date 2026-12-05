@@ -23,9 +23,9 @@
     if (!rows.length) return true;
     const max = rows[rows.length - 1][1] || 1;
     out(root, 'rate-label', sel === 'own' ? 'Your rates' : `${T[sel].shortLabel} · electricity ${e}p, gas ${g}p`);
-    out(root, 'verdict', `${rows[0][0]} is cheapest at ${m(rows[0][1])} a meal. ${rows[rows.length - 1][0]} costs ${m(rows[rows.length - 1][1])}.`);
+    out(root, 'verdict', `The ${rows[0][0].toLowerCase()} is cheapest, at ${m(rows[0][1])} a meal. The ${rows[rows.length - 1][0].toLowerCase()} costs ${m(rows[rows.length - 1][1])}.`);
     out(root, 'bars', rows.map(([n, c], i) => `<li><span>${n}</span><span class="track" aria-hidden="true"><span class="fill${i === 0 ? ' best' : ''}" style="width:${c / max * 100}%"></span></span><span class="v">${m(c)}</span></li>`).join(''));
     const yr = (rows[rows.length - 1][1] - rows[0][1]) * wk * 52;
-    out(root, 'year', `Over a year at ${wk} meals a week, the gap between cheapest and dearest is about ${m(yr, { whole: true })}.`);
+    out(root, 'year', `Cooking ${wk} meals a week, the difference between the cheapest and most expensive way adds up to about ${m(yr, { whole: true })} a year.`);
   });
 })();

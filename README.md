@@ -110,6 +110,10 @@ Not legal advice. Have a solicitor review the drafts in `src/pages/legal.mjs`.
 - [ ] If you add analytics, ads or affiliate links: update the privacy page first, add consent where needed, and label any commercial relationship on the pages it affects. The About page's independence statement must stay true
 - [ ] Mortgage, salary or other money calculators (later phases): get advice on FCA financial promotion rules first
 
+## Writing style
+
+All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household watching every pound. Read it before adding a page.
+
 ## What changed in v0.6
 
 - **My home** (`/uk/my-home/`): area, tariff, rates, yearly use and fix end date, saved in the browser only when the user presses Save (`hma-home`). Every calculator prefills from it; the area bar says so.

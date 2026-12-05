@@ -9,7 +9,7 @@
     const share = v.home + v.pub + v.rap;
     const base = { miles: v.miles, mpg: v.mpg, pencePerLitre: v.ppl, milesPerKwh: v.mpk, homePence: v.p, publicPence: v.pubp, rapidPence: v.rapp, chargeLoss: v.loss / 100 };
     if (Math.abs(share - 100) > 0.01) {
-      out(root, 'verdict', `Where you charge adds up to ${Math.round(share)}%. Make the three boxes add up to 100%.`);
+      out(root, 'verdict', `Where you charge adds up to ${Math.round(share)}% at the moment. Change the three boxes so they add up to 100%.`);
       return 'Where you charge must add up to 100%.';
     }
     const r = carRunningCost({ ...base, homeShare: v.home / 100, publicShare: v.pub / 100, rapidShare: v.rap / 100 });
@@ -17,8 +17,8 @@
     root.querySelector('[data-box="f"]').classList.toggle('winner', r.fuel < r.ev);
     root.querySelector('[data-box="e"]').classList.toggle('winner', r.ev <= r.fuel);
     out(root, 'verdict', r.saving >= 0
-      ? `Electric is cheaper to run by about <span class="save">${m(r.saving, { whole: true })} a year</span>, ${m(r.saving / 12, { whole: true })} a month.`
-      : `Petrol is cheaper to run by about ${m(-r.saving, { whole: true })} a year, mainly because of public charging prices.`);
+      ? `The electric car is cheaper to run, by about <span class="save">${m(r.saving, { whole: true })} a year</span>. That's ${m(r.saving / 12, { whole: true })} a month.`
+      : `With this much public charging, petrol works out about ${m(-r.saving, { whole: true })} a year cheaper.`);
     out(root, 'table', [['Per mile', r.fuelPerMile, r.evPerMile], ['Per month', r.fuel / 12, r.ev / 12], ['Per year', r.fuel, r.ev]].map(([l, a, b]) => `<tr><td>${l}</td><td>${m(a, { whole: l === 'Per year' })}</td><td>${m(b, { whole: l === 'Per year' })}</td></tr>`).join(''));
     const only = [['Petrol', r.fuel], ['Home only', carRunningCost({ ...base, homeShare: 1, publicShare: 0, rapidShare: 0 }).ev], ['Public slow or fast only', carRunningCost({ ...base, homeShare: 0, publicShare: 1, rapidShare: 0 }).ev], ['Rapid only', carRunningCost({ ...base, homeShare: 0, publicShare: 0, rapidShare: 1 }).ev]].sort((a, b) => a[1] - b[1]);
     const max = only[only.length - 1][1] || 1;

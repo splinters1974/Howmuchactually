@@ -29,7 +29,7 @@
     const err = root.querySelector('[data-err]');
     const run = () => {
       const res = fn();
-      if (err) err.textContent = typeof res === 'string' ? res : res === false ? 'Check the highlighted boxes: numbers of zero or more only.' : '';
+      if (err) err.textContent = typeof res === 'string' ? res : res === false ? 'Please check the boxes in red. They need a number of zero or more.' : '';
     };
     root.addEventListener('input', run);
     root.addEventListener('change', run);
@@ -48,7 +48,7 @@
     bar.innerHTML = '<span></span><button type="button" tabindex="-1">See result</button>';
     document.body.appendChild(bar);
     const label = src.dataset.out === 'month' ? 'This month: ' : '';
-    const sync = () => { bar.firstChild.textContent = label + src.textContent.trim(); };
+    const sync = () => { bar.firstChild.textContent = label + src.textContent.trim().split(/(?<=\.)\s/)[0]; };
     sync(); root.addEventListener('input', sync); root.addEventListener('change', sync);
     bar.querySelector('button').addEventListener('click', () => card.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     let formSeen = false;
@@ -141,9 +141,9 @@
     const root = document.documentElement.dataset.root || '';
     const setNote = () => {
       note.classList.toggle('quiet', !shared && !usedHome && T.area.region !== 'ni');
-      if (shared) { note.innerHTML = 'Showing a shared result. <a href="' + location.pathname + '">Start again</a>'; return; }
-      if (usedHome) { note.innerHTML = 'Using your saved home details. <a href="' + root + 'uk/my-home/' + (document.documentElement.dataset.preview === '1' ? 'index.html' : '') + '">Change them</a>'; return; }
-      note.textContent = T.area.region === 'ni' ? "The price cap doesn't cover Northern Ireland. We show GB averages; choose 'My own' and enter the rate from your bill." : 'Ofgem price cap rates for your area. Figures in the text use GB averages.';
+      if (shared) { note.innerHTML = 'You\'re looking at a result someone shared. <a href="' + location.pathname + '">Start with your own</a>'; return; }
+      if (usedHome) { note.innerHTML = 'We\'re using the home details you saved. <a href="' + root + 'uk/my-home/' + (document.documentElement.dataset.preview === '1' ? 'index.html' : '') + '">Change them</a>'; return; }
+      note.textContent = T.area.region === 'ni' ? "The price cap doesn't cover Northern Ireland, so we're showing GB averages. For a more accurate answer, choose 'From my bill' and put in your own price." : "These are Ofgem's price cap rates for your area. The figures in the text use GB averages.";
     };
     const apply = () => {
       T.setArea(reg.value, pay.value);
@@ -172,13 +172,13 @@
       if (b.dataset.act === 'share') {
         const title = document.querySelector('h1')?.textContent.trim() || document.title;
         if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title, url }); return; } catch (err) { if (err.name === 'AbortError') return; } }
-        try { await navigator.clipboard.writeText(url); window.HMA.say('Link copied. It opens this result with your numbers.'); }
-        catch (err) { history.replaceState(null, '', url); window.HMA.say('Link is in the address bar. Copy or bookmark it.'); }
+        try { await navigator.clipboard.writeText(url); window.HMA.say('Link copied. It opens this page with your numbers already filled in.'); }
+        catch (err) { history.replaceState(null, '', url); window.HMA.say('The link is in your address bar now. Copy it or bookmark it.'); }
         return;
       }
       b.disabled = true; const label = b.textContent; b.textContent = 'Making your PDF…';
       try { await loadScript('vendor/jspdf.umd.min.js'); await loadScript('report.js'); await window.HMA.report(root, url); }
-      catch (err) { window.HMA.say("Sorry, the PDF didn't work. Try again, or use your browser's Print option."); console.warn(err); }
+      catch (err) { window.HMA.say("Sorry, the PDF didn't work. Please try again, or use your browser's print option instead."); console.warn(err); }
       finally { b.disabled = false; b.textContent = label; }
     });
   }
@@ -193,7 +193,7 @@
   const strip = document.querySelector('[data-home-strip]');
   if (strip && home) {
     strip.classList.add('saved');
-    strip.querySelector('[data-home-text]').innerHTML = '<strong>Welcome back.</strong> Calculators are using your saved home details: ' + T.areaLabel() + (home.kwh && home.kwh.e ? ', ' + Number(home.kwh.e).toLocaleString('en-GB') + ' kWh electricity a year' : '') + '.';
+    strip.querySelector('[data-home-text]').innerHTML = '<strong>Welcome back.</strong> Your calculators are starting with your home\'s details: ' + T.areaLabel() + (home.kwh && home.kwh.e ? ', ' + Number(home.kwh.e).toLocaleString('en-GB') + ' kWh electricity a year' : '') + '.';
     strip.querySelector('[data-home-btn]').textContent = 'Edit My home';
   }
 

@@ -9,10 +9,10 @@
     const duty = root.querySelector('#thermo').checked ? 0.6 : 1;
     const hour = applianceCost({ watts: v.w, hours: 1, duty, pencePerKwh: v.p }).pounds;
     const perDay = v.h, perWeek = v.h * v.d;
-    out(root, 'rate-label', `At ${v.p}p/kWh${duty < 1 ? ' · thermostat 60%' : ''}`);
+    out(root, 'rate-label', `At ${v.p}p/kWh${duty < 1 ? ' · thermostat on' : ''}`);
     out(root, 'hour', m(hour));
     out(root, 'season', m(hour * perWeek * v.wk, { whole: true }));
-    out(root, 'verdict', `${m(hour * perDay)} a day, or ${m(hour * perWeek * 52 / 12)} a month while it's in use.`);
+    out(root, 'verdict', `That's ${m(hour * perDay)} a day, or about ${m(hour * perWeek * 52 / 12)} a month while you're using it.`);
     table(root, [['Per hour', 1], ['Per day', perDay], ['Per week', perWeek], ['Per month', perWeek * 52 / 12], [`Winter (${v.wk} weeks)`, perWeek * v.wk]], [hour]);
   });
 })();

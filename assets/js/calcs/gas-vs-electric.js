@@ -20,7 +20,7 @@
     const roomDay = v.room * v.h * elP / 100, houseGas = v.house * v.h * gasP / 100, houseHp = v.house * v.h * hpP / 100;
     out(root, 'scenario', bars([['One room, plug-in', roomDay, m], ['Whole house, gas', houseGas, m], ['Whole house, heat pump', houseHp, m]]));
     out(root, 'verdict', roomDay < houseGas
-      ? `Heating just one room electrically is cheaper here, by ${m(houseGas - roomDay)} a day. It only works if the rest of the house can stay cold.`
-      : `Whole-house gas heating is cheaper here, by ${m(roomDay - houseGas)} a day, and everywhere is warm.`);
+      ? `Heating just the room you're in with a plug-in heater is cheaper here, by ${m(houseGas - roomDay)} a day. That works as long as the rest of the house can stay cool.`
+      : `Here, gas central heating is cheaper, by ${m(roomDay - houseGas)} a day, and the whole house is warm.`);
   });
 })();

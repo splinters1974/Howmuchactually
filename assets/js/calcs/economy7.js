@@ -15,8 +15,8 @@
     root.querySelector('[data-box="a"]').classList.toggle('winner', r.single < r.e7);
     root.querySelector('[data-box="b"]').classList.toggle('winner', r.e7 < r.single);
     const d = Math.abs(r.single - r.e7);
-    out(root, 'verdict', r.e7 < r.single ? `Economy 7 saves you about <span class="save">${m(d, { whole: true })} a year</span>.` : `A single rate would save you about <span class="save">${m(d, { whole: true })} a year</span>.`);
+    out(root, 'verdict', r.e7 < r.single ? `Economy 7 saves you about <span class="save">${m(d, { whole: true })} a year</span>.` : `A normal single-rate tariff would save you about <span class="save">${m(d, { whole: true })} a year</span>.`);
     const be = r.breakEven;
-    out(root, 'be', be === null ? 'Your night rate needs to be lower than your day rate.' : be <= 0 ? 'Economy 7 wins however little you use at night.' : be >= 1 ? "Economy 7 can't beat the single rate with these prices." : `Economy 7 pays once more than ${Math.ceil(be * 100)}% of your electricity is used at night. You're at ${v.night}%.`);
+    out(root, 'be', be === null ? 'Check your prices: the night rate should be lower than the day rate.' : be <= 0 ? 'With these prices, Economy 7 comes out cheaper however little you use at night.' : be >= 1 ? "With these prices, Economy 7 can't beat a normal tariff, even if you used everything at night." : `Economy 7 pays once more than ${Math.ceil(be * 100)}% of your electricity is used at night. You're using ${v.night}% at night now.`);
   });
 })();

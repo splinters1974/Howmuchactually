@@ -32,15 +32,19 @@
     <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
     <label class="sr-only" for="area-pay">How you pay</label>
     <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
   </div></div>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Shower cost</li></ol></nav></div>
 <div class="wrap">
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">How much does a shower cost?</h1>
-      <div class="answer-box"><strong>An 8-minute shower costs roughly 40p to 60p once you add water on a meter.</strong> Electric showers use expensive electricity but less water. Gas-heated mixer showers use cheaper energy but more water. Cutting two minutes is one of the easiest savings in the house.</div>
-      <div class="page-meta"><span>Rates checked 4 Dec 2026</span><span>Source: Ofgem price cap</span><span>Estimates, not lab measurements</span></div>
+      <div class="answer-box"><strong>An eight-minute shower costs roughly 40p to 60p, once you count the water if you're on a meter.</strong> Electric showers use pricier electricity but less water. Showers heated by a gas boiler use cheaper energy but more water, so they often end up close. Whichever you have, cutting a couple of minutes off is one of the easiest savings in the house.</div>
+      <div class="page-meta"><span>Prices checked 4 Dec 2026</span><span>From Ofgem's price cap</span></div>
+      <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>
     </div>
     <img class="calc-photo" src="../../../assets/img/photo-family-kitchen-720.webp" alt="A family at home" width="408" height="304">
   </div>
@@ -50,42 +54,42 @@
     <div class="segmented" role="radiogroup">
       <input type="radio" name="rate" id="rate-now" value="current" checked><label for="rate-now">Oct–Dec · <span data-rl="current" data-fuel="electricity">26.32p</span></label>
       <input type="radio" name="rate" id="rate-jan" value="next"><label for="rate-jan">Jan–Mar · <span data-rl="next" data-fuel="electricity">32.69p</span></label>
-      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">My own</label>
+      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">From my bill</label>
     </div>
-    <div class="own-rate" hidden><label for="rate-own-val">Unit rate from your bill</label>
+    <div class="own-rate" hidden><label for="rate-own-val">Your price per kWh (called the unit rate on your bill)</label>
       <div class="input-unit"><input id="rate-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="26.32"><span>p/kWh</span></div></div>
   </fieldset>
     <fieldset><legend>Your shower</legend>
       <div class="form-row"><div><label for="type">Type</label><select id="type"><option value="e" selected>Electric shower</option><option value="g">Mixer shower, gas boiler</option><option value="i">Mixer shower, electric immersion</option></select></div><div><label for="mins">Minutes per shower</label><div class="input-unit"><input id="mins" type="number" inputmode="decimal" min="0" step="0.5" value="8"><span>mins</span></div></div></div>
-      <div class="form-row" data-show="e"><div><label for="kw">Shower power</label><div class="input-unit"><input id="kw" type="number" inputmode="decimal" min="0" step="0.1" value="9.5"><span>kW</span></div><p class="hint field-hint">Usually 7.5kW to 10.5kW</p></div></div>
-      <div class="form-row" data-show="g i" hidden><div><label for="flow">Flow rate</label><div class="input-unit"><input id="flow" type="number" inputmode="decimal" min="0" step="0.5" value="9"><span>L/min</span></div><p class="hint field-hint">Estimate. Fill a bucket for 30 seconds to measure</p></div><div><label for="eff">Boiler efficiency</label><div class="input-unit"><input id="eff" type="number" inputmode="decimal" min="0" step="1" value="85"><span>%</span></div></div></div>
-      <div class="form-row"><div><label for="rise">Water heated by</label><div class="input-unit"><input id="rise" type="number" inputmode="decimal" min="0" step="1" value="30"><span>°C</span></div><p class="hint field-hint">Mains about 10°C to shower about 40°C</p></div><div><label for="per-week">Showers a week</label><div class="input-unit"><input id="per-week" type="number" inputmode="decimal" min="0" step="1" value="14"><span>showers</span></div><p class="hint field-hint">Whole household</p></div></div>
+      <div class="form-row" data-show="e"><div><label for="kw">Shower power</label><div class="input-unit"><input id="kw" type="number" inputmode="decimal" min="0" step="0.1" value="9.5"><span>kW</span></div><p class="hint field-hint">It's usually on the front of the unit, between 7.5kW and 10.5kW</p></div></div>
+      <div class="form-row" data-show="g i" hidden><div><label for="flow">Flow rate</label><div class="input-unit"><input id="flow" type="number" inputmode="decimal" min="0" step="0.5" value="9"><span>L/min</span></div><p class="hint field-hint">Our guess. To measure yours, hold a bucket under it for 30 seconds and double the litres</p></div><div><label for="eff">Boiler efficiency</label><div class="input-unit"><input id="eff" type="number" inputmode="decimal" min="0" step="1" value="85"><span>%</span></div></div></div>
+      <div class="form-row"><div><label for="rise">How much the water is warmed</label><div class="input-unit"><input id="rise" type="number" inputmode="decimal" min="0" step="1" value="30"><span>°C</span></div><p class="hint field-hint">Cold mains water is about 10°C, and a shower about 40°C</p></div><div><label for="per-week">Showers a week</label><div class="input-unit"><input id="per-week" type="number" inputmode="decimal" min="0" step="1" value="14"><span>showers</span></div><p class="hint field-hint">For everyone in the house</p></div></div>
     </fieldset>
     <fieldset><legend>Water</legend>
       <label class="check"><input type="checkbox" id="metered" checked> I have a water meter</label>
-      <div class="form-row"><div><label for="water">Water and sewerage</label><div class="input-unit"><input id="water" type="number" inputmode="decimal" min="0" step="0.01" value="4.21"><span>£ per m³</span></div><p class="hint field-hint">Thames Water 2026/27 example; check your bill</p></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
+      <div class="form-row"><div><label for="water">Water and sewerage</label><div class="input-unit"><input id="water" type="number" inputmode="decimal" min="0" step="0.01" value="4.21"><span>£ per m³</span></div><p class="hint field-hint">Thames Water's 2026/27 price as an example. Your water bill shows yours</p></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">At 26.32p/kWh</span><p class="verdict" data-out="verdict">–</p><div class="cost-split num"><div><div class="label">Per shower</div><div class="val" data-out="each">–</div></div><div><div class="label">Per year</div><div class="val" data-out="year">–</div></div></div>
     <ul class="bars num" data-out="bars" style="margin-top:14px"></ul><div class="result-panel" style="margin-top:14px" data-out="save"></div></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
-    <h2>When the answer changes</h2><ul><li><strong>No water meter.</strong> Your water bill doesn't change with use, so only the energy counts.</li><li><strong>Baths.</strong> A typical bath uses far more hot water than a short shower.</li><li><strong>Eco shower heads.</strong> A lower-flow head cuts water and gas on mixer showers. Electric showers already have a low flow.</li></ul>
-    <h2 id="method">How we calculate</h2><p>Energy to heat water = litres × 4.186 × temperature rise ÷ 3,600 (kWh). Electric showers: power × minutes, with the flow worked out from the power and temperature rise. Mixer showers: flow × minutes, heated by a gas boiler (gas rate ÷ efficiency) or an immersion (electricity rate). Water cost = litres ÷ 1,000 × your £ per m³.</p>
-    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://www.thameswater.co.uk/my-account/water-meters/more-information/your-metered-bill" rel="noopener">Thames Water: metered charges from 1 April 2026 (£2.7346 clean, £1.4721 waste per m³)</a></li></ul>
+    <h2>What could change your answer</h2><ul><li>Without a water meter, your water bill stays the same however long you shower, so only the energy counts.</li><li>A bath usually takes a lot more hot water than a short shower.</li><li>On a boiler-fed shower, a water-saving shower head cuts both your water and your gas. Electric showers already run at a low flow.</li></ul>
+    <h2 id="method">How we worked it out</h2><p>Warming a litre of water by one degree takes a fixed amount of energy, so we multiply the litres by how much they're warmed to get the kWh. For an electric shower, we use its power and the minutes, and work out the water from that. For a boiler-fed shower, we use the flow and the minutes, and price the heat at the gas rate allowing for the boiler's efficiency, or at the electricity rate for an immersion heater. Water costs your price per cubic metre (1,000 litres).</p>
+    <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://www.thameswater.co.uk/my-account/water-meters/more-information/your-metered-bill" rel="noopener">Thames Water: metered charges from 1 April 2026 (£2.7346 clean, £1.4721 waste per m³)</a></li></ul>
     
-    <h2>Related</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/washing-machine-and-dishwasher/"><h3>What does a wash cost, and is the dishwasher cheaper?</h3><p>Cost per load at 20, 30 or 40°C, and dishwasher against washing up.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/gas-vs-electric-heating/"><h3>Is gas or electric heating cheaper?</h3><p>Boiler, plug-in heater and heat pump, per kWh of heat.</p><span class="link-arrow">Open</span></a></div>
+    <h2>You might also want to check</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/washing-machine-and-dishwasher/"><h3>What does a wash cost, and is the dishwasher cheaper?</h3><p>What a wash costs at different temperatures, and whether the dishwasher is cheaper than the sink.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/gas-vs-electric-heating/"><h3>Is gas or electric heating cheaper?</h3><p>Compare a gas boiler, a plug-in heater and a heat pump for the same amount of heat.</p><span class="link-arrow">Take a look</span></a></div>
   </div>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/">Home &amp; energy</a></li><li><a href="../../../uk/money/">Money &amp; bills</a></li><li><a href="../../../uk/car/">Car &amp; travel</a></li><li><a href="../../../uk/all-calculators/">All calculators, A to Z</a></li><li><a href="../../../uk/my-home/">My home settings</a></li><li><a href="../../../uk/guides/">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>

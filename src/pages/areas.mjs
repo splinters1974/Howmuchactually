@@ -24,16 +24,16 @@ export const moneyHub = areaHub('money', {
   title: 'Money and bills calculators UK | How Much, Actually?',
   description: 'Free UK calculators for subscriptions and regular bills. See what you really pay each year and what to cut first.',
   h1: 'Money &amp; bills',
-  lede: 'Regular payments add up quietly. These tools put a yearly number on them, using your own figures, so you can decide what stays.',
-  next: 'TV and broadband: what you really pay over a contract. Phone contract or SIM-only. Water meter or not.'
+  lede: "It's easy to lose track of the things that come out of your account every month. These calculators add them up over a year, using your own figures, so you can decide what's worth keeping.",
+  next: "We're working on what you really pay for TV and broadband over a whole contract, and whether a phone contract or SIM-only works out cheaper."
 });
 
 export const carHub = areaHub('car', {
   title: 'Car and travel cost calculators UK | How Much, Actually?',
   description: 'Free UK calculators for running a car: electric against petrol, charging at home and on the road.',
   h1: 'Car &amp; travel',
-  lede: 'What a car really costs to run, per mile and per year, with your own mileage and prices.',
-  next: 'Car lease, PCP or buy outright: the total over the time you keep it.'
+  lede: "What a car really costs to run, per mile and over a year, using your own mileage and prices.",
+  next: "We're working on lease, PCP or buying outright, and what your car really costs a mile once you add everything up."
 });
 
 export const allCalcs = page({
@@ -42,7 +42,7 @@ export const allCalcs = page({
   crumbs: [['Home', 'uk/'], ['All calculators', 'uk/all-calculators/']],
   body: (L) => `<div class="wrap" style="padding-bottom:48px">
   <h1 class="calc-h1">All calculators, A to Z</h1>
-  <p class="hero-lede" style="margin:12px 0 0">${CALCS.length} calculators. Every figure is editable, and every page shows its sources.</p>
+  <p class="hero-lede" style="margin:12px 0 0">All ${CALCS.length} of our calculators in one list. You can change every figure in them, and each one shows where its numbers come from.</p>
   <div class="hub-list" style="margin-top:28px"><section class="hub-group">${list(L, [...CALCS].sort((a, b) => a.q.replace(/^(how much|what|is|are|should|which) (does |do |will |an |a |it |my |the )*/i, '').localeCompare(b.q.replace(/^(how much|what|is|are|should|which) (does |do |will |an |a |it |my |the )*/i, ''))))}</section></div>
 </div>`
 });
@@ -55,8 +55,8 @@ export const myHome = page({
   body: (L) => `<div class="wrap" style="padding-bottom:48px">
   <div class="myhome-head">
     <h1 class="calc-h1">My home</h1>
-    <p class="hero-lede" style="margin:12px 0 0;max-width:58ch">Tell us about your home once and every calculator starts with your figures instead of averages. Everything is optional.</p>
-    <p class="privacy-pill">${'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}<span>Saved only in this browser, and only when you press Save. We never see it. <a href="${L('uk/privacy/')}#storage">How this works</a></span></p>
+    <p class="hero-lede" style="margin:12px 0 0;max-width:58ch">Tell us a bit about your home and every calculator will start with your figures instead of an average home's. Fill in as much or as little as you like.</p>
+    <p class="privacy-pill">${'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}<span>It's only saved on this phone or computer, and only when you press Save. We never see it. <a href="${L('uk/privacy/')}#storage">How this works</a></span></p>
   </div>
   <div class="calc-layout myhome-layout">
   <form class="card calc-panel" data-myhome novalidate>
@@ -71,16 +71,16 @@ export const myHome = page({
         <input type="radio" name="mh-tariff" id="mh-fixed" value="fixed"><label for="mh-fixed">Fixed deal</label>
       </div>
       <div data-fixed hidden>
-        <p class="hint">Copy these from your bill or app. Leave any you don't know blank.</p>
+        <p class="hint">You'll find these on your bill or in your supplier's app. Leave blank anything you don't know.</p>
         <div class="form-row"><div><label for="mh-eu">Electricity unit rate</label><div class="input-unit"><input id="mh-eu" type="number" inputmode="decimal" min="0" step="0.01"><span>p/kWh</span></div></div>
         <div><label for="mh-es">Electricity standing charge</label><div class="input-unit"><input id="mh-es" type="number" inputmode="decimal" min="0" step="0.01"><span>p/day</span></div></div></div>
         <div class="form-row" data-gas-row><div><label for="mh-gu">Gas unit rate</label><div class="input-unit"><input id="mh-gu" type="number" inputmode="decimal" min="0" step="0.01"><span>p/kWh</span></div></div>
         <div><label for="mh-gs">Gas standing charge</label><div class="input-unit"><input id="mh-gs" type="number" inputmode="decimal" min="0" step="0.01"><span>p/day</span></div></div></div>
-        <div class="form-row"><div><label for="mh-fixend">Fixed deal ends</label><input id="mh-fixend" type="date"><p class="hint field-hint">We'll offer a calendar reminder six weeks before.</p></div></div>
+        <div class="form-row"><div><label for="mh-fixend">Fixed deal ends</label><input id="mh-fixend" type="date"><p class="hint field-hint">We'll offer you a reminder six weeks before, so you've time to find a new deal.</p></div></div>
       </div>
     </fieldset>
     <fieldset><legend>How much you use a year</legend>
-      <p class="hint" style="margin-top:0">On your annual statement or supplier app. Typical is 2,500 kWh electricity and 9,500 kWh gas.</p>
+      <p class="hint" style="margin-top:0">Your annual statement or supplier's app will show this. A typical home uses about 2,500 kWh of electricity and 9,500 kWh of gas.</p>
       <div class="form-row"><div><label for="mh-ek">Electricity</label><div class="input-unit"><input id="mh-ek" type="number" inputmode="decimal" min="0" step="50" placeholder="2500"><span>kWh</span></div></div>
       <div data-gas-row><label for="mh-gk">Gas</label><div class="input-unit"><input id="mh-gk" type="number" inputmode="decimal" min="0" step="50" placeholder="9500"><span>kWh</span></div></div></div>
     </fieldset>
@@ -89,7 +89,7 @@ export const myHome = page({
   </form>
   <aside class="card result-card myhome-side" aria-live="polite">
     <span class="tag" data-mh-status>Not saved yet</span>
-    <p class="verdict" data-mh-summary>Save your details and the calculators below will use them straight away.</p>
+    <p class="verdict" data-mh-summary>Once you've saved your details, these calculators will use them straight away.</p>
     <ul class="myhome-links">
       <li><a href="${L('uk/home-energy/energy-bill-increase/')}">How much will my bill go up?</a></li>
       <li><a href="${L('uk/home-energy/fixed-vs-variable-energy/')}">Should I fix my tariff?</a></li>
@@ -97,7 +97,7 @@ export const myHome = page({
       <li><a href="${L('uk/car/electric-vs-petrol-car-running-costs/')}">Electric or petrol car?</a></li>
     </ul>
     <h2 class="side-h">Reminders</h2>
-    <p class="hint" style="margin-top:0">Adds an all-day event to your phone or computer calendar. No sign-up, no emails.</p>
+    <p class="hint" style="margin-top:0">We'll pop a reminder in your phone or computer's calendar. There's nothing to sign up for, and we won't email you.</p>
     <div class="reminders">
       <button type="button" class="btn btn-ghost btn-sm" data-ics data-date="2027-02-23" data-title="April energy price cap announced" data-desc="Ofgem announces the price cap for 1 April to 30 June 2027 by today. Check what it means for your bill on HowMuchActually.com.">April price cap news, 23 Feb</button>
       <button type="button" class="btn btn-ghost btn-sm" data-fix-reminder hidden>6 weeks before my fix ends</button>

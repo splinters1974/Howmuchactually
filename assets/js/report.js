@@ -144,7 +144,7 @@
     doc.setFillColor(...RED); doc.rect(0, 30, W, 1.2, 'F');
     if (logo) { const lw = 46, lhh = lw * logo.naturalHeight / logo.naturalWidth; doc.addImage(logo, 'PNG', M, 15 - lhh / 2, lw, lhh); }
     setText(9, 'normal', [210, 216, 230]);
-    doc.text('Your report', W - M, 12.5, { align: 'right' });
+    doc.text('Your results', W - M, 12.5, { align: 'right' });
     setText(10.5, 'bold', [255, 255, 255]);
     doc.text(today, W - M, 18.5, { align: 'right' });
     y = 41;
@@ -201,14 +201,14 @@
 
     // Inputs
     const inputs = readInputs(root);
-    if (inputs.length) { heading('What you entered'); table([], inputs); }
+    if (inputs.length) { heading('What you told us'); table([], inputs); }
 
     const method = readMethod();
     if (method) { heading('How we worked it out'); para(method, 9.5, 'normal', INK); }
 
     const sources = readSources();
     if (sources.length) {
-      heading('Sources');
+      heading('Where our figures come from');
       sources.forEach((s) => {
         setText(9, 'normal', INK);
         const lines = doc.splitTextToSize('• ' + s.v, CW);
@@ -224,7 +224,7 @@
     // Link back to the live result
     ensure(20); y += 4;
     doc.setFillColor(...CREAM); doc.roundedRect(M, y, CW, 15, 2, 2, 'F');
-    setText(9.5, 'bold', NAVY); doc.text('Change the numbers or check for new prices', M + 5, y + 6);
+    setText(9.5, 'bold', NAVY); doc.text('Want to change the numbers or check for new prices?', M + 5, y + 6);
     setText(8.5, 'normal', RED);
     const shortUrl = shareUrl.length > 95 ? shareUrl.split('#')[0] : shareUrl;
     doc.textWithLink(doc.splitTextToSize(clean(shortUrl), CW - 10)[0], M + 5, y + 11, { url: shareUrl });
@@ -236,7 +236,7 @@
       doc.setPage(i);
       doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(M, H - 16, W - M, H - 16);
       setText(7.5, 'normal', MUTED);
-      doc.text(doc.splitTextToSize('Estimates for guidance only, not financial or professional advice. Check your own bill and supplier before you decide. Price cap data © Crown copyright, Ofgem, under the Open Government Licence v3.0.', CW - 48), M, H - 11.5);
+      doc.text(doc.splitTextToSize('These are estimates to help you think things through, not financial or professional advice. Please check your own bill and supplier before you decide. Price cap data © Crown copyright, Ofgem, under the Open Government Licence v3.0.', CW - 48), M, H - 11.5);
       setText(8, 'bold', NAVY);
       doc.text('HowMuchActually.com', W - M, H - 11.5, { align: 'right' });
       setText(7.5, 'normal', MUTED);

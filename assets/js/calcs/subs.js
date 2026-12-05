@@ -59,7 +59,7 @@
   root.querySelector('[data-chips]').addEventListener('click', (e) => { const c = e.target.closest('[data-chip]'); if (c) add(c.dataset.chip); });
   root.querySelector('[data-clear]').addEventListener('click', () => { items = []; render(); root.dispatchEvent(new Event('input')); });
   listEl.addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (!d) return; read(); items.splice(+d.closest('.sub-row').dataset.i, 1); render(); root.dispatchEvent(new Event('input')); });
-  saveBox.addEventListener('change', () => { persist(); say(saveBox.checked ? 'Your list is saved on this device.' : 'Deleted from this device.'); });
+  saveBox.addEventListener('change', () => { persist(); say(saveBox.checked ? "We'll remember your list on this device." : "Done. Your list has been deleted from this device."); });
   root.querySelector('[data-review]').addEventListener('click', () => {
     const d = new Date(); d.setMonth(d.getMonth() + 3);
     ics({ date: d.toISOString().slice(0, 10), title: 'Review my subscriptions', desc: 'Go through your subscriptions and cancel anything you no longer use.', url: location.href.split('#')[0] });
@@ -73,12 +73,12 @@
     const t = subscriptionTotals(items);
     out(root, 'month', m(t.month)); out(root, 'year', m(t.year, { whole: true }));
     const n = items.filter((x) => x.use !== 'yes' && Number.isFinite(x.price)).length;
-    out(root, 'verdict', !t.rows.length ? 'Add your subscriptions to see the total.'
-      : t.cancelYear > 0 ? `Cancel the ${n === 1 ? 'one' : n} you rarely or never use and save <span class="save">${m(t.cancelYear, { whole: true })} a year</span>.`
-      : `You use everything on your list. That's ${m(t.year, { whole: true })} a year, so check each is still the best price.`);
+    out(root, 'verdict', !t.rows.length ? 'Add your subscriptions and we\'ll add them up.'
+      : t.cancelYear > 0 ? `If you cancelled the ${n === 1 ? 'one' : n} you rarely or never use, you'd save <span class="save">${m(t.cancelYear, { whole: true })} a year</span>.`
+      : `You use everything on your list, which is great. It comes to ${m(t.year, { whole: true })} a year, so it's still worth checking you're on the best price for each.`);
     const max = t.rows[0] ? t.rows[0].yearly : 1;
     out(root, 'bars', t.rows.map((x) => `<li class="${x.use !== 'yes' ? 'cut' : ''}"><span>${esc(x.name || 'Unnamed')}${x.use !== 'yes' ? ' <em>' + (x.use === 'no' ? 'not used' : 'rarely') + '</em>' : ''}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${x.yearly / max * 100}%"></span></span><span class="v">${m(x.yearly, { whole: x.yearly >= 100 })}/yr</span></li>`).join(''));
     const bad = items.some((x) => !Number.isFinite(x.price) && x.name);
-    return bad ? 'Add a price for each subscription, or remove it.' : true;
+    return bad ? 'Add a price for each one, or remove it.' : true;
   });
 })();

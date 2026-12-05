@@ -26,7 +26,7 @@
     out(root, 'rate-label', `At ${p}p/kWh`);
     out(root, 'year', m(yr)); out(root, 'month', m(yr / 12));
     const phone = rows.find((r) => r[0] === 'Phone');
-    out(root, 'verdict', phone ? `Your phone costs ${m(phone[1])} a charge, or ${m(phone[2])} a year.` : `About ${m(yr / 52)} a week for everything ticked.`);
+    out(root, 'verdict', phone ? `Your phone costs ${m(phone[1])} to charge, or ${m(phone[2])} over a whole year.` : `Everything you've ticked comes to about ${m(yr / 52)} a week.`);
     const max = rows[0] ? rows[0][2] : 1;
     out(root, 'bars', rows.map(([n, c, y]) => `<li><span>${esc(n)}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${max ? y / max * 100 : 0}%"></span></span><span class="v">${m(y)}/yr</span></li>`).join(''));
   });

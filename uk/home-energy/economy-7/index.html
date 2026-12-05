@@ -32,56 +32,60 @@
     <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
     <label class="sr-only" for="area-pay">How you pay</label>
     <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
   </div></div>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Economy 7</li></ol></nav></div>
 <div class="wrap">
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">Is Economy 7 worth it for me?</h1>
-      <div class="answer-box"><strong>Only if enough of your electricity is used at night.</strong> Economy 7 day rates are higher than a single rate, so the cheap night hours have to make up for it. Enter the rates from your bill and we'll show the night share you need.</div>
-      <div class="page-meta"><span>Rates checked 4 Dec 2026</span><span>Source: Ofgem price cap</span><span>Uses the rates from your bill</span></div>
+      <div class="answer-box"><strong>Economy 7 only pays if you use enough of your electricity at night.</strong> You get seven cheap hours overnight, but you pay more than a normal tariff during the day, so the night savings have to make up for it. Put in the prices from your bill and we'll show you how much needs to be used at night for it to be worth it.</div>
+      <div class="page-meta"><span>Prices checked 4 Dec 2026</span><span>From Ofgem's price cap</span><span>Uses the rates from your bill</span></div>
+      <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>
     </div>
     <img class="calc-photo" src="../../../assets/img/photo-smart-meter-720.webp" alt="Smart energy display in a kitchen" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="economy-7">
-    <form class="card calc-panel" novalidate><fieldset><legend>Your yearly use</legend><div class="form-row"><div><label for="kwh">Electricity</label><div class="input-unit"><input id="kwh" type="number" inputmode="decimal" min="0" step="50" value="3900"><span>kWh</span></div><p class="hint field-hint">Ofgem's typical figure for Economy 7 homes</p></div><div><label for="night">Used at night</label><div class="input-unit"><input id="night" type="number" inputmode="decimal" min="0" step="1" value="40"><span>%</span></div></div></div></fieldset>
-    <fieldset><legend>Your Economy 7 rates</legend><p class="hint" style="margin-top:0">From your bill. Ofgem doesn't publish one average set of Economy 7 rates, so we don't guess.</p>
-      <div class="form-row three"><div><label for="day">Day rate</label><div class="input-unit"><input id="day" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>p/kWh</span></div></div><div><label for="nt">Night rate</label><div class="input-unit"><input id="nt" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>p/kWh</span></div></div><div><label for="e7s">Standing</label><div class="input-unit"><input id="e7s" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>p/day</span></div></div></div></fieldset>
+    <form class="card calc-panel" novalidate><fieldset><legend>Your yearly use</legend><div class="form-row"><div><label for="kwh">Electricity</label><div class="input-unit"><input id="kwh" type="number" inputmode="decimal" min="0" step="50" value="3900"><span>kWh</span></div><p class="hint field-hint">Ofgem's typical figure for an Economy 7 home</p></div><div><label for="night">How much you use at night</label><div class="input-unit"><input id="night" type="number" inputmode="decimal" min="0" step="1" value="40"><span>%</span></div><p class="hint field-hint">Your bill shows day and night readings separately</p></div></div></fieldset>
+    <fieldset><legend>Your Economy 7 rates</legend><p class="hint" style="margin-top:0">You'll find these on your bill. Economy 7 prices vary a lot between suppliers and there's no official average, so we'd rather not guess.</p>
+      <div class="form-row three"><div><label for="day">Day rate</label><div class="input-unit"><input id="day" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>p/kWh</span></div></div><div><label for="nt">Night rate</label><div class="input-unit"><input id="nt" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>p/kWh</span></div></div><div><label for="e7s">Standing charge</label><div class="input-unit"><input id="e7s" type="number" inputmode="decimal" min="0" step="0.01" value=""><span>p/day</span></div></div></div></fieldset>
     <fieldset class="rate-field" data-rate="rate" data-fuel="electricity">
-    <legend>Single rate to compare with</legend>
+    <legend>A normal single-rate tariff to compare with</legend>
     <div class="segmented" role="radiogroup">
       <input type="radio" name="rate" id="rate-now" value="current" checked><label for="rate-now">Oct–Dec · <span data-rl="current" data-fuel="electricity">26.32p</span></label>
       <input type="radio" name="rate" id="rate-jan" value="next"><label for="rate-jan">Jan–Mar · <span data-rl="next" data-fuel="electricity">32.69p</span></label>
-      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">My own</label>
+      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">From my bill</label>
     </div>
-    <div class="own-rate" hidden><label for="rate-own-val">Unit rate from your bill</label>
+    <div class="own-rate" hidden><label for="rate-own-val">Your price per kWh (called the unit rate on your bill)</label>
       <div class="input-unit"><input id="rate-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="26.32"><span>p/kWh</span></div></div>
   </fieldset>
     <div class="form-row"><div><label for="ss">Single-rate standing charge</label><div class="input-unit"><input id="ss" type="number" inputmode="decimal" min="0" step="0.01" value="54.77"><span>p/day</span></div></div></div><p class="field-error" data-err aria-live="polite"></p></form>
-    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag">Per year</span><p class="verdict" data-out="verdict">Enter the day, night and standing charge from your bill.</p>
-    <div class="cost-split num"><div data-box="a"><div class="label">Single rate</div><div class="val" data-out="single">–</div></div><div data-box="b"><div class="label">Economy 7</div><div class="val" data-out="e7">–</div></div></div>
-    <div class="result-panel" style="margin-top:14px"><div style="font-size:.8rem;font-weight:700;color:var(--muted)">BREAK-EVEN</div><div data-out="be" style="font-weight:700">–</div></div></aside>
+    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag">Per year</span><p class="verdict" data-out="verdict">Put in the day rate, night rate and standing charge from your bill.</p>
+    <div class="cost-split num"><div data-box="a"><div class="label">Normal tariff</div><div class="val" data-out="single">–</div></div><div data-box="b"><div class="label">Economy 7</div><div class="val" data-out="e7">–</div></div></div>
+    <div class="result-panel" style="margin-top:14px"><div style="font-size:.8rem;font-weight:700;color:var(--muted)">WHERE IT TIPS</div><div data-out="be" style="font-weight:700">–</div></div></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
-    <h2>When the answer changes</h2><ul><li><strong>Storage heaters and hot water.</strong> Homes that heat water or storage heaters overnight often use half or more of their electricity at night.</li><li><strong>Timers.</strong> Dishwashers, washing machines and EV chargers on a timer move use into the cheap hours.</li><li><strong>Smart tariffs.</strong> Some suppliers offer tariffs with cheaper rates at other times of day. The same maths applies.</li></ul>
-    <h2 id="method">How we calculate</h2><p>Single rate cost = kWh × single rate + 365 × standing charge. Economy 7 cost = kWh × (night share × night rate + day share × day rate) + 365 × Economy 7 standing charge. Break-even is the night share where the two are equal.</p>
-    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://www.ofgem.gov.uk/sites/default/files/2026-02/Summary-of-changes-to-energy-price-cap-1-April-to-30-June-2026.pdf" rel="noopener">Ofgem: typical consumption of 3,900 kWh for multi-register meters such as Economy 7</a></li></ul>
+    <h2>What could change your answer</h2><ul><li>If you have storage heaters or heat your water overnight, you probably already use half or more of your electricity at night.</li><li>Putting the dishwasher, washing machine or car charger on a timer moves more of your use into the cheap hours.</li><li>Some suppliers now offer tariffs with cheap hours at other times of day. The same thinking applies.</li></ul>
+    <h2 id="method">How we worked it out</h2><p>For a normal tariff, we multiply your yearly use by its price per kWh and add a year of standing charges. For Economy 7, we split your use between the night and day prices, then add a year of its standing charge. The tipping point is how much you'd need to use at night for the two to cost the same.</p>
+    <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://www.ofgem.gov.uk/sites/default/files/2026-02/Summary-of-changes-to-energy-price-cap-1-April-to-30-June-2026.pdf" rel="noopener">Ofgem: typical consumption of 3,900 kWh for multi-register meters such as Economy 7</a></li></ul>
     
-    <h2>Related</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/fixed-vs-variable-energy/"><h3>Should I fix my energy tariff?</h3><p>Compare a fixed quote with the price cap, and see where it breaks even.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/home-running-costs/"><h3>What does my home cost to run?</h3><p>Every appliance plus gas and standing charges, ranked by cost.</p><span class="link-arrow">Open</span></a></div>
+    <h2>You might also want to check</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/fixed-vs-variable-energy/"><h3>Should I fix my energy tariff?</h3><p>Compare a fixed deal you've been offered with staying on the price cap.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/home-running-costs/"><h3>What does my home cost to run?</h3><p>See what each appliance costs you a month, with gas and standing charges added in.</p><span class="link-arrow">Take a look</span></a></div>
   </div>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/">Home &amp; energy</a></li><li><a href="../../../uk/money/">Money &amp; bills</a></li><li><a href="../../../uk/car/">Car &amp; travel</a></li><li><a href="../../../uk/all-calculators/">All calculators, A to Z</a></li><li><a href="../../../uk/my-home/">My home settings</a></li><li><a href="../../../uk/guides/">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>

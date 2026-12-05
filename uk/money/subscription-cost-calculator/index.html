@@ -16,7 +16,7 @@
 <link rel="preload" href="../../../assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://howmuchactually.com/uk/"},{"@type":"ListItem","position":2,"name":"Money & bills","item":"https://howmuchactually.com/uk/money/"},{"@type":"ListItem","position":3,"name":"Subscription calculator","item":"https://howmuchactually.com/uk/money/subscription-cost-calculator/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find all my subscriptions?","acceptedAnswer":{"@type":"Answer","text":"Look at regular payments and card payments in your banking app for the last two or three months. Subscriptions paid by card often don't show up as Direct Debits."}},{"@type":"Question","name":"Can I cancel a subscription through my bank?","acceptedAnswer":{"@type":"Answer","text":"You can usually cancel a Direct Debit through your bank, but that doesn't always end the contract. Cancel with the provider too, so you don't build up a debt."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find all my subscriptions?","acceptedAnswer":{"@type":"Answer","text":"Scroll back through two or three months of payments in your banking app. Look at card payments as well as Direct Debits, because a lot of subscriptions are taken from your card."}},{"@type":"Question","name":"Can I cancel a subscription through my bank?","acceptedAnswer":{"@type":"Answer","text":"You can usually cancel a Direct Debit through your bank, but that doesn't always end the contract. Cancel with the company as well, so you don't end up owing them money."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,43 +33,44 @@
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">Which subscriptions should I cancel?</h1>
-      <div class="answer-box"><strong>Start with anything you haven't used in the last month.</strong> Add up what you pay, mark what you use, and the yearly total usually makes the decision for you. A £10 a month service you've forgotten about is £120 a year.</div>
-      <div class="page-meta"><span>Your own figures</span><span>Nothing leaves your device</span></div>
+      <div class="answer-box"><strong>Start with anything you haven't used in the last month.</strong> Most of us have at least one subscription we've forgotten about, and a £10 a month one is £120 a year. List what you pay for, mark what you still use, and seeing the yearly total usually makes the decision for you.</div>
+      <div class="page-meta"><span>Uses only the figures you enter</span><span>Nothing leaves your phone or computer</span></div>
+      
     </div>
     <img class="calc-photo" src="../../../assets/img/thumb-savings.webp" alt="Coins and a savings jar" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="subscription-audit">
     <form class="card calc-panel" novalidate><fieldset><legend>Your subscriptions</legend>
-      <p class="hint" style="margin-top:0">We've started you with examples. Change them to yours, or clear them. Your bank app's list of regular payments is the quickest place to find them all.</p>
+      <p class="hint" style="margin-top:0">We've put in a few examples to get you started. Change them to yours or clear the list. The quickest way to find them all is to scroll through the regular payments in your banking app.</p>
       <div class="subs-list" data-subs></div>
       <div class="subs-add"><button type="button" class="btn btn-ghost btn-sm" data-add>Add a subscription</button><button type="button" class="btn btn-ghost btn-sm" data-clear>Clear the list</button></div>
-      <p class="hint">Quick add:</p>
+      <p class="hint">Or tap to add:</p>
       <div class="chips" data-chips><button type="button" class="chip" data-chip="Video streaming">+ Video streaming</button><button type="button" class="chip" data-chip="Music">+ Music</button><button type="button" class="chip" data-chip="Gym">+ Gym</button><button type="button" class="chip" data-chip="Cloud storage">+ Cloud storage</button><button type="button" class="chip" data-chip="News or magazine">+ News or magazine</button><button type="button" class="chip" data-chip="Gaming">+ Gaming</button><button type="button" class="chip" data-chip="Fitness app">+ Fitness app</button><button type="button" class="chip" data-chip="Food or delivery club">+ Food or delivery club</button><button type="button" class="chip" data-chip="Software">+ Software</button><button type="button" class="chip" data-chip="Phone insurance">+ Phone insurance</button><button type="button" class="chip" data-chip="Breakdown cover">+ Breakdown cover</button><button type="button" class="chip" data-chip="Charity">+ Charity</button></div>
     </fieldset>
-    <div class="save-row" data-no-share><label class="check"><input type="checkbox" id="subs-save"> Remember my list on this device</label><p class="hint field-hint">Saved only in this browser, so you can come back and tick things off. Untick to delete it.</p></div><p class="field-error" data-err aria-live="polite"></p></form>
+    <div class="save-row" data-no-share><label class="check"><input type="checkbox" id="subs-save"> Remember my list on this device</label><p class="hint field-hint">It's saved only on this phone or computer, so you can come back and tick things off as you cancel them. Untick the box and it's deleted.</p></div><p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">Your subscriptions</span><p class="verdict" data-out="verdict">–</p><div class="cost-split num"><div><div class="label">Per month</div><div class="val" data-out="month">–</div></div><div><div class="label">Per year</div><div class="val" data-out="year">–</div></div></div>
     <ul class="bars num" data-out="bars"></ul>
     <div class="reminders" style="margin-top:14px"><button type="button" class="btn btn-ghost btn-sm" data-review>Remind me to review in 3 months</button></div></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
-    <h2>When the answer changes</h2><ul><li><strong>Annual plans.</strong> Paying yearly is often cheaper, but only if you'd keep it all year. Check the renewal date and set a reminder.</li><li><strong>Free trials.</strong> Many roll onto a paid plan automatically. Add them here the day you start.</li><li><strong>Shared plans.</strong> If a family plan costs less than two single plans, splitting it can halve the cost.</li><li><strong>Pause, don't cancel.</strong> Some services let you pause for a few months, which keeps your settings.</li></ul>
-    <h2 id="method">How we calculate</h2><p>Each subscription is converted to a yearly cost: weekly × 52, monthly × 12, quarterly × 4. Anything you marked as "Not used" or "Rarely" counts towards the saving. The list uses only the figures you enter.</p>
-    <h2 id="sources">Sources</h2><ul><li>Your own figures. We don't hold prices for any service, because they change too often to keep accurate.</li></ul>
-    <h2>Common questions</h2><details class="faq"><summary>How do I find all my subscriptions?</summary><p>Look at regular payments and card payments in your banking app for the last two or three months. Subscriptions paid by card often don't show up as Direct Debits.</p></details><details class="faq"><summary>Can I cancel a subscription through my bank?</summary><p>You can usually cancel a Direct Debit through your bank, but that doesn't always end the contract. Cancel with the provider too, so you don't build up a debt.</p></details>
-    <h2>Related</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/home-running-costs/"><h3>What does my home cost to run?</h3><p>Every appliance plus gas and standing charges, ranked by cost.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/energy-bill-increase/"><h3>How much will my energy bill go up?</h3><p>Your usage at October and January rates, for the year and for the winter quarter.</p><span class="link-arrow">Open</span></a></div>
+    <h2>What could change your answer</h2><ul><li>Paying for a year up front is often cheaper, but only if you'd have kept it all year anyway. Make a note of when it renews.</li><li>Lots of free trials turn into paid ones without warning. It's worth adding them here on the day you sign up.</li><li>If a family plan costs less than two single ones, sharing it with someone in your home can halve the cost.</li><li>Some services let you pause for a few months instead of cancelling, so you keep your settings.</li></ul>
+    <h2 id="method">How we worked it out</h2><p>We turn each one into a yearly cost: weekly ones times 52, monthly times 12, and every three months times 4. Anything you've marked "Not used" or "Rarely" counts towards what you could save. We only use the figures you put in.</p>
+    <h2 id="sources">Where our figures come from</h2><ul><li>Just your own figures. We don't keep prices for any service, because they change too often for us to keep them right.</li></ul>
+    <h2>Questions people ask</h2><details class="faq"><summary>How do I find all my subscriptions?</summary><p>Scroll back through two or three months of payments in your banking app. Look at card payments as well as Direct Debits, because a lot of subscriptions are taken from your card.</p></details><details class="faq"><summary>Can I cancel a subscription through my bank?</summary><p>You can usually cancel a Direct Debit through your bank, but that doesn't always end the contract. Cancel with the company as well, so you don't end up owing them money.</p></details>
+    <h2>You might also want to check</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/home-running-costs/"><h3>What does my home cost to run?</h3><p>See what each appliance costs you a month, with gas and standing charges added in.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/energy-bill-increase/"><h3>How much will my energy bill go up?</h3><p>Put in what you use and see your bill before and after the January rise.</p><span class="link-arrow">Take a look</span></a></div>
   </div>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/">Home &amp; energy</a></li><li><a href="../../../uk/money/">Money &amp; bills</a></li><li><a href="../../../uk/car/">Car &amp; travel</a></li><li><a href="../../../uk/all-calculators/">All calculators, A to Z</a></li><li><a href="../../../uk/my-home/">My home settings</a></li><li><a href="../../../uk/guides/">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>

@@ -19,7 +19,7 @@
     const total = rows.reduce((s, r) => s + r[1], 0);
     out(root, 'rate-label', sel === 'own' ? 'Your rates' : `Electricity ${v.e}p · gas ${v.g}p`);
     out(root, 'total', m(total)); out(root, 'per', v.n > 0 ? m(total / v.n) : '–');
-    out(root, 'verdict', `About ${m(total)} to cook the whole meal${v.n > 0 ? `, or ${m(total / v.n)} each` : ''}.`);
+    out(root, 'verdict', `About ${m(total)} to cook the whole meal${v.n > 0 ? `, which is ${m(total / v.n)} a head` : ''}.`);
     const max = rows[0] ? rows[0][1] : 1;
     out(root, 'bars', rows.map(([n, c]) => `<li><span>${n}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${c / max * 100}%"></span></span><span class="v">${m(c)}</span></li>`).join(''));
   });

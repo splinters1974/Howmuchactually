@@ -37,8 +37,8 @@
     const yearDiff = Math.abs(ov - af) * v.week * 52;
     let verdict;
     if (Math.abs(ov - af) < 0.005) verdict = 'They cost about the same for this meal.';
-    else if (af < ov) verdict = `The air fryer is cheaper, saving about <span class="save">${formatMoney(yearDiff, { whole: yearDiff >= 10 })} a year</span> at ${v.week} meals a week.`;
-    else verdict = `The oven is cheaper here, by about <span class="save">${formatMoney(yearDiff, { whole: yearDiff >= 10 })} a year</span>. Batches make the difference.`;
+    else if (af < ov) verdict = `The air fryer is cheaper. Cooking ${v.week} meals a week, it saves you about <span class="save">${formatMoney(yearDiff, { whole: yearDiff >= 10 })} a year</span>.`;
+    else verdict = `Here, the oven works out cheaper, by about <span class="save">${formatMoney(yearDiff, { whole: yearDiff >= 10 })} a year</span>, because of the extra air fryer batches.`;
     $('[data-out="verdict"]').innerHTML = verdict;
 
     const rows = [['Per meal', 1], ['Per week', v.week], ['Per month', v.week * 52 / 12], ['Per year', v.week * 52]];

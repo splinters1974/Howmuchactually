@@ -18,6 +18,6 @@
     const rows = [['Energy', energyCost], ['Water', waterCost]]; const max = Math.max(energyCost, waterCost) || 1;
     out(root, 'bars', rows.map(([n, c]) => `<li><span>${n}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${c / max * 100}%"></span></span><span class="v">${m(c)}</span></li>`).join(''));
     const save = v.mins > 0 ? each * (2 / v.mins) * v.wk * 52 : 0;
-    out(root, 'save', v.mins > 2 ? `Two minutes shorter saves about <strong>${m(save, { whole: save >= 10 })} a year</strong> for your household.` : '');
+    out(root, 'save', v.mins > 2 ? `Showers two minutes shorter would save your household about <strong>${m(save, { whole: save >= 10 })} a year</strong>.` : '');
   });
 })();

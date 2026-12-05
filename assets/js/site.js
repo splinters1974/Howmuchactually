@@ -57,7 +57,7 @@
     a.download = (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'reminder') + '.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    say('Reminder downloaded. Open it to add it to your calendar.');
+    say('Your reminder has downloaded. Open it to add it to your calendar.');
   }
   window.HMA.ics = downloadIcs;
   document.addEventListener('click', (e) => {
@@ -133,7 +133,7 @@
       const hits = rank(q);
       box.innerHTML = hits.length
         ? hits.map((c) => `<a href="${url(c.path)}"><strong>${escH(c.q)}</strong><small>${escH(c.areaName || '')}${c.areaName ? ' · ' : ''}${escH(c.short)}</small></a>`).join('')
-        : `<p>Nothing for "${escH(q)}" yet. Try heater, tumble dryer, subscriptions or electric car, or <a href="${url('uk/all-calculators/')}">see every calculator</a>.</p>`;
+        : `<p>Sorry, we haven't got anything for "${escH(q)}" yet. Try heater, tumble dryer, subscriptions or electric car, or <a href="${url('uk/all-calculators/')}">browse every calculator</a>.</p>`;
       box.hidden = false;
     };
     input.addEventListener('input', show);
@@ -154,7 +154,7 @@
       if (!input.value.trim()) return input.focus();
       show();
       const first = box.querySelector('a');
-      if (first) first.click(); else say(`Nothing for "${input.value.trim()}" yet. Try heater, tumble dryer, subscriptions or electric car.`);
+      if (first) first.click(); else say(`Sorry, we haven't got anything for "${input.value.trim()}" yet. Try heater, tumble dryer, subscriptions or electric car.`);
     });
   });
 })();

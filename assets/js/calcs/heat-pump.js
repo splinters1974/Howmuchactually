@@ -24,8 +24,8 @@
     out(root, 'now', m(nowCost, { whole: true })); out(root, 'hp', m(hpCost, { whole: true }));
     root.querySelector('[data-box="a"]').classList.toggle('winner', nowCost < hpCost);
     root.querySelector('[data-box="b"]').classList.toggle('winner', hpCost < nowCost);
-    if (!(isOil && sel !== 'own')) out(root, 'verdict', saving > 0 ? `A heat pump saves about <span class="save">${m(saving, { whole: true })} a year</span> on these numbers.` : `A heat pump costs about ${m(-saving, { whole: true })} a year more to run on these numbers.`);
+    if (!(isOil && sel !== 'own')) out(root, 'verdict', saving > 0 ? `On these figures, a heat pump would save you about <span class="save">${m(saving, { whole: true })} a year</span>.` : `On these figures, a heat pump would cost about ${m(-saving, { whole: true })} a year more to run.`);
     const pb = paybackYears({ upfront, annualSaving: saving });
-    out(root, 'pay', `You'd pay ${m(upfront, { whole: true })} upfront${replacing ? ' (after the grant and the boiler you\'d have bought anyway)' : ' after the grant'}. ` + (upfront === 0 ? 'No extra upfront cost.' : pb === null ? "It doesn't pay back on running costs alone." : pb > 25 ? `Payback is over 25 years, longer than a heat pump typically lasts.` : `Simple payback: about <strong>${pb.toFixed(0)} years</strong>.`));
+    out(root, 'pay', `It would cost you ${m(upfront, { whole: true })} to have fitted${replacing ? ', after the grant and the boiler you\'d have bought anyway' : ', after the grant'}. ` + (upfront === 0 ? "So there's no extra cost up front." : pb === null ? "The running costs alone won't pay that back." : pb > 25 ? `It would take over 25 years to pay back, which is longer than most heat pumps last.` : `It would pay for itself in about <strong>${pb.toFixed(0)} years</strong>.`));
   });
 })();

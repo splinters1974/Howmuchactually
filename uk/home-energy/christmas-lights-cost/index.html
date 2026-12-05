@@ -32,43 +32,47 @@
     <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
     <label class="sr-only" for="area-pay">How you pay</label>
     <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
   </div></div>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Christmas lights cost</li></ol></nav></div>
 <div class="wrap">
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">How much do Christmas lights cost to run?</h1>
-      <div class="answer-box"><strong>Modern LED lights cost pennies a day.</strong> A string using 10W for six hours a day costs under 2p a day. Old-style filament lights and big outdoor displays are where the cost adds up. January's higher rate is applied automatically from 1 January.</div>
-      <div class="page-meta"><span>Rates checked 4 Dec 2026</span><span>Source: Ofgem price cap</span><span>Estimates, not lab measurements</span></div>
+      <div class="answer-box"><strong>Good news: modern LED Christmas lights cost pennies.</strong> A string using 10W, on for six hours a day, costs less than 2p a day. It's the old-style bulbs and big outdoor displays that add up. We've allowed for prices going up on 1 January, so the season total is right.</div>
+      <div class="page-meta"><span>Prices checked 4 Dec 2026</span><span>From Ofgem's price cap</span></div>
+      <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>
     </div>
     <img class="calc-photo" src="../../../assets/img/photo-home-heating-720.webp" alt="Cosy living room in winter" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="christmas-lights">
-    <form class="card calc-panel" novalidate><fieldset><legend>Your lights</legend><div class="row-list" data-rows></div><button type="button" class="btn btn-ghost" data-add style="min-height:42px">Add more lights</button></fieldset>
+    <form class="card calc-panel" novalidate><fieldset><legend>Your lights</legend><div class="row-list" data-rows></div><button type="button" class="btn btn-ghost" data-add style="min-height:42px">Add another set</button></fieldset>
     <fieldset><legend>When they're on</legend><div class="form-row"><div><label for="hours">Hours a day</label><div class="input-unit"><input id="hours" type="number" inputmode="decimal" min="0" step="0.5" value="6"><span>hrs</span></div></div></div>
-      <div class="form-row"><div><label for="dec">Days in December</label><div class="input-unit"><input id="dec" type="number" inputmode="decimal" min="0" step="1" value="31"><span>days</span></div></div><div><label for="jan">Days in January</label><div class="input-unit"><input id="jan" type="number" inputmode="decimal" min="0" step="1" value="6"><span>days</span></div><p class="hint field-hint">Up to Twelfth Night</p></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
-    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag">December at 26.32p, January at 32.69p</span><p class="verdict" data-out="verdict">–</p><div class="cost-split num"><div><div class="label">Per day</div><div class="val" data-out="day">–</div></div><div><div class="label">Whole season</div><div class="val" data-out="season">–</div></div></div><ul class="bars num" data-out="bars" style="margin-top:14px"></ul></aside>
+      <div class="form-row"><div><label for="dec">Days in December</label><div class="input-unit"><input id="dec" type="number" inputmode="decimal" min="0" step="1" value="31"><span>days</span></div></div><div><label for="jan">Days in January</label><div class="input-unit"><input id="jan" type="number" inputmode="decimal" min="0" step="1" value="6"><span>days</span></div><p class="hint field-hint">Up to Twelfth Night, when they traditionally come down</p></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
+    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag">December at 26.32p a kWh, January at 32.69p</span><p class="verdict" data-out="verdict">–</p><div class="cost-split num"><div><div class="label">Per day</div><div class="val" data-out="day">–</div></div><div><div class="label">Whole season</div><div class="val" data-out="season">–</div></div></div><ul class="bars num" data-out="bars" style="margin-top:14px"></ul></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
-    <h2>When the answer changes</h2><ul><li><strong>Timers.</strong> A plug-in timer stops lights running all night.</li><li><strong>Old lights.</strong> Filament bulbs use far more power than LEDs, and get hot, which is a fire risk on a dry tree.</li><li><strong>Solar outdoor lights.</strong> No running cost, but they can be dim in a UK December.</li></ul>
-    <h2 id="method">How we calculate</h2><p>Cost = watts ÷ 1,000 × hours a day × days × unit rate. December days use the current cap rate (26.32p) and January days use January's (32.69p). Wattage examples are typical figures; the box or plug usually shows yours.</p>
-    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://www.edfenergy.com/energywise/how-much-electricity-do-christmas-lights-use" rel="noopener">EDF: modern LED lights use about 5W to 10W per 100 lights; a 24W inflatable example</a></li></ul>
+    <h2>What could change your answer</h2><ul><li>A cheap plug-in timer means the lights go off when you go to bed, even if you forget.</li><li>Old-style bulbs use a lot more electricity than LEDs, and they get hot, which isn't ideal on a tree that's drying out.</li><li>Solar lights outside cost nothing to run, though they can be a bit dim in a grey December.</li></ul>
+    <h2 id="method">How we worked it out</h2><p>We turn the watts into kilowatts, multiply by the hours a day and the number of days, then by the price per kWh. December days are at the current price cap (26.32p) and January days at January's (32.69p). The wattages are typical examples, and the box or plug usually shows yours.</p>
+    <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://www.edfenergy.com/energywise/how-much-electricity-do-christmas-lights-use" rel="noopener">EDF: modern LED lights use about 5W to 10W per 100 lights; a 24W inflatable example</a></li></ul>
     
-    <h2>Related</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/cost-of-cooking-christmas-dinner/"><h3>What does Christmas dinner cost to cook?</h3><p>Oven, hob, air fryer and microwave, for the whole table.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/appliance-running-costs/"><h3>What does any appliance cost to run?</h3><p>Enter the watts from the label and how long you use it.</p><span class="link-arrow">Open</span></a></div>
+    <h2>You might also want to check</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/cost-of-cooking-christmas-dinner/"><h3>What does Christmas dinner cost to cook?</h3><p>What the big meal costs to cook, from the turkey to the pudding.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/appliance-running-costs/"><h3>What does any appliance cost to run?</h3><p>Put in the watts from the label and how long it's on, and we'll do the rest.</p><span class="link-arrow">Take a look</span></a></div>
   </div>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/">Home &amp; energy</a></li><li><a href="../../../uk/money/">Money &amp; bills</a></li><li><a href="../../../uk/car/">Car &amp; travel</a></li><li><a href="../../../uk/all-calculators/">All calculators, A to Z</a></li><li><a href="../../../uk/my-home/">My home settings</a></li><li><a href="../../../uk/guides/">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>

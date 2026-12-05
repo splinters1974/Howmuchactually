@@ -16,7 +16,7 @@
 <link rel="preload" href="../../../assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../assets/css/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://howmuchactually.com/uk/"},{"@type":"ListItem","position":2,"name":"Home & energy","item":"https://howmuchactually.com/uk/home-energy/"},{"@type":"ListItem","position":3,"name":"Gas vs electric heating","item":"https://howmuchactually.com/uk/home-energy/gas-vs-electric-heating/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it cheaper to heat one room with an electric heater?","acceptedAnswer":{"@type":"Answer","text":"Often yes, if the rest of the house can stay cold. Per kWh of heat, electricity costs far more, but you buy far fewer kWh."}},{"@type":"Question","name":"Are heat pumps cheaper to run than gas boilers?","acceptedAnswer":{"@type":"Answer","text":"On these default numbers, slightly cheaper per kWh of heat at January prices. With a better SCOP or a heat pump tariff, the gap widens."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it cheaper to heat one room with an electric heater?","acceptedAnswer":{"@type":"Answer","text":"Often, yes, as long as the rest of the house can stay cool. Each unit of electric heat costs more, but you need far fewer of them."}},{"@type":"Question","name":"Are heat pumps cheaper to run than gas boilers?","acceptedAnswer":{"@type":"Answer","text":"On our standard figures, a little cheaper at January's prices. With a well-fitted heat pump or a heat pump tariff, the difference gets bigger."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,15 +33,19 @@
     <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
     <label class="sr-only" for="area-pay">How you pay</label>
     <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
   </div></div>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Gas vs electric heating</li></ol></nav></div>
 <div class="wrap">
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">Is gas or electric heating cheaper?</h1>
-      <div class="answer-box"><strong>Per unit of heat, a gas boiler or a heat pump costs well under half as much as a plug-in electric heater.</strong> But heating one room electrically can still beat heating the whole house with gas. It comes down to how much of the house you need warm.</div>
-      <div class="page-meta"><span>Rates checked 4 Dec 2026</span><span>Source: Ofgem price cap</span><span>Estimates, not lab measurements</span></div>
+      <div class="answer-box"><strong>For the same amount of heat, gas central heating or a heat pump costs well under half what a plug-in electric heater does.</strong> But if you only need one room warm, a heater in that room can still cost less than heating the whole house with gas. It depends how much of your home you need to keep warm.</div>
+      <div class="page-meta"><span>Prices checked 4 Dec 2026</span><span>From Ofgem's price cap</span></div>
+      <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>
     </div>
     <img class="calc-photo" src="../../../assets/img/thumb-heat-pump.webp" alt="Air source heat pump outside a brick house" width="408" height="304">
   </div>
@@ -50,7 +54,7 @@
       <div class="segmented" role="radiogroup">
         <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">Oct–Dec 2026</label>
         <input type="radio" name="period" id="p-jan" value="next"><label for="p-jan">Jan–Mar 2027</label>
-        <input type="radio" name="period" id="p-own" value="own"><label for="p-own">My own</label>
+        <input type="radio" name="period" id="p-own" value="own"><label for="p-own">From my bill</label>
       </div>
       <div class="own-rate form-row" hidden>
         <div><label for="period-own-val">Electricity</label><div class="input-unit"><input id="period-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="26.32"><span>p/kWh</span></div></div>
@@ -59,43 +63,43 @@
     </fieldset>
     <fieldset><legend>Efficiency</legend>
       <div class="form-row">
-        <div><label for="boiler">Gas boiler</label><div class="input-unit"><input id="boiler" type="number" inputmode="decimal" min="0" step="1" value="85"><span>%</span></div><p class="hint field-hint">Typical in real homes</p></div>
-        <div><label for="scop">Heat pump SCOP</label><div class="input-unit"><input id="scop" type="number" inputmode="decimal" min="0" step="0.1" value="2.8"><span>x</span></div><p class="hint field-hint">UK average; good installs reach 3.5+</p></div>
+        <div><label for="boiler">Gas boiler</label><div class="input-unit"><input id="boiler" type="number" inputmode="decimal" min="0" step="1" value="85"><span>%</span></div><p class="hint field-hint">Typical for a boiler in a real home</p></div>
+        <div><label for="scop">Heat pump efficiency (SCOP)</label><div class="input-unit"><input id="scop" type="number" inputmode="decimal" min="0" step="0.1" value="2.8"><span>x</span></div><p class="hint field-hint">How many units of heat it gives you for each unit of electricity. 2.8 is the UK average; good installs manage 3.5 or more.</p></div>
       </div>
     </fieldset>
     <fieldset><legend>One room or the whole house?</legend>
       <div class="form-row">
         <div><label for="room">Plug-in heater for one room</label><div class="input-unit"><input id="room" type="number" inputmode="decimal" min="0" step="0.1" value="2"><span>kW</span></div></div>
-        <div><label for="house">Whole-house heat needed</label><div class="input-unit"><input id="house" type="number" inputmode="decimal" min="0" step="0.5" value="6"><span>kW</span></div><p class="hint field-hint">Estimate: a typical semi on a cold day</p></div>
+        <div><label for="house">Heat the whole house needs</label><div class="input-unit"><input id="house" type="number" inputmode="decimal" min="0" step="0.5" value="6"><span>kW</span></div><p class="hint field-hint">Our rough guess for a typical semi on a cold day</p></div>
       </div>
       <div class="form-row"><div><label for="hours">Hours a day</label><div class="input-unit"><input id="hours" type="number" inputmode="decimal" min="0" step="0.5" value="5"><span>hrs</span></div></div></div>
     </fieldset><p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">Oct–Dec 2026</span>
-    <h3 style="margin:10px 0 6px;font-size:1rem">Cost of 1 kWh of heat</h3>
+    <h3 style="margin:10px 0 6px;font-size:1rem">What one unit (kWh) of heat costs</h3>
     <ul class="bars num" data-out="perkwh"></ul>
-    <h3 style="margin:18px 0 6px;font-size:1rem">Your scenario, per day</h3>
+    <h3 style="margin:18px 0 6px;font-size:1rem">Your day, heated each way</h3>
     <ul class="bars num" data-out="scenario"></ul>
     <p class="verdict" style="font-size:1.08rem;margin-top:14px" data-out="verdict">–</p></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
-    <h2>When the answer changes</h2><ul><li><strong>Room size and insulation.</strong> A draughty room needs more than 2kW to stay warm, which moves the maths towards central heating.</li><li><strong>Smart radiator valves.</strong> Turning off radiators in empty rooms cuts whole-house gas use, closing the gap with one-room heating.</li><li><strong>Heat pump tariffs.</strong> Cheaper overnight or heat-pump-specific electricity rates can make heat pumps much cheaper than gas.</li></ul>
-    <h2 id="method">How we calculate</h2><p>Cost of 1 kWh of heat = fuel price ÷ efficiency. Gas boilers turn roughly 85% of the gas into heat. Plug-in heaters turn 100% of electricity into heat. Heat pumps move heat from outside, delivering several kWh of heat per kWh of electricity (the SCOP). Scenario cost = heat needed (kW) × hours ÷ efficiency × price. Whole-house heat demand varies hugely; replace the 6kW estimate if you know yours.</p>
-    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://octopus.energy/heat-pump-hub/" rel="noopener">Octopus Energy: typical UK gas boiler efficiency of 85%</a></li><li><a href="https://ovoenergy.com/guides/energy-guides/air-source-heat-pump-efficiency" rel="noopener">OVO: UK average heat pump SCOP of 2.8</a></li></ul>
-    <h2>Common questions</h2><details class="faq"><summary>Is it cheaper to heat one room with an electric heater?</summary><p>Often yes, if the rest of the house can stay cold. Per kWh of heat, electricity costs far more, but you buy far fewer kWh.</p></details><details class="faq"><summary>Are heat pumps cheaper to run than gas boilers?</summary><p>On these default numbers, slightly cheaper per kWh of heat at January prices. With a better SCOP or a heat pump tariff, the gap widens.</p></details>
-    <h2>Related</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/electric-heater-running-costs/"><h3>How much does an electric heater cost to run?</h3><p>Fan, oil-filled or convector, by the hour, day and season.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/electric-blanket-running-costs/"><h3>Electric blanket or heating the room?</h3><p>What each costs a night, and over a winter.</p><span class="link-arrow">Open</span></a></div>
+    <h2>What could change your answer</h2><ul><li>A big or draughty room needs more than a 2kW heater to stay warm, and that tips things back towards central heating.</li><li>Turning off the radiators in rooms you're not using cuts how much gas the whole house burns, which narrows the gap with heating one room.</li><li>Some electricity tariffs have cheap overnight rates or special rates for heat pumps. On those, a heat pump can be a lot cheaper than gas.</li></ul>
+    <h2 id="method">How we worked it out</h2><p>We take the price of each fuel and divide by how efficiently it's turned into heat. A gas boiler turns about 85% of the gas into heat. A plug-in heater turns all of its electricity into heat. A heat pump gathers heat from the air outside, so it gives you several units of heat for each unit of electricity (that's its SCOP). For your day, we multiply the heat needed by the hours, adjust for efficiency, and multiply by the price. How much heat a whole house needs varies a lot, so if you know your figure, use it instead of our 6kW guess.</p>
+    <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://octopus.energy/heat-pump-hub/" rel="noopener">Octopus Energy: typical UK gas boiler efficiency of 85%</a></li><li><a href="https://ovoenergy.com/guides/energy-guides/air-source-heat-pump-efficiency" rel="noopener">OVO: UK average heat pump SCOP of 2.8</a></li></ul>
+    <h2>Questions people ask</h2><details class="faq"><summary>Is it cheaper to heat one room with an electric heater?</summary><p>Often, yes, as long as the rest of the house can stay cool. Each unit of electric heat costs more, but you need far fewer of them.</p></details><details class="faq"><summary>Are heat pumps cheaper to run than gas boilers?</summary><p>On our standard figures, a little cheaper at January's prices. With a well-fitted heat pump or a heat pump tariff, the difference gets bigger.</p></details>
+    <h2>You might also want to check</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/electric-heater-running-costs/"><h3>How much does an electric heater cost to run?</h3><p>What a fan, oil-filled or convector heater costs by the hour, the day and the winter.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/electric-blanket-running-costs/"><h3>Electric blanket or heating the room?</h3><p>What each costs for an evening, and over a whole winter.</p><span class="link-arrow">Take a look</span></a></div>
   </div>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/">Home &amp; energy</a></li><li><a href="../../../uk/money/">Money &amp; bills</a></li><li><a href="../../../uk/car/">Car &amp; travel</a></li><li><a href="../../../uk/all-calculators/">All calculators, A to Z</a></li><li><a href="../../../uk/my-home/">My home settings</a></li><li><a href="../../../uk/guides/">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>

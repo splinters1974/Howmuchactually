@@ -12,7 +12,7 @@
     root.querySelector('[data-box="a"]').classList.toggle('winner', a < b);
     root.querySelector('[data-box="b"]').classList.toggle('winner', b < a);
     const save = Math.abs(b - a) * v.n * v.wk;
-    out(root, 'verdict', a <= b ? `The blanket saves about <span class="save">${m(save, { whole: save >= 10 })}</span> over ${v.wk} weeks.` : `Heating the room is cheaper here, by ${m(save)} over the winter.`);
+    out(root, 'verdict', a <= b ? `Using the blanket instead saves about <span class="save">${m(save, { whole: save >= 10 })}</span> over ${v.wk} weeks.` : `With these figures, heating the room works out ${m(save)} cheaper over the winter.`);
     table(root, [['Per night', 1], ['Per week', v.n], ['Per month', v.n * 52 / 12], [`Winter (${v.wk} weeks)`, v.n * v.wk]], [a, b]);
   });
 })();

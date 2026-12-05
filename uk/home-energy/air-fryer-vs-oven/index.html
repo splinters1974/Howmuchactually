@@ -32,54 +32,58 @@
     <select id="area-region"><option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select>
     <label class="sr-only" for="area-pay">How you pay</label>
     <select id="area-pay"><option value="dd">Direct Debit</option><option value="sc">Pay on receipt</option><option value="pp">Prepayment</option></select>
-    <span class="area-note" data-area-note>Ofgem price cap rates. Figures in the text use GB averages.</span>
+    <span class="area-note" data-area-note>These are Ofgem's price cap rates for your area. The figures in the text use GB averages.</span>
   </div></div>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Air fryer vs oven</li></ol></nav></div>
 <div class="wrap">
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">Is an air fryer cheaper to run than an oven?</h1>
-      <div class="answer-box"><strong>Usually yes, for one or two portions.</strong> An air fryer heats a small space quickly, so it uses less electricity per meal. If you're filling the oven, or would need two or three air fryer batches, the gap shrinks and can flip.</div>
-      <div class="page-meta"><span>Rates checked 4 Dec 2026</span><span>Source: Ofgem price cap</span><span>Estimates, not lab measurements</span></div>
+      <div class="answer-box"><strong>For one or two people, usually yes.</strong> An air fryer only has to heat a small space, and it does it quickly, so it uses less electricity for each meal. If you're feeding a family and would need two or three batches, or you're filling the oven anyway, the oven can catch up and even come out cheaper.</div>
+      <div class="page-meta"><span>Prices checked 4 Dec 2026</span><span>From Ofgem's price cap</span></div>
+      <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>
     </div>
     <img class="calc-photo" src="../../../assets/img/thumb-air-fryer.webp" alt="Air fryer with chips at 180°C" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="air-fryer-vs-oven">
     <form class="card calc-panel" novalidate><fieldset class="rate-field" data-rate="rate" data-fuel="electricity">
-    <legend>Your electricity rate</legend>
+    <legend>Your electricity price</legend>
     <div class="segmented" role="radiogroup">
       <input type="radio" name="rate" id="rate-now" value="current" checked><label for="rate-now">Oct–Dec · <span data-rl="current" data-fuel="electricity">26.32p</span></label>
       <input type="radio" name="rate" id="rate-jan" value="next"><label for="rate-jan">Jan–Mar · <span data-rl="next" data-fuel="electricity">32.69p</span></label>
-      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">My own</label>
+      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">From my bill</label>
     </div>
-    <div class="own-rate" hidden><label for="rate-own-val">Unit rate from your bill</label>
+    <div class="own-rate" hidden><label for="rate-own-val">Your price per kWh (called the unit rate on your bill)</label>
       <div class="input-unit"><input id="rate-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="26.32"><span>p/kWh</span></div></div>
   </fieldset>
     <fieldset><legend>Air fryer</legend><div class="form-row three"><div><label for="af-w">Power</label><div class="input-unit"><input id="af-w" type="number" inputmode="decimal" min="0" step="50" value="1500"><span>W</span></div></div><div><label for="af-p">Preheat</label><div class="input-unit"><input id="af-p" type="number" inputmode="decimal" min="0" step="1" value="3"><span>mins</span></div></div><div><label for="af-c">Cook time</label><div class="input-unit"><input id="af-c" type="number" inputmode="decimal" min="0" step="1" value="18"><span>mins</span></div></div></div>
-      <div class="form-row"><div><label for="af-b">Batches for this meal</label><div class="input-unit"><input id="af-b" type="number" inputmode="decimal" min="0" step="1" value="1"><span>batch</span></div><p class="hint field-hint">Feeding four? You may need two.</p></div></div></fieldset>
+      <div class="form-row"><div><label for="af-b">Batches for this meal</label><div class="input-unit"><input id="af-b" type="number" inputmode="decimal" min="0" step="1" value="1"><span>batch</span></div><p class="hint field-hint">Feeding four? You'll probably need two.</p></div></div></fieldset>
     <fieldset><legend>Electric oven</legend><div class="form-row three"><div><label for="ov-w">Power</label><div class="input-unit"><input id="ov-w" type="number" inputmode="decimal" min="0" step="50" value="2400"><span>W</span></div></div><div><label for="ov-p">Preheat</label><div class="input-unit"><input id="ov-p" type="number" inputmode="decimal" min="0" step="1" value="12"><span>mins</span></div></div><div><label for="ov-c">Cook time</label><div class="input-unit"><input id="ov-c" type="number" inputmode="decimal" min="0" step="1" value="30"><span>mins</span></div></div></div></fieldset>
     <fieldset><legend>How often</legend><div class="form-row"><div><label for="per-week">Meals like this per week</label><div class="input-unit"><input id="per-week" type="number" inputmode="decimal" min="0" step="1" value="4"><span>meals</span></div></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
-    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">At 26.32p/kWh</span><p class="verdict" data-out="verdict">–</p><div class="cost-split num"><div data-box="af"><div class="label">Air fryer, per meal</div><div class="val" data-out="af">–</div></div><div data-box="ov"><div class="label">Oven, per meal</div><div class="val" data-out="ov">–</div></div></div><table class="period-table num"><thead><tr><th scope="col">Period</th><th scope="col">Air fryer</th><th scope="col">Oven</th><th scope="col">Difference</th></tr></thead><tbody data-out="table"></tbody></table><p class="hint" style="margin-top:14px">Uses an estimated 60% thermostat duty cycle after preheat.</p></aside>
+    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">At 26.32p/kWh</span><p class="verdict" data-out="verdict">–</p><div class="cost-split num"><div data-box="af"><div class="label">Air fryer, per meal</div><div class="val" data-out="af">–</div></div><div data-box="ov"><div class="label">Oven, per meal</div><div class="val" data-out="ov">–</div></div></div><table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">How often</span></th><th scope="col">Air fryer</th><th scope="col">Oven</th><th scope="col">Difference</th></tr></thead><tbody data-out="table"></tbody></table><p class="hint" style="margin-top:14px">Once they're up to temperature, both switch their heating on and off. We assume they're on about 60% of the time, which is our best estimate.</p></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
-    <h2>When the answer changes</h2><ul><li><strong>Big batches.</strong> A full oven tray for six may beat two or three air fryer rounds. Set batches to 2 or 3 and see.</li><li><strong>Gas ovens.</strong> Gas is about a third of the price per kWh, so a gas oven narrows the gap.</li><li><strong>Using the oven's heat twice.</strong> Cooking two dishes at once spreads the preheat cost.</li><li><strong>Long, slow cooks.</strong> For stews, a slow cooker usually beats both.</li></ul>
-    <h2 id="method">How we calculate</h2><p>Energy per meal = power (kW) × (preheat time + cook time × duty cycle). Ovens and air fryers switch their elements on and off to hold temperature, so after preheating we assume 60% for both. That is an estimate.</p>
-    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li></ul>
+    <h2>What could change your answer</h2><ul><li>A full oven tray for six can beat two or three rounds in the air fryer. Try setting batches to 2 or 3 and see what happens.</li><li>Gas costs about a third as much as electricity for the same energy, so a gas oven closes the gap.</li><li>If the oven's on anyway, cooking a second dish alongside spreads the cost of heating it up.</li><li>For stews and casseroles, a slow cooker usually beats both.</li></ul>
+    <h2 id="method">How we worked it out</h2><p>For each, we take the power in kilowatts and multiply it by the preheat time plus the cooking time. Once they're hot, ovens and air fryers switch on and off to hold their temperature, so we count the cooking time at 60%. That's our estimate. Then we multiply by your price per kWh.</p>
+    <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li></ul>
     
-    <h2>Related</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/appliance-running-costs/"><h3>What does any appliance cost to run?</h3><p>Enter the watts from the label and how long you use it.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/home-running-costs/"><h3>What does my home cost to run?</h3><p>Every appliance plus gas and standing charges, ranked by cost.</p><span class="link-arrow">Open</span></a></div>
+    <h2>You might also want to check</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/appliance-running-costs/"><h3>What does any appliance cost to run?</h3><p>Put in the watts from the label and how long it's on, and we'll do the rest.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/home-running-costs/"><h3>What does my home cost to run?</h3><p>See what each appliance costs you a month, with gas and standing charges added in.</p><span class="link-arrow">Take a look</span></a></div>
   </div>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/">Home &amp; energy</a></li><li><a href="../../../uk/money/">Money &amp; bills</a></li><li><a href="../../../uk/car/">Car &amp; travel</a></li><li><a href="../../../uk/all-calculators/">All calculators, A to Z</a></li><li><a href="../../../uk/my-home/">My home settings</a></li><li><a href="../../../uk/guides/">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../../../uk/about/">About us</a></li><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="../../../uk/about/#contact">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="../../../uk/terms/">Terms of use</a></li><li><a href="../../../uk/privacy/">Privacy</a></li><li><a href="../../../uk/privacy/#cookies">Cookies and storage</a></li><li><a href="../../../uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
-  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only, not financial or professional advice. Check your own bill and supplier.</span></div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
 </div></footer>
 <div class="toast" role="status" data-toast></div>
