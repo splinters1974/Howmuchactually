@@ -27,27 +27,44 @@
     say(`Mockup: ${a.dataset.pending} is next on the build list`);
   });
 
-  // Search: index generated at build time from src/data/calculators.mjs
+  // Search: index generated at build time from src/data/calculators.mjs.
+  // Results are real links (works in sandboxed previews and without scripted navigation).
   const index = window.HMA_SEARCH || [];
-  function find(q) {
+  const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function rank(q) {
     const words = q.split(/\s+/).filter((w) => w.length > 2);
-    let best = null, score = 0;
-    for (const c of index) {
+    return index.map((c) => {
       const hay = (c.q + ' ' + c.keys.join(' ')).toLowerCase();
-      let s = c.keys.some((k) => q.includes(k)) ? 5 : 0;
+      let s = c.keys.some((k) => q.includes(k) || (q.length > 3 && k.startsWith(q))) ? 5 : 0;
       s += words.filter((w) => hay.includes(w)).length;
-      if (s > score) { score = s; best = c; }
-    }
-    return best;
+      return [s, c];
+    }).filter(([s]) => s > 0).sort((a, b) => b[0] - a[0]).slice(0, 5).map(([, c]) => c);
   }
-  document.querySelectorAll('[data-search]').forEach((form) => {
+  document.querySelectorAll('[data-search]').forEach((form, n) => {
+    const input = form.querySelector('input');
+    const box = document.createElement('div');
+    box.className = 'search-results'; box.id = 'sr-' + n; box.hidden = true;
+    form.appendChild(box);
+    input.setAttribute('aria-controls', box.id); input.setAttribute('aria-autocomplete', 'list');
+    const show = () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) { box.hidden = true; return; }
+      const hits = rank(q);
+      box.innerHTML = hits.length
+        ? hits.map((c) => `<a href="${url(c.path)}">${escH(c.q)}</a>`).join('')
+        : `<p>Nothing for "${escH(q)}" yet. Try heater, tumble dryer or bill.</p>`;
+      box.hidden = false;
+    };
+    input.addEventListener('input', show);
+    input.addEventListener('focus', show);
+    document.addEventListener('click', (e) => { if (!form.contains(e.target)) box.hidden = true; });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Escape') box.hidden = true; });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const q = form.querySelector('input').value.trim().toLowerCase();
-      if (!q) return form.querySelector('input').focus();
-      const hit = find(q);
-      if (hit) location.href = url(hit.path);
-      else say(`Nothing for "${q}" yet. Try heater, tumble dryer or bill.`);
+      if (!input.value.trim()) return input.focus();
+      show();
+      const first = box.querySelector('a');
+      if (first) first.click(); else say(`Nothing for "${input.value.trim()}" yet. Try heater, tumble dryer or bill.`);
     });
   });
 })();
