@@ -72,7 +72,7 @@ function footer(L) {
 <div class="toast" role="status" data-toast></div>`;
 }
 
-export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null, area = false }) {
+export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null, area = false, festive = false }) {
   const L = linker(path);
   const crumbLd = crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + p })) };
   const ld = [crumbLd, jsonld].filter(Boolean).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
@@ -94,7 +94,7 @@ ${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel=
 <link rel="stylesheet" href="${L('assets/css/site.css')}">
 ${ld}
 </head>
-<body>
+<body${festive ? ' data-festive' : ''}>
 ${header(L, active)}
 <main id="main">
 ${area ? areaBar() : ''}
@@ -118,7 +118,7 @@ ${scripts.map((s) => `<script src="${L('assets/js/' + s)}"></script>`).join('\n'
 export function calcPage(o) {
   const c = o.calc;
   return page({
-    path: c.path, title: o.title, description: o.description, active: o.active || 'hub', scripts: [o.script], area: true,
+    path: c.path, title: o.title, description: o.description, active: o.active || 'hub', scripts: [o.script], area: true, festive: !!o.festive,
     crumbs: [['Home', 'uk/'], ['Home & energy', 'uk/home-energy/'], [o.crumb, c.path]],
     jsonld: o.faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: o.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : null,
     body: (L) => `<div class="wrap">

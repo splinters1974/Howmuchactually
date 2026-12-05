@@ -1,3 +1,11 @@
+// Seasonal decorations: shown 1 Dec to 6 Jan (Twelfth Night), UK time, then switch off by themselves.
+// Add ?festive=1 to a page URL to preview them out of season.
+(function () {
+  if (!document.body.hasAttribute('data-festive')) return;
+  const md = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' }).slice(5);
+  const force = /[?&]festive=1\b/.test(location.search);
+  if (force || md >= '12-01' || md <= '01-06') document.documentElement.classList.add('is-festive');
+})();
 /* Shared page behaviour: mobile menu, calculator search, mockup notices */
 (function () {
   'use strict';

@@ -469,3 +469,23 @@ details.faq p { margin: 4px 0 12px; color: var(--muted); }
 
 .guide-photo { width: 100%; height: auto; border-radius: 14px; margin: 20px 0 8px; }
 .guide .period-table { margin: 14px 0; }
+
+/* Seasonal decorations (Christmas pages only, switched on by site.js from 1 Dec to 6 Jan). Purely decorative. */
+.is-festive .calc-hero, .is-festive .guide { position: relative; padding-top: 64px; }
+.is-festive .calc-hero::before, .is-festive .guide::before, .is-festive .calc-hero::after, .is-festive .guide::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 64px; pointer-events: none;
+  background: url(../img/festive-garland.svg) repeat-x left top / 240px 64px;
+}
+.is-festive .calc-hero::after, .is-festive .guide::after { background-image: url(../img/festive-glow.svg); opacity: .5; animation: hma-twinkle 3.2s ease-in-out infinite alternate; }
+.is-festive .calc-hero > div:first-child { background: url(../img/festive-snow.svg) no-repeat right 8px top 10px / 300px auto; }
+.is-festive [data-calc] .result-card { overflow: visible; }
+.is-festive [data-calc] .result-card::before {
+  content: ""; position: absolute; top: -26px; right: 14px; width: 72px; height: 55px; pointer-events: none;
+  background: url(../img/festive-holly.svg) no-repeat center / contain;
+}
+.is-festive [data-calc] .result-card { position: relative; }
+@media (min-width: 901px) { .is-festive [data-calc] .result-card { position: sticky; } }
+@keyframes hma-twinkle { from { opacity: .15; } to { opacity: .75; } }
+@media (prefers-reduced-motion: reduce) { .is-festive .calc-hero::after, .is-festive .guide::after { animation: none; opacity: .4; } }
+@media print { .is-festive .calc-hero::before, .is-festive .calc-hero::after, .is-festive .guide::before, .is-festive .guide::after, .is-festive [data-calc] .result-card::before { display: none; } }
+.is-festive .guide::before, .is-festive .guide::after { left: var(--gutter); right: var(--gutter); }

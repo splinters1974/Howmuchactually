@@ -3,9 +3,9 @@ import { page, relatedCard, CHECKED } from '../lib/layout.mjs';
 const REVIEWED = '5 December 2026';
 const article = (path, headline, description) => ({ '@context': 'https://schema.org', '@type': 'Article', headline, description, datePublished: '2026-12-05', dateModified: '2026-12-05', mainEntityOfPage: 'https://howmuchactually.com/' + path, author: { '@type': 'Organization', name: 'How Much, Actually?' } });
 
-function guide({ path, crumb, title, description, h1, standfirst, photo, photoAlt, body, related, sources }) {
+function guide({ festive = false, path, crumb, title, description, h1, standfirst, photo, photoAlt, body, related, sources }) {
   return page({
-    path, title, description, active: 'guides',
+    path, title, description, active: 'guides', festive,
     crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/'], [crumb, path]],
     jsonld: article(path, h1, description),
     body: (L) => `<article class="wrap prose guide" style="padding-bottom:40px">
@@ -62,6 +62,7 @@ export const janGuide = guide({
 });
 
 export const xmasGuide = guide({
+  festive: true,
   path: 'uk/guides/cost-of-cooking-christmas-dinner/', crumb: 'Cost of cooking Christmas dinner',
   title: 'What does Christmas dinner cost to cook? UK energy guide 2026 | How Much, Actually?',
   description: 'The energy cost of cooking Christmas dinner on an electric or gas cooker, worked through for six people, plus what your Christmas lights cost.',

@@ -57,7 +57,7 @@ calcPage({
 
 // CHRISTMAS LIGHTS
 calcPage({
-  calc: byId['christmas-lights'], crumb: 'Christmas lights cost', script: 'calcs/xmas-lights.js',
+  calc: byId['christmas-lights'], festive: true, crumb: 'Christmas lights cost', script: 'calcs/xmas-lights.js',
   title: 'How much do Christmas lights cost to run? UK calculator 2026',
   description: 'Work out what your Christmas lights cost to run from 1 December to Twelfth Night, with December and January price cap rates applied automatically.',
   h1: 'How much do Christmas lights cost to run?',
@@ -75,7 +75,7 @@ calcPage({
 
 // CHRISTMAS DINNER
 calcPage({
-  calc: byId['christmas-dinner'], crumb: 'Cost of cooking Christmas dinner', script: 'calcs/xmas-dinner.js',
+  calc: byId['christmas-dinner'], festive: true, crumb: 'Cost of cooking Christmas dinner', script: 'calcs/xmas-dinner.js',
   title: 'What does it cost to cook Christmas dinner? UK energy calculator',
   description: 'The energy cost of cooking Christmas dinner in an electric or gas oven, on the hob, in an air fryer and microwave, at 2026 UK price cap rates.',
   h1: 'What does Christmas dinner cost to cook?',
