@@ -578,3 +578,5 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .result-note { margin: 14px 0 0; font-size: .94rem; color: var(--ink); }
 .result-note:empty { display: none; }
 .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 16px; }
+.check-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--orange-50); color: var(--ink); font-size: .92rem; border-left: 3px solid var(--orange-700); }
+.check-note:empty { display: none; }

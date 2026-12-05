@@ -22,6 +22,7 @@ calcPage({
     <fieldset><legend>Your January to March use</legend><p class="hint" style="margin-top:0">To start with, we've used a quarter of your yearly figure. Most homes use a lot more in winter, though, so if you've got last winter's bill, put those numbers in instead.</p>
       <div class="form-row">${field('qe', 'Electricity', 625, 'kWh', { step: 10 })}${field('qg', 'Gas', 2375, 'kWh', { step: 10 })}</div></fieldset>`,
   result: `<span class="tag" data-out="area">GB average, Direct Debit</span><p class="verdict" data-out="verdict">–</p>
+    <p class="check-note" data-out="check" role="status"></p>
     <div class="cost-split num"><div><div class="label">A year at today's prices</div><div class="val" data-out="before">–</div></div><div><div class="label">A year at January's prices</div><div class="val" data-out="after">–</div></div></div>
     <table class="period-table num"><thead><tr><th scope="col">Per year</th><th scope="col">Oct–Dec</th><th scope="col">Jan–Mar</th><th scope="col">Change</th></tr></thead><tbody data-out="table"></tbody></table>
     <h3 style="margin:18px 0 6px;font-size:1rem">What you'll pay from January to March</h3>
