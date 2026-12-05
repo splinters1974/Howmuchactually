@@ -1,7 +1,5 @@
-import { page, toolCard, CHECKED } from '../lib/layout.mjs';
-import { CALCS } from '../data/calculators.mjs';
-
-const groups = [['bills', 'Bills and tariffs'], ['heating', 'Heating and keeping warm'], ['laundry', 'Laundry and drying'], ['kitchen', 'Cooking and appliances']];
+import { page, finder, impactBadge, CHECKED } from '../lib/layout.mjs';
+import { CALCS, CLUSTERS } from '../data/calculators.mjs';
 
 export const hub = page({
   path: 'uk/home-energy/', active: 'hub',
@@ -12,11 +10,14 @@ export const hub = page({
   <div class="hub-hero">
     <div><h1 class="calc-h1">Home &amp; energy calculators</h1>
       <p class="hero-lede" style="margin:12px 0 0">What things really cost to run in a UK home, at today's price cap and January's. Every figure is editable.</p>
-      <div class="page-meta"><span>Rates checked ${CHECKED}</span><span>${CALCS.length} calculators</span></div></div>
+      <div class="page-meta"><span>Rates checked ${CHECKED}</span><span>${CALCS.length} calculators</span><span>Your top picks are highlighted</span></div></div>
     <img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="Kitchen with a smart energy display on the worktop" width="720" height="405" class="hub-photo">
   </div>
-  ${groups.map(([k, t]) => `<section class="section" style="padding:28px 0" aria-labelledby="g-${k}"><h2 id="g-${k}" style="font-size:1.4rem">${t}</h2>
-    <div class="grid grid-3">${CALCS.filter((c) => c.cluster === k).map((c) => toolCard(L, c)).join('')}</div></section>`).join('')}
+  ${finder({ heading: 'Not sure where to start?' })}
+  <div class="hub-list">
+  ${CLUSTERS.map(([k, t]) => `<section class="hub-group" id="${k}" aria-labelledby="g-${k}"><h2 id="g-${k}">${t}</h2>
+    <ul>${CALCS.filter((c) => c.cluster === k).map((c) => `<li data-calc-row="${c.path}"><a href="${L(c.path)}">${impactBadge(c)}<strong>${c.q}</strong><span>${c.short}</span></a></li>`).join('')}</ul></section>`).join('')}
+  </div>
 </div>`
 });
 

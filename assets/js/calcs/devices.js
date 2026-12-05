@@ -1,0 +1,33 @@
+/* Device charging costs */
+(function () {
+  const { kit } = window.HMA; const { num, rate, bind, out, m } = kit;
+  const root = document.querySelector('[data-calc]');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // [name, battery Wh (typical example), charges per week, % refilled each time, on]
+  const items = [['Phone', 15, 7, 100, 1], ['Tablet or iPad', 30, 3, 100, 1], ['Laptop', 60, 5, 100, 1], ['Smartwatch', 1.5, 7, 100, 1], ['Wireless earbuds', 2, 3, 100, 0], ['Games controller', 4, 3, 100, 0], ['E-bike', 500, 2, 100, 0], ['E-scooter', 400, 3, 100, 0]];
+  const list = root.querySelector('[data-rows]');
+  const row = ([n, wh, per, pct, on], i) => `<div class="row-item${on ? '' : ' off'}" data-i="${i}">
+    <label class="check"><input type="checkbox" ${on ? 'checked' : ''} data-on><span>${esc(n)}</span></label>
+    <div class="row-fields">
+      <div class="input-unit"><label class="sr-only" for="wh${i}">${esc(n)} battery</label><input id="wh${i}" type="number" inputmode="decimal" min="0" step="0.5" value="${wh}" data-wh><span>Wh</span></div>
+      <div class="input-unit"><label class="sr-only" for="pw${i}">${esc(n)} charges a week</label><input id="pw${i}" type="number" inputmode="decimal" min="0" step="1" value="${per}" data-per><span>/wk</span></div>
+      <div class="input-unit"><label class="sr-only" for="pc${i}">${esc(n)} percent refilled</label><input id="pc${i}" type="number" inputmode="decimal" min="0" max="100" step="5" value="${pct}" data-pct><span>%</span></div>
+    </div></div>`;
+  const render = () => { list.innerHTML = items.map(row).join(''); };
+  render();
+  root.querySelector('[data-add]').addEventListener('click', () => { sync(); items.push(['Another device', 20, 3, 100, 1]); render(); root.dispatchEvent(new Event('input')); });
+  function sync() { list.querySelectorAll('.row-item').forEach((r) => { const i = +r.dataset.i; items[i] = [items[i][0], +r.querySelector('[data-wh]').value, +r.querySelector('[data-per]').value, +r.querySelector('[data-pct]').value, r.querySelector('[data-on]').checked ? 1 : 0]; r.classList.toggle('off', !items[i][4]); }); }
+  bind(root, () => {
+    sync();
+    const p = rate(root, 'rate'), eff = num(root, 'eff');
+    if (p === null || eff === null || eff === 0) return false;
+    const rows = items.filter((r) => r[4]).map(([n, wh, per, pct]) => { const kwh = wh * (pct / 100) / (eff / 100) / 1000; return [n, kwh * p / 100, kwh * p / 100 * per * 52]; }).sort((a, b) => b[2] - a[2]);
+    const yr = rows.reduce((s, r) => s + r[2], 0);
+    out(root, 'rate-label', `At ${p}p/kWh`);
+    out(root, 'year', m(yr)); out(root, 'month', m(yr / 12));
+    const phone = rows.find((r) => r[0] === 'Phone');
+    out(root, 'verdict', phone ? `Your phone costs ${m(phone[1])} a charge, or ${m(phone[2])} a year.` : `About ${m(yr / 52)} a week for everything ticked.`);
+    const max = rows[0] ? rows[0][2] : 1;
+    out(root, 'bars', rows.map(([n, c, y]) => `<li><span>${esc(n)}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${max ? y / max * 100 : 0}%"></span></span><span class="v">${m(y)}/yr</span></li>`).join(''));
+  });
+})();

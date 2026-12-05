@@ -83,6 +83,44 @@
     return { fixed: F, variable, breakEven, diff: variable - F };
   }
 
+
+  // Energy to heat water: litres x 4.186 kJ/kg.K x temperature rise / 3600 = kWh
+  function hotWaterKwh({ litres, riseC }) {
+    assertInputs({ litres, riseC });
+    return litres * 4.186 * riseC / 3600;
+  }
+
+  // Flow of an electric shower from its power and the temperature rise (litres per minute)
+  function electricShowerFlow({ kw, riseC }) {
+    assertInputs({ kw, riseC });
+    return riseC > 0 ? kw * 60 / (4.186 * riseC) : 0;
+  }
+
+  // Simple payback in years; null if it never pays back
+  function paybackYears({ upfront, annualSaving }) {
+    if (!isValidNumber(upfront) || !Number.isFinite(annualSaving)) throw new RangeError('bad payback inputs');
+    return annualSaving > 0 ? upfront / annualSaving : null;
+  }
+
+  // Economy 7 vs single rate. Returns annual costs and the night share where they break even.
+  function economy7({ kwh, nightShare, single, singleStanding, day, night, e7Standing }) {
+    assertInputs({ kwh, nightShare, single, singleStanding, day, night, e7Standing });
+    const s = (kwh * single + 365 * singleStanding) / 100;
+    const e = (kwh * (nightShare * night + (1 - nightShare) * day) + 365 * e7Standing) / 100;
+    // solve kwh*(day - x*(day-night)) + 365*e7S = kwh*single + 365*singleS
+    const breakEven = day > night && kwh > 0 ? (kwh * (day - single) + 365 * (e7Standing - singleStanding)) / (kwh * (day - night)) : null;
+    return { single: s, e7: e, breakEven };
+  }
+
+  // Solar: annual value from self-use (avoided import) and export
+  function solarValue({ kwp, yieldPerKwp, useKwh, selfShare, importPence, exportPence }) {
+    assertInputs({ kwp, yieldPerKwp, useKwh, selfShare, importPence, exportPence });
+    const gen = kwp * yieldPerKwp;
+    const self = Math.min(gen * selfShare, useKwh);
+    const exp = gen - self;
+    return { gen, self, exp, saving: self * importPence / 100, exportIncome: exp * exportPence / 100, total: (self * importPence + exp * exportPence) / 100 };
+  }
+
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -93,7 +131,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

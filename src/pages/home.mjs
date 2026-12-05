@@ -1,5 +1,5 @@
-import { page, toolCard, CHECKED } from '../lib/layout.mjs';
-import { CALCS, byId } from '../data/calculators.mjs';
+import { page, toolCard, finder, CHECKED } from '../lib/layout.mjs';
+import { CALCS, CLUSTERS, byId } from '../data/calculators.mjs';
 
 const svg = {
   check: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -9,7 +9,6 @@ const svg = {
   up: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>'
 };
 
-const popular = ['electric-heater-running-costs', 'heated-airer-vs-tumble-dryer', 'air-fryer-vs-oven', 'gas-vs-electric-heating', 'appliance-running-costs', 'fixed-vs-variable-tariff'];
 
 export const home = page({
   path: 'uk/', active: '',
@@ -45,7 +44,13 @@ export const home = page({
   </div>
 </section>
 
-<section class="section" id="jan-2027" aria-labelledby="jan-h">
+<section class="section" id="popular" aria-label="Find my savings">
+  <div class="wrap">${finder()}
+    <p style="margin:16px 4px 0"><a class="link-arrow" href="${L('uk/home-energy/')}">Or browse all ${CALCS.length} calculators</a></p>
+  </div>
+</section>
+
+<section class="section" id="jan-2027" style="padding-top:0" aria-labelledby="jan-h">
   <div class="wrap">
     <div class="feature">
       <div>
@@ -87,15 +92,7 @@ export const home = page({
   </div>
 </section>
 
-<section class="section" id="popular" style="padding-top:0" aria-labelledby="pop-h">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="eyebrow">Popular this winter</div><h2 id="pop-h">How much does it cost?</h2></div>
-      <a class="link-arrow" href="${L('uk/home-energy/')}">All ${CALCS.length} home calculators</a>
-    </div>
-    <div class="grid grid-3">${popular.map((id) => toolCard(L, byId[id])).join('')}</div>
-  </div>
-</section>
+
 
 <section class="section" style="padding-top:0" aria-labelledby="fl-h">
   <div class="wrap">
@@ -129,20 +126,11 @@ export const home = page({
   </div>
 </section>
 
-<section class="section" id="compare" style="padding-top:0" aria-labelledby="cmp-h">
+<section class="section" style="padding-top:0" aria-labelledby="big-h">
   <div class="wrap">
-    <div class="section-head">
-      <div><div class="eyebrow">Which is cheaper?</div><h2 id="cmp-h">Compare your options</h2></div>
-      <p>No blanket rules. The cheaper option depends on how you use it, so we show you when the answer changes.</p>
-    </div>
-    <div class="grid grid-3">
-      ${[['heated-airer-vs-tumble-dryer', 'Laundry', 'Heated airer', 'low power, long time', 'Tumble dryer', 'high power, short time'],
-         ['gas-vs-electric-heating', 'Heating', 'Gas boiler', 'whole house', 'Electric heater', 'one room'],
-         ['electric-blanket-vs-heating', 'Keeping warm', 'Electric blanket', 'warms you', 'Room heater', 'warms the air']]
-        .map(([id, tag, a, as, b, bs]) => `<a class="card vs-card" href="${L(byId[id].path)}"><span class="tag">${tag}</span>
-        <div class="vs-row"><div class="side">${a}<small>${as}</small></div><div class="vs">VS</div><div class="side">${b}<small>${bs}</small></div></div>
-        <span class="link-arrow">Compare costs</span></a>`).join('')}
-    </div>
+    <div class="section-head"><div><div class="eyebrow">Big decisions, and this month</div><h2 id="big-h">Is it worth it?</h2></div>
+      <p>The two biggest home energy purchases, and two quick checks for December.</p></div>
+    <div class="grid grid-4">${['heat-pump-worth-it', 'solar-panels-worth-it', 'christmas-lights', 'christmas-dinner'].map((id) => toolCard(L, byId[id])).join('')}</div>
   </div>
 </section>
 
@@ -163,10 +151,8 @@ export const home = page({
 <section class="section" style="padding-top:0" aria-labelledby="cat-h">
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Explore</div><h2 id="cat-h">Browse by topic</h2></div></div>
-    <div class="grid grid-2">
-      <a class="card cat-card" href="${L('uk/home-energy/')}"><img src="${L('assets/img/thumb-thermostat.webp')}" alt="" width="96" height="72" class="cat-thumb" loading="lazy"><div><h3>Home &amp; energy</h3><p>Heating, laundry, cooking and bills · ${CALCS.length} calculators</p></div></a>
-      ${[['Motoring', 'Fuel, EV charging, commuting'], ['Money &amp; household', 'Pay, subscriptions, water'], ['Property', 'Moving, mortgages, improvements']].map(([t, d]) => `<div class="card cat-card soon" aria-disabled="true"><div><h3>${t}</h3><p>${d} · coming in 2027</p></div></div>`).join('')}
-    </div>
+    <div class="topic-row">${CLUSTERS.map(([k, t]) => `<a class="topic" href="${L('uk/home-energy/#' + k)}">${t}<span>${CALCS.filter((c) => c.cluster === k).length}</span></a>`).join('')}</div>
+    <p class="hint" style="margin-top:14px">Motoring, money and property calculators are coming in 2027.</p>
   </div>
 </section>
 

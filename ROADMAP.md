@@ -1,5 +1,7 @@
 # Home calculator roadmap (proposed 5 Dec 2026)
 
+**Status:** the first eight below, plus device charging, were built in v0.3. Remaining: thermostat and flow temperature (needs a heat-loss model), hot tub (validate demand first).
+
 Validate each in Keyword Planner and Trends before creating the URL. Prefer one strong page over several thin ones.
 
 | Priority | Calculator | Why now | Notes |

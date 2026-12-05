@@ -54,7 +54,31 @@
   </div>
 </section>
 
-<section class="section" id="jan-2027" aria-labelledby="jan-h">
+<section class="section" id="popular" aria-label="Find my savings">
+  <div class="wrap"><div class="finder card" data-finder>
+    <div class="finder-q">
+      <div class="eyebrow">Find my savings</div>
+      <h2 style="margin-bottom:6px">Find what's worth your time</h2>
+      <p class="hint" style="font-size:.98rem;margin:0 0 18px">Three quick taps and we'll point you at the few calculators that matter for your home, biggest likely saving first.</p>
+      <fieldset><legend>1. How do you heat your home?</legend><div class="chip-row">
+        <label class="chip-opt"><input type="radio" name="heat" value="heat_gas"><span>Gas boiler</span></label><label class="chip-opt"><input type="radio" name="heat" value="heat_electric"><span>Electric heaters</span></label><label class="chip-opt"><input type="radio" name="heat" value="heat_heatpump"><span>Heat pump</span></label><label class="chip-opt"><input type="radio" name="heat" value="heat_oil"><span>Oil or LPG</span></label></div></fieldset>
+      <fieldset><legend>2. Do you have or use any of these?</legend><div class="chip-row">
+        <label class="chip-opt"><input type="checkbox" name="use" value="use_dryer"><span>Tumble dryer</span></label><label class="chip-opt"><input type="checkbox" name="use" value="use_eshower"><span>Electric shower</span></label><label class="chip-opt"><input type="checkbox" name="use" value="use_heater"><span>Plug-in heater</span></label><label class="chip-opt"><input type="checkbox" name="use" value="use_dehum"><span>Dehumidifier</span></label><label class="chip-opt"><input type="checkbox" name="use" value="use_airfryer"><span>Air fryer</span></label><label class="chip-opt"><input type="checkbox" name="use" value="use_blanket"><span>Electric blanket</span></label><label class="chip-opt"><input type="checkbox" name="use" value="use_e7"><span>Economy 7 meter</span></label><label class="chip-opt"><input type="checkbox" name="use" value="use_solar"><span>Solar panels</span></label><label class="chip-opt"><input type="checkbox" name="use" value="use_ebike"><span>E-bike or scooter</span></label></div></fieldset>
+      <fieldset><legend>3. What would help most?</legend><div class="chip-row">
+        <label class="chip-opt"><input type="radio" name="goal" value="goal_cut"><span>Cut my bills</span></label><label class="chip-opt"><input type="radio" name="goal" value="goal_jan"><span>Understand January's rise</span></label><label class="chip-opt"><input type="radio" name="goal" value="goal_buy"><span>Decide on a big purchase</span></label><label class="chip-opt"><input type="radio" name="goal" value="goal_xmas"><span>Christmas costs</span></label></div></fieldset>
+      <div class="finder-actions"><button type="button" class="btn btn-primary finder-jump" data-jump>See my top three ↓</button><button type="button" class="link-btn" data-reset>Clear answers</button></div>
+    </div>
+    <div class="finder-a" aria-live="polite" tabindex="-1" data-answers>
+      <h3 data-picks-title>Most useful right now</h3>
+      <div class="picks" data-picks></div>
+      <p class="hint" style="margin:12px 0 0">Ranked by how much money is usually at stake for homes like yours. Nothing you tick leaves your device.</p>
+    </div>
+  </div>
+    <p style="margin:16px 4px 0"><a class="link-arrow" href="../uk/home-energy/">Or browse all 19 calculators</a></p>
+  </div>
+</section>
+
+<section class="section" id="jan-2027" style="padding-top:0" aria-labelledby="jan-h">
   <div class="wrap">
     <div class="feature">
       <div>
@@ -96,33 +120,7 @@
   </div>
 </section>
 
-<section class="section" id="popular" style="padding-top:0" aria-labelledby="pop-h">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="eyebrow">Popular this winter</div><h2 id="pop-h">How much does it cost?</h2></div>
-      <a class="link-arrow" href="../uk/home-energy/">All 10 home calculators</a>
-    </div>
-    <div class="grid grid-3"><a class="card tool-card has-thumb" href="../uk/home-energy/electric-heater-running-costs/">
-    <img class="tool-thumb" src="../assets/img/thumb-thermostat.webp" alt="" width="408" height="304" loading="lazy">
-    <div class="tool-body"><span class="tag">Heating</span>
-    <h3>How much does an electric heater cost to run?</h3><p>Fan, oil-filled or convector, by the hour, day and season.</p><span class="link-arrow">Work it out</span></div></a><a class="card tool-card has-thumb" href="../uk/home-energy/heated-airer-vs-tumble-dryer/">
-    <img class="tool-thumb" src="../assets/img/thumb-laundry.webp" alt="" width="408" height="304" loading="lazy">
-    <div class="tool-body"><span class="tag">Laundry</span>
-    <h3>Heated airer or tumble dryer: which is cheaper?</h3><p>Airer, three kinds of dryer and a dehumidifier, per load.</p><span class="link-arrow">Work it out</span></div></a><a class="card tool-card has-thumb" href="../uk/home-energy/air-fryer-vs-oven/">
-    <img class="tool-thumb" src="../assets/img/thumb-air-fryer.webp" alt="" width="408" height="304" loading="lazy">
-    <div class="tool-body"><span class="tag">Cooking</span>
-    <h3>Is an air fryer cheaper to run than an oven?</h3><p>The same meal, cooked both ways.</p><span class="link-arrow">Work it out</span></div></a><a class="card tool-card has-thumb" href="../uk/home-energy/gas-vs-electric-heating/">
-    <img class="tool-thumb" src="../assets/img/thumb-heat-pump.webp" alt="" width="408" height="304" loading="lazy">
-    <div class="tool-body"><span class="tag">Heating</span>
-    <h3>Is gas or electric heating cheaper?</h3><p>Boiler, plug-in heater and heat pump, per kWh of heat.</p><span class="link-arrow">Work it out</span></div></a><a class="card tool-card has-thumb" href="../uk/home-energy/appliance-running-costs/">
-    <img class="tool-thumb" src="../assets/img/photo-kitchen-720.webp" alt="" width="408" height="304" loading="lazy">
-    <div class="tool-body"><span class="tag">Any appliance</span>
-    <h3>What does any appliance cost to run?</h3><p>Enter the watts from the label and how long you use it.</p><span class="link-arrow">Work it out</span></div></a><a class="card tool-card has-thumb" href="../uk/home-energy/fixed-vs-variable-tariff/">
-    <img class="tool-thumb" src="../assets/img/thumb-gas-hob.webp" alt="" width="408" height="304" loading="lazy">
-    <div class="tool-body"><span class="tag">Bills</span>
-    <h3>Should I fix my energy tariff?</h3><p>Compare a fixed quote with the price cap, and see where it breaks even.</p><span class="link-arrow">Work it out</span></div></a></div>
-  </div>
-</section>
+
 
 <section class="section" style="padding-top:0" aria-labelledby="fl-h">
   <div class="wrap">
@@ -156,21 +154,23 @@
   </div>
 </section>
 
-<section class="section" id="compare" style="padding-top:0" aria-labelledby="cmp-h">
+<section class="section" style="padding-top:0" aria-labelledby="big-h">
   <div class="wrap">
-    <div class="section-head">
-      <div><div class="eyebrow">Which is cheaper?</div><h2 id="cmp-h">Compare your options</h2></div>
-      <p>No blanket rules. The cheaper option depends on how you use it, so we show you when the answer changes.</p>
-    </div>
-    <div class="grid grid-3">
-      <a class="card vs-card" href="../uk/home-energy/heated-airer-vs-tumble-dryer/"><span class="tag">Laundry</span>
-        <div class="vs-row"><div class="side">Heated airer<small>low power, long time</small></div><div class="vs">VS</div><div class="side">Tumble dryer<small>high power, short time</small></div></div>
-        <span class="link-arrow">Compare costs</span></a><a class="card vs-card" href="../uk/home-energy/gas-vs-electric-heating/"><span class="tag">Heating</span>
-        <div class="vs-row"><div class="side">Gas boiler<small>whole house</small></div><div class="vs">VS</div><div class="side">Electric heater<small>one room</small></div></div>
-        <span class="link-arrow">Compare costs</span></a><a class="card vs-card" href="../uk/home-energy/electric-blanket-vs-heating/"><span class="tag">Keeping warm</span>
-        <div class="vs-row"><div class="side">Electric blanket<small>warms you</small></div><div class="vs">VS</div><div class="side">Room heater<small>warms the air</small></div></div>
-        <span class="link-arrow">Compare costs</span></a>
-    </div>
+    <div class="section-head"><div><div class="eyebrow">Big decisions, and this month</div><h2 id="big-h">Is it worth it?</h2></div>
+      <p>The two biggest home energy purchases, and two quick checks for December.</p></div>
+    <div class="grid grid-4"><a class="card tool-card has-thumb" href="../uk/home-energy/is-a-heat-pump-worth-it/">
+    <img class="tool-thumb" src="../assets/img/thumb-heat-pump.webp" alt="" width="408" height="304" loading="lazy">
+    <div class="tool-body"><span class="tag">Worth it?</span>
+    <h3>Is a heat pump worth it?</h3><p>Running costs against your boiler, the £7,500 grant and the payback.</p><span class="link-arrow">Work it out</span></div></a><a class="card tool-card has-thumb" href="../uk/home-energy/are-solar-panels-worth-it/">
+    <img class="tool-thumb" src="../assets/img/thumb-solar-home.webp" alt="" width="408" height="304" loading="lazy">
+    <div class="tool-body"><span class="tag">Worth it?</span>
+    <h3>Are solar panels worth it?</h3><p>Savings, export payments and payback, with or without a battery.</p><span class="link-arrow">Work it out</span></div></a><a class="card tool-card has-thumb" href="../uk/home-energy/christmas-lights-cost/">
+    <img class="tool-thumb" src="../assets/img/photo-home-heating-720.webp" alt="" width="408" height="304" loading="lazy">
+    <div class="tool-body"><span class="tag">Christmas</span>
+    <h3>How much do Christmas lights cost to run?</h3><p>Every set of lights, from 1 December to Twelfth Night.</p><span class="link-arrow">Work it out</span></div></a><a class="card tool-card has-thumb" href="../uk/home-energy/cost-of-cooking-christmas-dinner/">
+    <img class="tool-thumb" src="../assets/img/photo-family-kitchen-720.webp" alt="" width="408" height="304" loading="lazy">
+    <div class="tool-body"><span class="tag">Christmas</span>
+    <h3>What does Christmas dinner cost to cook?</h3><p>Oven, hob, air fryer and microwave, for the whole table.</p><span class="link-arrow">Work it out</span></div></a></div>
   </div>
 </section>
 
@@ -191,10 +191,8 @@
 <section class="section" style="padding-top:0" aria-labelledby="cat-h">
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Explore</div><h2 id="cat-h">Browse by topic</h2></div></div>
-    <div class="grid grid-2">
-      <a class="card cat-card" href="../uk/home-energy/"><img src="../assets/img/thumb-thermostat.webp" alt="" width="96" height="72" class="cat-thumb" loading="lazy"><div><h3>Home &amp; energy</h3><p>Heating, laundry, cooking and bills · 10 calculators</p></div></a>
-      <div class="card cat-card soon" aria-disabled="true"><div><h3>Motoring</h3><p>Fuel, EV charging, commuting · coming in 2027</p></div></div><div class="card cat-card soon" aria-disabled="true"><div><h3>Money &amp; household</h3><p>Pay, subscriptions, water · coming in 2027</p></div></div><div class="card cat-card soon" aria-disabled="true"><div><h3>Property</h3><p>Moving, mortgages, improvements · coming in 2027</p></div></div>
-    </div>
+    <div class="topic-row"><a class="topic" href="../uk/home-energy/#bills">Bills and tariffs<span>4</span></a><a class="topic" href="../uk/home-energy/#heating">Heating and keeping warm<span>3</span></a><a class="topic" href="../uk/home-energy/#water">Hot water and laundry<span>4</span></a><a class="topic" href="../uk/home-energy/#kitchen">Cooking, appliances and gadgets<span>4</span></a><a class="topic" href="../uk/home-energy/#upgrades">Is it worth it?<span>2</span></a><a class="topic" href="../uk/home-energy/#christmas">Christmas<span>2</span></a></div>
+    <p class="hint" style="margin-top:14px">Motoring, money and property calculators are coming in 2027.</p>
   </div>
 </section>
 
@@ -224,7 +222,7 @@
   <div class="footer-grid">
     <div><img class="footer-logo" src="../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
       <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
-    <div><h4>Calculators</h4><ul><li><a href="../uk/home-energy/home-running-costs/">What does my home cost to run</a></li><li><a href="../uk/home-energy/appliance-running-costs/">What does any appliance cost to run</a></li><li><a href="../uk/home-energy/electric-heater-running-costs/">How much does an electric heater cost to run</a></li><li><a href="../uk/home-energy/gas-vs-electric-heating/">Is gas or electric heating cheaper</a></li><li><a href="../uk/home-energy/electric-blanket-vs-heating/">Electric blanket or heating the room</a></li><li><a href="../uk/home-energy/heated-airer-vs-tumble-dryer/">Heated airer or tumble dryer: which is cheaper</a></li><li><a href="../uk/home-energy/">All home &amp; energy</a></li></ul></div>
+    <div><h4>Calculators</h4><ul><li><a href="../uk/home-energy/home-running-costs/">What does my home cost to run</a></li><li><a href="../uk/home-energy/fixed-vs-variable-tariff/">Should I fix my energy tariff</a></li><li><a href="../uk/home-energy/economy-7/">Is Economy 7 worth it for me</a></li><li><a href="../uk/home-energy/electric-heater-running-costs/">How much does an electric heater cost to run</a></li><li><a href="../uk/home-energy/gas-vs-electric-heating/">Is gas or electric heating cheaper</a></li><li><a href="../uk/home-energy/electric-blanket-vs-heating/">Electric blanket or heating the room</a></li><li><a href="../uk/home-energy/">All home &amp; energy</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="../uk/how-we-calculate/">How we calculate</a></li><li><a href="../uk/how-we-calculate/#sources">Sources</a></li><li><a href="#" data-pending="/uk/about/">About us</a></li><li><a href="#" data-pending="/uk/contact/">Contact</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="#" data-pending="/uk/privacy/">Privacy</a></li><li><a href="#" data-pending="/uk/cookies/">Cookies</a></li><li><a href="#" data-pending="/uk/accessibility/">Accessibility</a></li></ul></div>
   </div>
@@ -236,6 +234,7 @@
 <script src="../assets/js/search-index.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/kit.js"></script>
+<script src="../assets/js/finder.js"></script>
 <script src="../assets/js/home.js"></script>
 </body>
 </html>

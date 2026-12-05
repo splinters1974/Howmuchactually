@@ -68,3 +68,28 @@ test('fixed vs variable: a 10% dearer fix needs the cap up ~13.3% from April to 
   const r = E.fixedVsVariable({ elecKwh: 2500, gasKwh: 9500, hasGas: true, fixed: dear, cap: T.next });
   close(r.breakEven, 0.1 * 12 / 9, 1e-9);
 });
+
+test('hot water: 60 litres heated by 30°C takes about 2.09 kWh', () => {
+  close(E.hotWaterKwh({ litres: 60, riseC: 30 }), 60 * 4.186 * 30 / 3600);
+  close(E.hotWaterKwh({ litres: 60, riseC: 30 }), 2.093, 1e-3);
+});
+
+test('electric shower: 9.5kW with a 30°C rise gives about 4.5 litres a minute', () => {
+  close(E.electricShowerFlow({ kw: 9.5, riseC: 30 }), 4.539, 1e-3);
+});
+
+test('payback: £4,500 at £300 a year is 15 years; no saving never pays back', () => {
+  assert.equal(E.paybackYears({ upfront: 4500, annualSaving: 300 }), 15);
+  assert.equal(E.paybackYears({ upfront: 4500, annualSaving: -10 }), null);
+});
+
+test('economy 7: equal standing charges break even where blended rate equals single rate', () => {
+  const r = E.economy7({ kwh: 3900, nightShare: 0.5, single: 30, singleStanding: 50, day: 40, night: 20, e7Standing: 50 });
+  close(r.breakEven, 0.5); close(r.single, r.e7, 1e-9);
+});
+
+test('solar: self-use capped at household use; rest exported', () => {
+  const r = E.solarValue({ kwp: 4, yieldPerKwp: 850, useKwh: 1000, selfShare: 0.4, importPence: 30, exportPence: 10 });
+  assert.equal(r.gen, 3400); assert.equal(r.self, 1000); assert.equal(r.exp, 2400);
+  close(r.total, 300 + 240);
+});

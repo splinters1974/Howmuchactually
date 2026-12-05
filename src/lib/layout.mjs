@@ -1,5 +1,5 @@
 // Shared page shell. Every page is generated through page(); nothing is hand-copied.
-import { CALCS } from '../data/calculators.mjs';
+import { CALCS, IMPACT } from '../data/calculators.mjs';
 
 export const SITE = 'https://howmuchactually.com/';
 export const CHECKED = '4 Dec 2026';
@@ -103,6 +103,7 @@ ${footer(L)}
 <script src="${L('assets/js/search-index.js')}"></script>
 <script src="${L('assets/js/site.js')}"></script>
 <script src="${L('assets/js/kit.js')}"></script>
+<script src="${L('assets/js/finder.js')}"></script>
 ${scripts.map((s) => `<script src="${L('assets/js/' + s)}"></script>`).join('\n')}
 </body>
 </html>
@@ -155,3 +156,29 @@ export function toolCard(L, c, { thumb = true } = {}) {
 
 // Standard result table for periodic costs
 export const periodTable = (cols) => `<table class="period-table num"><thead><tr><th scope="col">Period</th>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody data-out="table"></tbody></table>`;
+
+// "Find my savings": three questions, live top three. Used on the homepage and the hub.
+export function finder({ heading = 'Find what\'s worth your time', intro = 'Three quick taps and we\'ll point you at the few calculators that matter for your home, biggest likely saving first.' } = {}) {
+  const chip = (type, name, value, label) => `<label class="chip-opt"><input type="${type}" name="${name}" value="${value}"><span>${label}</span></label>`;
+  return `<div class="finder card" data-finder>
+    <div class="finder-q">
+      <div class="eyebrow">Find my savings</div>
+      <h2 style="margin-bottom:6px">${heading}</h2>
+      <p class="hint" style="font-size:.98rem;margin:0 0 18px">${intro}</p>
+      <fieldset><legend>1. How do you heat your home?</legend><div class="chip-row">
+        ${chip('radio', 'heat', 'heat_gas', 'Gas boiler')}${chip('radio', 'heat', 'heat_electric', 'Electric heaters')}${chip('radio', 'heat', 'heat_heatpump', 'Heat pump')}${chip('radio', 'heat', 'heat_oil', 'Oil or LPG')}</div></fieldset>
+      <fieldset><legend>2. Do you have or use any of these?</legend><div class="chip-row">
+        ${chip('checkbox', 'use', 'use_dryer', 'Tumble dryer')}${chip('checkbox', 'use', 'use_eshower', 'Electric shower')}${chip('checkbox', 'use', 'use_heater', 'Plug-in heater')}${chip('checkbox', 'use', 'use_dehum', 'Dehumidifier')}${chip('checkbox', 'use', 'use_airfryer', 'Air fryer')}${chip('checkbox', 'use', 'use_blanket', 'Electric blanket')}${chip('checkbox', 'use', 'use_e7', 'Economy 7 meter')}${chip('checkbox', 'use', 'use_solar', 'Solar panels')}${chip('checkbox', 'use', 'use_ebike', 'E-bike or scooter')}</div></fieldset>
+      <fieldset><legend>3. What would help most?</legend><div class="chip-row">
+        ${chip('radio', 'goal', 'goal_cut', 'Cut my bills')}${chip('radio', 'goal', 'goal_jan', "Understand January's rise")}${chip('radio', 'goal', 'goal_buy', 'Decide on a big purchase')}${chip('radio', 'goal', 'goal_xmas', 'Christmas costs')}</div></fieldset>
+      <div class="finder-actions"><button type="button" class="btn btn-primary finder-jump" data-jump>See my top three ↓</button><button type="button" class="link-btn" data-reset>Clear answers</button></div>
+    </div>
+    <div class="finder-a" aria-live="polite" tabindex="-1" data-answers>
+      <h3 data-picks-title>Most useful right now</h3>
+      <div class="picks" data-picks></div>
+      <p class="hint" style="margin:12px 0 0">Ranked by how much money is usually at stake for homes like yours. Nothing you tick leaves your device.</p>
+    </div>
+  </div>`;
+}
+
+export const impactBadge = (c) => `<span class="impact impact-${c.impact}">${IMPACT[c.impact]}</span>`;

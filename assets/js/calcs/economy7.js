@@ -1,0 +1,22 @@
+/* Economy 7 vs single rate */
+(function () {
+  const { kit, economy7 } = window.HMA; const { num, rate, bind, out, m } = kit;
+  const root = document.querySelector('[data-calc]');
+  bind(root, () => {
+    const single = rate(root, 'rate');
+    const v = { kwh: num(root, 'kwh'), night: num(root, 'night'), ss: num(root, 'ss') };
+    if (single === null || Object.values(v).some((x) => x === null)) return false;
+    const filled = ['day', 'nt', 'e7s'].every((id) => root.querySelector('#' + id).value !== '');
+    if (!filled) { out(root, 'verdict', 'Enter the day rate, night rate and standing charge from your Economy 7 bill.'); out(root, 'single', m(((v.kwh * single) + 365 * v.ss) / 100, { whole: true })); out(root, 'e7', '–'); out(root, 'be', '–'); return true; }
+    const day = num(root, 'day'), nt = num(root, 'nt'), e7s = num(root, 'e7s');
+    if ([day, nt, e7s].includes(null)) return false;
+    const r = economy7({ kwh: v.kwh, nightShare: Math.min(v.night, 100) / 100, single, singleStanding: v.ss, day, night: nt, e7Standing: e7s });
+    out(root, 'single', m(r.single, { whole: true })); out(root, 'e7', m(r.e7, { whole: true }));
+    root.querySelector('[data-box="a"]').classList.toggle('winner', r.single < r.e7);
+    root.querySelector('[data-box="b"]').classList.toggle('winner', r.e7 < r.single);
+    const d = Math.abs(r.single - r.e7);
+    out(root, 'verdict', r.e7 < r.single ? `Economy 7 saves you about <span class="save">${m(d, { whole: true })} a year</span>.` : `A single rate would save you about <span class="save">${m(d, { whole: true })} a year</span>.`);
+    const be = r.breakEven;
+    out(root, 'be', be === null ? 'Your night rate needs to be lower than your day rate.' : be <= 0 ? 'Economy 7 wins however little you use at night.' : be >= 1 ? "Economy 7 can't beat the single rate with these prices." : `Economy 7 pays once more than ${Math.ceil(be * 100)}% of your electricity is used at night. You're at ${v.night}%.`);
+  });
+})();

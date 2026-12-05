@@ -6,7 +6,9 @@ import { SITE } from './src/lib/layout.mjs';
 const out = process.env.OUT || '.';
 const { home } = await import('./src/pages/home.mjs');
 const { hub, method } = await import('./src/pages/hub.mjs');
-const { pages } = await import('./src/pages/calculators.mjs');
+const { pages: p1 } = await import('./src/pages/calculators.mjs');
+const { pages2 } = await import('./src/pages/calculators2.mjs');
+const pages = [...p1, ...pages2];
 
 const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method };
 CALCS.filter((c) => !c.path.includes('#')).forEach((c, i) => { files[c.path] = pages.find((p) => p.includes(`<link rel="canonical" href="${SITE}${c.path}">`)); });
@@ -18,7 +20,7 @@ for (const [path, html] of Object.entries(files)) {
 }
 
 // Search index for site.js
-writeFileSync(`${out}/assets/js/search-index.js`, `window.HMA_SEARCH=${JSON.stringify(CALCS.map(({ q, path, keys }) => ({ q, path, keys })))};\n`);
+writeFileSync(`${out}/assets/js/search-index.js`, `window.HMA_SEARCH=${JSON.stringify(CALCS.map(({ q, path, keys, short, impact, score, why, seasonal }) => ({ q, path, keys, short, impact, score, why, seasonal: !!seasonal })))};\n`);
 
 // Sitemap
 const urls = Object.keys(files).map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>2026-12-05</lastmod></url>`).join('\n');

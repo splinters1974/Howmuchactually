@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB" data-root="../../../" data-preview="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are solar panels worth it? UK payback calculator with battery</title>
+<meta name="description" content="Estimate solar panel savings, Smart Export Guarantee income and payback in the UK, with and without a home battery.">
+<link rel="canonical" href="https://howmuchactually.com/uk/home-energy/are-solar-panels-worth-it/">
+<meta property="og:title" content="Are solar panels worth it? UK payback calculator with battery">
+<meta property="og:description" content="Estimate solar panel savings, Smart Export Guarantee income and payback in the UK, with and without a home battery.">
+<meta property="og:image" content="https://howmuchactually.com/assets/img/logo-full.webp">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="icon" href="../../../assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://howmuchactually.com/uk/"},{"@type":"ListItem","position":2,"name":"Home & energy","item":"https://howmuchactually.com/uk/home-energy/"},{"@type":"ListItem","position":3,"name":"Are solar panels worth it?","item":"https://howmuchactually.com/uk/home-energy/are-solar-panels-worth-it/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../../../uk/" aria-label="How Much, Actually? home"><img src="../../../assets/img/logo-wordmark.webp" alt="How Much, Actually?" width="137" height="58"></a>
+  <nav class="main-nav" id="main-nav" aria-label="Main"><a href="../../../uk/home-energy/" aria-current="page">Home &amp; energy</a><a href="../../../uk/home-energy/home-running-costs/">Home running costs</a><a href="../../../uk/how-we-calculate/">How we calculate</a></nav>
+  <form class="header-search" role="search" data-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525C72" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr-only" for="hs">Search calculators</label><input id="hs" type="search" placeholder="Search calculators" autocomplete="off"></form>
+  <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../uk/">Home</a></li><li><a href="../../../uk/home-energy/">Home & energy</a></li><li aria-current="page">Are solar panels worth it?</li></ol></nav></div>
+<div class="wrap">
+  <div class="calc-hero with-photo">
+    <div>
+      <h1 class="calc-h1">Are solar panels worth it?</h1>
+      <div class="answer-box"><strong>On typical figures, solar panels pay for themselves in around 9 to 12 years.</strong> What matters most is how much of the power you use yourself, your export rate and your quote. A battery lets you use more of your own power, but adds cost.</div>
+      <div class="page-meta"><span>Rates checked 4 Dec 2026</span><span>Source: Ofgem price cap</span><span>Yield, self-use and costs are estimates; use your quote</span></div>
+    </div>
+    <img class="calc-photo" src="../../../assets/img/thumb-solar-home.webp" alt="Brick house with solar panels on the roof" width="408" height="304">
+  </div>
+  <div class="calc-layout" data-calc="solar-panels-worth-it">
+    <form class="card calc-panel" novalidate><fieldset class="rate-field" data-rate="rate" data-fuel="electricity">
+    <legend>Electricity you buy</legend>
+    <div class="segmented" role="radiogroup">
+      <input type="radio" name="rate" id="rate-now" value="current" checked><label for="rate-now">Now · 26.32p</label>
+      <input type="radio" name="rate" id="rate-jan" value="next"><label for="rate-jan">From 1 Jan · 32.69p</label>
+      <input type="radio" name="rate" id="rate-own" value="own"><label for="rate-own">My own</label>
+    </div>
+    <div class="own-rate" hidden><label for="rate-own-val">Unit rate from your bill</label>
+      <div class="input-unit"><input id="rate-own-val" type="number" inputmode="decimal" min="0" step="0.01" value="26.32"><span>p/kWh</span></div></div>
+  </fieldset>
+    <fieldset><legend>Your system</legend><div class="form-row"><div><label for="kwp">System size</label><div class="input-unit"><input id="kwp" type="number" inputmode="decimal" min="0" step="0.1" value="4"><span>kWp</span></div></div><div><label for="region">Where you live</label><select id="region"><option value="950">South of England</option><option value="850" selected>Midlands and Wales</option><option value="800">North of England</option><option value="750">Scotland</option></select></div></div>
+      <div class="form-row"><div><label for="yield">Generation per kWp</label><div class="input-unit"><input id="yield" type="number" inputmode="decimal" min="0" step="10" value="850"><span>kWh a year</span></div><p class="hint field-hint">Estimate; your installer quote will show it</p></div><div><label for="cost">System cost</label><div class="input-unit"><input id="cost" type="number" inputmode="decimal" min="0" step="50" value="6750"><span>£</span></div><p class="hint field-hint">Based on £7,600 for 4.5kWp (Energy Saving Trust)</p></div></div></fieldset>
+    <fieldset><legend>Your home</legend><div class="form-row"><div><label for="use">Electricity you use</label><div class="input-unit"><input id="use" type="number" inputmode="decimal" min="0" step="50" value="2500"><span>kWh a year</span></div></div><div><label for="self">Share of solar you use yourself</label><div class="input-unit"><input id="self" type="number" inputmode="decimal" min="0" step="1" value="40"><span>%</span></div><p class="hint field-hint">Estimate: higher if someone is home in the day</p></div></div>
+      <div class="form-row"><div><label for="exp">Export rate</label><div class="input-unit"><input id="exp" type="number" inputmode="decimal" min="0" step="0.5" value="12"><span>p/kWh</span></div><p class="hint field-hint">Deals range from about 4p to 25p</p></div></div></fieldset>
+    <fieldset><legend>Add a battery?</legend><div class="form-row"><div><label for="bcost">Battery cost</label><div class="input-unit"><input id="bcost" type="number" inputmode="decimal" min="0" step="100" value="3000"><span>£</span></div><p class="hint field-hint">Example; use your quote</p></div><div><label for="bself">Self-use with a battery</label><div class="input-unit"><input id="bself" type="number" inputmode="decimal" min="0" step="1" value="75"><span>%</span></div><p class="hint field-hint">Estimate</p></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
+    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">At 26.32p/kWh</span><p class="verdict" data-out="verdict">–</p>
+    <div class="cost-split num"><div><div class="label">Panels only, per year</div><div class="val" data-out="a">–</div></div><div><div class="label">With battery, per year</div><div class="val" data-out="b">–</div></div></div>
+    <table class="period-table num"><thead><tr><th></th><th>Panels</th><th>+ Battery</th></tr></thead><tbody data-out="table"></tbody></table></aside>
+  </div>
+  <div class="prose section" style="padding-top:56px">
+    <h2>When the answer changes</h2><ul><li><strong>Export rate.</strong> Rates vary widely, and the best are often only for customers whose supplier installed the panels.</li><li><strong>Daytime use.</strong> Running the washing machine or charging an EV in daylight lifts the share you use yourself.</li><li><strong>Roof.</strong> South-facing and unshaded is best. East-west roofs generate less but spread it across the day.</li></ul>
+    <h2 id="method">How we calculate</h2><p>Generation = system size × generation per kWp. Power you use yourself (capped at your total use) saves the price you would have paid; the rest is exported at your export rate. Payback = cost ÷ yearly value. It ignores panel degradation, inverter replacement and future price changes, so treat it as a guide.</p>
+    <h2 id="sources">Sources</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 4 Dec 2026</li><li><a href="https://www.which.co.uk/reviews/solar-panels/article/energy-green-generation/solar-panel-costs-aDxBY2v7kr60" rel="noopener">Which?: Energy Saving Trust estimate of about £7,600 for a 4.5kWp system; 4kWp generates over 3,000 kWh a year</a></li></ul>
+    
+    <h2>Related</h2>
+    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/is-a-heat-pump-worth-it/"><h3>Is a heat pump worth it?</h3><p>Running costs against your boiler, the £7,500 grant and the payback.</p><span class="link-arrow">Open</span></a><a class="card tool-card" href="../../../uk/home-energy/economy-7/"><h3>Is Economy 7 worth it for me?</h3><p>Day and night rates against a single rate, and how much you need to use at night.</p><span class="link-arrow">Open</span></a></div>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><img class="footer-logo" src="../../../assets/img/logo-dark.webp" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
+      <p style="font-size:.92rem;max-width:36ch">Free calculators for everyday UK costs. We don't sell energy or take commission on switching.</p></div>
+    <div><h4>Calculators</h4><ul><li><a href="../../../uk/home-energy/home-running-costs/">What does my home cost to run</a></li><li><a href="../../../uk/home-energy/fixed-vs-variable-tariff/">Should I fix my energy tariff</a></li><li><a href="../../../uk/home-energy/economy-7/">Is Economy 7 worth it for me</a></li><li><a href="../../../uk/home-energy/electric-heater-running-costs/">How much does an electric heater cost to run</a></li><li><a href="../../../uk/home-energy/gas-vs-electric-heating/">Is gas or electric heating cheaper</a></li><li><a href="../../../uk/home-energy/electric-blanket-vs-heating/">Electric blanket or heating the room</a></li><li><a href="../../../uk/home-energy/">All home &amp; energy</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="../../../uk/how-we-calculate/">How we calculate</a></li><li><a href="../../../uk/how-we-calculate/#sources">Sources</a></li><li><a href="#" data-pending="/uk/about/">About us</a></li><li><a href="#" data-pending="/uk/contact/">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#" data-pending="/uk/privacy/">Privacy</a></li><li><a href="#" data-pending="/uk/cookies/">Cookies</a></li><li><a href="#" data-pending="/uk/accessibility/">Accessibility</a></li></ul></div>
+  </div>
+  <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Estimates for guidance only. Check your own bill and supplier.</span></div>
+</div></footer>
+<div class="toast" role="status" data-toast></div>
+<script src="../../../assets/js/engine.js"></script>
+<script src="../../../assets/js/tariffs.js"></script>
+<script src="../../../assets/js/search-index.js"></script>
+<script src="../../../assets/js/site.js"></script>
+<script src="../../../assets/js/kit.js"></script>
+<script src="../../../assets/js/finder.js"></script>
+<script src="../../../assets/js/calcs/solar.js"></script>
+</body>
+</html>

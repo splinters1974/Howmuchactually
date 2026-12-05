@@ -1,4 +1,4 @@
-# HowMuchActually.com: UK mockup (v0.2)
+# HowMuchActually.com: UK mockup (v0.3)
 
 Static, clickable mockup of the UK site from the 4 Dec 2026 brief. Plain HTML, CSS and JS so it can be reviewed and deployed today. The production build moves to Astro (see "Next steps"); the calculation engine and tariff data are written to carry straight over.
 
@@ -8,7 +8,8 @@ Static, clickable mockup of the UK site from the 4 Dec 2026 brief. Plain HTML, C
 |---|---|
 | `build.mjs`, `src/` | **Edit here.** Node build (no dependencies) that generates every page in `uk/` from shared layout, page definitions and `src/data/calculators.mjs`. Run `npm run build` after any change |
 | `uk/index.html` | Homepage: hero and search, January 2027 bill-change calculator, popular tools, flagship "What does my home cost to run?", comparisons, categories, guides, trust strip |
-| `uk/home-energy/` | Hub plus all 10 launch calculators: home running costs, bill increase (homepage), appliance, electric heater, gas vs electric heating, blanket vs heating, airer vs tumble dryer, dehumidifier, air fryer vs oven, fixed vs variable |
+| `uk/home-energy/` | Hub (finder + grouped list) and 19 calculators. Launch set: home running costs, bill increase (homepage), appliance, electric heater, gas vs electric heating, blanket vs heating, airer vs tumble dryer, dehumidifier, air fryer vs oven, fixed vs variable. Added in v0.3: device charging, Christmas lights, Christmas dinner, shower cost, Economy 7, cheapest way to cook, washing machine and dishwasher, heat pump worth it, solar worth it |
+| `assets/js/finder.js` | "Find my savings": 3 questions rank the calculators by money at stake. Weights and reasons live in `src/data/calculators.mjs` (`score`, `why`, `impact`) |
 | `uk/how-we-calculate/` | Formulas, rates, labelled estimates and sources |
 | `assets/js/kit.js`, `assets/js/calcs/` | Shared calculator helpers (rate picker, validation, sticky mobile result) and one small script per calculator |
 | `assets/js/engine.js` | Pure calculation functions. No rounding until display |
@@ -80,3 +81,17 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 | Tumble dryer kWh per full load | vented 5.3, condenser 5.2, heat pump 2.2 | Currys, 9kg examples |
 | Thermostat duty cycle | 60% | Estimate, labelled on page |
 | Whole-house heat demand | 6kW | Estimate, labelled on page |
+| Water and sewerage | £4.21 per m³ | Thames Water 2026/27 metered charges (example) |
+| Economy 7 typical use | 3,900 kWh | Ofgem TDCV for multi-register meters |
+| Heat pump install | £12,000 | Government estimate (via Rightmove) |
+| Boiler Upgrade Scheme | £7,500; £9,000 off-gas to Mar 2027 | GOV.UK |
+| New gas boiler | £3,700 | Energy Saving Trust (via Which?) |
+| Solar system cost | £7,600 per 4.5kWp | Energy Saving Trust (via Which?) |
+| Solar yield, self-use, export, battery cost | 850 kWh/kWp, 40%/75%, 12p, £3,000 | Estimates, labelled on page |
+| Device battery sizes, charger efficiency | phone 15Wh etc, 85% | Estimates, labelled on page |
+| Christmas lights wattage | 5W to 10W per 100 LEDs | EDF |
+| Washing temperatures | 30°C = 62%, 20°C = 38% of 40°C energy | Which? |
+
+## Finder logic
+
+Each calculator has a base score plus weights for answers (heating type, what you own, your goal). The top three by total score show with the reason attached to the answer that lifted them most. Christmas calculators get +2 in December. Answers are kept in the visitor's browser only (localStorage). To change the ranking, edit `score` in `src/data/calculators.mjs` and rebuild.
