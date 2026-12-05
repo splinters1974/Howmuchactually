@@ -1,6 +1,8 @@
 import { page, toolCard, finder, priceSetting, CHECKED } from '../lib/layout.mjs';
 import { CALCS, AREAS, byId } from '../data/calculators.mjs';
 
+const AREA_ICONS = {"home-energy": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg>", "money": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 5.5a4 4 0 0 0-7 2.6V12\"/><path d=\"M6 12h8\"/><path d=\"M8 12v3c0 2-1 3-2.5 4H17\"/></svg>", "car": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 17h14v-5l-2-5H7l-2 5z\"/><path d=\"M3 12h18\"/><circle cx=\"7.5\" cy=\"17\" r=\"1.8\"/><circle cx=\"16.5\" cy=\"17\" r=\"1.8\"/></svg>"};
+
 const svg = {
   check: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>',
   pen: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>',
@@ -57,8 +59,8 @@ export const home = page({
 <section class="section" aria-labelledby="areas-h">
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">What would you like to work out?</h2></div></div>
-    <div class="grid grid-3 area-cards">${Object.entries(AREAS).map(([k, a]) => { const cs = CALCS.filter((c) => c.area === k); const top = cs.filter((c) => c.impact === 'big').concat(cs.filter((c) => c.impact !== 'big')).slice(0, 3); return `<div class="card area-card">
-      <h3><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></h3><p class="area-count">${cs.length} calculator${cs.length === 1 ? '' : 's'}</p>
+    <div class="grid grid-3 area-cards">${Object.entries(AREAS).map(([k, a]) => { const cs = CALCS.filter((c) => c.area === k); const top = cs.filter((c) => c.impact === 'big').concat(cs.filter((c) => c.impact !== 'big')).slice(0, 3); return `<div class="card area-card area-${k}">
+      <div class="area-head"><span class="area-icon">${AREA_ICONS[k]}</span><div><h3><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></h3><p class="area-count">${cs.length} calculator${cs.length === 1 ? '' : 's'}</p></div></div>
       <ul>${top.map((c) => `<li><a href="${L(c.path)}">${c.q}</a></li>`).join('')}${(a.soon || []).slice(0, 3 - top.length).map((t) => `<li class="soon-item">${t} <span>Coming soon</span></li>`).join('')}</ul>
       <a class="link-arrow" href="${L(a.path)}">See them all</a></div>`; }).join('')}</div>
   </div>

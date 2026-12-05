@@ -33,8 +33,8 @@ export function rateField(name, { label = 'Your electricity price', fuel = 'elec
   return `<fieldset class="rate-field" data-rate="${name}" data-fuel="${fuel}">
     <legend>${label}</legend>
     <div class="segmented" role="radiogroup">
-      <input type="radio" name="${name}" id="${name}-now" value="current" checked><label for="${name}-now">Oct–Dec · <span data-rl="current" data-fuel="${fuel}">${now}</span></label>
-      <input type="radio" name="${name}" id="${name}-jan" value="next"><label for="${name}-jan">Jan–Mar · <span data-rl="next" data-fuel="${fuel}">${jan}</span></label>
+      <input type="radio" name="${name}" id="${name}-now" value="current" checked><label for="${name}-now"><span class="seg-t">Oct–Dec</span> <span class="seg-p" data-rl="current" data-fuel="${fuel}">${now}</span></label>
+      <input type="radio" name="${name}" id="${name}-jan" value="next"><label for="${name}-jan"><span class="seg-t">Jan–Mar</span> <span class="seg-p" data-rl="next" data-fuel="${fuel}">${jan}</span></label>
       <input type="radio" name="${name}" id="${name}-own" value="own"><label for="${name}-own">From my bill</label>
     </div>
     <div class="own-rate" hidden><label for="${name}-own-val">Your price per kWh (called the unit rate on your bill)</label>
@@ -60,7 +60,7 @@ function header(L, active) {
 function footer(L) {
   return `<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
-    <div><img class="footer-logo" src="${L('assets/img/logo-dark.webp')}" width="560" height="249" alt="How Much, Actually? Real answers. Everyday savings." loading="lazy">
+    <div><img class="footer-logo" src="${L('assets/img/report-logo.png')}" width="420" height="187" alt="How Much, Actually? Real answers. Everyday savings.">
       <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we calculate</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>

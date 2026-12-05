@@ -580,3 +580,29 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 16px; }
 .check-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--orange-50); color: var(--ink); font-size: .92rem; border-left: 3px solid var(--orange-700); }
 .check-note:empty { display: none; }
+
+/* ---------- Pass 1: design polish ---------- */
+.big-search button { white-space: nowrap; }
+.footer-logo { width: 190px; height: auto; background: none; }
+.result-card .tag, .feature-calc .tag { text-transform: none; letter-spacing: 0; font-size: .8rem; }
+/* Rate pickers: equal columns that wrap neatly on a phone */
+.segmented { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); border-radius: 14px; width: 100%; max-width: 460px; }
+.segmented label { justify-content: center; text-align: center; border-radius: 10px; line-height: 1.25; padding: 8px 10px; font-weight: 650; }
+.segmented label span { white-space: nowrap; }
+/* Area cards with a coloured accent */
+.area-card { border-top: 4px solid var(--navy-900); }
+.area-card.area-home-energy { border-top-color: var(--orange-500); }
+.area-card.area-money { border-top-color: var(--green-700); }
+.area-card.area-car { border-top-color: var(--red-600); }
+.area-head { display: flex; gap: 12px; align-items: center; margin-bottom: 4px; }
+.area-head .area-count { margin: 2px 0 0; }
+.area-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--orange-50); color: var(--orange-700); }
+.area-money .area-icon { background: var(--green-50); color: var(--green-700); }
+.area-car .area-icon { background: var(--red-50); color: var(--red-700); }
+.area-card ul { margin-top: 12px; }
+/* Tighter vertical rhythm on the homepage */
+.section { padding: clamp(40px, 6vw, 72px) 0; }
+.segmented label { display: flex; flex-direction: column; gap: 1px; }
+.segmented .seg-t { font-weight: 700; }
+.segmented .seg-p { font-size: .82rem; font-weight: 600; opacity: .85; }
+@media (max-width: 600px) { .hero-photo { aspect-ratio: 2 / 1; } .hero { padding-bottom: 32px; } }
