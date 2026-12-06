@@ -37,6 +37,7 @@ export const method = page({
     <tr><td>Electricity unit</td><td>26.32p/kWh</td><td>32.69p/kWh</td></tr><tr><td>Electricity standing</td><td>54.83p/day</td><td>54.77p/day</td></tr>
     <tr><td>Gas unit</td><td>7.97p/kWh</td><td>10.96p/kWh</td></tr><tr><td>Gas standing</td><td>29.68p/day</td><td>29.65p/day</td></tr></tbody></table>
   <p>When we talk about a typical home, we mean Ofgem's figure of 2,500 kWh of electricity and 9,500 kWh of gas a year.</p>
+  <p>If you tell us your type of home, bedrooms and how many people live there in My home, we estimate your use from Ofgem's low, medium and high figures instead. Ofgem says a low user is roughly a flat or one-bed home with one or two people (1,600 kWh of electricity, 6,000 of gas), medium is a two or three-bed home with two or three people (2,500 and 9,500), and high is four bedrooms or more with four or five people (3,800 and 14,000). We place your home between those points. Bedrooms and the type of home mostly decide the gas, because that's about heating the building. The number of people mostly decides the electricity. It's still a guess: insulation and habits move the real figure a lot, which is why a figure from your bill always comes first.</p>
   <h2>The guesses we've had to make</h2>
   <ul class="assume-list">
     <li>Ovens, air fryers and heaters with a thermostat switch on and off to hold their temperature, so they don't use full power the whole time. We assume they're on about 60% of the time once they're hot. Real figures vary.</li>
@@ -54,6 +55,8 @@ export const method = page({
   <h2 id="sources">Where our figures come from</h2>
   <ul>
     <li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: price cap unit rates and standing charges</a></li>
+    <li><a href="https://www.ofgem.gov.uk/sites/default/files/2026-05/Review%20of%20typical%20domestic%20consumption%20values%20decision.pdf" rel="noopener">Ofgem: typical domestic consumption values, decision (May 2026)</a></li>
+    <li><a href="https://www.gov.uk/find-energy-certificate" rel="noopener">GOV.UK: find an energy certificate (EPC)</a></li>
     <li><a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027" rel="noopener">Ofgem: changes to the cap, 1 January to 31 March 2027</a></li>
     <li><a href="https://octopus.energy/heat-pump-hub/" rel="noopener">Octopus Energy: typical gas boiler efficiency</a></li>
     <li><a href="https://ovoenergy.com/guides/energy-guides/air-source-heat-pump-efficiency" rel="noopener">OVO: UK average heat pump SCOP</a></li>

@@ -155,3 +155,9 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - Finder wording now says it's a rough guide based on our estimates, not data; answers can be kept off the device (opt-out)
 - Ofgem Open Government Licence attribution in the footer; third-party figures marked as not implying endorsement
 - Footer and terms say results are estimates, not financial or professional advice
+
+## v0.9: home size estimates
+- My home asks for type of home, bedrooms and people (all optional). `homeEstimate()` in engine.js places the home between Ofgem's 2026 low, medium and high typical consumption values (gas 6,000/9,500/14,000; electricity 1,600/2,500/3,800; Economy 7 1,900/3,400/6,100).
+- Order on every calculator: the person's own bill figure, then the estimate from their home, then the typical home.
+- People also set showers, washes and dishwasher loads a week. Gas use sets heat-pump use, monthly gas on home running costs and the heat-loss guess on gas vs electric heating.
+- Check the TDCVs whenever Ofgem reviews them (last: decision May 2026, in force 1 July 2026).

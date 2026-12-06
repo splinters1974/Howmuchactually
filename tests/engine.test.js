@@ -160,3 +160,15 @@ test('take-home: pension and student loan', () => {
   const s = E.takeHome({ gross: 40000, pensionPct: 5, sacrifice: true });
   close(s.ni, (38000 - 12570) * 0.08, 1e-6);
 });
+
+test('home estimate: Ofgem 2026 anchors', () => {
+  let r = E.homeEstimate({ type: 'semi', beds: 3, people: 3 });
+  assert.equal(r.gas, 9500); assert.equal(r.elec, 2500);            // Ofgem medium
+  r = E.homeEstimate({ type: 'flat', beds: 1, people: 1 });
+  assert.equal(r.gas, 6000); assert.equal(r.elec, 1600);            // Ofgem low (clamped)
+  r = E.homeEstimate({ type: 'semi', beds: 5, people: 5 });
+  assert.equal(r.gas, 14000); assert.equal(r.elec, 3800);           // Ofgem high
+  r = E.homeEstimate({ type: 'detached', beds: 4, people: 4 });
+  assert.equal(r.gas, 14000); assert.ok(r.elec > 3000 && r.elec <= 3800);
+  assert.equal(E.homeEstimate({ beds: 3, people: 2 }).showersPerWeek, 14);
+});

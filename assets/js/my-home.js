@@ -15,8 +15,26 @@
     form.querySelector(`input[name=mh-tariff][value=${h.tariff === 'fixed' ? 'fixed' : 'cap'}]`).checked = true;
     const o = h.own || {}; $('mh-eu').value = o.eUnit ?? ''; $('mh-es').value = o.eSc ?? ''; $('mh-gu').value = o.gUnit ?? ''; $('mh-gs').value = o.gSc ?? '';
     $('mh-fixend').value = h.fixEnd || ''; $('mh-ek').value = h.kwh?.e ?? ''; $('mh-gk').value = h.kwh?.g ?? '';
+    const z = h.size || {}; $('mh-type').value = z.type || ''; $('mh-beds').value = z.beds || ''; $('mh-people').value = z.people || '';
+  }
+  // Estimate from the home's size, anchored to Ofgem's typical homes
+  const estBox = form.querySelector('[data-mh-estimate]');
+  function readSize() {
+    const type = $('mh-type').value, beds = Number($('mh-beds').value) || null, people = Number($('mh-people').value) || null;
+    return type || beds || people ? { type: type || null, beds, people } : null;
+  }
+  function estimate(size) {
+    if (!size || !(size.beds || size.people)) return null;
+    return window.HMA.homeEstimate({ type: size.type || 'semi', beds: size.beds || size.people || 3, people: size.people || Math.min(5, size.beds || 2) });
+  }
+  function showEstimate() {
+    const est = estimate(readSize()), noGas = $('mh-nogas').checked;
+    $('mh-ek').placeholder = est ? est.elec : 2500; $('mh-gk').placeholder = est ? est.gas : 9500;
+    estBox.hidden = !est; if (!est) return;
+    estBox.innerHTML = 'Our guess for a home like yours: about <strong>' + fmt(est.elec) + ' kWh</strong> of electricity' + (noGas ? '' : ' and <strong>' + fmt(est.gas) + ' kWh</strong> of gas') + ' a year. That\'s based on Ofgem\'s figures for low, medium and high-use homes. How well insulated it is matters just as much, so a figure from your bill is always better.';
   }
   function sync() {
+    showEstimate();
     fixedBox.hidden = form.querySelector('input[name=mh-tariff]:checked').value !== 'fixed';
     const noGas = $('mh-nogas').checked;
     form.querySelectorAll('[data-gas-row]').forEach((r) => { r.hidden = noGas; });
@@ -33,8 +51,11 @@
     if (!h) { status.textContent = 'Not saved yet'; summary.textContent = 'Once you\'ve saved your details, these calculators will use them straight away.'; fixBtn.hidden = true; return; }
     const bits = [T.areaLabel()];
     bits.push(h.tariff === 'fixed' && h.own?.eUnit ? `fixed deal at ${h.own.eUnit}p electricity` : 'price cap rates');
-    if (h.kwh?.e) bits.push(`${fmt(h.kwh.e)} kWh electricity`);
-    if (h.gas === false) bits.push('no gas'); else if (h.kwh?.g) bits.push(`${fmt(h.kwh.g)} kWh gas`);
+    const est = estimate(h.size);
+    if (h.size?.beds) bits.push(`${h.size.beds}${h.size.beds >= 5 ? '+' : ''} bedroom${h.size.beds > 1 ? 's' : ''}`);
+    if (h.size?.people) bits.push(`${h.size.people}${h.size.people >= 5 ? '+' : ''} ${h.size.people > 1 ? 'people' : 'person'}`);
+    if (h.kwh?.e) bits.push(`${fmt(h.kwh.e)} kWh electricity`); else if (est) bits.push(`about ${fmt(est.elec)} kWh electricity (our estimate)`);
+    if (h.gas === false) bits.push('no gas'); else if (h.kwh?.g) bits.push(`${fmt(h.kwh.g)} kWh gas`); else if (est) bits.push(`about ${fmt(est.gas)} kWh gas (our estimate)`);
     status.textContent = 'Saved on this device';
     summary.textContent = 'Your calculators will now start with: ' + bits.join(', ') + '.';
     const rd = h.tariff === 'fixed' ? reminderDate(h.fixEnd) : null;
@@ -51,7 +72,7 @@
     const [eu, es, gu, gs, ek, gk] = f.map((x) => x.v);
     const fixed = form.querySelector('input[name=mh-tariff]:checked').value === 'fixed';
     const h = { v: 1, region: $('mh-region').value, pay: $('mh-pay').value, gas: !$('mh-nogas').checked, tariff: fixed ? 'fixed' : 'cap',
-      own: fixed ? { eUnit: eu, eSc: es, gUnit: gu, gSc: gs } : null, kwh: { e: ek, g: gk }, fixEnd: fixed ? $('mh-fixend').value || null : null, saved: T.today };
+      own: fixed ? { eUnit: eu, eSc: es, gUnit: gu, gSc: gs } : null, kwh: { e: ek, g: gk }, size: readSize(), fixEnd: fixed ? $('mh-fixend').value || null : null, saved: T.today };
     try {
       localStorage.setItem('hma-home', JSON.stringify(h));
       T.setArea(h.region, h.pay);

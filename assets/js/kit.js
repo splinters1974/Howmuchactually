@@ -93,7 +93,7 @@
 
 
   // ---------- My home (saved only when the user presses Save on /uk/my-home/) ----------
-  // Shape: { v:1, region, pay, gas, tariff:'cap'|'fixed', own:{eUnit,eSc,gUnit,gSc}, kwh:{e,g}, fixEnd, saved }
+  // Shape: { v:1, region, pay, gas, tariff:'cap'|'fixed', own:{eUnit,eSc,gUnit,gSc}, kwh:{e,g}, size:{type,beds,people}|null, fixEnd, saved }
   function readHome() { try { const h = JSON.parse(localStorage.getItem('hma-home') || 'null'); return h && h.v === 1 ? h : null; } catch (e) { return null; } }
   const home = readHome();
 
@@ -129,14 +129,30 @@
   // Prefill order: shared link, then saved home, then page defaults
   const calcRoot = document.querySelector('[data-calc], [data-bill-calc]');
   const shared = shareParams();
-  let usedHome = false;
+  let usedHome = false, usedEstimate = false, usedPeople = false;
   if (shared && shared.get('area')) T.setArea(shared.get('area'), shared.get('pay'));
   if (calcRoot) {
     const form = calcRoot.querySelector('form') || calcRoot;
     if (shared) applyInputs(form, shared);
     else if (home) {
       const set = (id, v) => { const el = form.querySelector('#' + id); if (el && v != null && v !== '') { if (el.type === 'checkbox') el.checked = !!v; else el.value = v; usedHome = true; } };
-      if (home.kwh) { set('e', home.kwh.e); set('billkwh', home.kwh.e); if (home.gas !== false) set('g', home.kwh.g); }
+      // Own bill figures first, then an estimate from the home's size, then the page's typical-home default
+      const z = home.size;
+      const est = z && (z.beds || z.people) && window.HMA.homeEstimate ? window.HMA.homeEstimate({ type: z.type || 'semi', beds: z.beds || z.people || 3, people: z.people || Math.min(5, z.beds || 2) }) : null;
+      const kw = home.kwh || {};
+      const eUse = kw.e || (est && est.elec), gUse = home.gas === false ? null : (kw.g || (est && est.gas));
+      const before = usedHome;
+      set('e', eUse); set('billkwh', eUse); set('g', gUse);
+      const id = calcRoot.dataset.calc;
+      if (id === 'home-running-costs' && gUse) set('gas', Math.round(gUse / 12 / 10) * 10);
+      if (id === 'heat-pump-worth-it') set('use', gUse);
+      if (id === 'solar-panels-worth-it') set('use', eUse);
+      if (id === 'economy-7') set('kwh', kw.e || (est && est.e7));
+      if (id === 'gas-vs-electric-heating' && gUse) set('house', Math.max(3, Math.round(gUse / 1600 * 2) / 2));
+      if (est && id === 'shower-cost') set('per-week', est.showersPerWeek);
+      if (est && id === 'washing-machine-and-dishwasher') { set('wm-n', est.washesPerWeek); set('dw-n', est.dishLoadsPerWeek); }
+      usedPeople = !!est && (id === 'shower-cost' || id === 'washing-machine-and-dishwasher');
+      usedEstimate = !usedPeople && !!est && usedHome && !before && !(kw.e && (kw.g || home.gas === false));
       if (home.gas === false) set('nogas', true);
       if (home.tariff === 'fixed' && home.own) {
         form.querySelectorAll('[data-rate]').forEach((fs) => {
@@ -169,7 +185,7 @@
       if (summary) summary.textContent = where() + ', ' + PAYS[T.area.pay];
       let html = '';
       if (shared) html = 'You\'re looking at a result someone shared with you. <a href="' + location.pathname + '">Start with your own figures</a>';
-      else if (usedHome) html = 'We\'re using the home details you saved. <a href="' + root + 'uk/my-home/' + (document.documentElement.dataset.preview === '1' ? 'index.html' : '') + '">Change them</a>';
+      else if (usedHome) html = (usedPeople ? 'We\'ve started with how many people live in your home. Change the numbers if your house does things differently. ' : usedEstimate ? 'We\'ve started with an estimate from the size of your home. A figure from your bill will be closer. ' : 'We\'re using the home details you saved. ') + '<a href="' + root + 'uk/my-home/' + (document.documentElement.dataset.preview === '1' ? 'index.html' : '') + '">Change them</a>';
       else if (T.area.region === 'ni') html = "The price cap doesn't cover Northern Ireland, so we're using GB averages. For a closer answer, choose 'From my bill' below and put in your own price.";
       note.innerHTML = html; note.hidden = !html;
     };

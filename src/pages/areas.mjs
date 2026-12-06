@@ -79,8 +79,16 @@ export const myHome = page({
         <div class="form-row"><div><label for="mh-fixend">Fixed deal ends</label><input id="mh-fixend" type="date"><p class="hint field-hint">We'll offer you a reminder six weeks before, so you've time to find a new deal.</p></div></div>
       </div>
     </fieldset>
+    <fieldset><legend>About your home</legend>
+      <p class="hint" style="margin-top:0">If you don't know what you use a year, this lets us make a sensible guess instead of using an average home.</p>
+      <div class="form-row three"><div><label for="mh-type">Type of home</label><select id="mh-type"><option value="">Not saying</option><option value="flat">Flat</option><option value="terraced">Terraced house</option><option value="semi">Semi-detached</option><option value="detached">Detached</option><option value="bungalow">Bungalow</option></select></div>
+      <div><label for="mh-beds">Bedrooms</label><select id="mh-beds"><option value="">Not saying</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 or more</option></select></div>
+      <div><label for="mh-people">People living there</label><select id="mh-people"><option value="">Not saying</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 or more</option></select></div></div>
+      <p class="estimate-note" data-mh-estimate hidden></p>
+    </fieldset>
     <fieldset><legend>How much you use a year</legend>
-      <p class="hint" style="margin-top:0">Your annual statement or supplier's app will show this. A typical home uses about 2,500 kWh of electricity and 9,500 kWh of gas.</p>
+      <p class="hint" style="margin-top:0">Your annual statement or supplier's app will show this, and it beats any guess. Leave these blank and we'll use the estimate from your home.</p>
+      <p class="hint">No bill to hand? Your home's energy certificate (EPC) gives an estimate of the heating it needs. <a href="https://www.gov.uk/find-energy-certificate" rel="noopener">Find your home's EPC</a> (England, Wales and Northern Ireland). In Scotland, use the <a href="https://www.scottishepcregister.org.uk/" rel="noopener">Scottish EPC register</a>.</p>
       <div class="form-row"><div><label for="mh-ek">Electricity</label><div class="input-unit"><input id="mh-ek" type="number" inputmode="decimal" min="0" step="50" placeholder="2500"><span>kWh</span></div></div>
       <div data-gas-row><label for="mh-gk">Gas</label><div class="input-unit"><input id="mh-gk" type="number" inputmode="decimal" min="0" step="50" placeholder="9500"><span>kWh</span></div></div></div>
     </fieldset>

@@ -200,6 +200,33 @@
     return { a, b, extraGross, extraNet, keep: extraGross > 0 ? extraNet / extraGross : 0, extraPension: b.pension - a.pension };
   }
 
+  // ---------- Estimating a home's yearly use from its size ----------
+  // Anchored to Ofgem's 2026 Typical Domestic Consumption Values (from 1 July 2026):
+  // low = flat or 1-bed, 1-2 people; medium = 2-3 bed, 2-3 people; high = 4+ bed, 4-5 people.
+  const TDCV = { gas: [6000, 9500, 14000], elec: [1600, 2500, 3800], e7: [1900, 3400, 6100] };
+  const lerp3 = (vals, level) => {
+    const l = Math.max(0, Math.min(2, level));
+    return l <= 1 ? vals[0] + (vals[1] - vals[0]) * l : vals[1] + (vals[2] - vals[1]) * (l - 1);
+  };
+  // type: flat | terraced | semi | detached | bungalow; beds: 1-5 (5 = 5 or more); people: 1-5 (5 = 5 or more)
+  function homeEstimate({ type = 'semi', beds = 3, people = 2 }) {
+    assertInputs({ beds, people });
+    const bedLevel = { 1: 0, 2: 0.5, 3: 1, 4: 1.5, 5: 2 }[Math.min(5, Math.max(1, Math.round(beds)))];
+    const pplLevel = { 1: 0, 2: 0.5, 3: 1, 4: 1.5, 5: 2 }[Math.min(5, Math.max(1, Math.round(people)))];
+    const typeAdj = { flat: -0.5, terraced: -0.25, semi: 0, bungalow: 0, detached: 0.5 }[type] ?? 0;
+    // Heating (gas) follows the building; electricity follows the people more than the rooms
+    const gasLevel = bedLevel + typeAdj;
+    const elecLevel = pplLevel * 0.6 + bedLevel * 0.4 + typeAdj * 0.3;
+    const round = (n) => Math.round(n / 100) * 100;
+    return {
+      gas: round(lerp3(TDCV.gas, gasLevel)), elec: round(lerp3(TDCV.elec, elecLevel)), e7: round(lerp3(TDCV.e7, elecLevel)),
+      gasLevel: Math.max(0, Math.min(2, gasLevel)), elecLevel: Math.max(0, Math.min(2, elecLevel)),
+      showersPerWeek: Math.min(5, Math.round(people)) * 7,
+      washesPerWeek: [2, 3, 4, 5, 6][Math.min(5, Math.round(people)) - 1],
+      dishLoadsPerWeek: [2, 4, 5, 6, 7][Math.min(5, Math.round(people)) - 1]
+    };
+  }
+
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -210,7 +237,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
