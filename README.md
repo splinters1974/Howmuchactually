@@ -198,3 +198,4 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - Header nav: the desktop menu now needs about 940px to fit on one line with the full logo, so the menu button shows below 940px and the search box from 1180px. Before this, the nav wrapped onto two lines between 761 and 1100px.
 - On the navy result panel, links are now white (v2.0 keeps on-dark red for the logo).
 - Open: the horizontal PNG's "Actually?" sits lower than "How Much"; a vector redraw should fix it. The 512px icon is upscaled and soft.
+- Follow-up (same day): the stacked logo (v2.0's primary) replaces the horizontal in the header, PDF and share images until the vector redraw fixes the horizontal's baseline. Header logo 140px; menu button below 840px, search box from 1080px. Structured-data logo is the sharp 192px tile. Red status on the navy result panel stays on-dark red, an owner-approved exception recorded in the design system.
