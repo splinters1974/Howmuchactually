@@ -6,7 +6,7 @@ export const CHECKED = '4 Dec 2026';
 const PREVIEW = process.env.PREVIEW === '1';
 // THE LAUNCH SWITCH. false = every page says noindex and robots.txt blocks all crawlers (mockup).
 // true = pages are indexable, robots.txt allows crawling and points to the sitemap, and IndexNow pings Bing on each deploy.
-export const INDEXING = false;
+export const INDEXING = true;
 const NOINDEX = !INDEXING;
 export const SITE_NAME = 'How Much Actually?';
 // Every page registers its preview-image headline here; build.mjs writes tools/og-manifest.json from it
