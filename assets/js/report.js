@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   // Brand v1.0: navy #10243C, action red #C9252D, orange dot #F59A23 (decoration only), paper #F6F2EA, slate #475569
-  const NAVY = [16, 36, 60], RED = [201, 37, 45], ORANGE = [245, 154, 35], CREAM = [246, 242, 234], INK = [16, 36, 60], MUTED = [71, 85, 105], LINE = [211, 216, 223], GREEN = [23, 112, 74];
+  const NAVY = [16, 36, 60], RED = [201, 37, 45], ORANGE = [245, 154, 35], CREAM = [246, 242, 234], INK = [16, 36, 60], MUTED = [71, 85, 105], LINE = [211, 216, 223], SOFT = [169, 184, 204];
   const W = 210, H = 297, M = 16, CW = W - M * 2;
 
   // Helvetica in PDFs only covers Western European characters, so tidy anything else
@@ -143,7 +143,9 @@
     // Header band
     doc.setFillColor(...NAVY); doc.rect(0, 0, W, 30, 'F');
     doc.setFillColor(...RED); doc.rect(0, 30, W, 1.2, 'F');
-    if (logo) { const lw = 62, lhh = lw * logo.naturalHeight / logo.naturalWidth; doc.addImage(logo, 'PNG', M, 15 - lhh / 2, lw, lhh); }
+    if (logo) { const lw = 62, lhh = lw * logo.naturalHeight / logo.naturalWidth; doc.addImage(logo, 'PNG', M - 1, 13 - lhh / 2, lw, lhh); }
+    setText(8.5, 'normal', [220, 226, 234]);
+    doc.text('Find out what things really cost.', M + 0.3, 22.5);
     setText(9, 'normal', [210, 216, 230]);
     doc.text('Your results', W - M, 12.5, { align: 'right' });
     setText(10.5, 'bold', [255, 255, 255]);
@@ -188,7 +190,7 @@
           ensure(8);
           setText(9.5, 'normal', INK); doc.text(doc.splitTextToSize(label, 62)[0], M, y + 4);
           doc.setFillColor(236, 239, 243); doc.roundedRect(M + 66, y + 1.2, 86, 3.6, 1.6, 1.6, 'F');
-          if (pct > 0) { doc.setFillColor(...(best ? GREEN : NAVY)); doc.roundedRect(M + 66, y + 1.2, Math.max(2, 86 * Math.min(pct, 100) / 100), 3.6, 1.6, 1.6, 'F'); }
+          if (pct > 0) { doc.setFillColor(...(best ? NAVY : SOFT)); doc.roundedRect(M + 66, y + 1.2, Math.max(2, 86 * Math.min(pct, 100) / 100), 3.6, 1.6, 1.6, 'F'); }
           setText(9.5, 'bold', INK); doc.text(val, W - M, y + 4, { align: 'right' });
           y += 7.5;
         });

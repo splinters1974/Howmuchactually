@@ -14,15 +14,15 @@ const svg = {
 
 export const home = page({
   path: 'uk/', active: '',
-  title: 'How Much Actually? Free UK cost calculators and comparisons',
+  title: 'How Much Actually? Find out what things really cost | Free UK calculators',
   description: 'Free calculators and straightforward comparisons for everyday spending. See what your appliances, heating and energy bills actually cost you, using current UK rates.',
-  ogHeadline: 'What do everyday things really cost?', ogKicker: 'Free UK calculators',
+  ogHeadline: 'Find out what things really cost.', ogKicker: 'Free UK calculators',
   scripts: ['home.js'],
   body: (L) => `
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>Life's expensive. <span class="swoosh">Let's make sense of it.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
+      <h1>Find out what things <span class="swoosh">really cost.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
       <p class="hero-lede">Free calculators that show what everyday things really cost, from the tumble dryer to your January energy bill. Put in your own numbers and get an honest answer, with nothing to sign up for.</p>
       <form class="big-search" role="search" data-search>
         <label class="sr-only" for="q">What would you like to work out?</label>

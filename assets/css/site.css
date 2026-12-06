@@ -41,8 +41,9 @@
   --orange-500: var(--brand-orange);
   --orange-700: var(--brand-action-red); /* was dark orange text; orange never carries text in this brand */
   --orange-50:  #FEF4E6;
-  --green-700:  #17704A;  /* "cheaper" results, always with a word. Status colours aren't in the brand guide yet */
-  --green-50:   #E9F6EF;
+  /* Status: red is the only signal colour (decided Dec 2026). Good news uses navy, always with a word, never colour alone */
+  --green-700:  var(--brand-navy);
+  --green-50:   var(--navy-50);
 
   /* Surfaces */
   --cream: var(--brand-paper);
@@ -649,7 +650,7 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
   --line: rgba(255,255,255,.24); --line-strong: rgba(255,255,255,.6);
   --paper: rgba(255,255,255,.08); --bg-alt: rgba(255,255,255,.08);
   --red-600: var(--brand-ondark-red); --red-700: #FF8C8C; --red-50: rgba(255,81,81,.16);
-  --green-700: #7FE0AE; --green-50: rgba(127,224,174,.14);
+  --green-700: #FFFFFF; --green-50: rgba(255,255,255,.14);
   --orange-50: rgba(245,154,35,.16); --orange-700: #FFB766;
   --link: var(--brand-ondark-red); --focus: #FFFFFF;
 }

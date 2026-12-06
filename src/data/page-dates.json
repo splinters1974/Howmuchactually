@@ -1,158 +1,158 @@
 {
  "uk/": {
-  "hash": "44bb51f6d8611872",
+  "hash": "7dff40633201d038",
   "date": "2026-12-06"
  },
  "uk/home-energy/": {
-  "hash": "996b3ed60b470ff7",
+  "hash": "67c19cabe6f781ea",
   "date": "2026-12-06"
  },
  "uk/how-we-calculate/": {
-  "hash": "54695b3d5df078f9",
+  "hash": "f37705bc91f22293",
   "date": "2026-12-06"
  },
  "uk/about/": {
-  "hash": "e13ca316c1c6cf97",
+  "hash": "a86aebed37966129",
   "date": "2026-12-06"
  },
  "uk/terms/": {
-  "hash": "12f23f751845e4e7",
+  "hash": "316acf3621e20ac5",
   "date": "2026-12-06"
  },
  "uk/privacy/": {
-  "hash": "aa392d2fe648d0aa",
+  "hash": "fa84c598ff3843f6",
   "date": "2026-12-06"
  },
  "uk/accessibility/": {
-  "hash": "c1f93e34b425f184",
+  "hash": "cb610c217ececba9",
   "date": "2026-12-06"
  },
  "uk/guides/": {
-  "hash": "b874f5fa752c7123",
+  "hash": "806c4367a4bdb02e",
   "date": "2026-12-06"
  },
  "uk/money/": {
-  "hash": "b7fcdcae1bbc098d",
+  "hash": "40d5e647639ad5c9",
   "date": "2026-12-06"
  },
  "uk/car/": {
-  "hash": "8e94905d357d9cdb",
+  "hash": "38259e379dce9cc4",
   "date": "2026-12-06"
  },
  "uk/all-calculators/": {
-  "hash": "d6490016ad5127a1",
+  "hash": "dcc16620f79eef5a",
   "date": "2026-12-06"
  },
  "uk/my-home/": {
-  "hash": "5d695405a717ffc0",
+  "hash": "9b0f32557d2bec0b",
   "date": "2026-12-06"
  },
  "uk/guides/january-2027-energy-price-cap/": {
-  "hash": "d7b7487757c7f177",
+  "hash": "9bad6b418014598c",
   "date": "2026-12-06"
  },
  "uk/guides/cost-of-cooking-christmas-dinner/": {
-  "hash": "c9f2c55da70ab2b3",
+  "hash": "9cdad7f72460d6fd",
   "date": "2026-12-06"
  },
  "uk/home-energy/home-running-costs/": {
-  "hash": "f76e11ffc4f4d2f4",
+  "hash": "f9282468e2e3ab97",
   "date": "2026-12-06"
  },
  "uk/home-energy/energy-bill-increase/": {
-  "hash": "596d87b8a0d77b72",
+  "hash": "fbf327c1f89fc6cc",
   "date": "2026-12-06"
  },
  "uk/home-energy/fixed-vs-variable-energy/": {
-  "hash": "2952dbf34e3d64db",
+  "hash": "3adee26808546bc0",
   "date": "2026-12-06"
  },
  "uk/home-energy/economy-7/": {
-  "hash": "7d4eb94e325418c8",
+  "hash": "3077b443fec5a1de",
   "date": "2026-12-06"
  },
  "uk/home-energy/electric-heater-running-costs/": {
-  "hash": "188a153f60942c9f",
+  "hash": "676d25031863ff6c",
   "date": "2026-12-06"
  },
  "uk/home-energy/gas-vs-electric-heating/": {
-  "hash": "cbdd300983f457cf",
+  "hash": "83c33a8f08193df7",
   "date": "2026-12-06"
  },
  "uk/home-energy/electric-blanket-running-costs/": {
-  "hash": "09409591717d5927",
+  "hash": "bc9d81f4ea583b70",
   "date": "2026-12-06"
  },
  "uk/home-energy/shower-cost/": {
-  "hash": "1c659339136ccd95",
+  "hash": "591cbfd595161db1",
   "date": "2026-12-06"
  },
  "uk/home-energy/heated-airer-vs-tumble-dryer/": {
-  "hash": "91a71b29a0811025",
+  "hash": "aa2f24008c2d9dd0",
   "date": "2026-12-06"
  },
  "uk/home-energy/washing-machine-and-dishwasher/": {
-  "hash": "b138161fe694fb65",
+  "hash": "287fc1a043b7e5be",
   "date": "2026-12-06"
  },
  "uk/home-energy/dehumidifier-running-costs/": {
-  "hash": "4021f232b5bb67ab",
+  "hash": "b1806cb3fccb157a",
   "date": "2026-12-06"
  },
  "uk/home-energy/cooking-costs/": {
-  "hash": "c073a16f86c22c7b",
+  "hash": "5b00d4f2e7a4eeab",
   "date": "2026-12-06"
  },
  "uk/home-energy/air-fryer-vs-oven/": {
-  "hash": "f1f111d19b8bac78",
+  "hash": "c68e749cfc8256c4",
   "date": "2026-12-06"
  },
  "uk/home-energy/appliance-running-costs/": {
-  "hash": "6a7e9b5df4345bd9",
+  "hash": "0d4d5e339d71b46b",
   "date": "2026-12-06"
  },
  "uk/home-energy/device-charging-cost/": {
-  "hash": "b829c18eb6c547ed",
+  "hash": "d97fc212f58e2b1b",
   "date": "2026-12-06"
  },
  "uk/home-energy/is-a-heat-pump-worth-it/": {
-  "hash": "f55ec9e899870e36",
+  "hash": "e097955d49a41f60",
   "date": "2026-12-06"
  },
  "uk/home-energy/are-solar-panels-worth-it/": {
-  "hash": "ee1d3a33cd1018a4",
+  "hash": "a9d0594f71299d6d",
   "date": "2026-12-06"
  },
  "uk/home-energy/christmas-lights-cost/": {
-  "hash": "77ae6cecc0321abb",
+  "hash": "4af03766a4162bb6",
   "date": "2026-12-06"
  },
  "uk/home-energy/cost-of-cooking-christmas-dinner/": {
-  "hash": "c949b166525d0294",
+  "hash": "4a7a46e8891d7506",
   "date": "2026-12-06"
  },
  "uk/money/subscription-cost-calculator/": {
-  "hash": "0524e1f90ead76e6",
+  "hash": "0d8bcdd0ea72edd9",
   "date": "2026-12-06"
  },
  "uk/money/tv-and-broadband-cost/": {
-  "hash": "e285dcbdf672fd1b",
+  "hash": "b5dc24d6f26ba774",
   "date": "2026-12-06"
  },
  "uk/money/phone-contract-or-sim-only/": {
-  "hash": "7098d5c8122887da",
+  "hash": "98da5bfc75b63e47",
   "date": "2026-12-06"
  },
  "uk/money/pay-rise-take-home-calculator/": {
-  "hash": "1ea586c6d8baafde",
+  "hash": "01047831a8bf55a5",
   "date": "2026-12-06"
  },
  "uk/car/electric-vs-petrol-car-running-costs/": {
-  "hash": "de7e172580dcd45c",
+  "hash": "bc09ab9a9a11d606",
   "date": "2026-12-06"
  },
  "uk/how-we-make-money/": {
-  "hash": "d5eef585924bfe00",
+  "hash": "0108d3aa3a3ca493",
   "date": "2026-12-06"
  }
 }

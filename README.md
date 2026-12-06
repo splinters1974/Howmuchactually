@@ -189,3 +189,4 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - Decorative icons removed (the brand defines no icon set yet). Only functional ones remain: search and menu.
 - New page: How we make money (`uk/how-we-make-money/`), linked from the footer as the guidelines require.
 - Open questions carried over from the guidelines: status colours (we still use green for "cheaper", always with a word), and iconography.
+- Owner decisions (6 Dec 2026), also recorded in the design system: red is the only status colour (good news is navy, always in words); calculators keep single figures, not ranges; logo and tagline used the same way everywhere (header logo alone, footer stacked logo plus tagline, homepage headline is the tagline, share images and PDFs carry both).

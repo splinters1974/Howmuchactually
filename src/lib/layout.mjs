@@ -12,8 +12,9 @@ export const SITE_NAME = 'How Much Actually?';
 // Every page registers its preview-image headline here; build.mjs writes tools/og-manifest.json from it
 export const OG = [];
 export const ogSlug = (path) => (path.replace(/^uk\/?/, '').replace(/\/$/, '').replace(/\//g, '-') || 'home');
-const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: SITE_NAME, url: SITE + 'uk/', logo: { '@type': 'ImageObject', url: SITE + 'assets/img/brand/hma-icon-512.png', width: 512, height: 512 } };
-const WEBSITE = { '@type': 'WebSite', '@id': SITE + '#website', name: SITE_NAME, url: SITE + 'uk/', inLanguage: 'en-GB', publisher: { '@id': ORG['@id'] } };
+const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: SITE_NAME, slogan: 'Find out what things really cost.', url: SITE + 'uk/', logo: { '@type': 'ImageObject', url: SITE + 'assets/img/brand/hma-icon-512.png', width: 512, height: 512 } };
+export const TAGLINE = 'Find out what things really cost.';
+const WEBSITE = { '@type': 'WebSite', '@id': SITE + '#website', name: SITE_NAME, slogan: TAGLINE, url: SITE + 'uk/', inLanguage: 'en-GB', publisher: { '@id': ORG['@id'] } };
 
 export function linker(path) {
   const depth = path.split('/').filter(Boolean).length;
@@ -69,7 +70,7 @@ function footer(L) {
   return `<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><img class="footer-logo" src="${L('assets/img/brand/hma-stacked-dark.svg')}" width="240" height="90" alt="How Much Actually?">
-      <p class="footer-tagline">Find out what things really cost.</p>
+      <p class="footer-tagline">${TAGLINE}</p>
       <p style="font-size:.92rem;max-width:36ch">Free calculators. Real UK costs. Better decisions. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we work things out</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/how-we-make-money/')}">How we make money</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>
