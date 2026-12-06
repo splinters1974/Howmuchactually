@@ -27,9 +27,9 @@ const { moneyHub, carHub, allCalcs, myHome, notFound } = await import('./src/pag
 const { pages4 } = await import('./src/pages/calculators4.mjs');
 const pages = [...p1, ...pages2, ...pages3, ...pages4];
 
-const { about, terms, privacy, accessibility } = await import('./src/pages/legal.mjs');
+const { about, terms, privacy, accessibility, money: moneyPage } = await import('./src/pages/legal.mjs');
 const { janGuide, xmasGuide, guidesIndex } = await import('./src/pages/guides.mjs');
-const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method, 'uk/about/': about, 'uk/terms/': terms, 'uk/privacy/': privacy, 'uk/accessibility/': accessibility, 'uk/guides/': guidesIndex, 'uk/money/': moneyHub, 'uk/car/': carHub, 'uk/all-calculators/': allCalcs, 'uk/my-home/': myHome, 'uk/guides/january-2027-energy-price-cap/': janGuide, 'uk/guides/cost-of-cooking-christmas-dinner/': xmasGuide };
+const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method, 'uk/about/': about, 'uk/terms/': terms, 'uk/privacy/': privacy, 'uk/accessibility/': accessibility, 'uk/how-we-make-money/': moneyPage, 'uk/guides/': guidesIndex, 'uk/money/': moneyHub, 'uk/car/': carHub, 'uk/all-calculators/': allCalcs, 'uk/my-home/': myHome, 'uk/guides/january-2027-energy-price-cap/': janGuide, 'uk/guides/cost-of-cooking-christmas-dinner/': xmasGuide };
 CALCS.filter((c) => !c.path.includes('#')).forEach((c, i) => { files[c.path] = pages.find((p) => p.includes(`<link rel="canonical" href="${SITE}${c.path}">`)); });
 
 for (const [path, html] of Object.entries(files)) {

@@ -14,7 +14,7 @@ const svg = {
 
 export const home = page({
   path: 'uk/', active: '',
-  title: 'How Much, Actually? Free UK cost calculators and comparisons',
+  title: 'How Much Actually? Free UK cost calculators and comparisons',
   description: 'Free calculators and straightforward comparisons for everyday spending. See what your appliances, heating and energy bills actually cost you, using current UK rates.',
   ogHeadline: 'What do everyday things really cost?', ogKicker: 'Free UK calculators',
   scripts: ['home.js'],
@@ -22,7 +22,7 @@ export const home = page({
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>Life's expensive. <span class="swoosh">Let's make sense of it.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F57C00" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
+      <h1>Life's expensive. <span class="swoosh">Let's make sense of it.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
       <p class="hero-lede">Free calculators that show what everyday things really cost, from the tumble dryer to your January energy bill. Put in your own numbers and get an honest answer, with nothing to sign up for.</p>
       <form class="big-search" role="search" data-search>
         <label class="sr-only" for="q">What would you like to work out?</label>
@@ -39,7 +39,6 @@ export const home = page({
     <div class="hero-art">
       <picture><source media="(max-width: 700px)" srcset="${L('assets/img/photo-family-kitchen-720.webp')}"><img class="hero-photo" src="${L('assets/img/photo-family-kitchen-1200.webp')}" width="1200" height="675" alt="A family round a kitchen table looking at a laptop, with a calculator and notepad" fetchpriority="high"></picture>
       <div class="hero-badge">
-        <div class="icon-tile red" aria-hidden="true">${svg.up}</div>
         <div><strong class="num">£2,166</strong><small>A typical yearly energy bill from 1 January, up 26% (Ofgem)</small></div>
       </div>
     </div>
@@ -49,7 +48,6 @@ export const home = page({
 <section class="section" style="padding-bottom:0" aria-label="My home">
   <div class="wrap">
     <div class="home-strip" data-home-strip>
-      <div class="home-strip-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></div>
       <p data-home-text><strong>Want answers that fit your home?</strong> Tell us your area, your tariff and how much you use, once, and every calculator will start with your figures. It's only saved on your phone or computer.</p>
       <a class="btn btn-primary" href="${L('uk/my-home/')}" data-home-btn>Set up My home</a>
     </div>
@@ -60,7 +58,7 @@ export const home = page({
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">What would you like to work out?</h2></div></div>
     <div class="grid grid-3 area-cards">${Object.entries(AREAS).map(([k, a]) => { const cs = CALCS.filter((c) => c.area === k); const top = cs.filter((c) => c.impact === 'big').concat(cs.filter((c) => c.impact !== 'big')).slice(0, 3); return `<div class="card area-card area-${k}">
-      <div class="area-head"><span class="area-icon">${AREA_ICONS[k]}</span><div><h3><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></h3><p class="area-count">${cs.length} calculator${cs.length === 1 ? '' : 's'}</p></div></div>
+      <div class="area-head"><div><h3><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></h3><p class="area-count">${cs.length} calculator${cs.length === 1 ? '' : 's'}</p></div></div>
       <ul>${top.map((c) => `<li><a href="${L(c.path)}">${c.q}</a></li>`).join('')}${(a.soon || []).slice(0, 3 - top.length).map((t) => `<li class="soon-item">${t} <span>Coming soon</span></li>`).join('')}</ul>
       <a class="link-arrow" href="${L(a.path)}">See them all</a></div>`; }).join('')}</div>
   </div>
@@ -131,10 +129,10 @@ export const home = page({
 <section class="section" style="padding-top:0" aria-label="Why you can trust these numbers">
   <div class="wrap">
     <div class="trust">
-      <div>${svg.check}<p style="margin:0"><strong>Free, with nothing to sign up for</strong><span>And no pop-ups asking for your email.</span></p></div>
-      <div>${svg.pen}<p style="margin:0"><strong>Your numbers, not ours</strong><span>You can change every figure we start you with.</span></p></div>
-      <div>${svg.book}<p style="margin:0"><strong>We show our working</strong><span>Every page links to where our figures come from.</span></p></div>
-      <div>${svg.clock}<p style="margin:0"><strong>Kept up to date</strong><span>Each page says when we last checked the prices.</span></p></div>
+      <div><p style="margin:0"><strong>Free, with nothing to sign up for</strong><span>And no pop-ups asking for your email.</span></p></div>
+      <div><p style="margin:0"><strong>Your numbers, not ours</strong><span>You can change every figure we start you with.</span></p></div>
+      <div><p style="margin:0"><strong>We show our working</strong><span>Every page links to where our figures come from.</span></p></div>
+      <div><p style="margin:0"><strong>Kept up to date</strong><span>Each page says when we last checked the prices.</span></p></div>
     </div>
   </div>
 </section>`

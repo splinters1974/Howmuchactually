@@ -8,11 +8,11 @@ const PREVIEW = process.env.PREVIEW === '1';
 // true = pages are indexable, robots.txt allows crawling and points to the sitemap, and IndexNow pings Bing on each deploy.
 export const INDEXING = false;
 const NOINDEX = !INDEXING;
-export const SITE_NAME = 'How Much, Actually?';
+export const SITE_NAME = 'How Much Actually?';
 // Every page registers its preview-image headline here; build.mjs writes tools/og-manifest.json from it
 export const OG = [];
 export const ogSlug = (path) => (path.replace(/^uk\/?/, '').replace(/\/$/, '').replace(/\//g, '-') || 'home');
-const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: SITE_NAME, url: SITE + 'uk/', logo: { '@type': 'ImageObject', url: SITE + 'assets/img/report-logo.png', width: 420, height: 187 } };
+const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: SITE_NAME, url: SITE + 'uk/', logo: { '@type': 'ImageObject', url: SITE + 'assets/img/brand/hma-icon-512.png', width: 512, height: 512 } };
 const WEBSITE = { '@type': 'WebSite', '@id': SITE + '#website', name: SITE_NAME, url: SITE + 'uk/', inLanguage: 'en-GB', publisher: { '@id': ORG['@id'] } };
 
 export function linker(path) {
@@ -58,8 +58,8 @@ function header(L, active) {
   const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/money/', 'Money &amp; bills', 'money'], ['uk/car/', 'Car &amp; travel', 'car'], ['uk/guides/', 'Guides', 'guides']];
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="${L('uk/')}" aria-label="How Much, Actually? home"><img src="${L('assets/img/logo-wordmark.webp')}" alt="How Much, Actually?" width="137" height="58"></a>
-  <nav class="main-nav" id="main-nav" aria-label="Main"><form class="header-search nav-search" role="search" data-search>${icons.search}<label class="sr-only" for="ms">Search calculators</label><input id="ms" type="search" placeholder="Search, e.g. tumble dryer" autocomplete="off"></form>${nav.map(([h, t, k]) => `<a href="${L(h)}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="nav-home" href="${L('uk/my-home/')}"${active === 'my-home' ? ' aria-current="page"' : ''}>${icons.home}<span>My home</span><span class="nav-home-dot" data-home-dot hidden></span></a></nav>
+  <a class="brand" href="${L('uk/')}"><img src="${L('assets/img/brand/hma-horizontal-light.svg')}" alt="How Much Actually? home" width="257" height="30"></a>
+  <nav class="main-nav" id="main-nav" aria-label="Main"><form class="header-search nav-search" role="search" data-search>${icons.search}<label class="sr-only" for="ms">Search calculators</label><input id="ms" type="search" placeholder="Search, e.g. tumble dryer" autocomplete="off"></form>${nav.map(([h, t, k]) => `<a href="${L(h)}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="nav-home" href="${L('uk/my-home/')}"${active === 'my-home' ? ' aria-current="page"' : ''}><span>My home</span><span class="nav-home-dot" data-home-dot hidden></span></a></nav>
   <form class="header-search" role="search" data-search>${icons.search}<label class="sr-only" for="hs">Search calculators</label><input id="hs" type="search" placeholder="Search calculators" autocomplete="off"></form>
   <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span>${icons.menu}</button>
 </div></header>`;
@@ -68,10 +68,11 @@ function header(L, active) {
 function footer(L) {
   return `<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
-    <div><img class="footer-logo" src="${L('assets/img/report-logo.png')}" width="420" height="187" alt="How Much, Actually? Real answers. Everyday savings.">
-      <p style="font-size:.92rem;max-width:36ch">Free calculators to help you understand what everyday things really cost. We don't sell energy, and we don't earn anything if you switch.</p></div>
+    <div><img class="footer-logo" src="${L('assets/img/brand/hma-stacked-dark.svg')}" width="240" height="90" alt="How Much Actually?">
+      <p class="footer-tagline">Find out what things really cost.</p>
+      <p style="font-size:.92rem;max-width:36ch">Free calculators. Real UK costs. Better decisions. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
-    <div><h4>About</h4><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we work things out</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we work things out</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/how-we-make-money/')}">How we make money</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="${L('uk/terms/')}">Terms of use</a></li><li><a href="${L('uk/privacy/')}">Privacy</a></li><li><a href="${L('uk/privacy/#cookies')}">Cookies and storage</a></li><li><a href="${L('uk/accessibility/')}">Accessibility</a></li></ul></div>
   </div>
   <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
@@ -85,7 +86,7 @@ export function page({ path, title, description, body, scripts = [], active = ''
   const url = SITE + path;
   const slug = ogSlug(path);
   const img = `${SITE}assets/og/${slug}.png`;
-  OG.push({ path, slug, headline: ogHeadline || title.replace(/\s*\|\s*How Much, Actually\?$/, '').replace(/ UK$/, ''), kicker: ogKicker || '' });
+  OG.push({ path, slug, headline: ogHeadline || title.replace(/\s*\|\s*How Much Actually\?$/, '').replace(/ UK$/, ''), kicker: ogKicker || '' });
   // One graph per page: who publishes it, the site, this page (with its date) and anything page-specific
   const webPage = { '@type': pageType, '@id': url + '#page', url, name: title, description, inLanguage: 'en-GB', isPartOf: { '@id': WEBSITE['@id'] }, publisher: { '@id': ORG['@id'] }, dateModified: '%%UPDATED%%', primaryImageOfPage: { '@type': 'ImageObject', url: img, width: 1200, height: 630 } };
   if (crumbs) webPage.breadcrumb = { '@id': url + '#crumbs' };
@@ -116,10 +117,10 @@ export function page({ path, title, description, body, scripts = [], active = ''
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${img}">
-<meta name="theme-color" content="#0B1B3F">
-${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${L('assets/img/favicon.png')}" type="image/png">
-<link rel="apple-touch-icon" href="${L('assets/img/apple-touch-icon.png')}">
-<link rel="preload" href="${L('assets/fonts/manrope-latin-var.woff2')}" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#10243C">
+${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${L('assets/img/brand/favicon.ico')}" sizes="48x48"><link rel="icon" href="${L('assets/img/brand/hma-app-icon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${L('assets/img/brand/hma-icon-180.png')}">
+<link rel="preload" href="${L('assets/fonts/inter-latin-opsz-var.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${L('assets/css/site.css')}">
 ${ld}
 </head>

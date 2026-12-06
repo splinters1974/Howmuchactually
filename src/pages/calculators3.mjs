@@ -11,7 +11,7 @@ export const pages3 = [
 calcPage({
   calc: byId['ev-vs-petrol'], crumb: 'Electric vs petrol running costs', script: 'calcs/ev.js',
   meta: `<span>Prices checked ${FUEL_CHECKED}</span><span>Sources: AA, Zapmap, Ofgem</span><span>Fuel and charging only</span>`,
-  title: 'Is an electric car cheaper to run than petrol? UK calculator | How Much, Actually?',
+  title: 'Is an electric car cheaper to run than petrol? UK calculator | How Much Actually?',
   description: 'Compare petrol or diesel with charging an electric car at home, on public chargers and on rapid chargers. Per mile and per year, with your own mileage and prices.',
   h1: 'Is an electric car cheaper to run than petrol?',
   answer: "<strong>Usually, as long as you can charge at home.</strong> Driving 8,000 miles a year, an electric car charged mostly on your driveway costs about £840 in electricity, against about £1,300 in petrol. But if you had to rely on rapid chargers, it would be about £1,870, which is more than petrol. Where you charge makes more difference than which car you buy.",
@@ -39,7 +39,7 @@ calcPage({
 calcPage({
   calc: byId['subscription-audit'], crumb: 'Subscription calculator', script: 'calcs/subs.js', areaBar: false, ofgem: false,
   meta: '<span>Uses only the figures you enter</span><span>Nothing leaves your phone or computer</span>',
-  title: 'Which subscriptions should I cancel? Subscription cost calculator | How Much, Actually?',
+  title: 'Which subscriptions should I cancel? Subscription cost calculator | How Much Actually?',
   description: 'List your subscriptions, mark what you actually use, and see the yearly total and how much you would save by cancelling the ones you don\'t.',
   h1: 'Which subscriptions should I cancel?',
   answer: "<strong>Start with anything you haven't used in the last month.</strong> Most of us have at least one subscription we've forgotten about, and a £10 a month one is £120 a year. List what you pay for, mark what you still use, and seeing the yearly total usually makes the decision for you.",

@@ -179,3 +179,13 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - FAQs on all 24 calculators (14 new). Fixed the pay-rise FAQ, which wrongly said a rise always leaves you better off: Child Benefit from £60,000 and childcare support at £100,000 can make it worse.
 - Region-by-region table of January's rise on the bill page, in plain HTML.
 - IndexNow build plugin for Bing.
+
+## v0.11: brand v1.0 applied
+- Built from the "How Much Actually?" design system (How Much Actually? Brand Guidelines v1.0 and Logo Assets v1.0, Dec 2026). Name is "How Much Actually?" with no comma, always with the question mark.
+- Logos in `assets/img/brand/` are the supplied SVGs, byte-for-byte (checked against the design system's sha256). Dark versions match the supplied dark files too. PNGs and favicons are rendered from those SVGs by `tools/brand-icons.py`. Never redraw or recolour them.
+- Colour tokens at the top of `assets/css/site.css` follow the design system: navy #10243C, action red #C9252D for buttons and links, signal red #E53535 for large emphasis only, orange #F59A23 for decoration only, paper #F6F2EA, slate #475569. Old token names are mapped onto the brand so existing components follow it.
+- Inter (variable, with the optical-size axis for the Display cut) is self-hosted in `assets/fonts/` under the SIL Open Font Licence. No Google Fonts call, so the content security policy is unchanged.
+- The cost result is a navy panel. Tokens are re-scoped inside `.result-card`, so new result components need no extra rules.
+- Decorative icons removed (the brand defines no icon set yet). Only functional ones remain: search and menu.
+- New page: How we make money (`uk/how-we-make-money/`), linked from the footer as the guidelines require.
+- Open questions carried over from the guidelines: status colours (we still use green for "cheaper", always with a word), and iconography.

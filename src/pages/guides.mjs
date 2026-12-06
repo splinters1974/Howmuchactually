@@ -24,7 +24,7 @@ const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></l
 
 export const janGuide = guide({
   path: 'uk/guides/january-2027-energy-price-cap/', crumb: 'January 2027 price cap',
-  title: "January 2027's energy price rise, explained | How Much, Actually?",
+  title: "January 2027's energy price rise, explained | How Much Actually?",
   description: 'What the 26% price cap rise on 1 January 2027 means, who it affects, and what you can still control, with calculators to check your own bill.',
   h1: "January's energy price rise, explained",
   standfirst: "From 1 January, energy prices for most homes go up by about a quarter. If that's got you worried, you're far from alone. Here's what's changing, who it affects, and what you can still do about it.",
@@ -60,7 +60,7 @@ export const janGuide = guide({
 export const xmasGuide = guide({
   festive: true,
   path: 'uk/guides/cost-of-cooking-christmas-dinner/', crumb: 'Cost of cooking Christmas dinner',
-  title: 'What does Christmas dinner cost to cook? UK energy guide 2026 | How Much, Actually?',
+  title: 'What does Christmas dinner cost to cook? UK energy guide 2026 | How Much Actually?',
   description: 'The energy cost of cooking Christmas dinner on an electric or gas cooker, worked through for six people, plus what your Christmas lights cost.',
   h1: 'What does Christmas dinner cost to cook?',
   standfirst: "Less than you might think. A full roast for six costs about £2.28 to cook on an electric cooker, and about 82p on gas, at the prices that apply on Christmas Day. Here's how we worked it out, and a few easy ways to trim it.",
@@ -89,7 +89,7 @@ export const xmasGuide = guide({
 });
 
 export const guidesIndex = page({
-  path: 'uk/guides/', title: 'Guides | How Much, Actually?', description: 'Plain-English guides to everyday UK costs, each linked to a calculator.', active: 'guides',
+  path: 'uk/guides/', title: 'Guides | How Much Actually?', description: 'Plain-English guides to everyday UK costs, each linked to a calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']],
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">

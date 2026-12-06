@@ -9,7 +9,7 @@ export const pages = [
 // 1. APPLIANCE
 calcPage({
   calc: byId['appliance-running-costs'], crumb: 'Appliance running costs', script: 'calcs/appliance.js',
-  title: 'Appliance running cost calculator UK | How Much, Actually?',
+  title: 'Appliance running cost calculator UK | How Much Actually?',
   description: 'Work out what any appliance costs to run per hour, day, month and year from its watts, using current and January 2027 UK electricity rates.',
   h1: 'What does any appliance cost to run?',
   answer: "<strong>It comes down to two things: how many watts the appliance uses, and how long it's on.</strong> A 2,000W heater left on for four hours uses 8 kWh, which costs about £2.11 at today's price cap. Pick something from the list below, or type in the watts from the label on yours.",
@@ -199,7 +199,7 @@ calcPage({
 // 7. AIR FRYER (ported)
 calcPage({
   calc: byId['air-fryer-vs-oven'], crumb: 'Air fryer vs oven', script: 'air-fryer.js',
-  title: 'Is an air fryer cheaper to run than an oven? Calculator | How Much, Actually?',
+  title: 'Is an air fryer cheaper to run than an oven? Calculator | How Much Actually?',
   description: "Compare the cost of cooking the same meal in an air fryer and an oven, using your own appliance and October 2026 or January 2027 UK energy rates.",
   h1: 'Is an air fryer cheaper to run than an oven?',
   answer: "<strong>For one or two people, usually yes.</strong> An air fryer only has to heat a small space, and it does it quickly, so it uses less electricity for each meal. If you're feeding a family and would need two or three batches, or you're filling the oven anyway, the oven can catch up and even come out cheaper.",
@@ -220,7 +220,7 @@ calcPage({
 calcPage({
   calc: byId['fixed-vs-variable-tariff'], crumb: 'Fixed vs variable tariff', script: 'calcs/tariff.js',
   metaNote: "Prices after March are your guess, and ours",
-  title: 'Fixed vs variable energy tariff calculator UK | How Much, Actually?',
+  title: 'Fixed vs variable energy tariff calculator UK | How Much Actually?',
   description: 'Compare a fixed energy deal with the Ofgem price cap over 12 months from January 2027, and see how much the cap would need to rise for fixing to pay off.',
   h1: 'Should I fix my energy tariff?',
   answer: "<strong>Fixing pays off if prices go up by more than your fixed deal allows for.</strong> We already know the price cap for January to March, but nobody knows what happens after that. So rather than guess, this works out how much prices would need to rise from April for your fix to come out cheaper. Then you can decide whether that feels likely.",

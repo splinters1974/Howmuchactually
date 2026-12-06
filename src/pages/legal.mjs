@@ -13,7 +13,7 @@ const draft = '<p class="draft-note"><strong>Draft for legal review.</strong> Hi
 const wrap = (h1, body) => `<div class="wrap prose legal" style="padding-bottom:48px"><h1 class="calc-h1">${h1}</h1>${draft}${body}<p class="hint">Last updated ${O.updated}.</p></div>`;
 
 export const about = page({
-  path: 'uk/about/', title: 'About us | How Much, Actually?', description: 'Who runs How Much, Actually?, how we stay independent, and how to contact us or report a mistake.',
+  path: 'uk/about/', title: 'About us | How Much Actually?', description: 'Who runs How Much Actually?, how we stay independent, and how to contact us or report a mistake.',
   crumbs: [['Home', 'uk/'], ['About us', 'uk/about/']],
   body: () => wrap('About us', `
   <p class="hero-lede">We built this site because working out what things actually cost shouldn't need a spreadsheet. If you've ever wondered whether the tumble dryer is worth it, or what January's price rise means for your bill, this is for you.</p>
@@ -28,7 +28,7 @@ export const about = page({
 });
 
 export const terms = page({
-  path: 'uk/terms/', title: 'Terms of use | How Much, Actually?', description: 'The terms that apply when you use How Much, Actually? calculators and guides.',
+  path: 'uk/terms/', title: 'Terms of use | How Much Actually?', description: 'The terms that apply when you use How Much Actually? calculators and guides.',
   crumbs: [['Home', 'uk/'], ['Terms of use', 'uk/terms/']],
   body: () => wrap('Terms of use', `
   <p>These terms apply when you use howmuchactually.com. By using the site you accept them. If you don't, please don't use the site.</p>
@@ -55,7 +55,7 @@ export const terms = page({
 });
 
 export const privacy = page({
-  path: 'uk/privacy/', title: 'Privacy and cookies | How Much, Actually?', description: 'What information How Much, Actually? collects, what we store on your device, and your rights.',
+  path: 'uk/privacy/', title: 'Privacy and cookies | How Much Actually?', description: 'What information How Much Actually? collects, what we store on your device, and your rights.',
   crumbs: [['Home', 'uk/'], ['Privacy and cookies', 'uk/privacy/']],
   body: () => wrap('Privacy and cookies', `
   <p class="hero-lede">The short version: you don't need an account, we never ask for your name or email, and the numbers you type into our calculators stay on your phone or computer.</p>
@@ -91,7 +91,7 @@ export const privacy = page({
 });
 
 export const accessibility = page({
-  path: 'uk/accessibility/', title: 'Accessibility | How Much, Actually?', description: 'How we make How Much, Actually? usable for everyone, and how to tell us about problems.',
+  path: 'uk/accessibility/', title: 'Accessibility | How Much Actually?', description: 'How we make How Much Actually? usable for everyone, and how to tell us about problems.',
   crumbs: [['Home', 'uk/'], ['Accessibility', 'uk/accessibility/']],
   body: () => wrap('Accessibility', `
   <p>We want everyone to be able to use this site. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
@@ -101,4 +101,21 @@ export const accessibility = page({
   <p>Automated tools only catch some problems, and we haven't yet had an independent audit or testing with people who use assistive technology, so there may be problems we don't know about. Some bar charts are visual summaries of numbers that are also shown in text or tables.</p>
   <h2>Tell us about a problem</h2>
   <p>If something doesn't work for you, email ${O.email} and say which page and what happened. We'll aim to reply within five working days.</p>`)
+});
+
+export const money = page({
+  path: 'uk/how-we-make-money/', title: 'How we make money | How Much Actually?', description: "How How Much Actually? is paid for, and the rules we'll follow if we ever carry adverts or links that earn us money.",
+  crumbs: [['Home', 'uk/'], ['How we make money', 'uk/how-we-make-money/']],
+  body: () => wrap('How we make money', `
+  <p class="hero-lede">Right now, we don't. There are no adverts on this site, no links that pay us commission, and nobody pays us to show their products or to send you their way.</p>
+  <h2>If that changes</h2>
+  <p>Running a site costs money, so one day we may carry adverts or links that earn us a commission. If we do, these are the rules we'll stick to:</p>
+  <ul>
+    <li>Your calculator result always comes first, and it's worked out the same way whether or not anyone pays us. A commission will never change your answer.</li>
+    <li>Any link that could earn us money will be labelled "Ad", right next to it, with a short note saying we may earn a commission if you buy or ask for a quote through it.</li>
+    <li>Getting quotes will always be optional, and only offered after you've seen your result. We'll say who the company is and what happens to your details before you send anything.</li>
+    <li>We'll never ask you to sign up or give an email address to see a result.</li>
+    <li>We'll update this page, and our privacy page, before anything goes live.</li>
+  </ul>
+  <p>If you ever think we've fallen short of this, please <a href="../about/#contact">tell us</a>.</p>`)
 });

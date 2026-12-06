@@ -21,7 +21,7 @@ function areaHub(key, { title, description, h1, lede, next }) {
 }
 
 export const moneyHub = areaHub('money', {
-  title: 'Money and bills calculators UK | How Much, Actually?',
+  title: 'Money and bills calculators UK | How Much Actually?',
   description: 'Free UK calculators for subscriptions and regular bills. See what you really pay each year and what to cut first.',
   h1: 'Money &amp; bills',
   lede: "It's easy to lose track of the money that goes out every month, and hard to know what you'll really get when your pay goes up. These calculators use your own figures to give you an honest answer.",
@@ -29,7 +29,7 @@ export const moneyHub = areaHub('money', {
 });
 
 export const carHub = areaHub('car', {
-  title: 'Car and travel cost calculators UK | How Much, Actually?',
+  title: 'Car and travel cost calculators UK | How Much Actually?',
   description: 'Free UK calculators for running a car: electric against petrol, charging at home and on the road.',
   h1: 'Car &amp; travel',
   lede: "What a car really costs to run, per mile and over a year, using your own mileage and prices.",
@@ -37,8 +37,8 @@ export const carHub = areaHub('car', {
 });
 
 export const allCalcs = page({
-  path: 'uk/all-calculators/', active: '', title: 'All calculators, A to Z | How Much, Actually?',
-  description: 'Every How Much, Actually? calculator in one list, A to Z.',
+  path: 'uk/all-calculators/', active: '', title: 'All calculators, A to Z | How Much Actually?',
+  description: 'Every How Much Actually? calculator in one list, A to Z.',
   crumbs: [['Home', 'uk/'], ['All calculators', 'uk/all-calculators/']],
   body: (L) => `<div class="wrap" style="padding-bottom:48px">
   <h1 class="calc-h1">All calculators, A to Z</h1>
@@ -49,14 +49,14 @@ export const allCalcs = page({
 
 export const myHome = page({
   path: 'uk/my-home/', active: 'my-home', scripts: ['my-home.js'],
-  title: 'My home settings | How Much, Actually?',
+  title: 'My home settings | How Much Actually?',
   description: 'Save your area, tariff and yearly use once, and every calculator starts with your figures. Saved only on this device.',
   crumbs: [['Home', 'uk/'], ['My home', 'uk/my-home/']],
   body: (L) => `<div class="wrap" style="padding-bottom:48px">
   <div class="myhome-head">
     <h1 class="calc-h1">My home</h1>
     <p class="hero-lede" style="margin:12px 0 0;max-width:58ch">Tell us a bit about your home and every calculator will start with your figures instead of an average home's. Fill in as much or as little as you like.</p>
-    <p class="privacy-pill">${'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}<span>It's only saved on this phone or computer, and only when you press Save. We never see it. <a href="${L('uk/privacy/')}#storage">How this works</a></span></p>
+    <p class="privacy-pill"><span>It's only saved on this phone or computer, and only when you press Save. We never see it. <a href="${L('uk/privacy/')}#storage">How this works</a></span></p>
   </div>
   <div class="calc-layout myhome-layout">
   <form class="card calc-panel" data-myhome novalidate>
@@ -116,7 +116,7 @@ export const myHome = page({
 });
 
 export const notFound = page({
-  path: 'uk/page-not-found/', active: '', title: "Sorry, we can't find that page | How Much, Actually?",
+  path: 'uk/page-not-found/', active: '', title: "Sorry, we can't find that page | How Much Actually?",
   description: "The page you were looking for isn't here.",
   body: (L) => `<div class="wrap" style="padding:48px 0 64px;max-width:720px">
   <h1 class="calc-h1">Sorry, we can't find that page</h1>

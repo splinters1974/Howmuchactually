@@ -3,7 +3,7 @@ import { CALCS, CLUSTERS } from '../data/calculators.mjs';
 
 export const hub = page({
   path: 'uk/home-energy/', active: 'hub',
-  title: 'Home and energy calculators UK | How Much, Actually?',
+  title: 'Home and energy calculators UK | How Much Actually?',
   description: 'Free UK calculators for heating, laundry, cooking and energy bills. See what things actually cost to run at current and January 2027 rates.',
   crumbs: [['Home', 'uk/'], ['Home & energy', 'uk/home-energy/']],
   body: (L) => `<div class="wrap">
@@ -23,8 +23,8 @@ export const hub = page({
 
 export const method = page({
   path: 'uk/how-we-calculate/', active: 'method',
-  title: "How we work things out | How Much, Actually?",
-  description: 'The formulas, data sources and assumptions behind every How Much, Actually? calculator.',
+  title: "How we work things out | How Much Actually?",
+  description: 'The formulas, data sources and assumptions behind every How Much Actually? calculator.',
   crumbs: [['Home', 'uk/'], ['How we work things out', 'uk/how-we-calculate/']],
   body: () => `<div class="wrap prose" style="padding-bottom:40px">
   <h1 class="calc-h1">How we work things out</h1>

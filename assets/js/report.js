@@ -5,7 +5,8 @@
  */
 (function () {
   'use strict';
-  const NAVY = [11, 27, 63], RED = [200, 16, 46], ORANGE = [245, 124, 0], CREAM = [251, 242, 228], INK = [33, 41, 60], MUTED = [92, 100, 120], LINE = [226, 221, 210], GREEN = [30, 123, 76];
+  // Brand v1.0: navy #10243C, action red #C9252D, orange dot #F59A23 (decoration only), paper #F6F2EA, slate #475569
+  const NAVY = [16, 36, 60], RED = [201, 37, 45], ORANGE = [245, 154, 35], CREAM = [246, 242, 234], INK = [16, 36, 60], MUTED = [71, 85, 105], LINE = [211, 216, 223], GREEN = [23, 112, 74];
   const W = 210, H = 297, M = 16, CW = W - M * 2;
 
   // Helvetica in PDFs only covers Western European characters, so tidy anything else
@@ -95,7 +96,7 @@
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
     const rootPath = document.documentElement.dataset.root || '';
-    const logo = await loadImage(rootPath + 'assets/img/report-logo.png');
+    const logo = await loadImage(rootPath + 'assets/img/brand/hma-horizontal-dark.png');
     const T = window.HMA_TARIFFS;
     const title = text(document.querySelector('h1'));
     const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
@@ -142,7 +143,7 @@
     // Header band
     doc.setFillColor(...NAVY); doc.rect(0, 0, W, 30, 'F');
     doc.setFillColor(...RED); doc.rect(0, 30, W, 1.2, 'F');
-    if (logo) { const lw = 46, lhh = lw * logo.naturalHeight / logo.naturalWidth; doc.addImage(logo, 'PNG', M, 15 - lhh / 2, lw, lhh); }
+    if (logo) { const lw = 62, lhh = lw * logo.naturalHeight / logo.naturalWidth; doc.addImage(logo, 'PNG', M, 15 - lhh / 2, lw, lhh); }
     setText(9, 'normal', [210, 216, 230]);
     doc.text('Your results', W - M, 12.5, { align: 'right' });
     setText(10.5, 'bold', [255, 255, 255]);
@@ -186,7 +187,7 @@
         b.v.forEach(([label, val, pct, best]) => {
           ensure(8);
           setText(9.5, 'normal', INK); doc.text(doc.splitTextToSize(label, 62)[0], M, y + 4);
-          doc.setFillColor(238, 234, 226); doc.roundedRect(M + 66, y + 1.2, 86, 3.6, 1.6, 1.6, 'F');
+          doc.setFillColor(236, 239, 243); doc.roundedRect(M + 66, y + 1.2, 86, 3.6, 1.6, 1.6, 'F');
           if (pct > 0) { doc.setFillColor(...(best ? GREEN : NAVY)); doc.roundedRect(M + 66, y + 1.2, Math.max(2, 86 * Math.min(pct, 100) / 100), 3.6, 1.6, 1.6, 'F'); }
           setText(9.5, 'bold', INK); doc.text(val, W - M, y + 4, { align: 'right' });
           y += 7.5;
@@ -245,7 +246,7 @@
 
     const slug = location.pathname.split('/').filter((p) => p && p !== 'index.html').pop() || 'report';
     const date = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
-    doc.setProperties({ title: `${title} | How Much, Actually?`, subject: 'Your cost report', creator: 'HowMuchActually.com' });
+    doc.setProperties({ title: `${title} | How Much Actually?`, subject: 'Your cost report', creator: 'HowMuchActually.com' });
     doc.save(`how-much-actually-${slug}-${date}.pdf`);
     window.HMA.say('Your PDF has downloaded.');
   };

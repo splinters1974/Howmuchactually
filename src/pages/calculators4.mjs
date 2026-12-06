@@ -12,7 +12,7 @@ export const pages4 = [
 calcPage({
   calc: byId['tv-broadband'], crumb: 'TV and broadband costs', script: 'calcs/tv.js', areaBar: false, ofgem: false,
   meta: '<span>Uses the figures from your own contract</span><span>Nothing leaves your phone or computer</span>',
-  title: 'What am I really paying for TV and broadband? UK calculator | How Much, Actually?',
+  title: 'What am I really paying for TV and broadband? UK calculator | How Much Actually?',
   description: 'Add up what your TV and broadband package will cost over the next two years, including price rises, and see whether switching now or when your contract ends would save you money.',
   h1: 'What am I really paying for TV and broadband?',
   answer: "<strong>Probably more than you think, especially once your contract ends.</strong> Price rises and the jump to full price when a deal finishes add up quietly. Put in the figures from your bill and we'll show what your package costs over the next two years, and what you'd pay with broadband on its own plus the streaming you'd keep. Freeview is free.",
@@ -40,7 +40,7 @@ calcPage({
 calcPage({
   calc: byId['phone-contract'], crumb: 'Phone contract or SIM-only', script: 'calcs/phone.js', areaBar: false, ofgem: false,
   meta: '<span>Uses the prices you\'ve been quoted</span><span>Nothing leaves your phone or computer</span>',
-  title: 'Phone contract or SIM-only: which is cheaper? UK calculator | How Much, Actually?',
+  title: 'Phone contract or SIM-only: which is cheaper? UK calculator | How Much Actually?',
   description: 'Compare a phone contract with buying the handset and a SIM-only deal, including price rises, over the whole length of the contract.',
   h1: 'Phone contract or SIM-only: which is cheaper?',
   answer: "<strong>Buying the phone and going SIM-only usually works out cheaper over the length of the contract.</strong> A contract spreads the cost of the phone, which helps if you can't pay for it up front, but you tend to pay more in total. Put in the deals you've been offered and we'll add both up properly.",
@@ -66,7 +66,7 @@ calcPage({
 calcPage({
   calc: byId['pay-rise'], crumb: 'Pay rise calculator', script: 'calcs/payrise.js', areaBar: false, ofgem: false,
   meta: '<span>Tax year 2026 to 2027</span><span>From gov.uk tax rates</span>',
-  title: 'How much of my pay rise will I keep? UK take-home pay calculator 2026/27 | How Much, Actually?',
+  title: 'How much of my pay rise will I keep? UK take-home pay calculator 2026/27 | How Much Actually?',
   description: 'See how much a pay rise really adds to your take-home pay after Income Tax, National Insurance, pension and student loan, for England, Wales, Northern Ireland and Scotland.',
   h1: 'How much of my pay rise will I actually keep?',
   answer: "<strong>If you pay the basic rate of tax, you keep about 72p of every extra pound. At the higher rate, it's about 58p.</strong> Income Tax and National Insurance take the rest, and a pension or student loan takes a little more. But at some salaries you keep far less, for example between £100,000 and £125,140, where you lose your tax-free allowance and keep only about 38p in the pound. Put in your salary before and after, and we'll show what really lands in your account.",
