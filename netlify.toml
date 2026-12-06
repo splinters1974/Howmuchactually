@@ -5,6 +5,7 @@
   from = "/"
   to = "/uk/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/uk/home-energy/fixed-vs-variable-tariff/*"
