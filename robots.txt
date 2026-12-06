@@ -1,6 +1,3 @@
-# MOCKUP ONLY: blocks all crawling. At launch replace with:
-# User-agent: *
-# Allow: /
-# Sitemap: https://howmuchactually.com/sitemap.xml
+# Mockup: blocks all crawling. Set INDEXING = true in src/lib/layout.mjs and rebuild to open the site up.
 User-agent: *
 Disallow: /

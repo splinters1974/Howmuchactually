@@ -16,7 +16,7 @@ export const home = page({
   path: 'uk/', active: '',
   title: 'How Much, Actually? Free UK cost calculators and comparisons',
   description: 'Free calculators and straightforward comparisons for everyday spending. See what your appliances, heating and energy bills actually cost you, using current UK rates.',
-  jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'How Much, Actually?', url: 'https://howmuchactually.com/uk/' },
+  ogHeadline: 'What do everyday things really cost?', ogKicker: 'Free UK calculators',
   scripts: ['home.js'],
   body: (L) => `
 <section class="hero">

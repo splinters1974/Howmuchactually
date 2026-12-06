@@ -22,5 +22,7 @@
     Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    # MOCKUP ONLY: keep out of search engines. Remove at launch.
-    X-Robots-Tag = "noindex, nofollow"
+
+# Pings Bing via IndexNow after each production deploy, only once robots.txt allows crawling
+[[plugins]]
+  package = "./netlify-plugins/indexnow"

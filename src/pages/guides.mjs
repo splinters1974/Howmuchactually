@@ -1,13 +1,13 @@
-import { page, relatedCard, CHECKED } from '../lib/layout.mjs';
+import { page, relatedCard, CHECKED, SITE, ogSlug } from '../lib/layout.mjs';
 
 const REVIEWED = '5 December 2026';
-const article = (path, headline, description) => ({ '@context': 'https://schema.org', '@type': 'Article', headline, description, datePublished: '2026-12-05', dateModified: '2026-12-05', mainEntityOfPage: 'https://howmuchactually.com/' + path, author: { '@type': 'Organization', name: 'How Much, Actually?' } });
+const article = (path, headline, description) => ({ '@type': 'Article', '@id': SITE + path + '#article', headline, description, datePublished: '2026-12-05', dateModified: '%%UPDATED%%', inLanguage: 'en-GB', mainEntityOfPage: { '@id': SITE + path + '#page' }, image: SITE + 'assets/og/' + ogSlug(path) + '.png', author: { '@id': SITE + '#org' }, publisher: { '@id': SITE + '#org' } });
 
 function guide({ festive = false, path, crumb, title, description, h1, standfirst, photo, photoAlt, body, related, sources }) {
   return page({
     path, title, description, active: 'guides', festive,
     crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/'], [crumb, path]],
-    jsonld: article(path, h1, description),
+    jsonld: article(path, h1, description), ogType: 'article', ogHeadline: h1, ogKicker: 'Guide',
     body: (L) => `<article class="wrap prose guide" style="padding-bottom:40px">
       <h1 class="calc-h1">${h1}</h1>
       <p class="hero-lede">${standfirst}</p>

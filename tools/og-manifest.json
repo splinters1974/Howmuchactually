@@ -1,0 +1,230 @@
+[
+ {
+  "path": "uk/",
+  "slug": "home",
+  "headline": "What do everyday things really cost?",
+  "kicker": "Free UK calculators"
+ },
+ {
+  "path": "uk/home-energy/",
+  "slug": "home-energy",
+  "headline": "Home and energy calculators",
+  "kicker": ""
+ },
+ {
+  "path": "uk/how-we-calculate/",
+  "slug": "how-we-calculate",
+  "headline": "How we work things out",
+  "kicker": ""
+ },
+ {
+  "path": "uk/home-energy/appliance-running-costs/",
+  "slug": "home-energy-appliance-running-costs",
+  "headline": "What does any appliance cost to run?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/electric-heater-running-costs/",
+  "slug": "home-energy-electric-heater-running-costs",
+  "headline": "How much does an electric heater cost to run?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/gas-vs-electric-heating/",
+  "slug": "home-energy-gas-vs-electric-heating",
+  "headline": "Is gas or electric heating cheaper?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/electric-blanket-running-costs/",
+  "slug": "home-energy-electric-blanket-running-costs",
+  "headline": "Electric blanket or heating the room?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/heated-airer-vs-tumble-dryer/",
+  "slug": "home-energy-heated-airer-vs-tumble-dryer",
+  "headline": "Heated airer or tumble dryer: which is cheaper?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/dehumidifier-running-costs/",
+  "slug": "home-energy-dehumidifier-running-costs",
+  "headline": "How much does a dehumidifier cost to run?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/air-fryer-vs-oven/",
+  "slug": "home-energy-air-fryer-vs-oven",
+  "headline": "Is an air fryer cheaper to run than an oven?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/fixed-vs-variable-energy/",
+  "slug": "home-energy-fixed-vs-variable-energy",
+  "headline": "Should I fix my energy tariff?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/home-running-costs/",
+  "slug": "home-energy-home-running-costs",
+  "headline": "What does my home cost to run?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/energy-bill-increase/",
+  "slug": "home-energy-energy-bill-increase",
+  "headline": "How much will my energy bill go up?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/device-charging-cost/",
+  "slug": "home-energy-device-charging-cost",
+  "headline": "How much does it cost to charge my devices?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/christmas-lights-cost/",
+  "slug": "home-energy-christmas-lights-cost",
+  "headline": "How much do Christmas lights cost to run?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/cost-of-cooking-christmas-dinner/",
+  "slug": "home-energy-cost-of-cooking-christmas-dinner",
+  "headline": "What does Christmas dinner cost to cook?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/shower-cost/",
+  "slug": "home-energy-shower-cost",
+  "headline": "How much does a shower cost?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/economy-7/",
+  "slug": "home-energy-economy-7",
+  "headline": "Is Economy 7 worth it for me?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/cooking-costs/",
+  "slug": "home-energy-cooking-costs",
+  "headline": "Which is the cheapest way to cook?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/washing-machine-and-dishwasher/",
+  "slug": "home-energy-washing-machine-and-dishwasher",
+  "headline": "What does a wash cost, and is the dishwasher cheaper?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/is-a-heat-pump-worth-it/",
+  "slug": "home-energy-is-a-heat-pump-worth-it",
+  "headline": "Is a heat pump worth it?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/home-energy/are-solar-panels-worth-it/",
+  "slug": "home-energy-are-solar-panels-worth-it",
+  "headline": "Are solar panels worth it?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/car/electric-vs-petrol-car-running-costs/",
+  "slug": "car-electric-vs-petrol-car-running-costs",
+  "headline": "Is an electric car cheaper to run than petrol?",
+  "kicker": "Car & travel"
+ },
+ {
+  "path": "uk/money/subscription-cost-calculator/",
+  "slug": "money-subscription-cost-calculator",
+  "headline": "Which subscriptions should I cancel?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/",
+  "slug": "money",
+  "headline": "Money and bills calculators",
+  "kicker": ""
+ },
+ {
+  "path": "uk/car/",
+  "slug": "car",
+  "headline": "Car and travel cost calculators",
+  "kicker": ""
+ },
+ {
+  "path": "uk/all-calculators/",
+  "slug": "all-calculators",
+  "headline": "All calculators, A to Z",
+  "kicker": ""
+ },
+ {
+  "path": "uk/my-home/",
+  "slug": "my-home",
+  "headline": "My home settings",
+  "kicker": ""
+ },
+ {
+  "path": "uk/money/tv-and-broadband-cost/",
+  "slug": "money-tv-and-broadband-cost",
+  "headline": "What am I really paying for TV and broadband?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/phone-contract-or-sim-only/",
+  "slug": "money-phone-contract-or-sim-only",
+  "headline": "Phone contract or SIM-only: which is cheaper?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/pay-rise-take-home-calculator/",
+  "slug": "money-pay-rise-take-home-calculator",
+  "headline": "How much of my pay rise will I actually keep?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/about/",
+  "slug": "about",
+  "headline": "About us",
+  "kicker": ""
+ },
+ {
+  "path": "uk/terms/",
+  "slug": "terms",
+  "headline": "Terms of use",
+  "kicker": ""
+ },
+ {
+  "path": "uk/privacy/",
+  "slug": "privacy",
+  "headline": "Privacy and cookies",
+  "kicker": ""
+ },
+ {
+  "path": "uk/accessibility/",
+  "slug": "accessibility",
+  "headline": "Accessibility",
+  "kicker": ""
+ },
+ {
+  "path": "uk/guides/january-2027-energy-price-cap/",
+  "slug": "guides-january-2027-energy-price-cap",
+  "headline": "January's energy price rise, explained",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/cost-of-cooking-christmas-dinner/",
+  "slug": "guides-cost-of-cooking-christmas-dinner",
+  "headline": "What does Christmas dinner cost to cook?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/",
+  "slug": "guides",
+  "headline": "Guides",
+  "kicker": ""
+ }
+]

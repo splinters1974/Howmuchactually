@@ -1,7 +1,21 @@
 // Generates every page from src/. Run: node build.mjs   (PREVIEW=1 for claude.ai preview links)
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { CALCS, AREAS } from './src/data/calculators.mjs';
-import { SITE } from './src/lib/layout.mjs';
+import { SITE, INDEXING, OG } from './src/lib/layout.mjs';
+const PREVIEW = process.env.PREVIEW === '1';
+const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+// Each page keeps the date its content last changed. Only the real build updates the record; preview builds just read it.
+const DATES_FILE = './src/data/page-dates.json';
+const dates = existsSync(DATES_FILE) ? JSON.parse(readFileSync(DATES_FILE, 'utf8')) : {};
+function stamp(path, html) {
+  const hash = createHash('sha1').update(html).digest('hex').slice(0, 16);
+  const rec = dates[path];
+  let date = rec ? rec.date : TODAY;
+  if (!PREVIEW && (!rec || rec.hash !== hash)) { date = TODAY; dates[path] = { hash, date }; }
+  return { html: html.replaceAll('%%UPDATED%%', date), date };
+}
+const lastmod = {};
 
 const out = process.env.OUT || '.';
 const { home } = await import('./src/pages/home.mjs');
@@ -21,19 +35,31 @@ CALCS.filter((c) => !c.path.includes('#')).forEach((c, i) => { files[c.path] = p
 for (const [path, html] of Object.entries(files)) {
   if (!html) throw new Error('No page built for ' + path);
   mkdirSync(`${out}/${path}`, { recursive: true });
-  writeFileSync(`${out}/${path}index.html`, html);
+  const st = stamp(path, html); lastmod[path] = st.date;
+  writeFileSync(`${out}/${path}index.html`, st.html);
 }
 
 // Netlify serves /404.html for any missing address, at any depth, so pin relative links with <base>
 mkdirSync(`${out}/uk/page-not-found`, { recursive: true });
 const nf = notFound.includes('name="robots"') ? notFound : notFound.replace('<head>', '<head>\n<meta name="robots" content="noindex">');
-writeFileSync(`${out}/uk/page-not-found/index.html`, nf);
-writeFileSync(`${out}/404.html`, nf.replace('<head>', '<head>\n<base href="/uk/page-not-found/">'));
+const nfs = nf.replaceAll('%%UPDATED%%', TODAY).replaceAll('assets/og/page-not-found.png', 'assets/og/home.png');
+writeFileSync(`${out}/uk/page-not-found/index.html`, nfs);
+writeFileSync(`${out}/404.html`, nfs.replace('<head>', '<head>\n<base href="/uk/page-not-found/">'));
 
 // Search index for site.js
 writeFileSync(`${out}/assets/js/search-index.js`, `window.HMA_SEARCH=${JSON.stringify(CALCS.map(({ q, path, keys, short, impact, score, why, seasonal, area }) => ({ q, path, keys, short, impact, score, why, seasonal: !!seasonal, areaName: AREAS[area].name })))};\n`);
 
 // Sitemap
-const urls = Object.keys(files).map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>2026-12-05</lastmod></url>`).join('\n');
+const urls = Object.keys(files).map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${lastmod[p]}</lastmod></url>`).join('\n');
 writeFileSync(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+// robots.txt follows the launch switch in src/lib/layout.mjs
+writeFileSync(`${out}/robots.txt`, INDEXING
+  ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`
+  : `# Mockup: blocks all crawling. Set INDEXING = true in src/lib/layout.mjs and rebuild to open the site up.\nUser-agent: *\nDisallow: /\n`);
+
+// Preview-image list for tools/og-images.py, and the record of page dates
+if (!PREVIEW) {
+  writeFileSync('./tools/og-manifest.json', JSON.stringify(OG.filter((o) => o.path in files), null, 1) + '\n');
+  writeFileSync(DATES_FILE, JSON.stringify(dates, null, 1) + '\n');
+}
 console.log(`Built ${Object.keys(files).length} pages into ${out}`);

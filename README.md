@@ -96,6 +96,16 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 
 Each calculator has a base score plus weights for answers (heating type, what you own, your goal). The top three by total score show with the reason attached to the answer that lifted them most. Christmas calculators get +2 in December. Answers are kept in the visitor's browser only (localStorage). To change the ranking, edit `score` in `src/data/calculators.mjs` and rebuild.
 
+## Going live: search engines
+
+One switch. Set `INDEXING = true` in `src/lib/layout.mjs`, run `node build.mjs`, commit and deploy. That removes the noindex tag from every page, opens robots.txt and points it at the sitemap, and lets the IndexNow plugin (`netlify-plugins/indexnow/`) tell Bing about changed pages after each production deploy. The key file is `ab40052de14eebbec93e9ff588347af8.txt` at the site root; don't delete it.
+
+On launch day: add the site to Google Search Console and Bing Webmaster Tools (verify with a DNS record at the domain registrar), submit `https://howmuchactually.com/sitemap.xml` to both, and check the first Netlify deploy log shows "IndexNow: sent".
+
+- Page dates: the build stores a fingerprint of every page in `src/data/page-dates.json`. When a page's content changes, its date moves to that day. That date goes into the sitemap and the page's structured data. Commit the file with each build.
+- Share images: `python3 tools/og-images.py` makes the 1200x630 preview images in `assets/og/` from `tools/og-manifest.json` (written by the build). Run it after changing a page title or calculator question. It only redraws images whose headline changed. Needs Pillow.
+- Structured data: every page has one JSON-LD graph (publisher, site, page with date, breadcrumbs). Calculators add a WebApplication and their FAQs; guides add an Article. Test a page at https://validator.schema.org before launch.
+
 ## Before launch: legal checklist
 
 Not legal advice. Have a solicitor review the drafts in `src/pages/legal.mjs`.
@@ -161,3 +171,11 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - Order on every calculator: the person's own bill figure, then the estimate from their home, then the typical home.
 - People also set showers, washes and dishwasher loads a week. Gas use sets heat-pump use, monthly gas on home running costs and the heat-loss guess on gas vs electric heating.
 - Check the TDCVs whenever Ofgem reviews them (last: decision May 2026, in force 1 July 2026).
+
+## v0.10: search and AI answers
+- Launch switch in one place (`INDEXING` in `src/lib/layout.mjs`), generated robots.txt, X-Robots-Tag header removed from netlify.toml.
+- Structured data graph on every page, per-page dates that only change when content does, real sitemap lastmod.
+- Share preview images for every page, Open Graph and X (Twitter) tags.
+- FAQs on all 24 calculators (14 new). Fixed the pay-rise FAQ, which wrongly said a rise always leaves you better off: Child Benefit from £60,000 and childcare support at £100,000 can make it worse.
+- Region-by-region table of January's rise on the bill page, in plain HTML.
+- IndexNow build plugin for Bing.

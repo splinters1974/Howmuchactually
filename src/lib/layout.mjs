@@ -4,8 +4,16 @@ import { CALCS, IMPACT, AREAS } from '../data/calculators.mjs';
 export const SITE = 'https://howmuchactually.com/';
 export const CHECKED = '4 Dec 2026';
 const PREVIEW = process.env.PREVIEW === '1';
-// MOCKUP ONLY: keeps every page out of search engines on any host (GitHub Pages ignores netlify.toml). Set to false at launch.
-const NOINDEX = true; // claude.ai preview can't resolve folder URLs
+// THE LAUNCH SWITCH. false = every page says noindex and robots.txt blocks all crawlers (mockup).
+// true = pages are indexable, robots.txt allows crawling and points to the sitemap, and IndexNow pings Bing on each deploy.
+export const INDEXING = false;
+const NOINDEX = !INDEXING;
+export const SITE_NAME = 'How Much, Actually?';
+// Every page registers its preview-image headline here; build.mjs writes tools/og-manifest.json from it
+export const OG = [];
+export const ogSlug = (path) => (path.replace(/^uk\/?/, '').replace(/\/$/, '').replace(/\//g, '-') || 'home');
+const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: SITE_NAME, url: SITE + 'uk/', logo: { '@type': 'ImageObject', url: SITE + 'assets/img/report-logo.png', width: 420, height: 187 } };
+const WEBSITE = { '@type': 'WebSite', '@id': SITE + '#website', name: SITE_NAME, url: SITE + 'uk/', inLanguage: 'en-GB', publisher: { '@id': ORG['@id'] } };
 
 export function linker(path) {
   const depth = path.split('/').filter(Boolean).length;
@@ -72,10 +80,20 @@ function footer(L) {
 <div class="toast" role="status" data-toast></div>`;
 }
 
-export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null, area = false, festive = false }) {
+export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null, pageType = 'WebPage', mainEntity = null, ogType = 'website', ogHeadline = null, ogKicker = null, area = false, festive = false }) {
   const L = linker(path);
-  const crumbLd = crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + p })) };
-  const ld = [crumbLd, jsonld].filter(Boolean).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
+  const url = SITE + path;
+  const slug = ogSlug(path);
+  const img = `${SITE}assets/og/${slug}.png`;
+  OG.push({ path, slug, headline: ogHeadline || title.replace(/\s*\|\s*How Much, Actually\?$/, '').replace(/ UK$/, ''), kicker: ogKicker || '' });
+  // One graph per page: who publishes it, the site, this page (with its date) and anything page-specific
+  const webPage = { '@type': pageType, '@id': url + '#page', url, name: title, description, inLanguage: 'en-GB', isPartOf: { '@id': WEBSITE['@id'] }, publisher: { '@id': ORG['@id'] }, dateModified: '%%UPDATED%%', primaryImageOfPage: { '@type': 'ImageObject', url: img, width: 1200, height: 630 } };
+  if (crumbs) webPage.breadcrumb = { '@id': url + '#crumbs' };
+  if (mainEntity) webPage.mainEntity = mainEntity;
+  const crumbLd = crumbs && { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n.replace(/&amp;/g, '&'), item: SITE + p })) };
+  const extra = (Array.isArray(jsonld) ? jsonld : [jsonld]).filter(Boolean).map((o) => { const { '@context': _c, ...rest } = o; return rest; });
+  const graph = { '@context': 'https://schema.org', '@graph': [ORG, WEBSITE, webPage, crumbLd, ...extra].filter(Boolean) };
+  const ld = `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`;
   return `<!doctype html>
 <html lang="en-GB" data-root="${L('')}" data-preview="${PREVIEW ? 1 : 0}">
 <head>
@@ -83,10 +101,21 @@ export function page({ path, title, description, body, scripts = [], active = ''
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE}${path}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${SITE_NAME}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}assets/img/logo-full.webp">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogHeadline || title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${img}">
 <meta name="theme-color" content="#0B1B3F">
 ${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${L('assets/img/favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="${L('assets/img/apple-touch-icon.png')}">
@@ -120,12 +149,18 @@ const EXPLAIN = `<details class="explain"><summary>New to kWh and standing charg
   <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
 </details>`;
 
+// Plain text for structured data: no tags, no entities
+const strip = (h) => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
 export function calcPage(o) {
   const c = o.calc;
   return page({
     path: c.path, title: o.title, description: o.description, active: o.active || AREAS[c.area].nav, scripts: [o.script], festive: !!o.festive,
     crumbs: [['Home', 'uk/'], [AREAS[c.area].name, AREAS[c.area].path], [o.crumb, c.path]],
-    jsonld: o.faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: o.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : null,
+    ogHeadline: c.q, ogKicker: AREAS[c.area].name,
+    pageType: o.faq ? 'FAQPage' : 'WebPage',
+    mainEntity: o.faq ? o.faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) : null,
+    jsonld: { '@type': 'WebApplication', '@id': SITE + c.path + '#app', name: c.q, description: o.description, url: SITE + c.path, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, inLanguage: 'en-GB', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, publisher: { '@id': SITE + '#org' } },
     body: (L) => `<div class="wrap">
   <div class="calc-hero${o.photo ? ' with-photo' : ''}">
     <div>
@@ -141,6 +176,7 @@ export function calcPage(o) {
     <aside class="card result-card" aria-live="polite" aria-label="Result">${o.result}</aside>
   </div>
   <div class="prose section" style="padding-top:56px">
+    ${o.extra || ''}
     ${o.changes ? `<h2>What could change your answer</h2>${o.changes}` : ''}
     <h2 id="method">How we worked it out</h2>${o.method}
     <h2 id="sources">Where our figures come from</h2><ul>${o.ofgem === false ? '' : `<li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>`}${o.sources || ''}</ul>

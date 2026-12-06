@@ -1,5 +1,27 @@
 import { calcPage, rateField, field, periodTable } from '../lib/layout.mjs';
 import { byId } from '../data/calculators.mjs';
+import { createRequire } from 'node:module';
+const TARIFFS = createRequire(import.meta.url)('../../assets/js/tariffs.js');
+
+// January's rise by region, typical home, Direct Debit. Plain HTML so search engines and AI answers can read it without running the calculator.
+function regionTable() {
+  const year = (r) => (r[0] * 2500 + r[1] * 365 + r[2] * 9500 + r[3] * 365) / 100;
+  const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+  const rows = TARIFFS.REGIONS.map((name, i) => {
+    const a = year(TARIFFS.RATES.current.dd[i]), b = year(TARIFFS.RATES.next.dd[i]);
+    return { name, a, b };
+  }).sort((x, y) => x.name.localeCompare(y.name));
+  const the = (n) => (/Midlands$/.test(n) ? 'the ' + n : n);
+  const rises = rows.map((r) => Math.round((r.b - r.a) / 12));
+  const lo = Math.min(...rises), hi = Math.max(...rises);
+  const dear = rows.reduce((m, r) => (r.b > m.b ? r : m)), cheap = rows.reduce((m, r) => (r.b < m.b ? r : m));
+  return `<h2 id="by-region">January's rise in each region</h2>
+    <p>This is what a typical home paying by Direct Debit would pay over a year at each set of prices, using 2,500 kWh of electricity and 9,500 kWh of gas. The rise is much the same everywhere, ${lo === hi ? `about £${lo}` : `between £${lo} and £${hi}`} a month. What differs more is the bill itself: at January's prices it's highest in ${the(dear.name)} (${gbp(dear.b)} a year) and lowest in ${the(cheap.name)} (${gbp(cheap.b)}). Your region is the one your electricity network covers, which isn't always the same as the county you live in. If you're not sure, choose your area in the calculator above.</p>
+    <div class="table-scroll"><table class="period-table num region-table"><caption class="sr-only">Typical yearly energy bill by region, October to December 2026 prices against January to March 2027 prices</caption><thead><tr><th scope="col">Region</th><th scope="col">Oct–Dec prices</th><th scope="col">Jan–Mar prices</th><th scope="col">Extra a month</th></tr></thead>
+    <tbody>${rows.map((r) => `<tr><th scope="row">${r.name}</th><td>${gbp(r.a)}</td><td>${gbp(r.b)}</td><td>${gbp((r.b - r.a) / 12)}</td></tr>`).join('')}
+    <tr class="total-row"><th scope="row">Great Britain average</th><td>£${TARIFFS.current.typicalAnnual.toLocaleString('en-GB')}</td><td>£${TARIFFS.next.typicalAnnual.toLocaleString('en-GB')}</td><td>${gbp((TARIFFS.next.typicalAnnual - TARIFFS.current.typicalAnnual) / 12)}</td></tr></tbody></table></div>
+    <p class="hint">Worked out from Ofgem's price cap rates for each region and rounded to the nearest pound. The yearly figures imagine each set of prices lasting a whole year. Northern Ireland isn't covered by the price cap.</p>`;
+}
 
 const head = (tag = 'At 26.32p/kWh') => `<span class="tag" data-out="rate-label">${tag}</span><p class="verdict" data-out="verdict">–</p>`;
 const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></li>`;
@@ -28,9 +50,11 @@ calcPage({
     <h3 style="margin:18px 0 6px;font-size:1rem">What you'll pay from January to March</h3>
     <div class="cost-split num"><div><div class="label">At today's prices</div><div class="val" data-out="q-old">–</div></div><div><div class="label">At January's prices</div><div class="val" data-out="q-new">–</div></div></div>
     <div class="result-panel" style="margin-top:10px" data-out="q-diff"></div>`,
+  extra: regionTable(),
   changes: `<ul><li>If you're on a fixed deal, your prices won't change on 1 January. <a href="../fixed-vs-variable-energy/">See whether fixing now would help</a>.</li><li>The yearly figure imagines January's prices lasting all year, which they may not. The January to March figure is closer to what you'll really pay this winter.</li><li>The price cap doesn't cover Northern Ireland, so if you live there, use the prices from your supplier.</li></ul>`,
   method: "<p>For each fuel, we multiply the kWh you use by the price per kWh, then add the daily standing charge for every day of the year. For January to March, we do the same with your winter use and 90 days of standing charges. The prices are Ofgem's price cap for your area and how you pay. Gas includes 5% VAT. Electricity has no VAT from 1 October 2026 to 30 June 2027.</p>",
   sources: ext('https://www.ofgem.gov.uk/sites/default/files/2026-11/energy-price-cap-levels-1-January-to-31-March-2027.pdf', 'Ofgem: price cap levels by region, 1 January to 31 March 2027') + ext('https://www.ofgem.gov.uk/sites/default/files/2026-08/17a-PDF-Cap-Tables.pdf', 'Ofgem: price cap levels by region, 1 October to 31 December 2026') + ext('https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027', 'Ofgem: changes to the cap from 1 January 2027'),
+  faq: [["Does the price cap limit how much my bill can be?", "No. The cap limits the price you pay for each kWh and the daily standing charge, not your total bill. If you use more, you pay more. That's why your own figures matter more than the headline number in the news."], ["I'm on a fixed deal. Will my bill still go up in January?", "No. Your prices stay the same until your fix ends. When it does, you'll move onto your supplier's standard tariff at price cap rates unless you pick a new deal, so it's worth putting the end date in your diary."], ["When will we know the prices for April?", "Ofgem usually announces the next cap towards the end of February, about five weeks before it starts on 1 April. We update this calculator when it does."], ["What can I do if I'm struggling to pay?", "Talk to your supplier before you fall behind. Suppliers are expected to work with you on a payment plan you can afford. You may also get the Warm Home Discount if you're on certain benefits, and Citizens Advice can help you go through your options."]],
   related: ['fixed-vs-variable-tariff', 'home-running-costs']
 }),
 
@@ -71,6 +95,7 @@ calcPage({
   changes: `<ul><li>A cheap plug-in timer means the lights go off when you go to bed, even if you forget.</li><li>Old-style bulbs use a lot more electricity than LEDs, and they get hot, which isn't ideal on a tree that's drying out.</li><li>Solar lights outside cost nothing to run, though they can be a bit dim in a grey December.</li></ul>`,
   method: "<p>We turn the watts into kilowatts, multiply by the hours a day and the number of days, then by the price per kWh. December days are at the current price cap (26.32p) and January days at January's (32.69p). The wattages are typical examples, and the box or plug usually shows yours.</p>",
   sources: ext('https://www.edfenergy.com/energywise/how-much-electricity-do-christmas-lights-use', 'EDF: modern LED lights use about 5W to 10W per 100 lights; a 24W inflatable example'),
+  faq: [["Is it safe to leave Christmas lights on overnight?", "It's best to switch them off when you go to bed or go out. A cheap plug-in timer does it for you. Older bulbs get hot, so check any old sets for damaged wires before you put them up."], ["How much more do old-style bulbs cost than LEDs?", "A lot more. LEDs use a small fraction of the electricity of the old filament bulbs for the same light, so swapping an old set for LEDs is one of the few Christmas changes that pays for itself quickly if you use them every year."]],
   related: ['christmas-dinner', 'appliance-running-costs']
 }),
 
@@ -93,6 +118,7 @@ calcPage({
   result: `<span class="tag" data-out="rate-label">Christmas Day prices</span><p class="verdict" data-out="verdict">–</p><div class="cost-split num"><div><div class="label">Whole meal</div><div class="val" data-out="total">–</div></div><div><div class="label">Per person</div><div class="val" data-out="per">–</div></div></div><ul class="bars num" data-out="bars" style="margin-top:14px"></ul>`,
   changes: `<ul><li>Once the oven's hot, putting the potatoes, stuffing and veg in alongside the meat costs next to nothing extra.</li><li>Pans with the lid on need less heat to keep simmering.</li><li>On Boxing Day, warming leftovers in the microwave costs a fraction of heating the oven again.</li></ul>`,
   method: "<p>These are our estimates. We count the oven at full power for 15 minutes to heat up, then at 60% for the rest, because it switches on and off to hold its temperature. We count hob rings at 70% of full power on average, with electric rings at 1.8kW each and gas burners at 2.5kW. The air fryer is 1.5kW at 60% and the microwave 900W at full power. Gas uses the gas price and electric the electricity price. Christmas Day falls in the October to December price cap.</p>",
+  faq: [["Is it cheaper to cook Christmas dinner with gas or electric?", "Gas, usually. Gas costs about a third as much as electricity for the same energy, so a gas oven and hob cost less to run, even though some of the heat is lost."], ["Does using two ovens cost much more?", "A second oven roughly doubles the oven part of the cost while it's on. Cooking the sides in the main oven around the meat, or doing the veg in the microwave, avoids it."]],
   related: ['cooking-costs', 'christmas-lights']
 }),
 
@@ -119,6 +145,7 @@ calcPage({
   changes: `<ul><li>Without a water meter, your water bill stays the same however long you shower, so only the energy counts.</li><li>A bath usually takes a lot more hot water than a short shower.</li><li>On a boiler-fed shower, a water-saving shower head cuts both your water and your gas. Electric showers already run at a low flow.</li></ul>`,
   method: "<p>Warming a litre of water by one degree takes a fixed amount of energy, so we multiply the litres by how much they're warmed to get the kWh. For an electric shower, we use its power and the minutes, and work out the water from that. For a boiler-fed shower, we use the flow and the minutes, and price the heat at the gas rate allowing for the boiler's efficiency, or at the electricity rate for an immersion heater. Water costs your price per cubic metre (1,000 litres).</p>",
   sources: ext('https://www.thameswater.co.uk/my-account/water-meters/more-information/your-metered-bill', 'Thames Water: metered charges from 1 April 2026 (£2.7346 clean, £1.4721 waste per m³)'),
+  faq: [["Is a bath cheaper than a shower?", "Usually not. A bath typically uses more hot water than a short shower. A long shower with a powerful flow can use as much as a bath, though, so it depends on how long you're in."], ["Is an electric shower cheaper than one from the boiler?", "Not by much either way. Electric showers use dearer electricity but less water. Boiler-fed showers use cheaper gas but more water. Put in your own times and prices to see which comes out ahead for you."], ["Does a water meter make showers more expensive?", "On a meter, you pay for the water as well as the energy to heat it, so longer showers cost more. Without one, your water bill is the same however long you shower."]],
   related: ['washing-machine-and-dishwasher', 'gas-vs-electric-heating']
 }),
 
@@ -141,6 +168,7 @@ calcPage({
   changes: `<ul><li>If you have storage heaters or heat your water overnight, you probably already use half or more of your electricity at night.</li><li>Putting the dishwasher, washing machine or car charger on a timer moves more of your use into the cheap hours.</li><li>Some suppliers now offer tariffs with cheap hours at other times of day. The same thinking applies.</li></ul>`,
   method: "<p>For a normal tariff, we multiply your yearly use by its price per kWh and add a year of standing charges. For Economy 7, we split your use between the night and day prices, then add a year of its standing charge. The tipping point is how much you'd need to use at night for the two to cost the same.</p>",
   sources: ext('https://www.ofgem.gov.uk/sites/default/files/2026-02/Summary-of-changes-to-energy-price-cap-1-April-to-30-June-2026.pdf', 'Ofgem: typical consumption of 3,900 kWh for multi-register meters such as Economy 7'),
+  faq: [["When are the cheap hours on Economy 7?", "There are seven of them, usually some time between about 10pm and 8am. The exact hours depend on your meter and can shift by an hour when the clocks change. Your supplier can tell you yours."], ["Can I come off Economy 7?", "Yes. Ask your supplier to move you to a single-rate tariff. With a smart meter this can often be done remotely. With an older meter, they may need to change it."]],
   related: ['fixed-vs-variable-tariff', 'home-running-costs']
 }),
 
@@ -162,6 +190,7 @@ calcPage({
   result: `<span class="tag" data-out="rate-label">Oct–Dec 2026</span><p class="verdict" data-out="verdict">–</p><ul class="bars num" data-out="bars"></ul><p class="hint" style="margin-top:12px" data-out="year"></p>`,
   changes: `<ul><li>Cooking a few meals at once spreads the cost of heating the oven across all of them.</li><li>Giving potatoes a head start in the microwave before crisping them in the oven or air fryer cuts the time on the pricier appliance.</li><li>Boiling water in the kettle and pouring it into the pan is usually quicker and cheaper than heating it on an electric ring.</li></ul>`,
   method: "<p>For each one, we multiply its power in kilowatts by the cooking time, then by how much of that time it's running flat out (the % column). Ovens, air fryers and slow cookers switch on and off to hold their temperature, and a hob on a simmer isn't at full power either. The percentages are our estimates, and you can change them. Gas uses the gas price and everything else uses electricity.</p>",
+  faq: [["Is a slow cooker cheap to run?", "Per hour, yes, because it uses very little power. It's on for a long time, though, so a full day of slow cooking can cost about the same as an hour in the oven. It's at its best for stews and tougher cuts that need the time anyway."], ["Is it cheaper to boil water in the kettle or on the hob?", "The kettle, on an electric hob. It heats water faster and loses less heat. On a gas hob, the pan can be cheaper because gas costs less per kWh, though it's slower."]],
   related: ['air-fryer-vs-oven', 'christmas-dinner']
 }),
 
@@ -189,6 +218,7 @@ calcPage({
   changes: `<ul><li>Both machines use nearly as much energy half full as they do full, so it's worth waiting until they're full.</li><li>Rinsing plates under a hot tap before they go in can use more hot water than the dishwasher does.</li><li>Running them at night only saves money if you're on a tariff with a cheaper night rate, like Economy 7.</li></ul>`,
   method: "<p>For the washing machine, we take the energy for a 40°C wash and scale it down for cooler washes using Which? test results (30°C uses 62% of the energy, 20°C uses 38%), then multiply by your price. For washing up by hand, we work out the energy to warm that much water by 40°C, allow for an 85% efficient boiler if it's gas, and price it at the gas or electricity rate. Water only counts if you're on a meter.</p>",
   sources: ext('https://www.which.co.uk/reviews/washing-machines/article/energy-efficient-washing-machines-aDUNk3I9sAL4', 'Which?: washing at 30°C instead of 40°C cuts energy by 38%, 20°C by 62%') + ext('https://www.thameswater.co.uk/my-account/water-meters/more-information/your-metered-bill', 'Thames Water: metered charges from 1 April 2026'),
+  faq: [["Are eco programmes really cheaper?", "Yes. They take longer, but they wash at a lower temperature and use less energy and water. The long running time is how they get things clean without as much heat."], ["Does washing at 30°C get clothes clean?", "For everyday loads, yes. Modern detergents are made to work at low temperatures. It's still worth a hotter wash for towels, bedding and anything heavily soiled."]],
   related: ['heated-airer-vs-tumble-dryer', 'shower-cost']
 }),
 
@@ -217,6 +247,7 @@ calcPage({
   changes: `<ul><li>Some suppliers sell electricity for heat pumps well below the price cap, which can turn a small saving into a big one. If you've been offered one, put it in under "From my bill".</li><li>How well a heat pump works depends a lot on how it's fitted, including the size of your radiators. A really good install (an efficiency of 3.5 rather than 2.8) cuts the running cost by about a fifth.</li><li>Homes heated by oil or LPG can get a bigger grant of £9,000 until 31 March 2027, and they often save more too.</li></ul>`,
   method: "<p>We work out how much heat you get from your boiler (the fuel you use times its efficiency), then how much electricity a heat pump would need to make the same heat. We price both, and add the gas standing charge if you'd keep gas. The cost to fit is the quote minus the grant, minus the price of a new boiler if you'd need one anyway. Payback is that cost divided by what you'd save each year. It doesn't allow for prices changing, servicing or the cost of borrowing.</p>",
   sources: ext('https://www.gov.uk/apply-boiler-upgrade-scheme/what-you-can-get', 'GOV.UK: Boiler Upgrade Scheme, £7,500 for air source heat pumps; £9,000 for eligible oil or LPG homes until March 2027') + ext('https://www.rightmove.co.uk/guides/?p=2759', 'Rightmove: government estimate of around £12,000 for an installed air source heat pump') + ext('https://www.which.co.uk/news/article/heat-pumps-vs-boilers-aGFzZ6o6YtXw', 'Which?: Energy Saving Trust average of £3,700 for a new gas boiler') + ext('https://ovoenergy.com/guides/energy-guides/air-source-heat-pump-efficiency', 'OVO: UK average SCOP of 2.8'),
+  faq: [["Will a heat pump work in an older house?", "Often, yes, but it may need bigger radiators or better insulation to keep you warm without high running costs. A proper installer will measure how much heat your home loses before quoting, and that tells you whether any changes are needed."], ["Do I have to come off gas?", "No, but you save more if you do. Once nothing in the house uses gas, you can close the account and stop paying its daily standing charge."], ["How do I get the £7,500 grant?", "In England and Wales it's called the Boiler Upgrade Scheme, and your installer applies for it and takes it off your bill. They need to be certified under the MCS scheme. Scotland has its own grants and loans through Home Energy Scotland."]],
   related: ['gas-vs-electric-heating', 'solar-panels-worth-it']
 }),
 
@@ -240,6 +271,7 @@ calcPage({
   changes: `<ul><li>What you're paid for spare power varies a lot, and the best deals are often only for people whose energy supplier fitted the panels.</li><li>Running the washing machine or charging a car while the sun's out means you use more of your own power.</li><li>A south-facing roof with no shade is best. East and west-facing roofs make a bit less, but spread it over the day.</li></ul>`,
   method: "<p>We multiply the size of the system by how much power each kWp makes in a year. Every unit you use yourself saves you buying it (up to the total you use), and the rest is sold back at your export rate. Payback is the cost divided by what you save and earn each year. It doesn't allow for panels slowly wearing, the inverter needing replacing or prices changing, so treat it as a guide.</p>",
   sources: ext('https://www.which.co.uk/reviews/solar-panels/article/energy-green-generation/solar-panel-costs-aDxBY2v7kr60', 'Which?: Energy Saving Trust estimate of about £7,600 for a 4.5kWp system; 4kWp generates over 3,000 kWh a year'),
+  faq: [["How do I get paid for the power I don't use?", "Through an export tariff with an energy supplier. Larger suppliers have to offer one under the Smart Export Guarantee, as long as your panels were fitted by a certified installer. Rates vary a lot, so shop around."], ["Do I need planning permission for solar panels?", "Usually not for a house, as long as the panels sit close to the roof. It's different for flats, listed buildings and some conservation areas, so check with your council if any of those apply."], ["Do solar panels work in winter?", "Yes, but they make much less power in the short, grey days of December than in summer. Most of a year's power comes between spring and early autumn, which this calculator allows for."]],
   related: ['heat-pump-worth-it', 'economy-7']
 })
 ];
