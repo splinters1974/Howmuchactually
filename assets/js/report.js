@@ -96,7 +96,7 @@
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
     const rootPath = document.documentElement.dataset.root || '';
-    const logo = await loadImage(rootPath + 'assets/img/brand/hma-horizontal-dark.png');
+    const logo = await loadImage(rootPath + 'assets/img/brand/hma-stacked-dark.png');
     const T = window.HMA_TARIFFS;
     const title = text(document.querySelector('h1'));
     const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
@@ -143,9 +143,9 @@
     // Header band
     doc.setFillColor(...NAVY); doc.rect(0, 0, W, 30, 'F');
     doc.setFillColor(...RED); doc.rect(0, 30, W, 1.2, 'F');
-    if (logo) { const lw = 64, lhh = lw * logo.naturalHeight / logo.naturalWidth; doc.addImage(logo, 'PNG', M - 1, 13 - lhh / 2, lw, lhh); }
+    if (logo) { const lw = 34, lhh = lw * logo.naturalHeight / logo.naturalWidth; doc.addImage(logo, 'PNG', M - 1, 3, lw, lhh); }
     setText(8.5, 'normal', [220, 226, 234]);
-    doc.text('Find out what things really cost.', M + 0.3, 22.5);
+    doc.text('Find out what things really cost.', M + 0.3, 25.5);
     setText(9, 'normal', [210, 216, 230]);
     doc.text('Your results', W - M, 12.5, { align: 'right' });
     setText(10.5, 'bold', [255, 255, 255]);

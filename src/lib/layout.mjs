@@ -12,7 +12,7 @@ export const SITE_NAME = 'How Much Actually?';
 // Every page registers its preview-image headline here; build.mjs writes tools/og-manifest.json from it
 export const OG = [];
 export const ogSlug = (path) => (path.replace(/^uk\/?/, '').replace(/\/$/, '').replace(/\//g, '-') || 'home');
-const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: SITE_NAME, slogan: 'Find out what things really cost.', url: SITE + 'uk/', logo: { '@type': 'ImageObject', url: SITE + 'assets/img/brand/hma-icon-512.png', width: 512, height: 512 } };
+const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: SITE_NAME, slogan: 'Find out what things really cost.', url: SITE + 'uk/', logo: { '@type': 'ImageObject', url: SITE + 'assets/img/brand/hma-icon-192.png', width: 192, height: 192 } };
 export const TAGLINE = 'Find out what things really cost.';
 const WEBSITE = { '@type': 'WebSite', '@id': SITE + '#website', name: SITE_NAME, slogan: TAGLINE, url: SITE + 'uk/', inLanguage: 'en-GB', publisher: { '@id': ORG['@id'] } };
 
@@ -59,7 +59,7 @@ function header(L, active) {
   const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/money/', 'Money &amp; bills', 'money'], ['uk/car/', 'Car &amp; travel', 'car'], ['uk/guides/', 'Guides', 'guides']];
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="${L('uk/')}"><img src="${L('assets/img/brand/hma-horizontal-light.png')}" alt="How Much Actually?" width="240" height="41"></a>
+  <a class="brand" href="${L('uk/')}"><img src="${L('assets/img/brand/hma-stacked-light.png')}" alt="How Much Actually?" width="140" height="61"></a>
   <nav class="main-nav" id="main-nav" aria-label="Main"><form class="header-search nav-search" role="search" data-search>${icons.search}<label class="sr-only" for="ms">Search calculators</label><input id="ms" type="search" placeholder="Search, e.g. tumble dryer" autocomplete="off"></form>${nav.map(([h, t, k]) => `<a href="${L(h)}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="nav-home" href="${L('uk/my-home/')}"${active === 'my-home' ? ' aria-current="page"' : ''}><span>My home</span><span class="nav-home-dot" data-home-dot hidden></span></a></nav>
   <form class="header-search" role="search" data-search>${icons.search}<label class="sr-only" for="hs">Search calculators</label><input id="hs" type="search" placeholder="Search calculators" autocomplete="off"></form>
   <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span>${icons.menu}</button>
