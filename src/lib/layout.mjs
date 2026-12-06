@@ -59,7 +59,7 @@ function header(L, active) {
   const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/money/', 'Money &amp; bills', 'money'], ['uk/car/', 'Car &amp; travel', 'car'], ['uk/guides/', 'Guides', 'guides']];
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="${L('uk/')}"><img src="${L('assets/img/brand/hma-horizontal-light.svg')}" alt="How Much Actually? home" width="257" height="30"></a>
+  <a class="brand" href="${L('uk/')}"><img src="${L('assets/img/brand/hma-horizontal-light.png')}" alt="How Much Actually?" width="240" height="41"></a>
   <nav class="main-nav" id="main-nav" aria-label="Main"><form class="header-search nav-search" role="search" data-search>${icons.search}<label class="sr-only" for="ms">Search calculators</label><input id="ms" type="search" placeholder="Search, e.g. tumble dryer" autocomplete="off"></form>${nav.map(([h, t, k]) => `<a href="${L(h)}"${k === active ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="nav-home" href="${L('uk/my-home/')}"${active === 'my-home' ? ' aria-current="page"' : ''}><span>My home</span><span class="nav-home-dot" data-home-dot hidden></span></a></nav>
   <form class="header-search" role="search" data-search>${icons.search}<label class="sr-only" for="hs">Search calculators</label><input id="hs" type="search" placeholder="Search calculators" autocomplete="off"></form>
   <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" data-menu><span class="sr-only">Menu</span>${icons.menu}</button>
@@ -69,7 +69,7 @@ function header(L, active) {
 function footer(L) {
   return `<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
-    <div><img class="footer-logo" src="${L('assets/img/brand/hma-stacked-dark.svg')}" width="240" height="90" alt="How Much Actually?">
+    <div><img class="footer-logo" src="${L('assets/img/brand/hma-stacked-dark.png')}" width="200" height="87" alt="How Much Actually?">
       <p class="footer-tagline">${TAGLINE}</p>
       <p style="font-size:.92rem;max-width:36ch">Free calculators. Real UK costs. Better decisions. We don't sell energy, and we don't earn anything if you switch.</p></div>
     <div><h4>Calculators</h4><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
@@ -119,7 +119,7 @@ export function page({ path, title, description, body, scripts = [], active = ''
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${img}">
 <meta name="theme-color" content="#10243C">
-${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${L('assets/img/brand/favicon.ico')}" sizes="48x48"><link rel="icon" href="${L('assets/img/brand/hma-app-icon.svg')}" type="image/svg+xml">
+${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${L('assets/img/brand/favicon.ico')}" sizes="32x32 48x48"><link rel="icon" href="${L('assets/img/brand/hma-icon-48.png')}" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="${L('assets/img/brand/hma-icon-180.png')}">
 <link rel="preload" href="${L('assets/fonts/inter-latin-opsz-var.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${L('assets/css/site.css')}">

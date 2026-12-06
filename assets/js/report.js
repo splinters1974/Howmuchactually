@@ -143,7 +143,7 @@
     // Header band
     doc.setFillColor(...NAVY); doc.rect(0, 0, W, 30, 'F');
     doc.setFillColor(...RED); doc.rect(0, 30, W, 1.2, 'F');
-    if (logo) { const lw = 62, lhh = lw * logo.naturalHeight / logo.naturalWidth; doc.addImage(logo, 'PNG', M - 1, 13 - lhh / 2, lw, lhh); }
+    if (logo) { const lw = 64, lhh = lw * logo.naturalHeight / logo.naturalWidth; doc.addImage(logo, 'PNG', M - 1, 13 - lhh / 2, lw, lhh); }
     setText(8.5, 'normal', [220, 226, 234]);
     doc.text('Find out what things really cost.', M + 0.3, 22.5);
     setText(9, 'normal', [210, 216, 230]);

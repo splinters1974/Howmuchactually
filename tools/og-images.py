@@ -52,13 +52,13 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     stamp_file = os.path.join(OUT, '.stamps.json')
     stamps = json.load(open(stamp_file)) if os.path.exists(stamp_file) else {}
-    # Supplied horizontal logo (rendered from assets/img/brand/hma-horizontal-light.svg by tools/brand-icons.py)
+    # Supplied v2.0 horizontal logo (PNG artwork, light version for the pale background)
     logo = Image.open(os.path.join(ROOT, 'assets', 'img', 'brand', 'hma-horizontal-light.png')).convert('RGBA')
-    logo = logo.resize((380, int(380 * logo.height / logo.width)), Image.LANCZOS)
+    logo = logo.resize((420, int(420 * logo.height / logo.width)), Image.LANCZOS)
     force = '--all' in sys.argv
     made = 0
     for it in items:
-        key = hashlib.sha1((it['headline'] + '|' + it['kicker'] + '|v2-brand').encode()).hexdigest()[:12]
+        key = hashlib.sha1((it['headline'] + '|' + it['kicker'] + '|v3-brand-v2').encode()).hexdigest()[:12]
         path = os.path.join(OUT, it['slug'] + '.png')
         if not force and stamps.get(it['slug']) == key and os.path.exists(path): continue
         render(it, logo).quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(path, optimize=True)

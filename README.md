@@ -190,3 +190,11 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - New page: How we make money (`uk/how-we-make-money/`), linked from the footer as the guidelines require.
 - Open questions carried over from the guidelines: status colours (we still use green for "cheaper", always with a word), and iconography.
 - Owner decisions (6 Dec 2026), also recorded in the design system: red is the only status colour (good news is navy, always in words); calculators keep single figures, not ranges; logo and tagline used the same way everywhere (header logo alone, footer stacked logo plus tagline, homepage headline is the tagline, share images and PDFs carry both).
+
+## v0.12: brand v2.0 logo
+- v2.0 (editorial serif wordmark, PNG pack, 6 Dec 2026) changes the logo, favicons and share images only. Font, colours, layouts and calculators stay as they were, as v2.0 requires.
+- `assets/img/brand/` now holds the supplied v2.0 PNGs, byte-for-byte (sha256 checked against the design system). The v1.0 SVGs and the script that rendered them are gone. `favicon.ico` packs the supplied 32 and 48px PNGs without changing them.
+- Header: horizontal light logo, 240px (220px on small screens, the v2.0 minimum). Footer (navy): stacked dark logo plus the tagline as live text. PDF header (navy): horizontal dark. Share images: horizontal light on paper. Alt text is "How Much Actually?" everywhere.
+- Header nav: the desktop menu now needs about 940px to fit on one line with the full logo, so the menu button shows below 940px and the search box from 1180px. Before this, the nav wrapped onto two lines between 761 and 1100px.
+- On the navy result panel, links are now white (v2.0 keeps on-dark red for the logo).
+- Open: the horizontal PNG's "Actually?" sits lower than "How Much"; a vector redraw should fix it. The 512px icon is upscaled and soft.
