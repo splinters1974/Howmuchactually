@@ -1,16 +1,18 @@
 import { page } from '../lib/layout.mjs';
 
-// Operator details: fill in once the company is set up. Placeholders are highlighted on the page until then.
+// Operator details, shown on About, Terms, Privacy and Accessibility (required by the E-Commerce Regulations 2002).
+// Run by an individual trading as How Much Actually?. If a company takes over, add its name, number and registered office here.
+const EMAIL = 'enquiries@howmuchactually.com';
 export const OPERATOR = {
-  name: '<span class="ph">[Company name] Ltd</span>',
-  number: '<span class="ph">[Company number]</span>',
-  office: '<span class="ph">[Registered office address]</span>',
-  email: '<span class="ph">[hello@howmuchactually.com]</span>',
-  updated: '5 December 2026'
+  name: 'Paul Johnston, trading as How Much Actually?',
+  person: 'Paul Johnston',
+  address: '21 Alresford Road, Winchester SO23 0HG',
+  email: `<a href="mailto:${EMAIL}">${EMAIL}</a>`,
+  host: 'Netlify, Inc.',
+  updated: '6 December 2026'
 };
 const O = OPERATOR;
-const draft = '<p class="draft-note"><strong>Draft for legal review.</strong> Highlighted details are placeholders until the operating company is set up. This page should be checked by a solicitor before launch.</p>';
-const wrap = (h1, body) => `<div class="wrap prose legal" style="padding-bottom:48px"><h1 class="calc-h1">${h1}</h1>${draft}${body}<p class="hint">Last updated ${O.updated}.</p></div>`;
+const wrap = (h1, body) => `<div class="wrap prose legal" style="padding-bottom:48px"><h1 class="calc-h1">${h1}</h1>${body}<p class="hint">Last updated ${O.updated}.</p></div>`;
 
 export const about = page({
   path: 'uk/about/', title: 'About us | How Much Actually?', description: 'Who runs How Much Actually?, how we stay independent, and how to contact us or report a mistake.',
@@ -24,7 +26,7 @@ export const about = page({
   <h2 id="contact">Spotted a mistake?</h2>
   <p>Please tell us. We'll look into it, put it right if we've got it wrong, and note the change on the page. You can email us at ${O.email}.</p>
   <h2>Who runs this site</h2>
-  <dl><dt>Operator</dt><dd>${O.name}</dd><dt>Company number</dt><dd>${O.number}, registered in England and Wales</dd><dt>Registered office</dt><dd>${O.office}</dd><dt>Email</dt><dd>${O.email}</dd></dl>`)
+  <dl><dt>Run by</dt><dd>${O.name}</dd><dt>Postal address</dt><dd>${O.address}</dd><dt>Email</dt><dd>${O.email}</dd></dl>`)
 });
 
 export const terms = page({
@@ -33,7 +35,7 @@ export const terms = page({
   body: () => wrap('Terms of use', `
   <p>These terms apply when you use howmuchactually.com. By using the site you accept them. If you don't, please don't use the site.</p>
   <h2>1. Who we are</h2>
-  <p>The site is run by ${O.name} (company number ${O.number}), whose registered office is ${O.office}. Contact us at ${O.email}.</p>
+  <p>The site is run by ${O.name}, of ${O.address}. Contact us at ${O.email}.</p>
   <h2>2. What the site is for</h2>
   <p>Our calculators and guides give general estimates to help you understand everyday costs. They are not financial, legal, tax, engineering or safety advice, and they don't take account of your full circumstances.</p>
   <p>Before you make a decision that matters, such as switching or fixing a tariff, or buying a heat pump, solar panels or an appliance, check the figures with your supplier, a qualified installer or an independent adviser. For safe use of any appliance, follow the manufacturer's instructions.</p>
@@ -60,7 +62,7 @@ export const privacy = page({
   body: () => wrap('Privacy and cookies', `
   <p class="hero-lede">The short version: you don't need an account, we never ask for your name or email, and the numbers you type into our calculators stay on your phone or computer.</p>
   <h2>Who is responsible for your data</h2>
-  <p>${O.name} is the data controller. Contact: ${O.email}.</p>
+  <p>The data controller is ${O.person}, trading as How Much Actually?, ${O.address}. Contact: ${O.email}.</p>
   <h2>What we collect</h2>
   <ul>
     <li><strong>What you type into calculators.</strong> The calculations run in your browser. We don't receive or store the figures you enter.</li>
@@ -85,7 +87,7 @@ export const privacy = page({
     <li><strong>Calendar reminders.</strong> These are calendar files made in your browser. We don't collect your email or send you anything.</li>
   </ul>
   <h2>Who we share data with</h2>
-  <p>Only our hosting provider, ${'<span class="ph">[hosting provider, e.g. Netlify]</span>'}, which processes server logs for us under contract. Where this involves transfer outside the UK, it's covered by appropriate safeguards.</p>
+  <p>Only our hosting provider, ${O.host}, which processes server logs for us under contract. Where this involves transfer outside the UK, it's covered by appropriate safeguards.</p>
   <h2>Your rights</h2>
   <p>You have rights over your personal data, including to access it, correct it, ask us to delete it and object to how we use it. Email us to use them. If you're unhappy with how we've handled your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</p>`)
 });

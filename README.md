@@ -110,9 +110,10 @@ On launch day: add the site to Google Search Console and Bing Webmaster Tools (v
 
 Not legal advice. Have a solicitor review the drafts in `src/pages/legal.mjs`.
 
-- [ ] Set up the operating company; fill in `OPERATOR` in `src/pages/legal.mjs` (name, number, registered office, email). Highlighted placeholders show until then
-- [ ] Name the hosting provider in the privacy page
-- [ ] Solicitor review of Terms of use, Privacy and cookies, About, Accessibility
+- [x] Operator details in `OPERATOR` in `src/pages/legal.mjs`: Paul Johnston, trading as How Much Actually?, 21 Alresford Road, Winchester SO23 0HG (6 Dec 2026). If a company takes over, add its name, number and registered office there
+- [ ] Create the mailbox enquiries@howmuchactually.com once the domain is set up (the site already shows it)
+- [x] Hosting provider named in the privacy page (Netlify)
+- [ ] Solicitor review of Terms of use, Privacy and cookies, About, Accessibility, How we make money (draft banners removed at the owner's request on 6 Dec 2026, before review)
 - [ ] Owner: check the outside-interests clause in your employment contract and decide whether to disclose the site to your employer, given the heat pump and solar calculators
 - [ ] Confirm the image generator's licence allows commercial use. `Family_Bills` (both versions) carries a generator watermark and has been removed from the site; don't reuse it
 - [ ] Price data: add the April to June 2027 cap when Ofgem publishes it (by 23 Feb 2027). Labels are dated, pickers switch to Jan to Mar automatically on 1 Jan, and every page shows a warning from 1 Apr 2027 if `assets/js/tariffs.js` hasn't been updated
