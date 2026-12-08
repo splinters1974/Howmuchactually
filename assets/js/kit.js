@@ -161,6 +161,13 @@
           const own = fs.querySelector('input[value=own]'); const box = fs.querySelector('.own-rate input');
           if (own && box) { own.checked = true; box.value = v; usedHome = true; }
         });
+        // Pages that compare gas and electricity use one "From my bill" choice with two boxes
+        const pOwn = form.querySelector('input[name=period][value=own]');
+        if (pOwn && (home.own.eUnit || home.own.gUnit)) {
+          pOwn.checked = true;
+          if (home.own.eUnit) set('period-own-val', home.own.eUnit);
+          if (home.own.gUnit && home.gas !== false) set('gas-own', home.own.gUnit);
+        }
       }
     }
   }
@@ -205,7 +212,7 @@
   paintRates();
 
   // From 1 Jan 2027 default every rate picker to the Jan–Mar period
-  if (T.active === 'next' && !shared) document.querySelectorAll('input[type=radio][value=next]').forEach((r) => { if (!r.closest('[data-rate]')?.querySelector('input[value=own]:checked')) r.checked = true; });
+  if (T.active === 'next' && !shared) document.querySelectorAll('input[type=radio][value=next]').forEach((r) => { if (!document.querySelector(`input[type=radio][name="${r.name}"][value=own]:checked`)) r.checked = true; });
 
   // Desktop: scrolling the page over a focused number box shouldn't change the number
   document.addEventListener('wheel', (e) => { const a = document.activeElement; if (a && a.type === 'number' && e.target === a) a.blur(); }, { passive: true });

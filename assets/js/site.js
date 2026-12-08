@@ -64,12 +64,33 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     say('Your reminder has downloaded. Open it to add it to your calendar.');
   }
-  window.HMA.ics = downloadIcs;
+  // Let people pick their calendar: Google and Outlook open a pre-filled event in a new tab; Apple and others get the .ics file.
+  let calDlg = null;
+  function addToCalendar(o) {
+    const d1 = o.date.replace(/-/g, '');
+    const nx = new Date(o.date + 'T12:00:00Z'); nx.setUTCDate(nx.getUTCDate() + 1);
+    const d2iso = nx.toISOString().slice(0, 10), d2 = d2iso.replace(/-/g, '');
+    const details = o.desc + (o.url ? '\n\n' + o.url : '');
+    const q = (obj) => Object.entries(obj).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+    const google = 'https://calendar.google.com/calendar/render?' + q({ action: 'TEMPLATE', text: o.title, dates: d1 + '/' + d2, details });
+    const outlook = (host) => `https://${host}/calendar/0/deeplink/compose?` + q({ subject: o.title, startdt: o.date, enddt: d2iso, allday: 'true', body: details, path: '/calendar/action/compose', rru: 'addevent' });
+    if (!calDlg) {
+      calDlg = document.createElement('dialog'); calDlg.className = 'cal-dialog'; calDlg.setAttribute('aria-labelledby', 'cal-h');
+      document.body.appendChild(calDlg);
+      calDlg.addEventListener('click', (e) => { if (e.target === calDlg || e.target.closest('[data-cal-close]')) calDlg.close(); if (e.target.closest('a[target]')) setTimeout(() => calDlg.close(), 100); });
+    }
+    calDlg.innerHTML = `<h2 id="cal-h">Add a reminder to your calendar</h2><p class="hint">${o.title}, on ${new Date(o.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+      <div class="cal-opts"><a class="btn btn-ghost" href="${google}" target="_blank" rel="noopener">Google Calendar</a><a class="btn btn-ghost" href="${outlook('outlook.live.com')}" target="_blank" rel="noopener">Outlook or Hotmail</a><a class="btn btn-ghost" href="${outlook('outlook.office.com')}" target="_blank" rel="noopener">Outlook for work (Microsoft 365)</a><button type="button" class="btn btn-ghost" data-cal-ics>Apple Calendar or other (download)</button></div>
+      <button type="button" class="reset-btn" data-cal-close>Cancel</button>`;
+    calDlg.querySelector('[data-cal-ics]').addEventListener('click', () => { calDlg.close(); downloadIcs(o); });
+    if (calDlg.showModal) calDlg.showModal(); else downloadIcs(o);
+  }
+  window.HMA.ics = addToCalendar;
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ics]');
     if (!b || !b.dataset.date) return;
     e.preventDefault();
-    downloadIcs({ date: b.dataset.date, title: b.dataset.title, desc: b.dataset.desc, url: b.dataset.url || location.href.split('#')[0] });
+    addToCalendar({ date: b.dataset.date, title: b.dataset.title, desc: b.dataset.desc, url: b.dataset.url || location.href.split('#')[0] });
   });
 
   document.addEventListener('click', (e) => {

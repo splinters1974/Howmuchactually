@@ -18,17 +18,40 @@ calcPage({
     <fieldset><legend>Your appliance</legend>
       <label for="preset">Start from</label>
       <select id="preset" data-preset>
-        <option value="3000|0.25|7">Kettle (3,000W)</option>
-        <option value="900|0.2|7">Microwave (900W)</option>
-        <option value="2000|1|5">Electric oven (2,000W)</option>
-        <option value="100|4|7">TV (100W)</option>
-        <option value="150|2|5">Games console (150W)</option>
-        <option value="60|6|5">Laptop (60W)</option>
-        <option value="250|4|5">Desktop PC (250W)</option>
-        <option value="2000|1|5">Hair dryer (2,000W)</option>
-        <option value="1200|1|3">Iron (1,200W)</option>
-        <option value="9000|0.25|7">Electric shower (9,000W)</option>
-        <option value="2000|4|7" selected>Electric heater (2,000W)</option>
+        <optgroup label="Kitchen">
+          <option value="3000|0.25|7">Kettle (3,000W)</option>
+          <option value="1000|0.1|7">Toaster (1,000W)</option>
+          <option value="900|0.2|7">Microwave (900W)</option>
+          <option value="2000|1|5">Electric oven (2,000W)</option>
+          <option value="2000|0.5|5">Electric hob ring (2,000W)</option>
+          <option value="1500|0.5|4">Air fryer (1,500W)</option>
+          <option value="200|8|1">Slow cooker (200W)</option>
+          <option value="1400|0.1|7">Coffee machine (1,400W)</option>
+          <option value="600|3|1">Bread maker (600W)</option>
+          <option value="400|0.1|5">Blender or food processor (400W)</option>
+        </optgroup>
+        <optgroup label="Around the house">
+          <option value="2000|4|7" selected>Electric heater (2,000W)</option>
+          <option value="9000|0.25|7">Electric shower (9,000W)</option>
+          <option value="800|0.5|3">Vacuum cleaner (800W)</option>
+          <option value="1200|1|3">Iron (1,200W)</option>
+          <option value="220|8|7">Dehumidifier (220W)</option>
+          <option value="100|2|7">Electric blanket (100W)</option>
+          <option value="40|8|7">Desk or pedestal fan (40W)</option>
+          <option value="2500|1|4">Tumble dryer (2,500W)</option>
+        </optgroup>
+        <optgroup label="Entertainment and work">
+          <option value="100|4|7">TV (100W)</option>
+          <option value="150|2|5">Games console (150W)</option>
+          <option value="60|6|5">Laptop (60W)</option>
+          <option value="250|4|5">Desktop PC (250W)</option>
+          <option value="30|4|7">Soundbar or speaker (30W)</option>
+          <option value="10|24|7">Wi-Fi router (10W)</option>
+        </optgroup>
+        <optgroup label="Personal care">
+          <option value="2000|0.15|7">Hair dryer (2,000W)</option>
+          <option value="50|0.25|7">Hair straighteners (50W)</option>
+        </optgroup>
         <option value="custom">Something else</option>
       </select>
       <div class="form-row three" style="margin-top:14px">
@@ -56,12 +79,12 @@ calcPage({
     <fieldset><legend>Your heater</legend>
       <label for="type">Type</label>
       <select id="type" data-preset>
-        <option value="2000">Fan heater (2kW)</option>
-        <option value="1500">Oil-filled radiator (1.5kW)</option>
-        <option value="2000">Convector heater (2kW)</option>
-        <option value="1200">Halogen heater (1.2kW)</option>
-        <option value="600">Infrared panel (600W)</option>
-        <option value="3000">Large fan heater (3kW)</option>
+        <option value="2000">Fan heater</option>
+        <option value="1500">Oil-filled radiator</option>
+        <option value="2000">Convector heater</option>
+        <option value="1200">Halogen heater</option>
+        <option value="600">Infrared panel</option>
+        <option value="3000">Large fan heater</option>
       </select>
       <div class="form-row three" style="margin-top:14px">
         ${field('watts', 'Power', 2000, 'W', { step: 50 })}
@@ -166,8 +189,10 @@ calcPage({
     <fieldset><legend>Extra heating when drying indoors</legend>
       <p class="hint" style="margin-top:0">Drying clothes indoors can mean putting the heating on for longer. If it doesn't make a difference in your home, leave this at 0.</p>
       <div class="form-row">${field('xheat', 'Extra heat per load', 0, 'kWh', { step: 0.5, hint: 'For example, a 2kW heater on for an hour is 2 kWh' })}<div><label for="xfuel">Heated by</label><select id="xfuel"><option value="g">Gas central heating</option><option value="e">Electric heating</option></select></div></div></fieldset>
-    <fieldset><legend>How often</legend><div class="form-row">${field('loads', 'Loads a week', 4, 'loads', { step: 1 })}</div></fieldset>`,
-  result: `${resultHead()}<ul class="bars num" data-out="bars"></ul>${periodTable(['Cheapest', 'Dearest'])}`,
+    <fieldset><legend>How often</legend><div class="form-row">${field('loads', 'Loads a week', 4, 'loads', { step: 1 })}</div></fieldset>
+    <fieldset><legend>Thinking of buying a heated airer?</legend>
+      <div class="form-row">${field('aprice', 'Price of the airer', 60, '£', { step: 5, hint: 'An example. Put in the price of the one you\'re looking at' })}<div><label for="anow">Instead of using</label><select id="anow"><option value="vent">A vented dryer</option><option value="cond" selected>A condenser dryer</option><option value="hp">A heat pump dryer</option></select></div></div></fieldset>`,
+  result: `${resultHead()}<ul class="bars num" data-out="bars"></ul>${periodTable(['Cheapest', 'Dearest'])}<div class="result-panel" style="margin-top:14px" data-out="payback"></div>`,
   changes: `<ul><li>Drying clothes on an airer puts a lot of water into the air. Opening a window or running a dehumidifier alongside it costs a little more, but it helps keep mould away.</li><li>Dryers use less on a half load, but not half as much, so you get the most for your money from full loads.</li><li>A fast spin (1,400rpm or more) gets more water out before you start, which makes every method cheaper.</li></ul>`,
   method: "<p>For the airer and the dehumidifier, we multiply the power in kilowatts by the hours and by your price per kWh, then add any extra heating you've told us about (gas, allowing for an 85% efficient boiler, or electric). For the dryers, we multiply the kWh per full load by your price. The dryer figures are manufacturer examples for a full load of cottons, and real cycles vary with the load and the programme.</p>",
   sources: ext('https://www.currys.co.uk/techtalk/kitchen-and-home/appliances-advice/run-tumble-dryer-cost.html', 'Currys: example kWh per load for 9kg vented, condenser and heat pump dryers'),
@@ -208,8 +233,11 @@ calcPage({
     <fieldset><legend>Air fryer</legend><div class="form-row three">${field('af-w', 'Power', 1500, 'W', { step: 50 })}${field('af-p', 'Preheat', 3, 'mins', { step: 1 })}${field('af-c', 'Cook time', 18, 'mins', { step: 1 })}</div>
       <div class="form-row">${field('af-b', 'Batches for this meal', 1, 'batch', { step: 1, hint: "Feeding four? You'll probably need two." })}</div></fieldset>
     <fieldset><legend>Electric oven</legend><div class="form-row three">${field('ov-w', 'Power', 2400, 'W', { step: 50 })}${field('ov-p', 'Preheat', 12, 'mins', { step: 1 })}${field('ov-c', 'Cook time', 30, 'mins', { step: 1 })}</div></fieldset>
+    <fieldset><legend>Gas oven</legend>
+      <label class="check"><input type="checkbox" id="gas-on"> I have a gas oven</label>
+      <div data-gas hidden><div class="form-row three">${field('go-w', 'Power', 2500, 'W', { step: 50, hint: 'The manual or the rating plate shows it' })}${field('go-p', 'Preheat', 15, 'mins', { step: 1 })}${field('go-c', 'Cook time', 30, 'mins', { step: 1 })}</div></div></fieldset>
     <fieldset><legend>How often</legend><div class="form-row">${field('per-week', 'Meals like this per week', 4, 'meals', { step: 1 })}</div></fieldset>`,
-  result: `${resultHead()}<div class="cost-split num"><div data-box="af"><div class="label">Air fryer, per meal</div><div class="val" data-out="af">–</div></div><div data-box="ov"><div class="label">Oven, per meal</div><div class="val" data-out="ov">–</div></div></div>${periodTable(['Air fryer', 'Oven', 'Difference'])}<p class="hint" style="margin-top:14px">Once they're up to temperature, both switch their heating on and off. We assume they're on about 60% of the time, which is our best estimate.</p>`,
+  result: `${resultHead()}<div class="cost-split num"><div data-box="af"><div class="label">Air fryer, per meal</div><div class="val" data-out="af">–</div></div><div data-box="ov"><div class="label">Oven, per meal</div><div class="val" data-out="ov">–</div></div></div>${periodTable(['Air fryer', 'Oven', 'Difference'])}<div class="result-panel" style="margin-top:14px" data-out="gas" hidden></div><p class="hint" style="margin-top:14px">Once they're up to temperature, both switch their heating on and off. We assume they're on about 60% of the time, which is our best estimate.</p>`,
   changes: `<ul><li>A full oven tray for six can beat two or three rounds in the air fryer. Try setting batches to 2 or 3 and see what happens.</li><li>Gas costs about a third as much as electricity for the same energy, so a gas oven closes the gap.</li><li>If the oven's on anyway, cooking a second dish alongside spreads the cost of heating it up.</li><li>For stews and casseroles, a slow cooker usually beats both.</li></ul>`,
   method: "<p>For each, we take the power in kilowatts and multiply it by the preheat time plus the cooking time. Once they're hot, ovens and air fryers switch on and off to hold their temperature, so we count the cooking time at 60%. That's our estimate. Then we multiply by your price per kWh.</p>",
   faq: [["Is an air fryer cheaper than a microwave?", "Usually not. A microwave is normally the cheapest way to heat food, because it's quick and only heats what's in it. An air fryer is better for anything you want crisp."], ["Should I preheat an air fryer?", "Only if the recipe needs it. Most air fryers heat up in two or three minutes, so preheating adds very little to the cost."]],

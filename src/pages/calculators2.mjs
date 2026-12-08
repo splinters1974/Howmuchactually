@@ -125,9 +125,9 @@ calcPage({
 // SHOWER
 calcPage({
   calc: byId['shower-cost'], crumb: 'Shower cost', script: 'calcs/shower.js',
-  title: 'How much does a shower cost? Electric and gas shower calculator UK',
+  title: 'How much does a shower cost, and is a bath cheaper? Shower and bath calculator UK',
   description: 'The cost of a shower in energy and water, for electric showers and gas-heated mixer showers, and what a shorter shower saves a year.',
-  h1: 'How much does a shower cost?',
+  h1: 'How much does a shower cost, and is a bath cheaper?',
   answer: "<strong>An eight-minute shower costs roughly 40p to 60p, once you count the water if you're on a meter.</strong> Electric showers use pricier electricity but less water. Showers heated by a gas boiler use cheaper energy but more water, so they often end up close. Whichever you have, cutting a couple of minutes off is one of the easiest savings in the house.",
   photo: 'photo-family-kitchen-720', photoAlt: 'A family at home',
   inputs: `${rateField('rate', { label: 'Your electricity rate' })}
@@ -137,14 +137,17 @@ calcPage({
       <div class="form-row" data-show="g i" hidden>${field('flow', 'Flow rate', 9, 'L/min', { step: 0.5, hint: 'Our guess. To measure yours, hold a bucket under it for 30 seconds and double the litres' })}${field('eff', 'Boiler efficiency', 85, '%', { step: 1 })}</div>
       <div class="form-row">${field('rise', 'How much the water is warmed', 30, '°C', { step: 1, hint: 'Cold mains water is about 10°C, and a shower about 40°C' })}${field('per-week', 'Showers a week', 14, 'showers', { step: 1, hint: 'For everyone in the house' })}</div>
     </fieldset>
+    <fieldset><legend>Compare with a bath</legend>
+      <div class="form-row">${field('bath-l', 'Water in a bath', 80, 'litres', { step: 5, hint: 'A full bath is about 80 litres, says the Consumer Council for Water' })}${sel('bath-heat', 'Bath water heated by', [['g', 'Gas boiler', 1], ['i', 'Electric immersion']])}</div>
+    </fieldset>
     <fieldset><legend>Water</legend>
       <label class="check"><input type="checkbox" id="metered" checked> I have a water meter</label>
       <div class="form-row">${field('water', 'Water and sewerage', 4.21, '£ per m³', { step: 0.01, hint: "Thames Water's 2026/27 price as an example. Your water bill shows yours" })}</div></fieldset>`,
   result: `${head()}<div class="cost-split num"><div><div class="label">Per shower</div><div class="val" data-out="each">–</div></div><div><div class="label">Per year</div><div class="val" data-out="year">–</div></div></div>
-    <ul class="bars num" data-out="bars" style="margin-top:14px"></ul><div class="result-panel" style="margin-top:14px" data-out="save"></div>`,
+    <ul class="bars num" data-out="bars" style="margin-top:14px"></ul><div class="result-panel" style="margin-top:14px" data-out="bath"></div><div class="result-panel" style="margin-top:10px" data-out="save"></div>`,
   changes: `<ul><li>Without a water meter, your water bill stays the same however long you shower, so only the energy counts.</li><li>A bath usually takes a lot more hot water than a short shower.</li><li>On a boiler-fed shower, a water-saving shower head cuts both your water and your gas. Electric showers already run at a low flow.</li></ul>`,
   method: "<p>Warming a litre of water by one degree takes a fixed amount of energy, so we multiply the litres by how much they're warmed to get the kWh. For an electric shower, we use its power and the minutes, and work out the water from that. For a boiler-fed shower, we use the flow and the minutes, and price the heat at the gas rate allowing for the boiler's efficiency, or at the electricity rate for an immersion heater. Water costs your price per cubic metre (1,000 litres).</p>",
-  sources: ext('https://www.thameswater.co.uk/my-account/water-meters/more-information/your-metered-bill', 'Thames Water: metered charges from 1 April 2026 (£2.7346 clean, £1.4721 waste per m³)'),
+  sources: ext('https://www.thameswater.co.uk/my-account/water-meters/more-information/your-metered-bill', 'Thames Water: metered charges from 1 April 2026 (£2.7346 clean, £1.4721 waste per m³)') + ext('https://www.ccw.org.uk/save-money-and-water/averagewateruse/', 'Consumer Council for Water: how much water do you use? (a full bath is 80 litres)'),
   faq: [["Is a bath cheaper than a shower?", "Usually not. A bath typically uses more hot water than a short shower. A long shower with a powerful flow can use as much as a bath, though, so it depends on how long you're in."], ["Is an electric shower cheaper than one from the boiler?", "Not by much either way. Electric showers use dearer electricity but less water. Boiler-fed showers use cheaper gas but more water. Put in your own times and prices to see which comes out ahead for you."], ["Does a water meter make showers more expensive?", "On a meter, you pay for the water as well as the energy to heat it, so longer showers cost more. Without one, your water bill is the same however long you shower."]],
   related: ['washing-machine-and-dishwasher', 'gas-vs-electric-heating']
 }),
@@ -157,7 +160,7 @@ calcPage({
   h1: 'Is Economy 7 worth it for me?',
   answer: "<strong>Economy 7 only pays if you use enough of your electricity at night.</strong> You get seven cheap hours overnight, but you pay more than a normal tariff during the day, so the night savings have to make up for it. Put in the prices from your bill and we'll show you how much needs to be used at night for it to be worth it.",
   photo: 'photo-smart-meter-720', photoAlt: 'Smart energy display in a kitchen',
-  inputs: `<fieldset><legend>Your yearly use</legend><div class="form-row">${field('kwh', 'Electricity', 3900, 'kWh', { step: 50, hint: "Ofgem's typical figure for an Economy 7 home" })}${field('night', 'How much you use at night', 40, '%', { step: 1, hint: 'Your bill shows day and night readings separately' })}</div></fieldset>
+  inputs: `<fieldset><legend>Your yearly use</legend><div class="form-row">${field('kwh', 'Electricity', 3900, 'kWh', { step: 50, hint: "Ofgem's typical figure for an Economy 7 home" })}${field('night', 'How much you use in the cheap night hours', 40, '%', { step: 1, hint: 'The 7 cheap hours depend on your meter, often midnight to 7am, but it varies, so ask your supplier if you aren\'t sure. Your bill shows day and night readings separately' })}</div></fieldset>
     <fieldset><legend>Your Economy 7 rates</legend><p class="hint" style="margin-top:0">You'll find these on your bill. Economy 7 prices vary a lot between suppliers and there's no official average, so we'd rather not guess.</p>
       <div class="form-row three">${field('day', 'Day rate', '', 'p/kWh', { step: 0.01 })}${field('nt', 'Night rate', '', 'p/kWh', { step: 0.01 })}${field('e7s', 'Standing charge', '', 'p/day', { step: 0.01 })}</div></fieldset>
     ${rateField('rate', { label: 'A normal single-rate tariff to compare with' })}
@@ -185,7 +188,8 @@ calcPage({
       <input type="radio" name="period" id="p-jan" value="next"><label for="p-jan">Jan–Mar 2027</label>
       <input type="radio" name="period" id="p-own" value="own"><label for="p-own">From my bill</label></div>
       <div class="own-rate form-row" hidden>${field('period-own-val', 'Electricity', 26.32, 'p/kWh', { step: 0.01 })}${field('gas-own', 'Gas', 7.97, 'p/kWh', { step: 0.01 })}</div></fieldset>
-    <fieldset><legend>How you cook</legend><p class="hint" style="margin-top:0">We've used example times for a main meal. Change them to suit what you cook, and untick anything you don't have.</p>${rowsBox('data-rows')}</fieldset>
+    <fieldset><legend>How you cook</legend><p class="hint" style="margin-top:0">We've used example times for a main meal. Change them to suit what you cook, and remove anything you don't have with the ×.</p>${rowsBox('data-rows')}
+      <div class="row-actions"><button type="button" class="btn btn-ghost btn-sm" data-add>Add another way to cook</button><button type="button" class="btn btn-ghost btn-sm" data-restore hidden>Bring back what I removed</button></div></fieldset>
     <fieldset><legend>How often</legend><div class="form-row">${field('per-week', 'Meals a week', 7, 'meals', { step: 1 })}</div></fieldset>`,
   result: `<span class="tag" data-out="rate-label">Oct–Dec 2026</span><p class="verdict" data-out="verdict">–</p><ul class="bars num" data-out="bars"></ul><p class="hint" style="margin-top:12px" data-out="year"></p>`,
   changes: `<ul><li>Cooking a few meals at once spreads the cost of heating the oven across all of them.</li><li>Giving potatoes a head start in the microwave before crisping them in the oven or air fryer cuts the time on the pricier appliance.</li><li>Boiling water in the kettle and pouring it into the pan is usually quicker and cheaper than heating it on an electric ring.</li></ul>`,
@@ -197,9 +201,9 @@ calcPage({
 // WASHING MACHINE AND DISHWASHER
 calcPage({
   calc: byId['washing-machine-and-dishwasher'], crumb: 'Washing machine and dishwasher', script: 'calcs/washing.js',
-  title: 'How much does a wash cost? Washing machine and dishwasher calculator UK',
+  title: 'What does it cost to wash clothes and dishes? Washing machine and dishwasher calculator UK',
   description: 'Cost per load for washing machines at 20, 30 and 40°C, and whether a dishwasher is cheaper than washing up by hand.',
-  h1: 'What does a wash cost, and is the dishwasher cheaper?',
+  h1: 'What does it cost to wash clothes and dishes, and is the dishwasher cheaper?',
   answer: "<strong>A wash at 40°C costs around 15p to 20p in electricity.</strong> Turning it down to 30°C uses about 38% less, according to testing by Which?, and most clothes come out just as clean. As for the dishwasher against washing up, it's closer than you'd think. If your hot water comes from a gas boiler, it's about even. If it comes from an electric immersion heater, the dishwasher wins.",
   photo: 'thumb-laundry', photoAlt: 'Washing machine and towels',
   inputs: `${rateField('rate')}

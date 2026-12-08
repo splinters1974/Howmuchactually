@@ -4,8 +4,8 @@
   "date": "2026-12-06"
  },
  "uk/home-energy/": {
-  "hash": "e66bd15053c3bd08",
-  "date": "2026-12-06"
+  "hash": "d2632a7a855e9a48",
+  "date": "2026-12-08"
  },
  "uk/how-we-calculate/": {
   "hash": "ab7af60c8356841c",
@@ -40,8 +40,8 @@
   "date": "2026-12-06"
  },
  "uk/all-calculators/": {
-  "hash": "ceb0573fbe80051f",
-  "date": "2026-12-06"
+  "hash": "ec20e84cfe04b04d",
+  "date": "2026-12-08"
  },
  "uk/my-home/": {
   "hash": "bf3df90e81aa1c47",
@@ -68,12 +68,12 @@
   "date": "2026-12-06"
  },
  "uk/home-energy/economy-7/": {
-  "hash": "60de0120e68d317e",
-  "date": "2026-12-06"
+  "hash": "21a5c2f5bccbadb9",
+  "date": "2026-12-08"
  },
  "uk/home-energy/electric-heater-running-costs/": {
-  "hash": "264f3862e291f81e",
-  "date": "2026-12-06"
+  "hash": "2dfbccaddef2e154",
+  "date": "2026-12-08"
  },
  "uk/home-energy/gas-vs-electric-heating/": {
   "hash": "666ad25de23675bd",
@@ -84,32 +84,32 @@
   "date": "2026-12-06"
  },
  "uk/home-energy/shower-cost/": {
-  "hash": "44fc898558701635",
-  "date": "2026-12-06"
+  "hash": "caa158fd2ec443c6",
+  "date": "2026-12-08"
  },
  "uk/home-energy/heated-airer-vs-tumble-dryer/": {
-  "hash": "fd552394490362cc",
-  "date": "2026-12-06"
+  "hash": "28d127075b96d9da",
+  "date": "2026-12-08"
  },
  "uk/home-energy/washing-machine-and-dishwasher/": {
-  "hash": "1031ebeb6b21a9af",
-  "date": "2026-12-06"
+  "hash": "b5c7f9d2a758d067",
+  "date": "2026-12-08"
  },
  "uk/home-energy/dehumidifier-running-costs/": {
   "hash": "e69eda559106f7d4",
   "date": "2026-12-06"
  },
  "uk/home-energy/cooking-costs/": {
-  "hash": "c1bc51b9bf00c3d1",
-  "date": "2026-12-06"
+  "hash": "eb45612f796616e8",
+  "date": "2026-12-08"
  },
  "uk/home-energy/air-fryer-vs-oven/": {
-  "hash": "2fd5ba399392889b",
-  "date": "2026-12-06"
+  "hash": "1eead0a67269d013",
+  "date": "2026-12-08"
  },
  "uk/home-energy/appliance-running-costs/": {
-  "hash": "3c47d2a81fd71cf0",
-  "date": "2026-12-06"
+  "hash": "d508d486b18053a8",
+  "date": "2026-12-08"
  },
  "uk/home-energy/device-charging-cost/": {
   "hash": "c2cbb0086eec75d3",

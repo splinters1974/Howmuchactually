@@ -6,12 +6,12 @@
   // [name, watts (typical example), count, on]
   const items = [['LED tree lights', 6, 1, 1], ['LED cluster lights, outdoor', 10, 1, 1], ['Light-up inflatable', 24, 0, 1], ['Old filament lights (100 bulbs)', 40, 0, 1], ['Window or mantel lights', 3, 2, 1]];
   const list = root.querySelector('[data-rows]');
-  const render = () => { list.innerHTML = items.map(([n, w, c], i) => `<div class="row-item" data-i="${i}"><span class="row-name">${esc(n)}</span><div class="row-fields two">
+  const render = () => { list.innerHTML = items.map(([n, w, c, , own], i) => `<div class="row-item" data-i="${i}">${own ? `<input type="text" class="name-input" aria-label="Name for these lights" value="${esc(n)}" data-name>` : `<span class="row-name">${esc(n)}</span>`}<div class="row-fields two">
       <div class="input-unit"><label class="sr-only" for="w${i}">${esc(n)} watts</label><input id="w${i}" type="number" inputmode="decimal" min="0" step="1" value="${w}" data-w><span>W</span></div>
       <div class="input-unit"><label class="sr-only" for="c${i}">${esc(n)} how many</label><input id="c${i}" type="number" inputmode="numeric" min="0" step="1" value="${c}" data-c><span>sets</span></div></div></div>`).join(''); };
   render();
-  root.querySelector('[data-add]').addEventListener('click', () => { sync(); items.push(['More lights', 8, 1, 1]); render(); root.dispatchEvent(new Event('input')); });
-  function sync() { list.querySelectorAll('.row-item').forEach((r) => { const i = +r.dataset.i; items[i] = [items[i][0], +r.querySelector('[data-w]').value, +r.querySelector('[data-c]').value, 1]; }); }
+  root.querySelector('[data-add]').addEventListener('click', () => { sync(); items.push(['My lights', 8, 1, 1, 1]); render(); const nm = list.lastElementChild.querySelector('[data-name]'); nm.focus(); nm.select(); root.dispatchEvent(new Event('input')); });
+  function sync() { list.querySelectorAll('.row-item').forEach((r) => { const i = +r.dataset.i; const nm = r.querySelector('[data-name]'); items[i] = [nm ? nm.value || 'My lights' : items[i][0], +r.querySelector('[data-w]').value, +r.querySelector('[data-c]').value, 1, nm ? 1 : 0]; }); }
   bind(root, () => {
     sync();
     const v = { h: num(root, 'hours'), d: num(root, 'dec'), j: num(root, 'jan') };

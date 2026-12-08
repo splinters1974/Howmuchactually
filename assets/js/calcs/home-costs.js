@@ -25,23 +25,22 @@
   const list = root.querySelector('[data-appliances]'); list.setAttribute('data-no-share', '');
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function render() {
-    list.innerHTML = items.map(([n, w, h, on], i) => `
+    list.innerHTML = items.map(([n, w, h, on, own], i) => `
       <div class="appliance appliance-3${on ? '' : ' off'}" data-i="${i}">
-        <label class="check"><input type="checkbox" ${on ? 'checked' : ''} data-on><span>${esc(n)}</span></label>
+        ${own ? `<div class="check own-name"><input type="checkbox" ${on ? 'checked' : ''} data-on aria-label="Include ${esc(n)}"><input type="text" class="name-input" aria-label="Appliance name" value="${esc(n)}" data-name></div>` : `<label class="check"><input type="checkbox" ${on ? 'checked' : ''} data-on><span>${esc(n)}</span></label>`}
         <div class="input-unit"><label class="sr-only" for="w${i}">${esc(n)} watts</label><input id="w${i}" type="number" inputmode="decimal" min="0" step="10" value="${w}" data-w><span>W</span></div>
         <div class="input-unit"><label class="sr-only" for="h${i}">${esc(n)} hours per month</label><input id="h${i}" type="number" inputmode="decimal" min="0" step="0.5" value="${h}" data-h><span>hrs/mo</span></div>
       </div>`).join('');
   }
   render();
   root.querySelector('[data-add]').addEventListener('click', () => {
-    sync(); items.push(['My appliance', 1000, 10, 1]); render();
-    const last = list.lastElementChild; last.querySelector('span').outerHTML = '<input type="text" class="name-input" aria-label="Appliance name" value="My appliance" data-name>';
-    last.querySelector('[data-name]').focus(); last.querySelector('[data-name]').select(); root.dispatchEvent(new Event('input'));
+    sync(); items.push(['My appliance', 1000, 10, 1, 1]); render();
+    const nm = list.lastElementChild.querySelector('[data-name]'); nm.focus(); nm.select(); root.dispatchEvent(new Event('input'));
   });
   function sync() {
     list.querySelectorAll('.appliance').forEach((row) => {
       const i = +row.dataset.i; const nm = row.querySelector('[data-name]');
-      items[i] = [nm ? nm.value || 'My appliance' : items[i][0], Number(row.querySelector('[data-w]').value), Number(row.querySelector('[data-h]').value), row.querySelector('[data-on]').checked ? 1 : 0];
+      items[i] = [nm ? nm.value || 'My appliance' : items[i][0], Number(row.querySelector('[data-w]').value), Number(row.querySelector('[data-h]').value), row.querySelector('[data-on]').checked ? 1 : 0, nm ? 1 : 0];
       row.classList.toggle('off', !items[i][3]);
     });
   }

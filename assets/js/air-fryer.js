@@ -44,6 +44,19 @@
     const rows = [['Per meal', 1], ['Per week', v.week], ['Per month', v.week * 52 / 12], ['Per year', v.week * 52]];
     $('[data-out="table"]').innerHTML = rows.map(([l, m]) =>
       `<tr><td>${l}</td><td>${formatMoney(af * m)}</td><td>${formatMoney(ov * m)}</td><td>${formatMoney(Math.abs(ov - af) * m)}</td></tr>`).join('');
+
+    // Optional gas oven, shown only when ticked
+    const gasOn = $('#gas-on').checked; $('[data-gas]').hidden = !gasOn;
+    const gOut = $('[data-out="gas"]'); gOut.hidden = !gasOn;
+    if (gasOn) {
+      const g = { w: num('go-w'), p: num('go-p'), c: num('go-c') };
+      if (Object.values(g).some((x) => x === null)) { gOut.textContent = ''; return; }
+      const per = window.HMA.kit.period(root, 'rate');
+      const gp = T[per === 'own' ? 'current' : per].gas.unit;
+      const go = cookingEnergyKwh({ kw: g.w / 1000, preheatMins: g.p, cookMins: g.c, duty: DUTY }) * penceToPounds(gp);
+      const d = (go - af) * v.week * 52;
+      gOut.innerHTML = `A gas oven would cost about <strong>${formatMoney(go)}</strong> a meal, at ${gp}p per kWh for gas. ${Math.abs(go - af) < 0.005 ? "That's about the same as the air fryer." : d > 0 ? `The air fryer still saves about ${formatMoney(d, { whole: d >= 10 })} a year.` : `That's cheaper than the air fryer, by about ${formatMoney(-d, { whole: -d >= 10 })} a year.`}`;
+    }
   }
   root.addEventListener('input', run);
   root.addEventListener('change', run);

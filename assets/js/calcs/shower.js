@@ -17,6 +17,13 @@
     out(root, 'verdict', `${Math.round(litres)} litres and ${kwh.toFixed(1)} kWh per shower.`);
     const rows = [['Energy', energyCost], ['Water', waterCost]]; const max = Math.max(energyCost, waterCost) || 1;
     out(root, 'bars', rows.map(([n, c]) => `<li><span>${n}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${c / max * 100}%"></span></span><span class="v">${m(c)}</span></li>`).join(''));
+    const bl = num(root, 'bath-l'), bh = root.querySelector('#bath-heat').value, beff = num(root, 'eff') || 85;
+    if (bl !== null && v.p !== null) {
+      const bk = hotWaterKwh({ litres: bl, riseC: v.rise || 0 }) / (bh === 'g' ? beff / 100 : 1);
+      const bath = bk * (bh === 'g' ? T.current.gas.unit : v.p) / 100 + bl / 1000 * v.water;
+      const diff = bath - each;
+      out(root, 'bath', `A bath of ${bl} litres costs about <strong>${m(bath)}</strong>. ${Math.abs(diff) < 0.01 ? "That's about the same as your shower." : diff > 0 ? `That's ${m(diff)} more than your shower.` : `That's ${m(-diff)} less than your shower, so a long shower can cost more than a bath.`}`);
+    } else out(root, 'bath', '');
     const save = v.mins > 0 ? each * (2 / v.mins) * v.wk * 52 : 0;
     out(root, 'save', v.mins > 2 ? `Showers two minutes shorter would save your household about <strong>${m(save, { whole: save >= 10 })} a year</strong>.` : '');
   });

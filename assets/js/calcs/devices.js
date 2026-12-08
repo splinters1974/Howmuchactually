@@ -6,8 +6,8 @@
   // [name, battery Wh (typical example), charges per week, % refilled each time, on]
   const items = [['Phone', 15, 7, 100, 1], ['Tablet or iPad', 30, 3, 100, 1], ['Laptop', 60, 5, 100, 1], ['Smartwatch', 1.5, 7, 100, 1], ['Wireless earbuds', 2, 3, 100, 0], ['Games controller', 4, 3, 100, 0], ['E-bike', 500, 2, 100, 0], ['E-scooter', 400, 3, 100, 0]];
   const list = root.querySelector('[data-rows]');
-  const row = ([n, wh, per, pct, on], i) => `<div class="row-item${on ? '' : ' off'}" data-i="${i}">
-    <label class="check"><input type="checkbox" ${on ? 'checked' : ''} data-on><span>${esc(n)}</span></label>
+  const row = ([n, wh, per, pct, on, own], i) => `<div class="row-item${on ? '' : ' off'}" data-i="${i}">
+    ${own ? `<div class="check own-name"><input type="checkbox" ${on ? 'checked' : ''} data-on aria-label="Include ${esc(n)}"><input type="text" class="name-input" aria-label="Device name" value="${esc(n)}" data-name></div>` : `<label class="check"><input type="checkbox" ${on ? 'checked' : ''} data-on><span>${esc(n)}</span></label>`}
     <div class="row-fields">
       <div class="input-unit"><label class="sr-only" for="wh${i}">${esc(n)} battery</label><input id="wh${i}" type="number" inputmode="decimal" min="0" step="0.5" value="${wh}" data-wh><span>Wh</span></div>
       <div class="input-unit"><label class="sr-only" for="pw${i}">${esc(n)} charges a week</label><input id="pw${i}" type="number" inputmode="decimal" min="0" step="1" value="${per}" data-per><span>/wk</span></div>
@@ -15,8 +15,8 @@
     </div></div>`;
   const render = () => { list.innerHTML = items.map(row).join(''); };
   render();
-  root.querySelector('[data-add]').addEventListener('click', () => { sync(); items.push(['Another device', 20, 3, 100, 1]); render(); root.dispatchEvent(new Event('input')); });
-  function sync() { list.querySelectorAll('.row-item').forEach((r) => { const i = +r.dataset.i; items[i] = [items[i][0], +r.querySelector('[data-wh]').value, +r.querySelector('[data-per]').value, +r.querySelector('[data-pct]').value, r.querySelector('[data-on]').checked ? 1 : 0]; r.classList.toggle('off', !items[i][4]); }); }
+  root.querySelector('[data-add]').addEventListener('click', () => { sync(); items.push(['My device', 20, 3, 100, 1, 1]); render(); const nm = list.lastElementChild.querySelector('[data-name]'); nm.focus(); nm.select(); root.dispatchEvent(new Event('input')); });
+  function sync() { list.querySelectorAll('.row-item').forEach((r) => { const i = +r.dataset.i; const nm = r.querySelector('[data-name]'); items[i] = [nm ? nm.value || 'My device' : items[i][0], +r.querySelector('[data-wh]').value, +r.querySelector('[data-per]').value, +r.querySelector('[data-pct]').value, r.querySelector('[data-on]').checked ? 1 : 0, nm ? 1 : 0]; r.classList.toggle('off', !items[i][4]); }); }
   bind(root, () => {
     sync();
     const p = rate(root, 'rate'), eff = num(root, 'eff');

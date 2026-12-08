@@ -208,3 +208,14 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - **Lease, PCP or buy** (`uk/car/lease-pcp-or-buy/`): compares the user's own quotes over the same period. PCP uses the cheaper of handing back or keeping. Buying counts lost value, loan interest and savings interest given up.
 - No referral or affiliate links on the mortgage or car finance pages: FCA financial promotion and credit broking rules apply.
 - Engine tests: 41 (15 new, hand-checked against official worked examples).
+
+## v0.15: fixes from the owner's review (8 December 2026)
+
+- Total box in the result panel was white on white (home running costs, device charging). Fixed in CSS.
+- Wider number boxes in appliance rows; rows people add get a full-width, editable name (home running costs, devices, Christmas lights).
+- Heat pump, cooking and other gas/electric pages now use the own prices saved in My home. Solar picks its sunshine zone from the region.
+- Heater types no longer show kW in the name (the power box does that). Economy 7 asks about the cheap night hours. Appliance list grouped and extended to 26 items.
+- Washing page renamed to "What does it cost to wash clothes and dishes, and is the dishwasher cheaper?" (URL unchanged). Shower page now compares a bath (80 litres, Consumer Council for Water).
+- Heated airer payback; cooking rows can be removed (×), brought back and added; air fryer page has an optional gas oven.
+- Calendar reminders open a chooser: Google, Outlook, Microsoft 365, or a downloaded .ics for Apple and others.
+- **Logged for later:** choose your water company (on the washing and shower pages, saved in My home). Needs 2026/27 metered prices for around 20 companies, refreshed every April.
