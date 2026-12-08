@@ -169,7 +169,7 @@ export function calcPage(o) {
       <h1 class="calc-h1">${o.h1}</h1>
       <div class="answer-box">${o.answer}</div>
       <div class="page-meta">${o.meta || `<span>Prices checked ${CHECKED}</span><span>From Ofgem's price cap</span>`}${o.metaNote ? `<span>${o.metaNote}</span>` : ''}</div>
-      ${c.area === 'money' ? '' : EXPLAIN}
+      ${c.area === 'money' || o.explain === false ? '' : EXPLAIN}
     </div>
     ${o.photo ? `<img class="calc-photo" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
   </div>

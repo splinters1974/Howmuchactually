@@ -172,3 +172,59 @@ test('home estimate: Ofgem 2026 anchors', () => {
   assert.equal(r.gas, 14000); assert.ok(r.elec > 3000 && r.elec <= 3800);
   assert.equal(E.homeEstimate({ beds: 3, people: 2 }).showersPerWeek, 14);
 });
+
+// ---- Moving house: property tax (hand-checked against gov.uk, Revenue Scotland and WRA examples) ----
+test('SDLT: £295,000 standard = £4,750', () => assert.equal(E.propertyTax({ price: 295000 }).tax, 4750));
+test('SDLT: first-time buyer £500,000 = £10,000; £350,000 = £2,500', () => {
+  assert.equal(E.propertyTax({ price: 500000, firstTime: true }).tax, 10000);
+  assert.equal(E.propertyTax({ price: 350000, firstTime: true }).tax, 2500);
+});
+test('SDLT: first-time relief lost above £500,000', () => {
+  const r = E.propertyTax({ price: 510000, firstTime: true });
+  assert.equal(r.ftbUsed, false); assert.equal(r.tax, 15500);
+});
+test('SDLT: additional home £300,000 = £5,000 + 5% = £20,000; non-resident adds 2%', () => {
+  assert.equal(E.propertyTax({ price: 300000, additional: true }).tax, 20000);
+  assert.equal(E.propertyTax({ price: 300000, additional: true, nonResident: true }).tax, 26000);
+});
+test('SDLT: £1,600,000 = £105,750', () => assert.equal(E.propertyTax({ price: 1600000 }).tax, 105750));
+test('LBTT: £300,000 = £4,600; first-time buyer saves £600', () => {
+  assert.equal(E.propertyTax({ nation: 'sco', price: 300000 }).tax, 4600);
+  assert.equal(E.propertyTax({ nation: 'sco', price: 300000, firstTime: true }).tax, 4000);
+});
+test('LBTT: ADS is 8% of the whole price', () => assert.equal(E.propertyTax({ nation: 'sco', price: 200000, additional: true }).tax, 1100 + 16000));
+test('LTT: £300,000 = £4,500; higher rates £300,000 = £19,950', () => {
+  assert.equal(E.propertyTax({ nation: 'wal', price: 300000 }).tax, 4500);
+  assert.equal(E.propertyTax({ nation: 'wal', price: 300000, additional: true }).tax, 9000 + 5950 + 5000);
+});
+test('no surcharge under £40,000', () => assert.equal(E.propertyTax({ price: 35000, additional: true }).tax, 0));
+
+// ---- Mortgage ----
+test('mortgage: £200,000 at 5% over 25 years = £1,169.18 a month', () => {
+  const r = E.mortgage({ loan: 200000, ratePct: 5, years: 25 });
+  close(r.payment, 1169.18, 0.01); close(r.plain.interest, 1169.18 * 300 - 200000, 2);
+  assert.equal(r.plain.months, 300);
+});
+test('mortgage: overpaying shortens the term and saves interest', () => {
+  const r = E.mortgage({ loan: 200000, ratePct: 5, years: 25, monthlyOver: 200 });
+  assert.ok(r.monthsSaved > 50 && r.monthsSaved < 80, String(r.monthsSaved));
+  assert.ok(r.interestSaved > 30000);
+  close(r.over.left, 0);
+});
+test('mortgage: interest-only pays interest and leaves the loan', () => {
+  const r = E.mortgage({ loan: 100000, ratePct: 6, years: 10, interestOnly: true });
+  close(r.payment, 500, 1e-6); close(r.plain.left, 100000, 1e-6); close(r.plain.interest, 60000, 1e-6);
+});
+test('mortgage: 0% rate', () => close(E.mortgage({ loan: 120000, ratePct: 0, years: 10 }).payment, 1000));
+
+// ---- Lease, PCP or buy ----
+test('car finance: totals add up', () => {
+  const r = E.carFinance({ months: 36, milesYear: 10000, allowanceYear: 8000,
+    lease: { upfront: 1800, monthly: 300, payments: 35, fees: 0, excessPence: 10 },
+    pcp: { deposit: 3000, monthly: 280, payments: 36, fees: 10, balloon: 12000, value: 13000, excessPence: 10 },
+    buy: { price: 28000, borrow: 0, apr: 0, savingsPct: 0, value: 16000 } });
+  close(r.excessMiles, 6000); close(r.lease.total, 1800 + 10500 + 600);
+  close(r.pcp.handBack, 3000 + 10080 + 10 + 600); close(r.pcp.keep, 3000 + 10080 + 10 + 12000 - 13000);
+  assert.equal(r.pcp.kept, true); close(r.buy.total, 12000);
+});
+test('loan interest: £10,000 at 0% costs nothing', () => assert.equal(E.loanInterest(10000, 0, 36), 0));

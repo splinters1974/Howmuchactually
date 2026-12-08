@@ -227,6 +227,120 @@
     };
   }
 
+
+  // ---------- Property tax when you buy a home ----------
+  // Rates checked 6 December 2026. England and Northern Ireland: SDLT (gov.uk), from 1 April 2025.
+  // Scotland: LBTT (Revenue Scotland). Wales: LTT (Welsh Revenue Authority), higher rates from 11 December 2024.
+  // Bands are [upper limit, rate]; the last band has no limit.
+  const PROPERTY_TAX = {
+    eng: {
+      name: 'Stamp Duty Land Tax', short: 'Stamp Duty',
+      main: [[125000, 0], [250000, 0.02], [925000, 0.05], [1500000, 0.10], [Infinity, 0.12]],
+      ftb: [[300000, 0], [500000, 0.05]], ftbMax: 500000,
+      surcharge: 0.05, nonResident: 0.02
+    },
+    sco: {
+      name: 'Land and Buildings Transaction Tax', short: 'LBTT',
+      main: [[145000, 0], [250000, 0.02], [325000, 0.05], [750000, 0.10], [Infinity, 0.12]],
+      ftb: [[175000, 0], [250000, 0.02], [325000, 0.05], [750000, 0.10], [Infinity, 0.12]], ftbMax: Infinity,
+      surcharge: 0.08 // Additional Dwelling Supplement, on the whole price
+    },
+    wal: {
+      name: 'Land Transaction Tax', short: 'LTT',
+      main: [[225000, 0], [400000, 0.06], [750000, 0.075], [1500000, 0.10], [Infinity, 0.12]],
+      higher: [[180000, 0.05], [250000, 0.085], [400000, 0.10], [750000, 0.125], [1500000, 0.15], [Infinity, 0.17]]
+    }
+  };
+  function bandSlices(price, bands) {
+    let lower = 0; const rows = [];
+    for (const [upper, rate] of bands) {
+      const part = Math.max(0, Math.min(price, upper) - lower);
+      if (part > 0) rows.push({ from: lower, to: Math.min(price, upper), rate, tax: part * rate });
+      lower = upper;
+      if (price <= upper) break;
+    }
+    return rows;
+  }
+  // nation: eng | sco | wal. Surcharges don't apply under £40,000.
+  function propertyTax({ nation = 'eng', price, firstTime = false, additional = false, nonResident = false }) {
+    assertInputs({ price });
+    const R = PROPERTY_TAX[nation];
+    const extraApplies = price >= 40000;
+    let bands = R.main, ftbUsed = false, extraRate = 0, extraName = '';
+    if (nation === 'wal') {
+      if (additional && extraApplies) { bands = R.higher; extraName = 'higher rates for additional homes'; }
+    } else {
+      if (firstTime && !additional && price <= R.ftbMax) { bands = R.ftb; ftbUsed = true; }
+      if (additional && extraApplies) { extraRate += R.surcharge; extraName = nation === 'sco' ? 'Additional Dwelling Supplement' : 'higher rates for additional homes'; }
+      if (nation === 'eng' && nonResident && extraApplies) extraRate += R.nonResident;
+    }
+    const rows = bandSlices(price, bands);
+    const base = rows.reduce((a, r) => a + r.tax, 0);
+    const extra = nation === 'wal' ? 0 : price * extraRate;
+    const tax = Math.round(base + extra);
+    const standard = Math.round(bandSlices(price, R.main).reduce((a, r) => a + r.tax, 0));
+    return { tax, rows, extra, extraRate, extraName, ftbUsed, ftbSaving: ftbUsed ? standard - Math.round(base) : 0, name: R.name, short: R.short, effective: price > 0 ? tax / price : 0 };
+  }
+
+  // ---------- Mortgage repayments and overpayments ----------
+  // Interest worked out monthly at a twelfth of the yearly rate, as most UK lenders do.
+  function mortgagePayment(loan, ratePct, years) {
+    const n = Math.round(years * 12), r = ratePct / 100 / 12;
+    if (n <= 0) return loan;
+    return r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
+  }
+  function mortgage({ loan, ratePct, years, interestOnly = false, monthlyOver = 0, lump = 0 }) {
+    assertInputs({ loan, ratePct, years, monthlyOver, lump });
+    const n = Math.round(years * 12), r = ratePct / 100 / 12;
+    const payment = interestOnly ? loan * r : mortgagePayment(loan, ratePct, years);
+    const run = (over, oneOff) => {
+      let bal = Math.max(0, loan - oneOff), interest = 0, paid = oneOff, months = 0;
+      for (let i = 0; i < n && bal > 0.005; i++) {
+        const int = bal * r;
+        let pay = interestOnly ? int + over : payment + over;
+        if (pay > bal + int) pay = bal + int;
+        bal = bal + int - pay; interest += int; paid += pay; months = i + 1;
+      }
+      if (bal <= 0.005) bal = 0;
+      return { interest, paid, months: bal === 0 ? months : n, left: bal };
+    };
+    const plain = run(0, 0);
+    const over = run(monthlyOver, Math.min(lump, loan));
+    return { payment, plain, over, interestSaved: plain.interest - over.interest, monthsSaved: plain.months - over.months, hasOver: monthlyOver > 0 || lump > 0 };
+  }
+
+  // ---------- Lease, PCP or buy ----------
+  // Every option is costed over the same stretch of time. Running costs (insurance, fuel, tax, servicing) are left out
+  // because they're broadly the same whichever way you pay.
+  function loanInterest(amount, aprPct, months) {
+    if (amount <= 0 || months <= 0) return 0;
+    const r = Math.pow(1 + aprPct / 100, 1 / 12) - 1;
+    const pay = r === 0 ? amount / months : amount * r / (1 - Math.pow(1 + r, -months));
+    return pay * months - amount;
+  }
+  function carFinance({ months, milesYear, allowanceYear, lease, pcp, buy }) {
+    assertInputs({ months, milesYear, allowanceYear });
+    const years = months / 12;
+    const excessMiles = Math.max(0, (milesYear - allowanceYear) * years);
+    const L = lease.upfront + lease.monthly * lease.payments + lease.fees;
+    const leaseExcess = excessMiles * lease.excessPence / 100;
+    const pcpBase = pcp.deposit + pcp.monthly * pcp.payments + pcp.fees;
+    const handBack = pcpBase + excessMiles * pcp.excessPence / 100;
+    const keep = pcpBase + pcp.balloon - pcp.value; // pay the final payment, then own a car worth `value`
+    const pcpTotal = Math.min(handBack, keep);
+    const borrowed = Math.min(buy.borrow, buy.price);
+    const cash = buy.price - borrowed;
+    const loanCost = loanInterest(borrowed, buy.apr, months);
+    const lostInterest = cash * (Math.pow(1 + buy.savingsPct / 100, years) - 1);
+    const buyTotal = buy.price - buy.value + loanCost + lostInterest;
+    return {
+      excessMiles,
+      lease: { total: L + leaseExcess, excess: leaseExcess, perMonth: (L + leaseExcess) / months },
+      pcp: { total: pcpTotal, handBack, keep, kept: keep < handBack, equity: Math.max(0, pcp.value - pcp.balloon), perMonth: pcpTotal / months },
+      buy: { total: buyTotal, loanCost, lostInterest, depreciation: buy.price - buy.value, perMonth: buyTotal / months }
+    };
+  }
+
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -237,7 +351,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

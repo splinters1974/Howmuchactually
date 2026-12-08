@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "1b3b377f8a3141b9",
+  "hash": "5643185023cd0b4c",
   "date": "2026-12-06"
  },
  "uk/home-energy/": {
@@ -32,15 +32,15 @@
   "date": "2026-12-06"
  },
  "uk/money/": {
-  "hash": "c838b74f72713a3a",
+  "hash": "3e65999e37fd8ef5",
   "date": "2026-12-06"
  },
  "uk/car/": {
-  "hash": "9eb1db8ef1033b30",
+  "hash": "e84f3d61563cfea4",
   "date": "2026-12-06"
  },
  "uk/all-calculators/": {
-  "hash": "343d11c138842ceb",
+  "hash": "ceb0573fbe80051f",
   "date": "2026-12-06"
  },
  "uk/my-home/": {
@@ -153,6 +153,18 @@
  },
  "uk/how-we-make-money/": {
   "hash": "6a6fddea708e44ee",
+  "date": "2026-12-06"
+ },
+ "uk/money/cost-of-moving-house/": {
+  "hash": "0e41a636391c9b09",
+  "date": "2026-12-06"
+ },
+ "uk/money/mortgage-overpayment-calculator/": {
+  "hash": "27647f4fd1b25fcf",
+  "date": "2026-12-06"
+ },
+ "uk/car/lease-pcp-or-buy/": {
+  "hash": "c573597d4b6b0834",
   "date": "2026-12-06"
  }
 }

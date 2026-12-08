@@ -200,3 +200,11 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - On the navy result panel, links are now white (v2.0 keeps on-dark red for the logo).
 - Open: the horizontal PNG's "Actually?" sits lower than "How Much"; a vector redraw should fix it. The 512px icon is upscaled and soft.
 - Follow-up (same day): the stacked logo (v2.0's primary) replaces the horizontal in the header, PDF and share images until the vector redraw fixes the horizontal's baseline. Header logo 140px; menu button below 840px, search box from 1080px. Structured-data logo is the sharp 192px tile. Red status on the navy result panel stays on-dark red, an owner-approved exception recorded in the design system.
+
+## v0.14: three new calculators (December 2026)
+
+- **Cost of moving house** (`uk/money/cost-of-moving-house/`): Stamp Duty (England and NI), LBTT (Scotland) and LTT (Wales), with first-time buyer relief, additional-home surcharges (5% / 8% / Welsh higher rates) and the 2% non-resident surcharge. Rates in `PROPERTY_TAX` in engine.js, checked 6 December 2026. **Update these if a Budget changes them** (the rates table on the page is built from the same figures). Other costs are user-editable examples, not averages.
+- **Mortgage and overpayments** (`uk/money/mortgage-overpayment-calculator/`): repayment or interest-only, monthly overpayments and a lump sum. Warns when first-year overpayments exceed 10% of the balance.
+- **Lease, PCP or buy** (`uk/car/lease-pcp-or-buy/`): compares the user's own quotes over the same period. PCP uses the cheaper of handing back or keeping. Buying counts lost value, loan interest and savings interest given up.
+- No referral or affiliate links on the mortgage or car finance pages: FCA financial promotion and credit broking rules apply.
+- Engine tests: 41 (15 new, hand-checked against official worked examples).

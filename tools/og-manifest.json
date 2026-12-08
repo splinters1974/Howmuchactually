@@ -186,6 +186,24 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/cost-of-moving-house/",
+  "slug": "money-cost-of-moving-house",
+  "headline": "How much will it cost to move house?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/mortgage-overpayment-calculator/",
+  "slug": "money-mortgage-overpayment-calculator",
+  "headline": "What will my mortgage cost, and is it worth overpaying?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/car/lease-pcp-or-buy/",
+  "slug": "car-lease-pcp-or-buy",
+  "headline": "Should I lease, take PCP or buy my next car?",
+  "kicker": "Car & travel"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",

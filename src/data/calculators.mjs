@@ -73,17 +73,26 @@ export const CALCS = [
   { id: 'pay-rise', area: 'money', path: 'uk/money/pay-rise-take-home-calculator/', q: 'How much of my pay rise will I actually keep?', short: 'See what a pay rise really adds to your take-home pay, after tax, National Insurance, pension and student loan.', tag: 'Money', cluster: 'pay', impact: 'medium', thumb: 'thumb-savings',
     keys: ['pay rise', 'payrise', 'salary', 'take home', 'take-home', 'tax', 'income tax', 'national insurance', 'ni', 'net pay', 'wage', 'promotion', 'bonus', 'student loan', '100k', 'scotland', 'scottish tax'],
     score: { base: 1 }, why: { base: 'Useful any time a pay rise or a new job is on the table.' } },
+  { id: 'moving-house', area: 'money', path: 'uk/money/cost-of-moving-house/', q: 'How much will it cost to move house?', short: 'Stamp Duty, LBTT or LTT, plus solicitor, survey, estate agent, mortgage fees and removals, all added up.', tag: 'Money', cluster: 'home-buying', impact: 'big', thumb: 'thumb-savings',
+    keys: ['moving house', 'moving home', 'move house', 'stamp duty', 'sdlt', 'lbtt', 'ltt', 'land transaction tax', 'buying a house', 'buying a home', 'first time buyer', 'first-time buyer', 'conveyancing', 'solicitor', 'estate agent', 'survey', 'removals', 'house', 'property', 'second home', 'buy to let'],
+    score: { base: 1 }, why: { base: 'Moving soon? Stamp Duty and fees can add up to more than you think.' } },
+  { id: 'mortgage-overpay', area: 'money', path: 'uk/money/mortgage-overpayment-calculator/', q: 'What will my mortgage cost, and is it worth overpaying?', short: 'Your monthly payment, the total interest, and how much overpaying would save.', tag: 'Money', cluster: 'home-buying', impact: 'big', thumb: 'thumb-savings',
+    keys: ['mortgage', 'mortgages', 'overpay', 'overpayment', 'overpaying', 'repayment', 'interest only', 'interest-only', 'remortgage', 'interest rate', 'lump sum', 'pay off mortgage', 'early repayment'],
+    score: { base: 1, goal_cut: 2 }, why: { base: 'For most homeowners the mortgage is the biggest bill of all.', goal_cut: 'A small overpayment each month can save thousands in interest.' } },
   // ---- Car & travel ----
   { id: 'ev-vs-petrol', area: 'car', path: 'uk/car/electric-vs-petrol-car-running-costs/', q: 'Is an electric car cheaper to run than petrol?', short: 'Petrol against charging at home and on the road, per mile and per year.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-solar-home',
     keys: ['electric car', 'ev', 'petrol', 'diesel', 'charging', 'charge', 'car', 'mpg', 'miles', 'fuel', 'running costs'],
-    score: { base: 1, goal_buy: 3 }, why: { base: 'The running costs can differ by hundreds of pounds a year.', goal_buy: 'Thinking about your next car? Start with what it costs to run.' } }
+    score: { base: 1, goal_buy: 3 }, why: { base: 'The running costs can differ by hundreds of pounds a year.', goal_buy: 'Thinking about your next car? Start with what it costs to run.' } },
+  { id: 'lease-pcp-buy', area: 'car', path: 'uk/car/lease-pcp-or-buy/', q: 'Should I lease, take PCP or buy my next car?', short: 'Compare a lease, a PCP deal and buying over the same time, counting what the car is worth at the end.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-solar-home',
+    keys: ['lease', 'leasing', 'car lease', 'pcp', 'pch', 'personal contract hire', 'personal contract purchase', 'hire purchase', 'hp', 'car finance', 'balloon', 'buy a car', 'new car', 'car loan', 'car'],
+    score: { base: 1, goal_buy: 3 }, why: { base: 'The cheapest monthly payment is not always the cheapest deal.', goal_buy: 'Getting a new car? Check the full cost of each way to pay.' } }
 ];
 CALCS.forEach((c) => { if (!c.area) c.area = 'home-energy'; });
 
 export const AREAS = {
   'home-energy': { name: 'Home & energy', path: 'uk/home-energy/', nav: 'hub' },
   money: { name: 'Money & bills', path: 'uk/money/', nav: 'money', soon: [] },
-  car: { name: 'Car & travel', path: 'uk/car/', nav: 'car', soon: ['Lease, PCP or buy outright?', 'What does my car cost a mile?'] }
+  car: { name: 'Car & travel', path: 'uk/car/', nav: 'car', soon: ['What does my car cost a mile?'] }
 };
 
 export const byId = Object.fromEntries(CALCS.map((c) => [c.id, c]));
@@ -98,7 +107,8 @@ export const CLUSTERS = [
   ['subscriptions', 'Subscriptions and regular payments'],
   ['contracts', 'Phone, TV and broadband'],
   ['pay', 'Work and pay'],
-  ['motoring', 'Running a car']
+  ['home-buying', 'Buying and owning a home'],
+  ['motoring', 'Buying and running a car']
 ];
 
 export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small but quick' };
