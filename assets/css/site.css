@@ -715,3 +715,18 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .guide-links a strong { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .guide-links a:hover strong { color: var(--link); }
 .guide-links a span { color: var(--muted); font-size: .95rem; }
+
+/* Appliance rows: time box with its own unit picker */
+.input-unit.with-select input { padding-right: 96px; }
+.appliance-3 > .input-unit.with-select input { padding-right: 96px; }
+.input-unit.with-select select { position: absolute; right: 4px; top: 4px; bottom: 4px; width: auto; min-height: 0; padding: 0 22px 0 8px; border: 0; border-left: 1px solid var(--line); border-radius: 0 6px 6px 0; background-color: var(--paper); background-position: right 6px center; font-size: 16px; font-weight: 600; color: var(--ink); }
+.appliance-3 { grid-template-columns: minmax(0,1fr) 104px 190px; }
+@media (max-width: 480px) { .appliance-3 { grid-template-columns: 2fr 3fr; } }
+.more-appliances { margin-top: 4px; }
+.more-appliances > summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.more-appliances > .appliance-list { margin-top: 8px; }
+.sticky-result[data-empty] { display: none !important; }
+.more-appliances > summary { list-style: none; }
+.more-appliances > summary::-webkit-details-marker { display: none; }
+.more-appliances > summary::before { content: '+'; display: inline-grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 50%; font-weight: 700; line-height: 1; }
+.more-appliances[open] > summary::before { content: '\2212'; }

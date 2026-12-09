@@ -20,7 +20,7 @@
     out(root, 'rate-label', `At ${v.p}p/kWh · per load`);
     out(root, 'bars', rows.map(([n, c], i) => `<li><span>${n}</span><span class="track" aria-hidden="true"><span class="fill${i === 0 ? ' best' : ''}" style="width:${c / max * 100}%"></span></span><span class="v">${m(c)}</span></li>`).join(''));
     const yr = (rows[rows.length - 1][1] - rows[0][1]) * v.loads * 52;
-    out(root, 'verdict', `${rows[0][0]} is cheapest. Choosing it over a ${rows[rows.length - 1][0].toLowerCase()} saves about <span class="save">${m(yr, { whole: true })} a year</span>.`);
+    out(root, 'verdict', `${rows[0][0]} is cheapest, at ${m(rows[0][1])} a load. Choosing it over a ${rows[rows.length - 1][0].toLowerCase()} saves about <span class="save">${m(yr, { whole: true })} a year</span>.`);
     table(root, [['Per load', 1], ['Per week', v.loads], ['Per year', v.loads * 52]], [rows[0][1], rows[rows.length - 1][1]]);
     // Payback on buying an airer, against the dryer you'd otherwise use
     const price = num(root, 'aprice'), now = root.querySelector('#anow').value;

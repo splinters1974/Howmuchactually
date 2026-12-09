@@ -71,7 +71,8 @@
     bar.innerHTML = '<span></span><button type="button" tabindex="-1">See result</button>';
     document.body.appendChild(bar);
     const label = src.dataset.out === 'month' ? 'This month: ' : '';
-    const sync = () => { bar.firstChild.textContent = label + src.textContent.trim().split(/(?<=\.)\s/)[0]; };
+    // Hide the bar while the answer is still an instruction like "Enter your rates"
+    const sync = () => { const t = src.textContent.trim().split(/(?<=\.)\s/)[0]; bar.firstChild.textContent = label + t; bar.toggleAttribute('data-empty', /^(Enter|Put in|Add|Fill in)\b/.test(t)); };
     sync(); root.addEventListener('input', sync); root.addEventListener('change', sync);
     bar.querySelector('button').addEventListener('click', () => card.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     let formSeen = false;
