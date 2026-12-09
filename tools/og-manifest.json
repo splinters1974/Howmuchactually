@@ -270,6 +270,12 @@
   "kicker": "Guide"
  },
  {
+  "path": "uk/guides/100k-tax-trap/",
+  "slug": "guides-100k-tax-trap",
+  "headline": "The £100,000 tax trap, and how to get out of it",
+  "kicker": "Guide"
+ },
+ {
   "path": "uk/guides/",
   "slug": "guides",
   "headline": "Guides",

@@ -170,11 +170,73 @@ export const compoundGuide = guide({
   related: Object.assign(['savings-growth', 'pay-rise'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- The £100,000 tax trap (9 December 2026) ----------
+const TH = (o) => E.takeHome(o);
+const trapRows = [100000, 105000, 110000, 115000, 120000, 125140].map((g) => [g, TH({ gross: g })]);
+const t100 = TH({ gross: 100000 }), t110 = TH({ gross: 110000 }), t125 = TH({ gross: 125140 });
+const keepTrap = (t125.net - t100.net) / (125140 - 100000);
+const sac = TH({ gross: 110000, pensionPct: 10000 / 110000 * 100, sacrifice: true });
+const sacCost = t110.net - sac.net;
+const s100 = TH({ gross: 100000, scotland: true }), s110 = TH({ gross: 110000, scotland: true });
+const pct = (x) => Math.round(x * 100) + '%';
+
+export const trapGuide = guide({
+  path: 'uk/guides/100k-tax-trap/', crumb: 'The £100,000 tax trap',
+  published: '2026-12-09', reviewed: '9 December 2026',
+  meta: '<span>Reviewed 9 December 2026</span><span>Tax rates for 2026/27</span><span>Examples, not advice</span>',
+  title: 'The £100,000 tax trap explained: the 60% tax rate and how to avoid it | How Much Actually?',
+  description: 'Why people earning between £100,000 and £125,140 keep only 38p of each extra pound, how it can cost you free childcare, and how pension contributions can win it back. Worked UK examples for 2026/27.',
+  h1: 'The £100,000 tax trap, and how to get out of it',
+  standfirst: `Earn between £100,000 and £125,140 and you keep only about ${Math.round(keepTrap * 100)}p of every extra pound. That's more tax on each extra pound than someone earning £200,000 pays. Cross £100,000 by a single pound and some parents can lose thousands in childcare help too. Here's how the trap works, and the simple, legal way most people get out of it.`,
+  body: (L) => `
+  <h2>The short version</h2>
+  <p>Everyone gets a tax-free Personal Allowance of £12,570. Once your income goes over £100,000, you lose £1 of that allowance for every £2 you earn above it, until it's gone completely at £125,140. So on each extra £1 in that band, you pay 40p in higher-rate tax, plus another 20p because £0.50 of your allowance is now taxed too. That's 60% Income Tax, and with 2% National Insurance on top, you keep 38p.</p>
+  <p>The thresholds are frozen until April 2031, so as pay rises, more people find themselves in this band every year.</p>
+
+  <h2>What it looks like in pounds</h2>
+  <table class="period-table num" style="max-width:640px"><caption class="sr-only">Take-home pay from £100,000 to £125,140, 2026/27, England, Wales and Northern Ireland</caption>
+    <thead><tr><th scope="col">Salary</th><th scope="col">Personal Allowance left</th><th scope="col">Take-home a year</th></tr></thead>
+    <tbody>${trapRows.map(([g, t]) => `<tr><td>${gbp(g)}</td><td>${gbp(t.allowance)}</td><td>${gbp(t.net)}</td></tr>`).join('')}</tbody></table>
+  <p>Going from £100,000 to £125,140 is a pay rise of ${gbp(125140 - 100000)}. Your take-home goes up by just ${gbp(t125.net - t100.net)}, or ${pct(keepTrap)} of it. Above £125,140 you're back to keeping 53p in the pound, more than you kept in the trap.</p>
+  <p class="hint">These figures are for England, Wales and Northern Ireland in 2026/27, for someone with no pension contributions or student loan. In Scotland the trap sits in the 45% band, so it's worse: going from £100,000 to £110,000 there adds only ${gbp(s110.net - s100.net)} to take-home pay.</p>
+
+  <h2>The childcare cliff edge</h2>
+  <p>For parents, there's a sharper drop. If either parent's adjusted net income is expected to be over £100,000, the family loses Tax-Free Childcare, worth up to £2,000 a year for each child, and in England the free hours of childcare for working parents too. It isn't tapered. A pound over the line and it all goes.</p>
+  <p>For a family with two young children in nursery, that can easily be worth more than the whole pay rise that pushed them over. In Scotland, the 30 hours for three and four year olds don't depend on income, but Tax-Free Childcare still does.</p>
+
+  <h2>What counts as "income"</h2>
+  <p>The test isn't just your salary. It's your adjusted net income: your pay, bonuses and benefits in kind such as a company car, plus things like rent, savings interest and dividends. Then you take off certain pension contributions and Gift Aid donations. That last part is the key to getting out of the trap.</p>
+  <p>It also means a one-off bonus can tip you over, even if your salary is below £100,000. If you're close to the line, it's worth checking before the end of the tax year on 5 April.</p>
+
+  <h2>How people get out of it: pension contributions</h2>
+  <p>Paying more into your pension brings your adjusted net income down, and with it your Personal Allowance comes back. Because you're getting relief at 60%, it's one of the best deals in the tax system.</p>
+  <p>Take someone on £110,000 who asks their employer to swap £10,000 of salary for a £10,000 pension contribution, called salary sacrifice:</p>
+  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Salary sacrifice of £10,000 on a £110,000 salary</caption>
+    <tbody><tr><td>Into their pension</td><td>${gbp(sac.pension)}</td></tr><tr><td>Fall in their take-home pay</td><td>${gbp(sacCost)}</td></tr><tr><td>Personal Allowance</td><td>${gbp(t110.allowance)} → ${gbp(sac.allowance)}</td></tr></tbody></table>
+  <p>So ${gbp(sac.pension)} lands in their pension for a cost of ${gbp(sacCost)} in take-home pay. Every £1 in the pension costs them ${Math.round(sacCost / sac.pension * 100)}p. And if they have young children, their income is now back under £100,000, so their childcare help returns as well.</p>
+  <p>If your employer doesn't offer salary sacrifice, paying into a personal pension works too. You get 20% added by your provider, and you claim the rest through Self Assessment. Gift Aid donations to charity bring your adjusted net income down in the same way.</p>
+
+  <h2>Things to watch</h2>
+  <ul>
+    <li><strong>You can't spend it yet.</strong> Money in a pension is locked away until your late 50s. The minimum age rises from 55 to 57 in April 2028. Make sure you can manage on the lower take-home pay first.</li>
+    <li><strong>Salary sacrifice is changing.</strong> From April 2029, only the first £2,000 a year sacrificed into a pension will be free of National Insurance. You'll still get the Income Tax saving, which is the big part, but the deal gets a little less generous.</li>
+    <li><strong>A lower salary can affect other things.</strong> With salary sacrifice, your official salary falls. That can change how much a mortgage lender will offer, and benefits worked out from your salary, such as life cover or some sick pay. Check before you commit.</li>
+    <li><strong>There's a limit on pension saving.</strong> Most people can put in up to £60,000 a year, including their employer's money, with tax relief. Most people in the trap are nowhere near it, but very high earners can have a lower limit.</li>
+  </ul>
+  <p class="hint">This guide explains how the rules work. It isn't personal tax or financial advice, and your own situation may be different. If you're unsure, a tax adviser or MoneyHelper's free pensions guidance can help.</p>
+
+  <h2>Check your own numbers</h2>
+  <p>Our <a href="${L('uk/money/pay-rise-take-home-calculator/')}">pay rise calculator</a> shows exactly what you'd keep from a rise or a bonus, and what a pension contribution does to it. If you get a car allowance, our <a href="${L('uk/car/car-cost-per-mile/')}">car cost calculator</a> has an option for the £100,000 band too. And to see what that extra pension money could grow into, try our <a href="${L('uk/money/savings-and-pension-growth-calculator/')}">savings and pension growth calculator</a>.</p>`,
+  sources: ext('https://www.gov.uk/income-tax-rates/income-over-100000', 'gov.uk: Income Tax rates and the Personal Allowance on income over £100,000') + ext('https://www.gov.uk/government/publications/maintaining-income-tax-and-equivalent-national-insurance-contributions-thresholds-until-5-april-2031', 'gov.uk: thresholds frozen until 5 April 2031') + ext('https://www.gov.uk/tax-free-childcare/eligibility', 'gov.uk: Tax-Free Childcare eligibility, including the £100,000 limit') + ext('https://www.gov.uk/30-hours-free-childcare/eligibility', 'gov.uk: free childcare for working parents, eligibility') + ext('https://www.gov.uk/government/publications/changes-to-salary-sacrifice-for-pensions-from-april-2029', 'gov.uk: changes to salary sacrifice for pensions from April 2029') + ext('https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief', 'gov.uk: tax relief on pension contributions') + ext('https://www.gov.uk/tax-on-your-private-pension/annual-allowance', 'gov.uk: the pension annual allowance'),
+  related: Object.assign(['pay-rise', 'savings-growth'], { heading: 'Work it out for yourself' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'Guides | How Much Actually?', description: 'Plain-English guides to everyday UK costs, each linked to a calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']],
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/100k-tax-trap/')}"><img src="${L('assets/img/thumb-savings.webp')}" alt="" width="408" height="304" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>The £100,000 tax trap, and how to get out of it</h3><p>Why you keep only 38p of each extra pound between £100,000 and £125,140, the childcare cliff edge, and how pension contributions win it back.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/compound-interest-start-early/')}"><img src="${L('assets/img/thumb-savings.webp')}" alt="" width="408" height="304" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Compound interest: why starting early matters so much</h3><p>How your money grows on its growth, why waiting ten years can nearly halve a pension, and how tax relief and your employer give you a head start.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>January's energy price rise, explained</h3><p>What's changing, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read · Reviewed ${REVIEWED}</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h3>What does Christmas dinner cost to cook?</h3><p>We worked it out for a family of six, on an electric cooker and a gas one, plus the lights.</p><div class="guide-meta">4 min read · Reviewed ${REVIEWED}</div></div></a>

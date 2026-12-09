@@ -28,7 +28,7 @@
   "date": "2026-12-06"
  },
  "uk/guides/": {
-  "hash": "b174fcb2b6116d50",
+  "hash": "f48811c780fbd502",
   "date": "2026-12-09"
  },
  "uk/money/": {
@@ -181,6 +181,10 @@
  },
  "uk/guides/compound-interest-start-early/": {
   "hash": "c7af2bef8c670a2e",
+  "date": "2026-12-09"
+ },
+ "uk/guides/100k-tax-trap/": {
+  "hash": "655c9ba68d755e30",
   "date": "2026-12-09"
  }
 }
