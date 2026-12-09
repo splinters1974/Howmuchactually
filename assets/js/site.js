@@ -106,7 +106,7 @@
   const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // Search: forgiving about spelling and everyday words. Scores phrases, then words, then near-misses.
   const SYN = { drier: 'dryer', driers: 'dryer', dryers: 'dryer', telly: 'tv', television: 'tv', leccy: 'electricity', lecky: 'electric', electricty: 'electricity', elec: 'electricity',
-    cooker: 'oven', hoover: 'vacuum', subs: 'subscription', subscriptions: 'subscription', netflix: 'subscription', spotify: 'subscription', disney: 'subscription', prime: 'subscription', gym: 'subscription', streaming: 'subscription',
+    hoover: 'vacuum', subs: 'subscription', subscriptions: 'subscription', netflix: 'subscription', spotify: 'subscription', disney: 'subscription', prime: 'subscription', gym: 'subscription', streaming: 'subscription',
     ev: 'electric car', evs: 'electric car', tesla: 'electric car', diesel: 'petrol', fuel: 'petrol', mpg: 'petrol', motor: 'car', vehicle: 'car', mobile: 'phone', iphone: 'phone', ipad: 'tablet', laptop: 'laptop', heatpump: 'heat pump', ashp: 'heat pump', pv: 'solar', panels: 'solar', e7: 'economy 7', xmas: 'christmas', turkey: 'christmas dinner', rad: 'radiator', rads: 'radiator', bill: 'bill', bills: 'bill', jan: 'january', airfryer: 'air fryer', dehumidifer: 'dehumidifier', dehumidifyer: 'dehumidifier', washer: 'washing machine', telly_: '' };
   const STOP = new Set(['how', 'much', 'does', 'do', 'cost', 'costs', 'to', 'run', 'running', 'the', 'is', 'it', 'my', 'a', 'an', 'of', 'what', 'whats', 'for', 'in', 'on', 'i', 'me', 'should', 'can', 'and', 'or', 'vs', 'versus', 'per', 'use', 'uses', 'cheaper', 'cheapest', 'worth', 'uk', 'calculator', 'calc']);
   const norm = (t) => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9£ ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -136,7 +136,9 @@
     if (!t.length) return [];
     return prepared.map((p) => {
       let s = 0;
-      p.keys.forEach((k) => { if (phrase.includes(k)) s += 6 + k.split(' ').length; else if (phrase.length > 3 && k.startsWith(phrase)) s += 4; });
+      // Whole words only, so "car" doesn't match inside "childcare" (plurals still count)
+      const padded = ' ' + phrase + ' ';
+      p.keys.forEach((k) => { if (padded.includes(' ' + k + ' ') || padded.includes(' ' + k + 's ')) s += 6 + k.split(' ').length; else if (phrase.length > 3 && k.startsWith(phrase)) s += 4; });
       t.forEach((w) => {
         if (p.title.split(' ').includes(w)) s += 3;
         else if (p.words.includes(w)) s += 2;
@@ -144,8 +146,15 @@
         else if (p.words.some((x) => near(w, x))) s += 1;
       });
       return [s, p.c];
-    }).filter(([s]) => s >= 1.5).sort((a, b) => b[0] - a[0]).slice(0, 6).map(([, c]) => c);
+    }).filter(([s]) => s >= 1.5).sort((a, b) => b[0] - a[0])
+      // Drop weak tail matches (spelling near-misses) once there's a strong hit
+      .filter(([s], i, arr) => i === 0 || s >= arr[0][0] * 0.3)
+      .slice(0, 6).map(([, c]) => c);
   }
+  // Topics people search for that we don't have a calculator for yet: say so rather than show near-misses
+  const NOT_YET = [['council tax', 'council tax'], ['car insurance', 'car insurance'], ['home insurance', 'home insurance'], ['life insurance', 'life insurance'], ['childcare cost', 'childcare costs'], ['rent', 'rent'], ['dog', 'owning a dog'], ['pet', 'owning a pet'], ['holiday', 'holidays']];
+  function notYet(q) { const n = ' ' + norm(q) + ' '; const hit = NOT_YET.find(([k]) => n.includes(' ' + k + ' ') || n.includes(' ' + k + 's ')); return hit ? hit[1] : null; }
+  window.HMA.searchNotYet = notYet;
   window.HMA.searchRank = rank;
   document.querySelectorAll('[data-search]').forEach((form, n) => {
     const input = form.querySelector('input');
@@ -156,8 +165,11 @@
     const show = () => {
       const q = input.value.trim().toLowerCase();
       if (q.length < 2) { box.hidden = true; return; }
-      const hits = rank(q);
-      box.innerHTML = hits.length
+      const missing = notYet(q);
+      const hits = missing ? [] : rank(q);
+      box.innerHTML = missing
+        ? `<p>We don't have a calculator for ${escH(missing)} yet. <a href="${url('uk/all-calculators/')}">Browse every calculator</a>, or tell us at <a href="mailto:enquiries@howmuchactually.com">enquiries@howmuchactually.com</a> if you'd like one.</p>`
+        : hits.length
         ? hits.map((c) => `<a href="${url(c.path)}"><strong>${escH(c.q)}</strong><small>${escH(c.areaName || '')}${c.areaName ? ' · ' : ''}${escH(c.short)}</small></a>`).join('')
         : `<p>Sorry, we haven't got anything for "${escH(q)}" yet. Try heater, tumble dryer, subscriptions or electric car, or <a href="${url('uk/all-calculators/')}">browse every calculator</a>.</p>`;
       box.hidden = false;
