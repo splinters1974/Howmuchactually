@@ -46,6 +46,26 @@
     return place + ', ' + PAY[TARIFFS.area.pay];
   };
 
+  // ---------- Economy 7 starting figures: [day p/kWh, night p/kWh, standing p/day], Direct Debit, no VAT on electricity ----------
+  // There's no official Economy 7 average (Ofgem caps the total, suppliers choose the day/night split), so we use EDF's
+  // Standard (Variable) Economy 7 prices by region. EDF's single-rate prices match the cap figures above exactly.
+  //   Oct-Dec 2026: https://www.edfenergy.com/sites/default/files/2026-09/DM1903-STANDARD-VARIABLE-DEEMED-AND-WELCOME-OCT26-RATES.pdf
+  //   Jan-Mar 2027: https://www.edfenergy.com/sites/default/files/2026-12/DM1903-Standard-%28Variable%29-Deemed-and-Welcome-Jan-27-rates.pdf
+  // Rows follow REGIONS order. UPDATE EACH QUARTER with the price cap.
+  TARIFFS.e7 = {
+    source: 'EDF Standard (Variable) Economy 7, Direct Debit',
+    current: [[32.499, 14.624, 45.128], [31.363, 14.113, 60.978], [31.384, 14.593, 61.134], [32.072, 15.074, 55.553], [32.46, 14.769, 47.747], [31.854, 14.812, 61.717], [34.262, 15.246, 67.019], [32.348, 15.041, 42.569], [33.073, 14.717, 52.482], [32.727, 14.727, 51.947], [31.106, 14.308, 51.021], [31.537, 14.349, 56.89], [33.656, 13.279, 55.8], [32.776, 14.585, 54.638]],
+    next: [[40.866, 18.39, 45.024], [39.566, 17.804, 60.849], [39.86, 18.534, 60.991], [39.967, 18.784, 55.427], [40.766, 18.548, 47.641], [40.268, 18.724, 61.564], [42.916, 19.098, 66.884], [40.8, 18.971, 42.512], [41.526, 18.478, 52.41], [41.194, 18.537, 51.86], [39.357, 18.104, 50.926], [39.933, 18.169, 56.772], [42.189, 16.646, 55.712], [41.187, 18.328, 54.523]]
+  };
+  // Rates for a period and region ('gb' or 'ni' = simple mean of the 14 regions), rounded to 2dp
+  TARIFFS.e7For = function (period, region) {
+    const t = TARIFFS.e7[period === 'next' ? 'next' : 'current'];
+    const r = region == null ? TARIFFS.area.region : String(region);
+    const pick = r === 'gb' || r === 'ni' || !t[Number(r)] ? [0, 1, 2].map((k) => t.reduce((s, x) => s + x[k], 0) / t.length) : t[Number(r)];
+    const r2 = (n) => Math.round(n * 100) / 100;
+    return { day: r2(pick[0]), night: r2(pick[1]), standing: r2(pick[2]) };
+  };
+
   // ---------- Pump prices: the starting figures on the car pages (people change them to what they pay) ----------
   // Set by the site owner on 9 Dec 2026. Change them here and every car page follows.
   TARIFFS.fuel = { petrol: 165, diesel: 185, set: '9 Dec 2026' };

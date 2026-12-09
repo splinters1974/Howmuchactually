@@ -2,6 +2,7 @@ import { calcPage, rateField, field, periodTable } from '../lib/layout.mjs';
 import { byId } from '../data/calculators.mjs';
 import { createRequire } from 'node:module';
 const TARIFFS = createRequire(import.meta.url)('../../assets/js/tariffs.js');
+const E7 = TARIFFS.e7For('current', 'gb');
 
 // January's rise by region, typical home, Direct Debit. Plain HTML so search engines and AI answers can read it without running the calculator.
 function regionTable() {
@@ -154,23 +155,23 @@ calcPage({
 
 // ECONOMY 7
 calcPage({
-  calc: byId['economy-7'], crumb: 'Economy 7', script: 'calcs/economy7.js', metaNote: 'Uses the rates from your bill',
+  calc: byId['economy-7'], crumb: 'Economy 7', script: 'calcs/economy7.js', metaNote: 'Economy 7 prices from EDF, by area',
   title: 'Is Economy 7 worth it? UK calculator',
   description: 'Compare Economy 7 day and night rates with a single-rate tariff and find how much electricity you need to use at night for it to pay.',
   h1: 'Is Economy 7 worth it for me?',
-  answer: "<strong>Economy 7 only pays if you use enough of your electricity at night.</strong> You get seven cheap hours overnight, but you pay more than a normal tariff during the day, so the night savings have to make up for it. Put in the prices from your bill and we'll show you how much needs to be used at night for it to be worth it.",
+  answer: "<strong>Economy 7 only pays if you use enough of your electricity at night.</strong> You get seven cheap hours overnight, but you pay more than a normal tariff during the day, so the night savings have to make up for it. We've started with typical Economy 7 prices for your area. Put in the prices from your bill and we'll show you how much needs to be used at night for it to be worth it.",
   photo: 'photo-smart-meter-720', photoAlt: 'Smart energy display in a kitchen',
-  inputs: `<fieldset><legend>Your yearly use</legend><div class="form-row">${field('kwh', 'Electricity', 3900, 'kWh', { step: 50, hint: "Ofgem's typical figure for an Economy 7 home" })}${field('night', 'How much you use in the cheap night hours', 40, '%', { step: 1, hint: 'The 7 cheap hours depend on your meter, often midnight to 7am, but it varies, so ask your supplier if you aren\'t sure. Your bill shows day and night readings separately' })}</div></fieldset>
-    <fieldset><legend>Your Economy 7 rates</legend><p class="hint" style="margin-top:0">You'll find these on your bill. Economy 7 prices vary a lot between suppliers and there's no official average, so we'd rather not guess.</p>
-      <div class="form-row three">${field('day', 'Day rate', '', 'p/kWh', { step: 0.01 })}${field('nt', 'Night rate', '', 'p/kWh', { step: 0.01 })}${field('e7s', 'Standing charge', '', 'p/day', { step: 0.01 })}</div></fieldset>
+  inputs: `<fieldset><legend>Your yearly use</legend><div class="form-row">${field('kwh', 'Electricity', 3400, 'kWh', { step: 50, hint: "Ofgem's typical figure for an Economy 7 home" })}${field('night', 'How much you use in the cheap night hours', 40, '%', { step: 1, hint: 'The 7 cheap hours depend on your meter, often midnight to 7am, but it varies, so ask your supplier if you aren\'t sure. Your bill shows day and night readings separately' })}</div></fieldset>
+    <fieldset><legend>Your Economy 7 rates</legend><p class="hint" style="margin-top:0">You'll find these on your bill. There's no official Economy 7 average, because Ofgem caps the total and each supplier chooses its own day and night split. So we start with EDF's standard Economy 7 prices for your area, paying by Direct Debit, which sit at the price cap. Yours may be different, so it's worth checking.</p>
+      <div class="form-row three">${field('day', 'Day rate', E7.day, 'p/kWh', { step: 0.01 })}${field('nt', 'Night rate', E7.night, 'p/kWh', { step: 0.01 })}${field('e7s', 'Standing charge', E7.standing, 'p/day', { step: 0.01 })}</div></fieldset>
     ${rateField('rate', { label: 'A normal single-rate tariff to compare with' })}
-    <div class="form-row">${field('ss', 'Single-rate standing charge', 54.77, 'p/day', { step: 0.01 })}</div>`,
-  result: `<span class="tag">Per year</span><p class="verdict" data-out="verdict">Put in the day rate, night rate and standing charge from your bill.</p>
+    <div class="form-row">${field('ss', 'Single-rate standing charge', TARIFFS.current.electricity.standing, 'p/day', { step: 0.01 })}</div>`,
+  result: `<span class="tag">Per year</span><p class="verdict" data-out="verdict">–</p>
     <div class="cost-split num"><div data-box="a"><div class="label">Normal tariff</div><div class="val" data-out="single">–</div></div><div data-box="b"><div class="label">Economy 7</div><div class="val" data-out="e7">–</div></div></div>
     <div class="result-panel" style="margin-top:14px"><div style="font-size:.8rem;font-weight:700;color:var(--muted)">WHERE IT TIPS</div><div data-out="be" style="font-weight:700">–</div></div>`,
   changes: `<ul><li>If you have storage heaters or heat your water overnight, you probably already use half or more of your electricity at night.</li><li>Putting the dishwasher, washing machine or car charger on a timer moves more of your use into the cheap hours.</li><li>Some suppliers now offer tariffs with cheap hours at other times of day. The same thinking applies.</li></ul>`,
-  method: "<p>For a normal tariff, we multiply your yearly use by its price per kWh and add a year of standing charges. For Economy 7, we split your use between the night and day prices, then add a year of its standing charge. The tipping point is how much you'd need to use at night for the two to cost the same.</p>",
-  sources: ext('https://www.ofgem.gov.uk/sites/default/files/2026-02/Summary-of-changes-to-energy-price-cap-1-April-to-30-June-2026.pdf', 'Ofgem: typical consumption of 3,900 kWh for multi-register meters such as Economy 7'),
+  method: "<p>For a normal tariff, we multiply your yearly use by its price per kWh and add a year of standing charges. For Economy 7, we split your use between the night and day prices, then add a year of its standing charge. The tipping point is how much you'd need to use at night for the two to cost the same.</p><p>Our starting Economy 7 prices are EDF's standard variable prices for your area, paying by Direct Debit. For the GB average we take the simple average of the 14 areas. As a check, those average prices give a typical Economy 7 bill of £1,046 a year, which is Ofgem's Economy 7 cap level for October to December 2026. If you pay another way or you're with another supplier, put in your own prices.</p>",
+  sources: ext('https://www.ofgem.gov.uk/sites/default/files/2026-08/Summary-of-changes-to-energy-price-cap-1-October-to-31-December-2026.pdf', 'Ofgem: typical consumption of 3,400 kWh for multi-register meters such as Economy 7, and the Economy 7 cap level') + ext('https://www.edfenergy.com/sites/default/files/2026-09/DM1903-STANDARD-VARIABLE-DEEMED-AND-WELCOME-OCT26-RATES.pdf', 'EDF: Standard (Variable) Economy 7 prices by region, 1 October 2026') + ext('https://www.edfenergy.com/sites/default/files/2026-12/DM1903-Standard-%28Variable%29-Deemed-and-Welcome-Jan-27-rates.pdf', 'EDF: Standard (Variable) Economy 7 prices by region, 1 January 2027'),
   faq: [["When are the cheap hours on Economy 7?", "There are seven of them, usually some time between about 10pm and 8am. The exact hours depend on your meter and can shift by an hour when the clocks change. Your supplier can tell you yours."], ["Can I come off Economy 7?", "Yes. Ask your supplier to move you to a single-rate tariff. With a smart meter this can often be done remotely. With an older meter, they may need to change it."]],
   related: ['fixed-vs-variable-tariff', 'home-running-costs']
 }),

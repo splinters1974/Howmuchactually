@@ -2,6 +2,19 @@
 (function () {
   const { kit, economy7 } = window.HMA; const { num, rate, bind, out, m } = kit;
   const root = document.querySelector('[data-calc]');
+  // Starting prices follow the area and the period chosen, until the person types their own
+  const T = window.HMA_TARIFFS;
+  const boxes = { day: root.querySelector('#day'), night: root.querySelector('#nt'), standing: root.querySelector('#e7s'), single: root.querySelector('#ss') };
+  const autoFor = () => { const per = (root.querySelector('input[name="rate"]:checked') || {}).value === 'next' ? 'next' : 'current'; return { ...T.e7For(per), single: T[per].electricity.standing }; };
+  let auto = { day: boxes.day.defaultValue, night: boxes.night.defaultValue, standing: boxes.standing.defaultValue, single: boxes.single.defaultValue };
+  const follow = () => {
+    const next = autoFor();
+    Object.keys(boxes).forEach((k) => { if (boxes[k].value === '' || Number(boxes[k].value) === Number(auto[k])) boxes[k].value = next[k]; });
+    auto = next;
+  };
+  follow();
+  root.addEventListener('change', (e) => { if (e.target.name === 'rate') { follow(); root.dispatchEvent(new Event('input')); } });
+  root.addEventListener('input', (e) => { if (!e.target.closest || !e.target.closest('form')) follow(); });
   bind(root, () => {
     const single = rate(root, 'rate');
     const v = { kwh: num(root, 'kwh'), night: num(root, 'night'), ss: num(root, 'ss') };
