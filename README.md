@@ -222,6 +222,7 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 
 ## v0.17: pump prices in one place, owned or lease car (9 December 2026)
 
+- Car cost per mile: optional car allowance (£ a month) and top rate of tax; net allowance = allowance × (1 − tax − NI at the top rate), bands built from `TAX` in engine.js (2026/27), shown against the yearly cost.
 - Car cost per mile has "My own car / A lease car". Lease sets car tax, servicing, repairs and finance interest to £0 (switching back restores the previous figures) and swaps lost value for lease payments: (upfront + monthly × (months − 1)) spread per year.
 
 - `TARIFFS.fuel` and `TARIFFS.mpg` in tariffs.js hold the starting pump prices (petrol 165p, diesel 185p) and fuel economy (petrol 35mpg, diesel 45mpg), set by the owner on 9 Dec 2026. Both car pages read it and have a Petrol / Diesel choice; a price the person has typed is never overwritten.
