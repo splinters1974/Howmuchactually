@@ -222,7 +222,7 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 
 ## v0.17: pump prices in one place (9 December 2026)
 
-- `TARIFFS.fuel` in tariffs.js holds the starting pump prices (petrol 165p, diesel 185p, set by the owner on 9 Dec 2026). Both car pages read it and have a Petrol / Diesel choice; a price the person has typed is never overwritten.
+- `TARIFFS.fuel` and `TARIFFS.mpg` in tariffs.js hold the starting pump prices (petrol 165p, diesel 185p) and fuel economy (petrol 35mpg, diesel 45mpg), set by the owner on 9 Dec 2026. Both car pages read it and have a Petrol / Diesel choice; a price the person has typed is never overwritten.
 
 ## v0.16: water companies, new boiler, car cost per mile (9 December 2026)
 

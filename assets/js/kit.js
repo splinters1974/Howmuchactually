@@ -301,14 +301,19 @@
   (function fuelPicker() {
     const ft = document.querySelector('[data-calc] #ftype'), ppl = document.querySelector('[data-calc] #ppl');
     if (!ft || !ppl || !T.fuel) return;
-    let auto = T.fuel[ft.value] || Number(ppl.value);
-    if (!shared && Number(ppl.value) === Number(ppl.defaultValue)) { ppl.value = auto; }
-    ft.addEventListener('change', () => {
-      const next = T.fuel[ft.value];
-      if (next == null) return;
-      if (Number(ppl.value) === Number(auto)) { ppl.value = next; ppl.dispatchEvent(new Event('input', { bubbles: true })); }
-      auto = next;
-    });
+    // Each box follows the fuel choice until the person types their own figure
+    const follow = (box, table) => {
+      if (!box || !table) return;
+      let auto = table[ft.value] != null ? table[ft.value] : Number(box.value);
+      if (!shared && Number(box.value) === Number(box.defaultValue)) box.value = auto;
+      ft.addEventListener('change', () => {
+        const next = table[ft.value];
+        if (next == null) return;
+        if (Number(box.value) === Number(auto)) { box.value = next; box.dispatchEvent(new Event('input', { bubbles: true })); }
+        auto = next;
+      });
+    };
+    follow(ppl, T.fuel); follow(document.querySelector('[data-calc] #mpg'), T.mpg);
   })();
 
   window.HMA.kit = { waterSelects, wireWater, num, rate, period, bind, out, m, anyNull, table, T, paintRates, home, readHome, encodeInputs, shared, loadScript };

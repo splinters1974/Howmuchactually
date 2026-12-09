@@ -2,8 +2,11 @@ import { calcPage, field, rateField } from '../lib/layout.mjs';
 import { byId } from '../data/calculators.mjs';
 import { createRequire } from 'node:module';
 const E = createRequire(import.meta.url)('../../assets/js/engine.js');
+const MPG = createRequire(import.meta.url)('../../assets/js/tariffs.js').mpg;
 const FUEL = createRequire(import.meta.url)('../../assets/js/tariffs.js').fuel;
-const EX = E.carCostPerMile({ miles: 8000, mpg: 45, pencePerLitre: FUEL.petrol, insurance: 600, tax: 200, servicing: 300, repairs: 250, other: 100, price: 20000, valueLater: 11000, years: 4 }).perMile;
+const EX = E.carCostPerMile({ miles: 8000, mpg: MPG.petrol, pencePerLitre: FUEL.petrol, insurance: 600, tax: 200, servicing: 300, repairs: 250, other: 100, price: 20000, valueLater: 11000, years: 4 }).perMile;
+const FUELPM = 4.54609 / MPG.petrol * FUEL.petrol / 100;
+const TIMES = (() => { const r = EX / FUELPM; return r >= 3.75 ? 'nearly four times' : r >= 3 ? 'more than three times' : r >= 2.75 ? 'nearly three times' : 'more than twice'; })();
 
 const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></li>`;
 const head = (tag = '') => `<span class="tag" data-out="rate-label">${tag}</span><p class="verdict" data-out="verdict">–</p>`;
@@ -43,10 +46,10 @@ calcPage({
   title: 'What does my car cost per mile? UK car running cost calculator | How Much Actually?',
   description: 'Add up fuel or charging, insurance, car tax, servicing, repairs and the value your car loses each year, then see the real cost per mile and per month.',
   h1: 'What does my car cost a mile?',
-  answer: `<strong>Usually far more than the fuel.</strong> For a petrol car doing 8,000 miles a year at ${FUEL.petrol}p a litre, fuel is about ${Math.round(8000 / 45 * 4.54609 * FUEL.petrol / 100 / 8000 * 100)}p a mile. Add insurance, tax, servicing, repairs and the value the car loses each year, and our example below comes to about ${Math.round(EX * 100)}p a mile, nearly four times as much. Put in your own figures to see yours, and compare it with the 55p a mile HMRC allows for work journeys.`,
+  answer: `<strong>Usually far more than the fuel.</strong> For a petrol car doing 8,000 miles a year at ${FUEL.petrol}p a litre, fuel is about ${Math.round(FUELPM * 100)}p a mile. Add insurance, tax, servicing, repairs and the value the car loses each year, and our example below comes to about ${Math.round(EX * 100)}p a mile, ${TIMES} as much. Put in your own figures to see yours, and compare it with the 55p a mile HMRC allows for work journeys.`,
   inputs: `<fieldset><legend>Your driving</legend>
       <div class="form-row">${field('miles', 'Miles a year', 8000, 'miles', { step: 500 })}${sel('ftype', 'Your car runs on', [['petrol', 'Petrol', 1], ['diesel', 'Diesel'], ['e', 'Electricity']])}</div>
-      <div class="form-row" data-show="petrol diesel">${field('mpg', 'Real-world fuel economy', 45, 'mpg', { step: 1, hint: "Your trip computer gives a truer figure than the brochure" })}${field('ppl', 'Fuel price', FUEL.petrol, 'p/litre', { step: 0.1, hint: 'Our starting figure. Change it to what you pay at the pump' })}</div>
+      <div class="form-row" data-show="petrol diesel">${field('mpg', 'Real-world fuel economy', MPG.petrol, 'mpg', { step: 1, hint: "Your trip computer gives a truer figure than the brochure" })}${field('ppl', 'Fuel price', FUEL.petrol, 'p/litre', { step: 0.1, hint: 'Our starting figure. Change it to what you pay at the pump' })}</div>
       <div data-show="e" hidden>
         <div class="form-row">${field('mpk', 'Efficiency', 3.5, 'miles/kWh', { step: 0.1 })}${field('ppk', 'Average charging price', 26.32, 'p/kWh', { step: 0.01, hint: 'Your home price, or less on an EV tariff. Public chargers cost more' })}</div></div></fieldset>
     <fieldset><legend>Each year</legend>

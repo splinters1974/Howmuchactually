@@ -49,6 +49,8 @@
   // ---------- Pump prices: the starting figures on the car pages (people change them to what they pay) ----------
   // Set by the site owner on 9 Dec 2026. Change them here and every car page follows.
   TARIFFS.fuel = { petrol: 165, diesel: 185, set: '9 Dec 2026' };
+  // Starting real-world fuel economy for each fuel, also set by the owner
+  TARIFFS.mpg = { petrol: 35, diesel: 45 };
 
   // ---------- Water: metered household charges per cubic metre, 2026/27 (1 April 2026 to 31 March 2027) ----------
   // From each company's 2026/27 charges scheme, as compiled by TariffTracker (Aug 2026). Spot-checked against the company's
