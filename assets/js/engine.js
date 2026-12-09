@@ -367,6 +367,34 @@
     return { parts, total, perMile: miles > 0 ? total / miles : 0, running: fuel / Math.max(miles, 1), perMonth: total / 12 };
   }
 
+
+  // ---------- Savings and pension growth (compound growth, month by month) ----------
+  // growthPct and feePct are yearly; the net yearly rate is turned into an equivalent monthly rate.
+  // pension: personal payments get basic-rate relief at source (x 1/0.8); people on higher rates claim the rest back,
+  // so it costs them monthly x 1.25 x (1 - taxRate). Payments go in at the end of each month.
+  function savingsGrowth({ start = 0, monthly = 0, employer = 0, years, growthPct = 0, feePct = 0, pension = false, taxRatePct = 20, inflationPct = 0, real = false }) {
+    assertInputs({ start, monthly, employer, years, feePct, inflationPct });
+    if (!Number.isFinite(growthPct)) throw new RangeError('bad growth');
+    const months = Math.round(years * 12);
+    const net = (1 + growthPct / 100) / (1 + feePct / 100) - 1;
+    const r = Math.pow(1 + net, 1 / 12) - 1;
+    const gross = pension ? monthly / 0.8 : monthly; // what lands in the pot from you
+    const relief = gross - monthly;
+    const costYou = pension ? gross * (1 - Math.max(20, taxRatePct) / 100) : monthly; // after any extra relief claimed back
+    const infl = Math.pow(1 + inflationPct / 100, 1 / 12);
+    // In today's money, each payment is counted at what it's worth in today's pounds when it's made
+    let pot = start, paid = start, rel = 0, emp = 0;
+    const series = [{ year: 0, pot: start, paid: start }];
+    for (let m = 1; m <= months; m++) {
+      const dm = real ? Math.pow(infl, m) : 1;
+      pot = pot * (1 + r) + gross + employer;
+      paid += costYou / dm; rel += (gross - costYou) / dm; emp += employer / dm;
+      if (m % 12 === 0 || m === months) series.push({ year: m / 12, pot: pot / dm, paid });
+    }
+    const d = real ? Math.pow(infl, months) : 1;
+    return { pot: pot / d, nominal: pot, paid, relief: rel, employer: emp, growth: pot / d - paid - rel - emp, series, netPct: net * 100, costYouMonthly: costYou, intoPotMonthly: gross + employer, reliefAtSource: relief };
+  }
+
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -377,7 +405,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "4cf7b9bbe74724b7",
+  "hash": "6727eaf4d3472846",
   "date": "2026-12-09"
  },
  "uk/home-energy/": {
@@ -28,19 +28,19 @@
   "date": "2026-12-06"
  },
  "uk/guides/": {
-  "hash": "439b34ea9f86138a",
-  "date": "2026-12-06"
+  "hash": "b174fcb2b6116d50",
+  "date": "2026-12-09"
  },
  "uk/money/": {
-  "hash": "3e65999e37fd8ef5",
-  "date": "2026-12-06"
+  "hash": "b39f8758b06bb38d",
+  "date": "2026-12-09"
  },
  "uk/car/": {
   "hash": "160ce2d03e6a56ad",
   "date": "2026-12-09"
  },
  "uk/all-calculators/": {
-  "hash": "a662aa96c30f6ed2",
+  "hash": "d551114f66ca9cf7",
   "date": "2026-12-09"
  },
  "uk/my-home/": {
@@ -173,6 +173,14 @@
  },
  "uk/car/car-cost-per-mile/": {
   "hash": "795976f32faf3b39",
+  "date": "2026-12-09"
+ },
+ "uk/money/savings-and-pension-growth-calculator/": {
+  "hash": "07d5028706d584e7",
+  "date": "2026-12-09"
+ },
+ "uk/guides/compound-interest-start-early/": {
+  "hash": "c7af2bef8c670a2e",
   "date": "2026-12-09"
  }
 }

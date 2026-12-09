@@ -249,3 +249,19 @@ test('car: a lease replaces lost value with the lease payments', () => {
   const r = E.carCostPerMile({ miles: 10000, mpg: 45, pencePerLitre: 0, insurance: 500, price: 20000, valueLater: 10000, years: 5, leaseYear: 3600 });
   assert.equal(r.parts[1][0], 'Lease payments'); close(r.total, 4100);
 });
+
+// ---- Savings and pension growth ----
+test('growth: £10,000 at 5% for 10 years = £16,288.95', () => close(E.savingsGrowth({ start: 10000, years: 10, growthPct: 5 }).pot, 16288.95, 0.01));
+test('growth: £100 a month at 0% for a year = £1,200', () => { const r = E.savingsGrowth({ monthly: 100, years: 1 }); close(r.pot, 1200); close(r.paid, 1200); close(r.growth, 0); });
+test('growth: pension relief and employer money', () => {
+  const r = E.savingsGrowth({ monthly: 80, employer: 50, years: 1, pension: true, taxRatePct: 20 });
+  close(r.pot, 1800); close(r.paid, 960); close(r.relief, 240); close(r.employer, 600);
+  const h = E.savingsGrowth({ monthly: 80, years: 1, pension: true, taxRatePct: 40 });
+  close(h.paid, 720); close(h.relief, 480); close(h.pot, 1200);
+});
+test('growth: fees and inflation reduce the pot', () => {
+  const a = E.savingsGrowth({ monthly: 100, years: 30, growthPct: 5 }).pot;
+  const b = E.savingsGrowth({ monthly: 100, years: 30, growthPct: 5, feePct: 1 }).pot;
+  const c = E.savingsGrowth({ monthly: 100, years: 30, growthPct: 5, inflationPct: 2, real: true }).pot;
+  assert.ok(b < a && c < a); close(c, a / Math.pow(1.02, 30), 0.01);
+});

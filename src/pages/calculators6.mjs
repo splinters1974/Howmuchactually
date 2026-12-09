@@ -19,12 +19,15 @@ const BANDS = [
   [S[4][1] * 150 + NIu, `Scotland, earning £100,000 to £125,140: ${S[4][1] * 150}% tax (as you lose your Personal Allowance) + ${NIu}% NI`],
   [S[5][1] * 100 + NIu, `Scotland, top rate: ${S[5][1] * 100}% tax + ${NIu}% NI`]
 ];
+const INFL = 2;
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
 const TIMES = (() => { const r = EX / FUELPM; return r >= 3.75 ? 'nearly four times' : r >= 3 ? 'more than three times' : r >= 2.75 ? 'nearly three times' : 'more than twice'; })();
 
 const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></li>`;
 const head = (tag = '') => `<span class="tag" data-out="rate-label">${tag}</span><p class="verdict" data-out="verdict">–</p>`;
 const sel = (id, label, opts, hint = '') => `<div><label for="${id}">${label}</label><select id="${id}">${opts.map(([v, t, s]) => `<option value="${v}"${s ? ' selected' : ''}>${t}</option>`).join('')}</select>${hint ? `<p class="hint field-hint">${hint}</p>` : ''}</div>`;
 
+const pages6Extra = [];
 export const pages6 = [
 
 // NEW BOILER
@@ -87,3 +90,36 @@ calcPage({
   related: ['ev-vs-petrol', 'lease-pcp-buy']
 })
 ];
+
+// SAVINGS AND PENSION GROWTH
+const G = (o) => E.savingsGrowth({ growthPct: 5, feePct: 0.5, ...o });
+const g35 = G({ monthly: 100, years: 35 }), g25 = G({ monthly: 100, years: 25 });
+pages6Extra.push(calcPage({
+  calc: byId['savings-growth'], crumb: 'Savings and pension growth', script: 'calcs/growth.js', areaBar: false, explain: false,
+  meta: '<span>Your own figures</span><span>Tax relief and pension rules for 2026/27</span>',
+  title: 'Compound interest calculator: what could my savings or pension grow to? UK | How Much Actually?',
+  description: 'See how regular saving grows with compound interest, pension tax relief and employer contributions, after charges and inflation. Compare starting now with starting later.',
+  h1: 'What could my savings or pension grow to?',
+  answer: `<strong>More than you might expect, if you give it time.</strong> Putting £100 a month away for 35 years, growing at an example 5% a year with 0.5% charges, could build about ${gbp(g35.pot)} from ${gbp(g35.paid)} paid in. Start ten years later and it's about ${gbp(g25.pot)}. That's compound growth: your money earns growth, then that growth earns more. These are examples, not promises. Investments can fall as well as rise.`,
+  photo: 'thumb-savings', photoAlt: 'Coins and a savings jar',
+  inputs: `<fieldset><legend>What you're saving into</legend>
+      <div class="form-row">${sel('kind', "It's going into", [['pension', 'A pension', 1], ['save', 'Savings or an ISA']])}${sel('trate', 'Your top rate of tax', [['20', 'Basic rate (20%)', 1], ['40', 'Higher rate (40%)'], ['45', 'Additional rate (45%)']], 'For pensions only. Higher-rate relief is claimed back through Self Assessment')}</div></fieldset>
+    <fieldset><legend>What goes in</legend>
+      <div class="form-row">${field('start', 'Already saved', 0, '£', { step: 500 })}${field('monthly', 'You put in each month', 100, '£', { step: 10, hint: 'For a workplace pension, the amount taken from your pay' })}</div>
+      <div class="form-row" data-show="pension">${field('employer', 'Your employer adds each month', 0, '£', { step: 10, hint: 'Your payslip shows it. By law it must be at least 3% of your pay between £6,240 and £50,270' })}</div></fieldset>
+    <fieldset><legend>How long, and how it grows</legend>
+      <div class="form-row">${field('age', 'Your age now', 30, 'years', { step: 1 })}${field('until', 'Age you want it by', 65, 'years', { step: 1 })}</div>
+      <div class="form-row">${field('growth', 'Growth a year', 5, '%', { step: 0.5, min: -10, hint: 'An example, not a forecast. Cash savings pay less, and investments can fall as well as rise' })}${field('fee', 'Charges a year', 0.5, '%', { step: 0.05, hint: 'Workplace pension default funds are capped at 0.75%' })}</div>
+      <label class="check"><input type="checkbox" id="real" checked> Show it in today's money (allowing for ${INFL}% inflation a year)</label></fieldset>`,
+  result: `${head('By age 65')}<div class="cost-split num"><div><div class="label">Your pot could be</div><div class="val" data-out="pot">–</div></div><div><div class="label">It cost you</div><div class="val" data-out="paid">–</div></div></div>
+    <div class="growth-chart" data-out="chart" aria-hidden="true"></div>
+    <table class="period-table num"><tbody data-out="table"></tbody></table>
+    <div class="result-panel" style="margin-top:14px" data-out="later"></div><p class="result-note" data-out="note"></p>`,
+  changes: `<ul><li>New to this? Our guide, <a href="../../guides/compound-interest-start-early/">Compound interest: why starting early matters so much</a>, explains how it works in plain English.</li><li>Growth is never smooth. Investments go up and down, sometimes a lot, and can fall in value. Over long periods shares have usually grown faster than cash, but there's no guarantee, and past growth doesn't tell you what will happen next.</li><li>Charges matter more than they look. Half a percent a year doesn't sound much, but it comes off every year, including off the growth from earlier years.</li><li>Inflation shrinks what money will buy. That's why we show the result in today's money by default. Untick it to see the actual number you might see on a statement.</li><li>Tax relief on pensions is set by the government and can change. So can the age you can take your pension, which is due to rise from 55 to 57 in April 2028.</li><li>This is a guide, not advice. If you'd like help deciding, MoneyHelper's free pensions guidance is a good place to start.</li></ul>`,
+  method: `<p>We work month by month. Each month, your pot grows by a twelfth of the yearly rate (after charges, worked out so twelve months add up to the yearly figure), then your payments go in. For a pension, the government adds basic-rate tax relief at source, so every £80 you pay becomes £100 in your pot. If you pay tax at a higher rate, you can claim the rest back, so we take that off what it costs you. Your employer's payments go straight in. For today's money, we divide each year's figures by ${INFL}% inflation a year, the Bank of England's target. We don't count tax on what you take out, which depends on how and when you do it.</p>`,
+  sources: ext('https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief', 'gov.uk: tax relief on private pension contributions') + ext('https://www.litrg.org.uk/pensions/paying-pensions/pensions-auto-enrolment-workplace-pensions/pensions-auto-enrolment-contributions', 'LITRG: auto-enrolment minimum contributions and qualifying earnings for 2026/27') + ext('https://www.gov.uk/government/publications/the-charge-cap-guidance-for-trustees-and-managers-of-occupational-schemes/the-charge-cap-guidance-for-trustees-and-managers-of-occupational-schemes', 'gov.uk: the 0.75% charge cap on default funds') + ext('https://www.bankofengland.co.uk/monetary-policy/inflation', 'Bank of England: the 2% inflation target') + ext('https://www.moneyhelper.org.uk/en/pensions-and-retirement', 'MoneyHelper: free pensions guidance'),
+  faq: [['What is compound interest?', "It's growth on your growth. If £1,000 grows by 5%, you have £1,050. Next year, the 5% is on £1,050, not £1,000, so you gain £52.50. The amounts are small at first, but over decades the growth on earlier growth becomes the biggest part of the pot."], ['Is 5% a year realistic?', "It's only an example. Cash savings have often paid much less than that, and shares have sometimes done much better and sometimes fallen sharply. Try a few different rates, including a low one, to see the range."], ['Why does a pension grow faster than an ISA here?', "Because of tax relief and your employer. Every £80 you pay into a pension becomes £100 before any growth, and your employer adds more. You pay tax on most of what you take out later, but you can usually take 25% tax-free."], ['Should I pay into a pension or an ISA?', "It depends on you, including when you'll need the money, because you can't usually touch a pension until your late 50s. If your employer matches extra payments, that's usually hard to beat. This calculator shows the numbers. For help deciding, MoneyHelper's guidance is free."]],
+  related: ['pay-rise', 'mortgage-overpay']
+}));
+
+pages6.push(...pages6Extra);
