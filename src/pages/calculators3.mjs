@@ -1,5 +1,7 @@
 import { calcPage, rateField, field } from '../lib/layout.mjs';
 import { byId } from '../data/calculators.mjs';
+import { createRequire } from 'node:module';
+const FUEL = createRequire(import.meta.url)('../../assets/js/tariffs.js').fuel;
 
 const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></li>`;
 const head = (tag) => `<span class="tag" data-out="rate-label">${tag}</span><p class="verdict" data-out="verdict">–</p>`;
@@ -10,14 +12,14 @@ export const pages3 = [
 // ELECTRIC VS PETROL
 calcPage({
   calc: byId['ev-vs-petrol'], crumb: 'Electric vs petrol running costs', script: 'calcs/ev.js',
-  meta: `<span>Prices checked ${FUEL_CHECKED}</span><span>Sources: AA, Zapmap, Ofgem</span><span>Fuel and charging only</span>`,
+  meta: `<span>Prices checked ${FUEL_CHECKED}</span><span>Sources: Zapmap, Ofgem</span><span>Fuel and charging only</span>`,
   title: 'Is an electric car cheaper to run than petrol? UK calculator | How Much Actually?',
   description: 'Compare petrol or diesel with charging an electric car at home, on public chargers and on rapid chargers. Per mile and per year, with your own mileage and prices.',
   h1: 'Is an electric car cheaper to run than petrol?',
   answer: "<strong>Usually, as long as you can charge at home.</strong> Driving 8,000 miles a year, an electric car charged mostly on your driveway costs about £840 in electricity, against about £1,300 in petrol. But if you had to rely on rapid chargers, it would be about £1,870, which is more than petrol. Where you charge makes more difference than which car you buy.",
   photo: 'thumb-solar-home', photoAlt: 'House with solar panels on the roof',
   inputs: `<fieldset><legend>Your driving</legend><div class="form-row">${field('miles', 'Miles a year', 8000, 'miles', { step: 500, hint: 'Just an example. Your MOT history on gov.uk shows your real mileage.' })}</div></fieldset>
-    <fieldset><legend>Petrol or diesel car</legend><div class="form-row">${field('mpg', 'Real-world fuel economy', 45, 'mpg', { step: 1, hint: "Your car's trip computer will give you a truer figure than the brochure." })}${field('ppl', 'Fuel price', 160.8, 'p/litre', { step: 0.1, hint: 'The UK average for petrol, from the AA on 23 Nov 2026.' })}</div></fieldset>
+    <fieldset><legend>Petrol or diesel car</legend><div class="form-row">${field('mpg', 'Real-world fuel economy', 45, 'mpg', { step: 1, hint: "Your car's trip computer will give you a truer figure than the brochure." })}</div><div class="form-row"><div><label for="ftype">Fuel</label><select id="ftype"><option value="petrol" selected>Petrol</option><option value="diesel">Diesel</option></select></div>${field('ppl', 'Fuel price', FUEL.petrol, 'p/litre', { step: 0.1, hint: 'Our starting figure. Change it to what you pay at the pump.' })}</div></fieldset>
     <fieldset><legend>Electric car</legend><div class="form-row">${field('mpk', 'Efficiency', 3.5, 'miles/kWh', { step: 0.1, hint: "Our estimate. You'll get less in winter and on the motorway." })}${field('loss', 'Home charging losses', 10, '%', { step: 1, hint: 'Our estimate of the energy lost as heat while it charges.' })}</div></fieldset>
     ${rateField('rate', { label: 'Home charging rate' })}
     <p class="hint" style="margin:-6px 0 14px">If you're on an EV tariff with a cheap overnight rate, choose "From my bill" and put it in.</p>
@@ -25,12 +27,12 @@ calcPage({
       <div class="form-row three">${field('home', 'At home', 80, '%', { step: 5 })}${field('pub', 'Street or car park chargers', 10, '%', { step: 5 })}${field('rap', 'Rapid chargers', 10, '%', { step: 5 })}</div>
       <div class="form-row">${field('pubp', 'Street or car park price', 54, 'p/kWh', { step: 1, hint: "Zapmap's average for October 2026" })}${field('rapp', 'Rapid charger price', 82, 'p/kWh', { step: 1, hint: "Zapmap's average for October 2026" })}</div>
     </fieldset>`,
-  result: `${head('Per year')}<div class="cost-split num"><div data-box="f"><div class="label">Petrol or diesel, a year</div><div class="val" data-out="fuel">–</div></div><div data-box="e"><div class="label">Electric, a year</div><div class="val" data-out="ev">–</div></div></div>
-    <table class="period-table num"><thead><tr><th scope="col">&nbsp;</th><th scope="col">Petrol</th><th scope="col">Electric</th></tr></thead><tbody data-out="table"></tbody></table>
+  result: `${head('Per year')}<div class="cost-split num"><div data-box="f"><div class="label" data-out="fuel-l">Petrol, a year</div><div class="val" data-out="fuel">–</div></div><div data-box="e"><div class="label">Electric, a year</div><div class="val" data-out="ev">–</div></div></div>
+    <table class="period-table num"><thead><tr><th scope="col">&nbsp;</th><th scope="col" data-out="fuel-h">Petrol</th><th scope="col">Electric</th></tr></thead><tbody data-out="table"></tbody></table>
     <h3 class="side-h">If you only ever charged…</h3><ul class="bars num" data-out="bars"></ul>`,
   changes: `<ul><li>Without a driveway, public charging costs two to three times as much as charging at home. Try putting "At home" down to 0% and see what happens.</li><li>EV tariffs often have overnight rates that are a fraction of the price cap, which makes the gap much bigger.</li><li>Electric cars go less far on a charge in the cold. Try 2.8 miles per kWh to see a winter month.</li><li>This only compares fuel with charging. The price of the car, how fast it loses value, insurance, road tax and servicing can matter more, so look at those too before you decide.</li></ul>`,
   method: "<p>For petrol, we divide your miles by the miles per gallon, turn gallons into litres (4.546 to the gallon) and multiply by the price per litre. For electric, we divide your miles by the miles per kWh and split that between where you charge. Charging at home includes the energy lost as heat, because your meter counts it. Public chargers only bill for what goes into the car. We've left out everything except fuel and charging.</p>",
-  sources: ext('https://www.theaa.com/about-us/newsroom/petrol-price-collapse-continues', 'AA: UK average pump prices, 23 November 2026') + ext('https://www.zapmap.com/charging-price-index/', 'Zapmap Price Index: average public charging prices, October 2026'),
+  sources: ext('https://www.zapmap.com/charging-price-index/', 'Zapmap Price Index: average public charging prices, October 2026'),
   faq: [['Is charging at home always cheapest?', 'Almost always. Even at the price cap, charging at home is about half the price of a street charger, and EV tariffs with cheap overnight rates are cheaper still.'], ['Does this include road tax?', "No, just fuel and charging. Road tax, insurance and servicing depend on the car, so it's worth adding those separately when you compare."]],
   related: ['home-running-costs', 'economy-7']
 }),

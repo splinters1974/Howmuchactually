@@ -220,6 +220,10 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - Calendar reminders open a chooser: Google, Outlook, Microsoft 365, or a downloaded .ics for Apple and others.
 - **Logged for later:** choose your water company (on the washing and shower pages, saved in My home). Needs 2026/27 metered prices for around 20 companies, refreshed every April.
 
+## v0.17: pump prices in one place (9 December 2026)
+
+- `TARIFFS.fuel` in tariffs.js holds the starting pump prices (petrol 165p, diesel 185p, set by the owner on 9 Dec 2026). Both car pages read it and have a Petrol / Diesel choice; a price the person has typed is never overwritten.
+
 ## v0.16: water companies, new boiler, car cost per mile (9 December 2026)
 
 - **Water company prices** (`TARIFFS.water` in tariffs.js): metered £/m³ for water and sewerage, 2026/27, for 11 water-and-sewerage and 12 water-only company areas. Two questions ("Water supplied by", "Sewerage by") on the shower and washing pages and in My home. Source: TariffTracker's compilation of each company's 2026/27 charges scheme, spot-checked against company pages. **Update every April.** Sewerage is charged on 100% of water used (most companies use 90 to 95%), so figures lean slightly high.

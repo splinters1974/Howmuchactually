@@ -2,7 +2,8 @@ import { calcPage, field, rateField } from '../lib/layout.mjs';
 import { byId } from '../data/calculators.mjs';
 import { createRequire } from 'node:module';
 const E = createRequire(import.meta.url)('../../assets/js/engine.js');
-const EX = E.carCostPerMile({ miles: 8000, mpg: 45, pencePerLitre: 160.8, insurance: 600, tax: 200, servicing: 300, repairs: 250, other: 100, price: 20000, valueLater: 11000, years: 4 }).perMile;
+const FUEL = createRequire(import.meta.url)('../../assets/js/tariffs.js').fuel;
+const EX = E.carCostPerMile({ miles: 8000, mpg: 45, pencePerLitre: FUEL.petrol, insurance: 600, tax: 200, servicing: 300, repairs: 250, other: 100, price: 20000, valueLater: 11000, years: 4 }).perMile;
 
 const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></li>`;
 const head = (tag = '') => `<span class="tag" data-out="rate-label">${tag}</span><p class="verdict" data-out="verdict">–</p>`;
@@ -38,14 +39,14 @@ calcPage({
 // CAR COST PER MILE
 calcPage({
   calc: byId['car-cost-per-mile'], crumb: 'Car cost per mile', script: 'calcs/car-mile.js', areaBar: false, explain: false,
-  meta: '<span>Fuel price from the AA, 23 Nov 2026</span><span>Car tax and mileage rates for 2026/27</span>',
+  meta: '<span>Car tax and mileage rates for 2026/27</span><span>Your own figures</span>',
   title: 'What does my car cost per mile? UK car running cost calculator | How Much Actually?',
   description: 'Add up fuel or charging, insurance, car tax, servicing, repairs and the value your car loses each year, then see the real cost per mile and per month.',
   h1: 'What does my car cost a mile?',
-  answer: `<strong>Usually far more than the fuel.</strong> For a typical petrol car doing 8,000 miles a year, fuel is about 16p a mile. Add insurance, tax, servicing, repairs and the value the car loses each year, and our example below comes to about ${Math.round(EX * 100)}p a mile, nearly four times as much. Put in your own figures to see yours, and compare it with the 55p a mile HMRC allows for work journeys.`,
+  answer: `<strong>Usually far more than the fuel.</strong> For a petrol car doing 8,000 miles a year at ${FUEL.petrol}p a litre, fuel is about ${Math.round(8000 / 45 * 4.54609 * FUEL.petrol / 100 / 8000 * 100)}p a mile. Add insurance, tax, servicing, repairs and the value the car loses each year, and our example below comes to about ${Math.round(EX * 100)}p a mile, nearly four times as much. Put in your own figures to see yours, and compare it with the 55p a mile HMRC allows for work journeys.`,
   inputs: `<fieldset><legend>Your driving</legend>
-      <div class="form-row">${field('miles', 'Miles a year', 8000, 'miles', { step: 500 })}${sel('fuel', 'Your car runs on', [['p', 'Petrol or diesel', 1], ['e', 'Electricity']])}</div>
-      <div class="form-row" data-show="p">${field('mpg', 'Real-world fuel economy', 45, 'mpg', { step: 1, hint: "Your trip computer gives a truer figure than the brochure" })}${field('ppl', 'Fuel price', 160.8, 'p/litre', { step: 0.1, hint: 'The UK average for petrol, from the AA on 23 Nov 2026. Put in the diesel price if you need to' })}</div>
+      <div class="form-row">${field('miles', 'Miles a year', 8000, 'miles', { step: 500 })}${sel('ftype', 'Your car runs on', [['petrol', 'Petrol', 1], ['diesel', 'Diesel'], ['e', 'Electricity']])}</div>
+      <div class="form-row" data-show="petrol diesel">${field('mpg', 'Real-world fuel economy', 45, 'mpg', { step: 1, hint: "Your trip computer gives a truer figure than the brochure" })}${field('ppl', 'Fuel price', FUEL.petrol, 'p/litre', { step: 0.1, hint: 'Our starting figure. Change it to what you pay at the pump' })}</div>
       <div data-show="e" hidden>
         <div class="form-row">${field('mpk', 'Efficiency', 3.5, 'miles/kWh', { step: 0.1 })}${field('ppk', 'Average charging price', 26.32, 'p/kWh', { step: 0.01, hint: 'Your home price, or less on an EV tariff. Public chargers cost more' })}</div></div></fieldset>
     <fieldset><legend>Each year</legend>
@@ -59,7 +60,7 @@ calcPage({
     <ul class="bars num" data-out="bars" style="margin-top:14px"></ul><p class="result-note" data-out="note"></p>`,
   changes: `<ul><li>Lost value is usually the biggest single cost for a newer car, and the smallest for an old one. Keeping a car longer spreads it over more years.</li><li>Driving more miles lowers the cost per mile, because insurance, tax and lost value are spread more thinly. It doesn't lower the total.</li><li>Insurance varies hugely with your age, address and car. Shop around at renewal rather than letting it roll over.</li><li>Electric cars pay the same £200 standard car tax as petrol and diesel ones from the second year, and their expensive car supplement starts at £50,000 rather than £40,000.</li></ul>`,
   method: "<p>For petrol or diesel, we divide your miles by the miles per gallon, turn gallons into litres (4.546 to the gallon) and multiply by the price per litre. For electric, we divide your miles by the miles per kWh and multiply by your charging price. Lost value is what you paid minus what it'll be worth, spread over the years you keep it. We add the other yearly costs you give us, then divide the total by your miles.</p>",
-  sources: ext('https://www.theaa.com/about-us/newsroom/petrol-price-collapse-continues', 'AA: UK average pump prices, 23 November 2026') + ext('https://www.gov.uk/dvla/electricvehicletax', 'gov.uk: car tax for electric cars, standard rate £200') + ext('https://www.which.co.uk/reviews/new-and-used-cars/article/car-tax-explained-aqnPf4D3c26Y', 'Which?: car tax explained, including the £440 expensive car supplement') + ext('https://www.litrg.org.uk/tax-guides/employment/employment-benefits-and-expenses/what-if-i-use-my-own-car-business-purposes', 'LITRG: approved mileage rates for 2026/27 (55p, then 25p after 10,000 miles)'),
+  sources: ext('https://www.gov.uk/dvla/electricvehicletax', 'gov.uk: car tax for electric cars, standard rate £200') + ext('https://www.which.co.uk/reviews/new-and-used-cars/article/car-tax-explained-aqnPf4D3c26Y', 'Which?: car tax explained, including the £440 expensive car supplement') + ext('https://www.litrg.org.uk/tax-guides/employment/employment-benefits-and-expenses/what-if-i-use-my-own-car-business-purposes', 'LITRG: approved mileage rates for 2026/27 (55p, then 25p after 10,000 miles)'),
   faq: [['What is the 55p a mile rate?', "It's HMRC's approved mileage rate for using your own car or van for work, for the 2026/27 tax year. Your employer can pay you up to 55p a mile for the first 10,000 business miles, and 25p after that, without tax. If they pay less, you can claim tax relief on the difference. It doesn't cover your commute."], ['Why is my cost per mile so much higher than the fuel?', "Because most of the cost of owning a car doesn't depend on how far you drive. Insurance, tax and the value the car loses each year are there even if it sits on the drive. Fuel is often less than half the total."], ['Is it cheaper to run an older car?', "Often, because an older car loses less value each year. But repairs tend to go up, and older cars usually use more fuel. Put both cars into the calculator to compare them."], ['Does this include my car loan payments?', "Not the whole payment, because most of it pays for the car itself, which we count as lost value. Only add the interest part, so it isn't counted twice."]],
   related: ['ev-vs-petrol', 'lease-pcp-buy']
 })

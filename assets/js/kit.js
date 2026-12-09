@@ -297,5 +297,19 @@
     if (!shared && saved.sup && saved.sew) apply(false);
   })();
 
+  // ---------- Petrol or diesel: fills the pump price from TARIFFS.fuel, unless the person has typed their own ----------
+  (function fuelPicker() {
+    const ft = document.querySelector('[data-calc] #ftype'), ppl = document.querySelector('[data-calc] #ppl');
+    if (!ft || !ppl || !T.fuel) return;
+    let auto = T.fuel[ft.value] || Number(ppl.value);
+    if (!shared && Number(ppl.value) === Number(ppl.defaultValue)) { ppl.value = auto; }
+    ft.addEventListener('change', () => {
+      const next = T.fuel[ft.value];
+      if (next == null) return;
+      if (Number(ppl.value) === Number(auto)) { ppl.value = next; ppl.dispatchEvent(new Event('input', { bubbles: true })); }
+      auto = next;
+    });
+  })();
+
   window.HMA.kit = { waterSelects, wireWater, num, rate, period, bind, out, m, anyNull, table, T, paintRates, home, readHome, encodeInputs, shared, loadScript };
 })();

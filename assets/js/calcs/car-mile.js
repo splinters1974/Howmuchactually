@@ -6,8 +6,8 @@
   if (!kit.shared && ppk.value === ppk.defaultValue) ppk.value = kit.T[kit.T.active].electricity.unit;
   const pence = (x) => (x * 100 < 99.5 ? Math.round(x * 100) + 'p' : m(x));
   bind(root, () => {
-    const electric = root.querySelector('#fuel').value === 'e';
-    root.querySelectorAll('[data-show]').forEach((el) => { el.hidden = el.dataset.show !== (electric ? 'e' : 'p'); });
+    const ftype = root.querySelector('#ftype').value, electric = ftype === 'e';
+    root.querySelectorAll('[data-show]').forEach((el) => { el.hidden = !el.dataset.show.split(' ').includes(ftype); });
     const v = { miles: num(root, 'miles'), ins: num(root, 'ins'), tax: num(root, 'tax'), serv: num(root, 'serv'), rep: num(root, 'rep'), fin: num(root, 'fin'), oth: num(root, 'oth'), price: num(root, 'price'), worth: num(root, 'worth'), years: num(root, 'years') };
     const f = electric ? { mpk: num(root, 'mpk'), ppk: num(root, 'ppk') } : { mpg: num(root, 'mpg'), ppl: num(root, 'ppl') };
     if (anyNull(v) || anyNull(f)) return false;
@@ -25,6 +25,6 @@
     out(root, 'note', r.perMile <= amap
       ? `If you use it for work, HMRC's 55p a mile rate would more than cover the full cost of those miles.`
       : `If you use it for work, HMRC's 55p a mile rate covers about ${Math.round(amap / r.perMile * 100)}% of the full cost of each mile.`);
-    out(root, 'rate-label', electric ? 'Electric car' : 'Petrol or diesel');
+    out(root, 'rate-label', { petrol: 'Petrol car', diesel: 'Diesel car', e: 'Electric car' }[ftype]);
   });
 })();
