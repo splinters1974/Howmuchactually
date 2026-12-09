@@ -355,13 +355,14 @@
 
   // ---------- Car: cost per mile ----------
   function carCostPerMile({ miles, electric = false, mpg = 0, pencePerLitre = 0, milesPerKwh = 0, pencePerKwh = 0,
-    insurance = 0, tax = 0, servicing = 0, repairs = 0, other = 0, price = 0, valueLater = 0, years = 1, finance = 0 }) {
-    assertInputs({ miles, insurance, tax, servicing, repairs, other, price, valueLater, years, finance });
+    insurance = 0, tax = 0, servicing = 0, repairs = 0, other = 0, price = 0, valueLater = 0, years = 1, finance = 0, leaseYear = 0 }) {
+    assertInputs({ miles, insurance, tax, servicing, repairs, other, price, valueLater, years, finance, leaseYear });
     const fuel = electric
       ? (milesPerKwh > 0 ? miles / milesPerKwh * pencePerKwh / 100 : 0)
       : (mpg > 0 ? miles / mpg * LITRES_PER_GALLON * pencePerLitre / 100 : 0);
-    const depreciation = years > 0 ? Math.max(0, price - valueLater) / years : 0;
-    const parts = [[electric ? 'Charging' : 'Fuel', fuel], ['Lost value', depreciation], ['Insurance', insurance], ['Car tax', tax], ['Servicing and MOT', servicing], ['Tyres and repairs', repairs], ['Finance interest', finance], ['Everything else', other]];
+    // A leased car doesn't lose you any value; the lease payments take its place
+    const depreciation = leaseYear > 0 ? 0 : years > 0 ? Math.max(0, price - valueLater) / years : 0;
+    const parts = [[electric ? 'Charging' : 'Fuel', fuel], leaseYear > 0 ? ['Lease payments', leaseYear] : ['Lost value', depreciation], ['Insurance', insurance], ['Car tax', tax], ['Servicing and MOT', servicing], ['Tyres and repairs', repairs], ['Finance interest', finance], ['Everything else', other]];
     const total = parts.reduce((a, x) => a + x[1], 0);
     return { parts, total, perMile: miles > 0 ? total / miles : 0, running: fuel / Math.max(miles, 1), perMonth: total / 12 };
   }

@@ -245,3 +245,7 @@ test('car: totals and per mile', () => {
   const r = E.carCostPerMile({ miles: 10000, electric: true, milesPerKwh: 4, pencePerKwh: 20, insurance: 500, tax: 200, servicing: 200, repairs: 100, other: 0, price: 20000, valueLater: 10000, years: 5 });
   close(r.total, 500 + 2000 + 500 + 200 + 200 + 100); close(r.perMile, 0.35);
 });
+test('car: a lease replaces lost value with the lease payments', () => {
+  const r = E.carCostPerMile({ miles: 10000, mpg: 45, pencePerLitre: 0, insurance: 500, price: 20000, valueLater: 10000, years: 5, leaseYear: 3600 });
+  assert.equal(r.parts[1][0], 'Lease payments'); close(r.total, 4100);
+});

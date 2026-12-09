@@ -220,7 +220,9 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - Calendar reminders open a chooser: Google, Outlook, Microsoft 365, or a downloaded .ics for Apple and others.
 - **Logged for later:** choose your water company (on the washing and shower pages, saved in My home). Needs 2026/27 metered prices for around 20 companies, refreshed every April.
 
-## v0.17: pump prices in one place (9 December 2026)
+## v0.17: pump prices in one place, owned or lease car (9 December 2026)
+
+- Car cost per mile has "My own car / A lease car". Lease sets car tax, servicing, repairs and finance interest to £0 (switching back restores the previous figures) and swaps lost value for lease payments: (upfront + monthly × (months − 1)) spread per year.
 
 - `TARIFFS.fuel` and `TARIFFS.mpg` in tariffs.js hold the starting pump prices (petrol 165p, diesel 185p) and fuel economy (petrol 35mpg, diesel 45mpg), set by the owner on 9 Dec 2026. Both car pages read it and have a Petrol / Diesel choice; a price the person has typed is never overwritten.
 
