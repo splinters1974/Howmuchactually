@@ -1,5 +1,5 @@
 // Shared page shell. Every page is generated through page(); nothing is hand-copied.
-import { CALCS, IMPACT, AREAS } from '../data/calculators.mjs';
+import { CALCS, IMPACT, AREAS, GUIDE_INDEX, CALC_GUIDES } from '../data/calculators.mjs';
 
 export const SITE = 'https://howmuchactually.com/';
 export const CHECKED = '4 Dec 2026';
@@ -178,6 +178,7 @@ export function calcPage(o) {
     <aside class="card result-card" aria-live="polite" aria-label="Result">${o.result}</aside>
   </div>
   <div class="prose section" style="padding-top:56px">
+    ${guideLinks(L, c.id)}
     ${o.extra || ''}
     ${o.changes ? `<h2>What could change your answer</h2>${o.changes}` : ''}
     <h2 id="method">How we worked it out</h2>${o.method}
@@ -188,6 +189,12 @@ export function calcPage(o) {
   </div>
 </div>`
   });
+}
+
+function guideLinks(L, id) {
+  const gs = (CALC_GUIDES[id] || []).map((p) => GUIDE_INDEX.find((g) => g.path === p)).filter(Boolean);
+  if (!gs.length) return '';
+  return `<aside class="guide-links" aria-label="Related guides"><div class="eyebrow">${gs.length > 1 ? 'Our guides on this' : 'Our guide on this'}</div>${gs.map((g) => `<a href="${L(g.path)}"><strong>${g.q}</strong><span>${g.short}</span></a>`).join('')}</aside>`;
 }
 
 export function relatedCard(L, id) {

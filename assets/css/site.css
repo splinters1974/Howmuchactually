@@ -707,3 +707,11 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .g-key { display: flex; gap: 16px; font-size: .85rem; color: rgba(255,255,255,.85); margin-top: 4px; }
 .g-key span::before { content: ""; display: inline-block; width: 18px; height: 0; border-top: 3px solid #fff; vertical-align: middle; margin-right: 6px; }
 .g-key .k-paid::before { border-top: 3px dashed #F59A23; }
+
+/* Calculator to guide links */
+.guide-links { border-left: 4px solid var(--orange-500); background: var(--orange-50); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 0 0 32px; display: flex; flex-direction: column; gap: 12px; }
+.guide-links .eyebrow { margin: 0; }
+.guide-links a { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; }
+.guide-links a strong { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.guide-links a:hover strong { color: var(--link); }
+.guide-links a span { color: var(--muted); font-size: .95rem; }

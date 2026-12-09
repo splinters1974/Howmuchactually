@@ -138,3 +138,13 @@ export const GUIDE_INDEX = [
   { q: 'What does Christmas dinner cost to cook?', path: 'uk/guides/cost-of-cooking-christmas-dinner/', short: 'The energy cost of a roast for six on an electric or gas cooker, plus the lights.',
     keys: ['christmas dinner', 'christmas', 'turkey', 'roast', 'cooking', 'oven', 'christmas lights'] }
 ].map((g) => ({ ...g, areaName: 'Guide' }));
+
+// Which guides each calculator points to (shown as a "Read the guide" box on the calculator page)
+const G = { heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/' };
+export const CALC_GUIDES = {
+  'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'fixed-vs-variable-tariff': [G.cap],
+  'electric-heater-running-costs': [G.heat], 'gas-vs-electric-heating': [G.heat], 'electric-blanket-vs-heating': [G.heat],
+  'economy-7': [G.heat], 'heat-pump-worth-it': [G.heat], 'new-boiler': [G.heat],
+  'christmas-dinner': [G.xmas], 'christmas-lights': [G.xmas],
+  'pay-rise': [G.k100, G.relief], 'savings-growth': [G.relief], 'car-cost-per-mile': [G.k100]
+};
