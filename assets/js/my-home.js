@@ -8,6 +8,8 @@
   const status = document.querySelector('[data-mh-status]'), summary = document.querySelector('[data-mh-summary]'), fixBtn = document.querySelector('[data-fix-reminder]');
   const fmt = (n) => Number(n).toLocaleString('en-GB');
 
+  const wBox = form.querySelector('[data-mh-water]');
+  if (wBox && kit.waterSelects) { wBox.insertAdjacentHTML('beforeend', kit.waterSelects('mh-wsup', 'mh-wsew', {})); kit.wireWater($('mh-wsup'), $('mh-wsew'), () => {}); }
   function fill(h) {
     $('mh-region').value = h ? h.region : T.area.region; $('mh-pay').value = h ? h.pay : T.area.pay;
     if (!h) return;
@@ -15,6 +17,7 @@
     form.querySelector(`input[name=mh-tariff][value=${h.tariff === 'fixed' ? 'fixed' : 'cap'}]`).checked = true;
     const o = h.own || {}; $('mh-eu').value = o.eUnit ?? ''; $('mh-es').value = o.eSc ?? ''; $('mh-gu').value = o.gUnit ?? ''; $('mh-gs').value = o.gSc ?? '';
     $('mh-fixend').value = h.fixEnd || ''; $('mh-ek').value = h.kwh?.e ?? ''; $('mh-gk').value = h.kwh?.g ?? '';
+    if (wBox && h.water) { $('mh-wsup').value = h.water.sup || ''; $('mh-wsew').value = h.water.sew || ''; }
     const z = h.size || {}; $('mh-type').value = z.type || ''; $('mh-beds').value = z.beds || ''; $('mh-people').value = z.people || '';
   }
   // Estimate from the home's size, anchored to Ofgem's typical homes
@@ -72,7 +75,7 @@
     const [eu, es, gu, gs, ek, gk] = f.map((x) => x.v);
     const fixed = form.querySelector('input[name=mh-tariff]:checked').value === 'fixed';
     const h = { v: 1, region: $('mh-region').value, pay: $('mh-pay').value, gas: !$('mh-nogas').checked, tariff: fixed ? 'fixed' : 'cap',
-      own: fixed ? { eUnit: eu, eSc: es, gUnit: gu, gSc: gs } : null, kwh: { e: ek, g: gk }, size: readSize(), fixEnd: fixed ? $('mh-fixend').value || null : null, saved: T.today };
+      own: fixed ? { eUnit: eu, eSc: es, gUnit: gu, gSc: gs } : null, kwh: { e: ek, g: gk }, size: readSize(), water: wBox && $('mh-wsup').value ? { sup: $('mh-wsup').value, sew: $('mh-wsew').value } : null, fixEnd: fixed ? $('mh-fixend').value || null : null, saved: T.today };
     try {
       localStorage.setItem('hma-home', JSON.stringify(h));
       T.setArea(h.region, h.pay);

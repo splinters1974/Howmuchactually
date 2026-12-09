@@ -228,3 +228,20 @@ test('car finance: totals add up', () => {
   assert.equal(r.pcp.kept, true); close(r.buy.total, 12000);
 });
 test('loan interest: £10,000 at 0% costs nothing', () => assert.equal(E.loanInterest(10000, 0, 36), 0));
+
+// ---- New boiler ----
+test('boiler: 12,000 kWh at 70% to 92% saves 2,870 kWh', () => {
+  const r = E.boilerSaving({ gasKwh: 12000, oldEffPct: 70, newEffPct: 92, gasPence: 10 });
+  close(r.heat, 8400); close(r.newKwh, 8400 / 0.92, 1e-6); close(r.kwhSaved, 12000 - 8400 / 0.92, 1e-6); close(r.saving, (12000 - 8400 / 0.92) * 0.1, 1e-6);
+});
+test('boiler: same efficiency saves nothing', () => close(E.boilerSaving({ gasKwh: 9000, oldEffPct: 90, newEffPct: 90, gasPence: 8 }).saving, 0));
+
+// ---- Car cost per mile ----
+test('car: 8,000 miles at 45mpg and 160p a litre = £1,293 fuel', () => {
+  const r = E.carCostPerMile({ miles: 8000, mpg: 45, pencePerLitre: 160 });
+  close(r.parts[0][1], 8000 / 45 * 4.54609 * 1.6, 1e-6);
+});
+test('car: totals and per mile', () => {
+  const r = E.carCostPerMile({ miles: 10000, electric: true, milesPerKwh: 4, pencePerKwh: 20, insurance: 500, tax: 200, servicing: 200, repairs: 100, other: 0, price: 20000, valueLater: 10000, years: 5 });
+  close(r.total, 500 + 2000 + 500 + 200 + 200 + 100); close(r.perMile, 0.35);
+});

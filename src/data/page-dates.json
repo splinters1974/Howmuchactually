@@ -1,11 +1,11 @@
 {
  "uk/": {
-  "hash": "5643185023cd0b4c",
-  "date": "2026-12-06"
+  "hash": "4cf7b9bbe74724b7",
+  "date": "2026-12-09"
  },
  "uk/home-energy/": {
-  "hash": "d2632a7a855e9a48",
-  "date": "2026-12-08"
+  "hash": "465ca42cc79bf678",
+  "date": "2026-12-09"
  },
  "uk/how-we-calculate/": {
   "hash": "ab7af60c8356841c",
@@ -36,16 +36,16 @@
   "date": "2026-12-06"
  },
  "uk/car/": {
-  "hash": "e84f3d61563cfea4",
-  "date": "2026-12-06"
+  "hash": "160ce2d03e6a56ad",
+  "date": "2026-12-09"
  },
  "uk/all-calculators/": {
-  "hash": "ec20e84cfe04b04d",
-  "date": "2026-12-08"
+  "hash": "a662aa96c30f6ed2",
+  "date": "2026-12-09"
  },
  "uk/my-home/": {
-  "hash": "bf3df90e81aa1c47",
-  "date": "2026-12-06"
+  "hash": "aa48696e6626f892",
+  "date": "2026-12-09"
  },
  "uk/guides/january-2027-energy-price-cap/": {
   "hash": "594cd3c112b29aa3",
@@ -84,16 +84,16 @@
   "date": "2026-12-06"
  },
  "uk/home-energy/shower-cost/": {
-  "hash": "caa158fd2ec443c6",
-  "date": "2026-12-08"
+  "hash": "14088bd7976ae07e",
+  "date": "2026-12-09"
  },
  "uk/home-energy/heated-airer-vs-tumble-dryer/": {
   "hash": "28d127075b96d9da",
   "date": "2026-12-08"
  },
  "uk/home-energy/washing-machine-and-dishwasher/": {
-  "hash": "b5c7f9d2a758d067",
-  "date": "2026-12-08"
+  "hash": "34d946106b7058af",
+  "date": "2026-12-09"
  },
  "uk/home-energy/dehumidifier-running-costs/": {
   "hash": "e69eda559106f7d4",
@@ -166,5 +166,13 @@
  "uk/car/lease-pcp-or-buy/": {
   "hash": "c573597d4b6b0834",
   "date": "2026-12-06"
+ },
+ "uk/home-energy/is-a-new-boiler-worth-it/": {
+  "hash": "331849ea2d7505d0",
+  "date": "2026-12-09"
+ },
+ "uk/car/car-cost-per-mile/": {
+  "hash": "a429b85d415b82d8",
+  "date": "2026-12-09"
  }
 }

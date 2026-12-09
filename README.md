@@ -219,3 +219,9 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - Heated airer payback; cooking rows can be removed (×), brought back and added; air fryer page has an optional gas oven.
 - Calendar reminders open a chooser: Google, Outlook, Microsoft 365, or a downloaded .ics for Apple and others.
 - **Logged for later:** choose your water company (on the washing and shower pages, saved in My home). Needs 2026/27 metered prices for around 20 companies, refreshed every April.
+
+## v0.16: water companies, new boiler, car cost per mile (9 December 2026)
+
+- **Water company prices** (`TARIFFS.water` in tariffs.js): metered £/m³ for water and sewerage, 2026/27, for 11 water-and-sewerage and 12 water-only company areas. Two questions ("Water supplied by", "Sewerage by") on the shower and washing pages and in My home. Source: TariffTracker's compilation of each company's 2026/27 charges scheme, spot-checked against company pages. **Update every April.** Sewerage is charged on 100% of water used (most companies use 90 to 95%), so figures lean slightly high.
+- **Is a new boiler worth it?** (`uk/home-energy/is-a-new-boiler-worth-it/`): saving from old (by A to G rating) to new efficiency, payback on fitted price plus avoided repairs; "broken anyway" points to the heat pump page.
+- **What does my car cost a mile?** (`uk/car/car-cost-per-mile/`): fuel or charging, insurance, VED (£200 standard, £440 supplement, 2026/27), servicing, repairs, finance interest, lost value. Compares with HMRC's 55p approved mileage rate (2026/27).

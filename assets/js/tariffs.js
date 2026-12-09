@@ -45,6 +45,45 @@
     const place = r === 'gb' ? 'GB average' : r === 'ni' ? 'Northern Ireland (GB average shown)' : REGIONS[Number(r)];
     return place + ', ' + PAY[TARIFFS.area.pay];
   };
+
+  // ---------- Water: metered household charges per cubic metre, 2026/27 (1 April 2026 to 31 March 2027) ----------
+  // From each company's 2026/27 charges scheme, as compiled by TariffTracker (Aug 2026). Spot-checked against the company's
+  // own pages for Thames, Severn Trent, Northumbrian, Affinity, Yorkshire, Wessex, United Utilities and Bournemouth.
+  // Yorkshire's sewerage includes its highway drainage charge (270.53p foul + 27.08p). UPDATE EVERY APRIL.
+  // w = water supply £/m3; s = sewerage £/m3 (only for companies that do sewerage).
+  TARIFFS.water = {
+    year: '2026/27',
+    companies: [
+      ['anglian', 'Anglian Water', 2.9538, 2.5607],
+      ['dcww', 'Dŵr Cymru Welsh Water', 1.9527, 2.7418],
+      ['hafren', 'Hafren Dyfrdwy', 2.4247, 2.5404],
+      ['northumbrian', 'Northumbrian Water', 1.6169, 1.6121],
+      ['severn', 'Severn Trent', 2.5503, 1.6255],
+      ['southern', 'Southern Water', 3.518, 3.545],
+      ['sww', 'South West Water', 3.0158, 4.6858],
+      ['thames', 'Thames Water', 2.7346, 1.4721],
+      ['uu', 'United Utilities', 3.235, 2.275],
+      ['wessex', 'Wessex Water', 3.0573, 3.1124],
+      ['yorkshire', 'Yorkshire Water', 2.1838, 2.9761],
+      ['affinity-c', 'Affinity Water (Central)', 1.7463, null],
+      ['affinity-e', 'Affinity Water (East or Southeast)', 2.47, null],
+      ['bournemouth', 'Bournemouth Water', 1.5511, null],
+      ['bristol', 'Bristol Water', 1.8795, null],
+      ['cambridge', 'Cambridge Water', 1.4373, null],
+      ['essex', 'Essex & Suffolk Water', 2.067, null],
+      ['portsmouth', 'Portsmouth Water', 1.1783, null],
+      ['ses-n', 'SES Water (Northern)', 1.4678, null],
+      ['ses-s', 'SES Water (Southern)', 1.811, null],
+      ['sew', 'South East Water (Sussex or Kent)', 3.01, null],
+      ['sew-ms', 'South East Water (Mid Southern)', 2.28, null],
+      ['staffs', 'South Staffs Water', 1.7634, null]
+    ]
+  };
+  TARIFFS.waterRate = (sup, sew) => {
+    const c = Object.fromEntries(TARIFFS.water.companies.map((x) => [x[0], x]));
+    if (!c[sup] || !c[sew] || c[sew][3] == null) return null;
+    return Math.round((c[sup][2] + c[sew][3]) * 100) / 100;
+  };
   try {
     const saved = typeof localStorage !== 'undefined' && JSON.parse(localStorage.getItem('hma-area') || 'null');
     if (saved) TARIFFS.setArea(saved.region, saved.pay);

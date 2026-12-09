@@ -26,7 +26,8 @@ const { pages3 } = await import('./src/pages/calculators3.mjs');
 const { moneyHub, carHub, allCalcs, myHome, notFound } = await import('./src/pages/areas.mjs');
 const { pages4 } = await import('./src/pages/calculators4.mjs');
 const { pages5 } = await import('./src/pages/calculators5.mjs');
-const pages = [...p1, ...pages2, ...pages3, ...pages4, ...pages5];
+const { pages6 } = await import('./src/pages/calculators6.mjs');
+const pages = [...p1, ...pages2, ...pages3, ...pages4, ...pages5, ...pages6];
 
 const { about, terms, privacy, accessibility, money: moneyPage } = await import('./src/pages/legal.mjs');
 const { janGuide, xmasGuide, guidesIndex } = await import('./src/pages/guides.mjs');

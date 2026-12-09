@@ -147,6 +147,7 @@
       if (id === 'home-running-costs' && gUse) set('gas', Math.round(gUse / 12 / 10) * 10);
       if (id === 'heat-pump-worth-it') set('use', gUse);
       if (id === 'solar-panels-worth-it') set('use', eUse);
+      if (id === 'car-cost-per-mile' && home.tariff === 'fixed' && home.own && home.own.eUnit) set('ppk', home.own.eUnit);
       if (id === 'economy-7') set('kwh', kw.e || (est && est.e7));
       if (id === 'gas-vs-electric-heating' && gUse) set('house', Math.max(3, Math.round(gUse / 1600 * 2) / 2));
       if (est && id === 'shower-cost') set('per-week', est.showersPerWeek);
@@ -263,5 +264,38 @@
     strip.querySelector('[data-home-btn]').textContent = 'Edit My home';
   }
 
-  window.HMA.kit = { num, rate, period, bind, out, m, anyNull, table, T, paintRates, home, readHome, encodeInputs, shared, loadScript };
+
+  // ---------- Water company picker (shower, bath and washing pages; also used on My home) ----------
+  // Two questions, because some homes get water from one company and sewerage from another.
+  function waterSelects(idW, idS, sel) {
+    const cs = T.water.companies;
+    const opt = (c, v) => `<option value="${c[0]}"${c[0] === v ? ' selected' : ''}>${c[1]}</option>`;
+    return `<div class="form-row water-pick"><div><label for="${idW}">Water supplied by</label><select id="${idW}"><option value="">Choose your company</option><optgroup label="Water and sewerage companies">${cs.filter((c) => c[3] != null).map((c) => opt(c, sel.sup)).join('')}</optgroup><optgroup label="Water-only companies">${cs.filter((c) => c[3] == null).map((c) => opt(c, sel.sup)).join('')}</optgroup></select></div>
+      <div><label for="${idS}">Sewerage by</label><select id="${idS}"><option value="">Choose your company</option>${cs.filter((c) => c[3] != null).map((c) => opt(c, sel.sew)).join('')}</select><p class="hint field-hint">Your water bill shows both. They're often the same company.</p></div></div>`;
+  }
+  function wireWater(sup, sew, onPick) {
+    const isBoth = (v) => T.water.companies.some((c) => c[0] === v && c[3] != null);
+    sup.addEventListener('change', () => { if (isBoth(sup.value)) sew.value = sup.value; onPick(); });
+    sew.addEventListener('change', onPick);
+  }
+  (function waterPicker() {
+    const box = document.querySelector('[data-calc] #water');
+    if (!box || !T.water) return;
+    const row = box.closest('.form-row');
+    const saved = (home && home.water) || {};
+    row.insertAdjacentHTML('beforebegin', waterSelects('w-sup', 'w-sew', saved));
+    const sup = document.getElementById('w-sup'), sew = document.getElementById('w-sew');
+    const hint = row.querySelector('.field-hint');
+    const apply = (fire) => {
+      const r = T.waterRate(sup.value, sew.value);
+      if (r == null) return;
+      box.value = r;
+      if (hint) hint.textContent = `${T.water.year} price per cubic metre for water and sewerage together. You can change it if your bill says otherwise.`;
+      if (fire) box.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    wireWater(sup, sew, () => apply(true));
+    if (!shared && saved.sup && saved.sew) apply(false);
+  })();
+
+  window.HMA.kit = { waterSelects, wireWater, num, rate, period, bind, out, m, anyNull, table, T, paintRates, home, readHome, encodeInputs, shared, loadScript };
 })();

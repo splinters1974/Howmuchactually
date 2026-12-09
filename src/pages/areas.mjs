@@ -86,6 +86,9 @@ export const myHome = page({
       <div><label for="mh-people">People living there</label><select id="mh-people"><option value="">Not saying</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 or more</option></select></div></div>
       <p class="estimate-note" data-mh-estimate hidden></p>
     </fieldset>
+    <fieldset data-mh-water><legend>Your water</legend>
+      <p class="hint" style="margin-top:0">If you have a water meter, this lets the shower, bath and washing calculators use your company's prices. In Scotland and Northern Ireland, most homes don't pay by the cubic metre, so you can skip it.</p>
+    </fieldset>
     <fieldset><legend>How much you use a year</legend>
       <p class="hint" style="margin-top:0">Your annual statement or supplier's app will show this, and it beats any guess. Leave these blank and we'll use the estimate from your home.</p>
       <p class="hint">No bill to hand? Your home's energy certificate (EPC) gives an estimate of the heating it needs. <a href="https://www.gov.uk/find-energy-certificate" rel="noopener">Find your home's EPC</a> (England, Wales and Northern Ireland). In Scotland, use the <a href="https://www.scottishepcregister.org.uk/" rel="noopener">Scottish EPC register</a>.</p>

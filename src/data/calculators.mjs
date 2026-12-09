@@ -51,6 +51,9 @@ export const CALCS = [
   { id: 'heat-pump-worth-it', path: 'uk/home-energy/is-a-heat-pump-worth-it/', q: 'Is a heat pump worth it?', short: 'Running costs against your boiler, the £7,500 grant, and how long it takes to pay back.', tag: 'Worth it?', cluster: 'upgrades', impact: 'big', thumb: 'thumb-heat-pump',
     keys: ['heat pump', 'air source', 'boiler upgrade', 'grant', 'bus'],
     score: { base: 0, goal_buy: 7, heat_gas: 1, heat_oil: 4, heat_heatpump: -20 }, why: { goal_buy: 'The biggest heating decision most homes will ever make.', heat_oil: 'Off-gas homes can get a £9,000 grant until March 2027.' } },
+  { id: 'new-boiler', path: 'uk/home-energy/is-a-new-boiler-worth-it/', q: 'Is a new boiler worth it?', short: 'What a more efficient boiler would save on gas, and how long it takes to pay for itself.', tag: 'Worth it?', cluster: 'upgrades', impact: 'big', thumb: 'thumb-heat-pump',
+    keys: ['boiler', 'new boiler', 'replace boiler', 'boiler replacement', 'combi', 'condensing', 'old boiler', 'boiler efficiency', 'gas boiler', 'central heating'],
+    score: { base: 0, goal_buy: 6, heat_gas: 2, heat_heatpump: -20 }, why: { goal_buy: 'A new boiler costs thousands, so check what it really saves first.', heat_gas: 'An old boiler can waste a third of the gas you pay for.' } },
   { id: 'solar-panels-worth-it', path: 'uk/home-energy/are-solar-panels-worth-it/', q: 'Are solar panels worth it?', short: 'What panels could save you, what you\'d earn, and how long they take to pay back.', tag: 'Worth it?', cluster: 'upgrades', impact: 'big', thumb: 'thumb-solar-home',
     keys: ['solar', 'panels', 'pv', 'battery', 'export', 'seg'],
     score: { base: 0, goal_buy: 6, use_solar: 4 }, why: { goal_buy: 'A typical system costs £7,000 or more, so it\'s worth knowing when you\'d get it back.', use_solar: 'Already have panels? See whether adding a battery would pay.' } },
@@ -85,14 +88,17 @@ export const CALCS = [
     score: { base: 1, goal_buy: 3 }, why: { base: 'The running costs can differ by hundreds of pounds a year.', goal_buy: 'Thinking about your next car? Start with what it costs to run.' } },
   { id: 'lease-pcp-buy', area: 'car', path: 'uk/car/lease-pcp-or-buy/', q: 'Should I lease, take PCP or buy my next car?', short: 'Compare a lease, a PCP deal and buying over the same time, counting what the car is worth at the end.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-solar-home',
     keys: ['lease', 'leasing', 'car lease', 'pcp', 'pch', 'personal contract hire', 'personal contract purchase', 'hire purchase', 'hp', 'car finance', 'balloon', 'buy a car', 'new car', 'car loan', 'car'],
-    score: { base: 1, goal_buy: 3 }, why: { base: 'The cheapest monthly payment is not always the cheapest deal.', goal_buy: 'Getting a new car? Check the full cost of each way to pay.' } }
+    score: { base: 1, goal_buy: 3 }, why: { base: 'The cheapest monthly payment is not always the cheapest deal.', goal_buy: 'Getting a new car? Check the full cost of each way to pay.' } },
+  { id: 'car-cost-per-mile', area: 'car', path: 'uk/car/car-cost-per-mile/', q: 'What does my car cost a mile?', short: 'Fuel, insurance, tax, servicing and lost value, added up per mile and per year.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-solar-home',
+    keys: ['cost per mile', 'per mile', 'car cost', 'running costs', 'car running costs', 'mileage', 'mpg', 'insurance', 'car tax', 'ved', 'depreciation', 'mileage allowance', '55p', 'amap'],
+    score: { base: 1 }, why: { base: 'Most people only count the fuel. The real cost per mile is usually far higher.' } }
 ];
 CALCS.forEach((c) => { if (!c.area) c.area = 'home-energy'; });
 
 export const AREAS = {
   'home-energy': { name: 'Home & energy', path: 'uk/home-energy/', nav: 'hub' },
   money: { name: 'Money & bills', path: 'uk/money/', nav: 'money', soon: [] },
-  car: { name: 'Car & travel', path: 'uk/car/', nav: 'car', soon: ['What does my car cost a mile?'] }
+  car: { name: 'Car & travel', path: 'uk/car/', nav: 'car', soon: [] }
 };
 
 export const byId = Object.fromEntries(CALCS.map((c) => [c.id, c]));

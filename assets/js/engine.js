@@ -341,6 +341,31 @@
     };
   }
 
+
+  // ---------- New boiler: running-cost saving ----------
+  // The heat the home needs stays the same; a more efficient boiler burns less gas to make it.
+  function boilerSaving({ gasKwh, oldEffPct, newEffPct, gasPence }) {
+    assertInputs({ gasKwh, oldEffPct, newEffPct, gasPence });
+    if (newEffPct <= 0) throw new RangeError('bad efficiency');
+    const heat = gasKwh * oldEffPct / 100;
+    const newKwh = heat / (newEffPct / 100);
+    const kwhSaved = gasKwh - newKwh;
+    return { heat, newKwh, kwhSaved, saving: kwhSaved * gasPence / 100 };
+  }
+
+  // ---------- Car: cost per mile ----------
+  function carCostPerMile({ miles, electric = false, mpg = 0, pencePerLitre = 0, milesPerKwh = 0, pencePerKwh = 0,
+    insurance = 0, tax = 0, servicing = 0, repairs = 0, other = 0, price = 0, valueLater = 0, years = 1, finance = 0 }) {
+    assertInputs({ miles, insurance, tax, servicing, repairs, other, price, valueLater, years, finance });
+    const fuel = electric
+      ? (milesPerKwh > 0 ? miles / milesPerKwh * pencePerKwh / 100 : 0)
+      : (mpg > 0 ? miles / mpg * LITRES_PER_GALLON * pencePerLitre / 100 : 0);
+    const depreciation = years > 0 ? Math.max(0, price - valueLater) / years : 0;
+    const parts = [[electric ? 'Charging' : 'Fuel', fuel], ['Lost value', depreciation], ['Insurance', insurance], ['Car tax', tax], ['Servicing and MOT', servicing], ['Tyres and repairs', repairs], ['Finance interest', finance], ['Everything else', other]];
+    const total = parts.reduce((a, x) => a + x[1], 0);
+    return { parts, total, perMile: miles > 0 ? total / miles : 0, running: fuel / Math.max(miles, 1), perMonth: total / 12 };
+  }
+
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -351,7 +376,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

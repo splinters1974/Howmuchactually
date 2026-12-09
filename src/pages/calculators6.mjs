@@ -1,0 +1,66 @@
+import { calcPage, field, rateField } from '../lib/layout.mjs';
+import { byId } from '../data/calculators.mjs';
+import { createRequire } from 'node:module';
+const E = createRequire(import.meta.url)('../../assets/js/engine.js');
+const EX = E.carCostPerMile({ miles: 8000, mpg: 45, pencePerLitre: 160.8, insurance: 600, tax: 200, servicing: 300, repairs: 250, other: 100, price: 20000, valueLater: 11000, years: 4 }).perMile;
+
+const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></li>`;
+const head = (tag = '') => `<span class="tag" data-out="rate-label">${tag}</span><p class="verdict" data-out="verdict">–</p>`;
+const sel = (id, label, opts, hint = '') => `<div><label for="${id}">${label}</label><select id="${id}">${opts.map(([v, t, s]) => `<option value="${v}"${s ? ' selected' : ''}>${t}</option>`).join('')}</select>${hint ? `<p class="hint field-hint">${hint}</p>` : ''}</div>`;
+
+export const pages6 = [
+
+// NEW BOILER
+calcPage({
+  calc: byId['new-boiler'], crumb: 'Is a new boiler worth it?', script: 'calcs/boiler.js',
+  title: 'Is a new boiler worth it? Boiler replacement savings and payback calculator UK | How Much Actually?',
+  description: 'Work out what a new A-rated gas boiler would save on your gas bill compared with your old one, and how many years it takes to pay for itself.',
+  h1: 'Is a new boiler worth it?',
+  answer: "<strong>If your boiler is old and G-rated, a new one can cut your gas use by nearly a quarter. But at around £3,700 fitted, it rarely pays for itself quickly on savings alone.</strong> Most people replace a boiler when it breaks or keeps needing repairs. If yours was fitted since about 2005, it's probably a condensing boiler already, and the saving will be much smaller. Put in your gas use and your boiler's rating to see your own figures.",
+  inputs: `${rateField('rate', { label: 'Your gas price', fuel: 'gas' })}
+    <fieldset><legend>Your gas use</legend>
+      <div class="form-row">${field('g', 'Gas used a year', 9500, 'kWh', { step: 100, hint: "Your annual statement shows this. 9,500 kWh is Ofgem's figure for a typical home" })}</div></fieldset>
+    <fieldset><legend>Your boiler now</legend>
+      <div class="form-row">${sel('old', 'Its efficiency rating', [['70', 'G: 70% or less', 1], ['72', 'F: 70% to 74%'], ['76', 'E: 74% to 78%'], ['80', 'D: 78% to 82%'], ['84', 'C: 82% to 86%'], ['88', 'B: 86% to 90%'], ['90', 'A: 90% or more']], "It's on the boiler's label or in the manual. Most boilers fitted before about 2005 are non-condensing and rated G")}${field('repairs', 'Repairs you expect on it', 0, '£ a year', { step: 25, hint: "Leave at 0 if it's working fine" })}</div>
+      <label class="check"><input type="checkbox" id="broken"> It's broken, or has to be replaced anyway</label></fieldset>
+    <fieldset><legend>The new boiler</legend>
+      <div class="form-row">${field('neweff', 'Efficiency', 92, '%', { step: 1, hint: 'A-rated boilers are over 90%' })}${field('cost', 'Price, fitted', 3700, '£', { step: 100, hint: "The Energy Saving Trust's typical cost for a routine replacement. Get three quotes for yours" })}</div></fieldset>`,
+  result: `${head()}<div class="cost-split num"><div><div class="label">Saving a year</div><div class="val" data-out="save">–</div></div><div><div class="label">Pays for itself in</div><div class="val" data-out="payback">–</div></div></div>
+    <table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">Measure</span></th><th scope="col">Old boiler</th><th scope="col">New boiler</th></tr></thead><tbody data-out="table"></tbody></table>
+    <p class="result-note" data-out="note"></p>`,
+  changes: `<ul><li>New heating controls make a difference too. A programmer, room thermostat and thermostatic radiator valves (TRVs) let you heat only the rooms you use, when you use them.</li><li>A condensing boiler only reaches its best efficiency when the water coming back from the radiators is cool enough. Ask your installer to set the flow temperature low, often around 55°C or below. It costs nothing.</li><li>If your boiler was fitted since 2018, it meets newer standards and is probably already fairly efficient, so replacing it early is unlikely to pay.</li><li>If you're replacing it anyway, it's worth comparing a heat pump. The Boiler Upgrade Scheme gives £7,500 towards one in England and Wales, but nothing towards a gas boiler.</li></ul>`,
+  method: "<p>Your home needs the same amount of heat whichever boiler makes it. We take the gas you use now and multiply it by your old boiler's efficiency to get that heat. Then we divide by the new boiler's efficiency to get the gas it would use, and multiply the difference by your gas price. For the payback, we divide the price of the new boiler by the yearly saving plus any repairs you'd avoid. We use the middle of each efficiency band, and 70% for a G-rated boiler, so we don't overstate the saving.</p>",
+  sources: ext('https://www.rightmove.co.uk/guides/?p=3807', "Rightmove: installing an energy-efficient boiler (reports the Energy Saving Trust's £3,700 typical replacement cost)") + ext('https://www.britishgas.co.uk/heating/guides/boiler-efficiency.html', 'British Gas: boiler efficiency ratings, A (over 90%) to G (under 70%)') + ext('https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/587340/DECC_factsheet_11.11.16_BOILER_LOCKED.pdf', 'UK Government: condensing boilers became the norm from 2005') + ext('https://www.which.co.uk/reviews/boilers/article/boiler-energy-efficiency', 'Which?: boiler energy efficiency, and boilers fitted since 2018') + ext('https://www.gov.uk/apply-boiler-upgrade-scheme/what-you-can-get', 'gov.uk: Boiler Upgrade Scheme grants'),
+  faq: [['Is it worth replacing a boiler that still works?', "Usually only if it's old and G-rated, or it keeps breaking down. A newer condensing boiler saves much less, so the payback can run past the boiler's own working life. Most people get the best value by replacing it when it fails, and planning ahead so they aren't rushed into a quote."], ['How do I find my boiler\'s efficiency?', "Look for the energy label on the boiler or in its manual, or search the make and model online. As a rule of thumb, boilers fitted before about 2005 are usually non-condensing and around 70% efficient or less. Condensing boilers have a plastic pipe that drips water outside."], ['Can I get a grant for a new gas boiler?', "Not through the Boiler Upgrade Scheme, which only covers heat pumps and biomass boilers. Some households on low incomes or certain benefits can get help with heating. Check gov.uk's energy efficiency grants page to see what's available where you live."], ['Should I get a heat pump instead?', "If your boiler needs replacing anyway, it's worth comparing. A heat pump costs more to fit, but the £7,500 grant closes much of the gap, and it can cost less to run. Use our heat pump calculator with the same gas figure."]],
+  related: ['heat-pump-worth-it', 'gas-vs-electric-heating']
+}),
+
+// CAR COST PER MILE
+calcPage({
+  calc: byId['car-cost-per-mile'], crumb: 'Car cost per mile', script: 'calcs/car-mile.js', areaBar: false, explain: false,
+  meta: '<span>Fuel price from the AA, 23 Nov 2026</span><span>Car tax and mileage rates for 2026/27</span>',
+  title: 'What does my car cost per mile? UK car running cost calculator | How Much Actually?',
+  description: 'Add up fuel or charging, insurance, car tax, servicing, repairs and the value your car loses each year, then see the real cost per mile and per month.',
+  h1: 'What does my car cost a mile?',
+  answer: `<strong>Usually far more than the fuel.</strong> For a typical petrol car doing 8,000 miles a year, fuel is about 16p a mile. Add insurance, tax, servicing, repairs and the value the car loses each year, and our example below comes to about ${Math.round(EX * 100)}p a mile, nearly four times as much. Put in your own figures to see yours, and compare it with the 55p a mile HMRC allows for work journeys.`,
+  inputs: `<fieldset><legend>Your driving</legend>
+      <div class="form-row">${field('miles', 'Miles a year', 8000, 'miles', { step: 500 })}${sel('fuel', 'Your car runs on', [['p', 'Petrol or diesel', 1], ['e', 'Electricity']])}</div>
+      <div class="form-row" data-show="p">${field('mpg', 'Real-world fuel economy', 45, 'mpg', { step: 1, hint: "Your trip computer gives a truer figure than the brochure" })}${field('ppl', 'Fuel price', 160.8, 'p/litre', { step: 0.1, hint: 'The UK average for petrol, from the AA on 23 Nov 2026. Put in the diesel price if you need to' })}</div>
+      <div data-show="e" hidden>
+        <div class="form-row">${field('mpk', 'Efficiency', 3.5, 'miles/kWh', { step: 0.1 })}${field('ppk', 'Average charging price', 26.32, 'p/kWh', { step: 0.01, hint: 'Your home price, or less on an EV tariff. Public chargers cost more' })}</div></div></fieldset>
+    <fieldset><legend>Each year</legend>
+      <p class="hint" style="margin-top:0">Our starting figures are only examples, apart from car tax. Swap in your own.</p>
+      <div class="form-row">${field('ins', 'Insurance', 600, '£', { step: 25 })}${field('tax', 'Car tax', 200, '£', { step: 5, hint: 'The standard rate from April 2026. Add £440 if the car cost over £40,000 new (£50,000 for electric) and is two to six years old' })}</div>
+      <div class="form-row">${field('serv', 'Servicing and MOT', 300, '£', { step: 25 })}${field('rep', 'Tyres and repairs', 250, '£', { step: 25 })}</div>
+      <div class="form-row">${field('fin', 'Finance interest', 0, '£', { step: 25, hint: 'Only the interest part of any loan or PCP payments' })}${field('oth', 'Everything else', 100, '£', { step: 25, hint: 'Breakdown cover, parking, car washes' })}</div></fieldset>
+    <fieldset><legend>The value it loses</legend>
+      <div class="form-row three">${field('price', 'What you paid', 20000, '£', { step: 500 })}${field('worth', 'What it\'ll be worth', 11000, '£', { step: 500, hint: 'When you sell it. Your best guess' })}${field('years', 'Years you\'ll keep it', 4, 'years', { step: 1 })}</div></fieldset>`,
+  result: `${head('Per mile')}<div class="cost-split num"><div><div class="label">Per mile</div><div class="val" data-out="mile">–</div></div><div><div class="label">Per month</div><div class="val" data-out="month">–</div></div></div>
+    <ul class="bars num" data-out="bars" style="margin-top:14px"></ul><p class="result-note" data-out="note"></p>`,
+  changes: `<ul><li>Lost value is usually the biggest single cost for a newer car, and the smallest for an old one. Keeping a car longer spreads it over more years.</li><li>Driving more miles lowers the cost per mile, because insurance, tax and lost value are spread more thinly. It doesn't lower the total.</li><li>Insurance varies hugely with your age, address and car. Shop around at renewal rather than letting it roll over.</li><li>Electric cars pay the same £200 standard car tax as petrol and diesel ones from the second year, and their expensive car supplement starts at £50,000 rather than £40,000.</li></ul>`,
+  method: "<p>For petrol or diesel, we divide your miles by the miles per gallon, turn gallons into litres (4.546 to the gallon) and multiply by the price per litre. For electric, we divide your miles by the miles per kWh and multiply by your charging price. Lost value is what you paid minus what it'll be worth, spread over the years you keep it. We add the other yearly costs you give us, then divide the total by your miles.</p>",
+  sources: ext('https://www.theaa.com/about-us/newsroom/petrol-price-collapse-continues', 'AA: UK average pump prices, 23 November 2026') + ext('https://www.gov.uk/dvla/electricvehicletax', 'gov.uk: car tax for electric cars, standard rate £200') + ext('https://www.which.co.uk/reviews/new-and-used-cars/article/car-tax-explained-aqnPf4D3c26Y', 'Which?: car tax explained, including the £440 expensive car supplement') + ext('https://www.litrg.org.uk/tax-guides/employment/employment-benefits-and-expenses/what-if-i-use-my-own-car-business-purposes', 'LITRG: approved mileage rates for 2026/27 (55p, then 25p after 10,000 miles)'),
+  faq: [['What is the 55p a mile rate?', "It's HMRC's approved mileage rate for using your own car or van for work, for the 2026/27 tax year. Your employer can pay you up to 55p a mile for the first 10,000 business miles, and 25p after that, without tax. If they pay less, you can claim tax relief on the difference. It doesn't cover your commute."], ['Why is my cost per mile so much higher than the fuel?', "Because most of the cost of owning a car doesn't depend on how far you drive. Insurance, tax and the value the car loses each year are there even if it sits on the drive. Fuel is often less than half the total."], ['Is it cheaper to run an older car?', "Often, because an older car loses less value each year. But repairs tend to go up, and older cars usually use more fuel. Put both cars into the calculator to compare them."], ['Does this include my car loan payments?', "Not the whole payment, because most of it pays for the car itself, which we count as lost value. Only add the interest part, so it isn't counted twice."]],
+  related: ['ev-vs-petrol', 'lease-pcp-buy']
+})
+];

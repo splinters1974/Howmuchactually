@@ -204,6 +204,18 @@
   "kicker": "Car & travel"
  },
  {
+  "path": "uk/home-energy/is-a-new-boiler-worth-it/",
+  "slug": "home-energy-is-a-new-boiler-worth-it",
+  "headline": "Is a new boiler worth it?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/car/car-cost-per-mile/",
+  "slug": "car-car-cost-per-mile",
+  "headline": "What does my car cost a mile?",
+  "kicker": "Car & travel"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",
