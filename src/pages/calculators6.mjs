@@ -16,6 +16,7 @@ const BANDS = [
   [S[2][1] * 100 + NIm, `Scotland, intermediate rate: ${S[2][1] * 100}% tax + ${NIm}% NI`],
   [S[3][1] * 100 + NIu, `Scotland, higher rate: ${S[3][1] * 100}% tax + ${NIu}% NI`],
   [S[4][1] * 100 + NIu, `Scotland, advanced rate: ${S[4][1] * 100}% tax + ${NIu}% NI`],
+  [S[4][1] * 150 + NIu, `Scotland, earning £100,000 to £125,140: ${S[4][1] * 150}% tax (as you lose your Personal Allowance) + ${NIu}% NI`],
   [S[5][1] * 100 + NIu, `Scotland, top rate: ${S[5][1] * 100}% tax + ${NIu}% NI`]
 ];
 const TIMES = (() => { const r = EX / FUELPM; return r >= 3.75 ? 'nearly four times' : r >= 3 ? 'more than three times' : r >= 2.75 ? 'nearly three times' : 'more than twice'; })();
