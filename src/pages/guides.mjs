@@ -115,6 +115,7 @@ export const compoundGuide = guide({
   title: 'Compound interest explained: why starting early matters so much | How Much Actually?',
   description: 'How compound interest works, why ten years can halve your pension, and how tax relief and your employer give a pension a head start. Plain English, with worked UK examples.',
   h1: 'Compound interest: why starting early matters so much',
+  photo: 'photo-compound-1200', photoAlt: 'Stacks of pound coins growing taller from left to right on a wooden table',
   standfirst: `Put £100 a month away from 25 and you could have about ${gbp(starts[0][3])} by 65. Wait until 35 and it's about ${gbp(starts[1][3])}, even though you'd only have paid in ${gbp(starts[0][2] - starts[1][2])} less. That gap is compound interest at work. Here's how it works, why pensions get a head start, and the few things worth doing now.`,
   body: (L) => `
   <h2>The short version</h2>
@@ -187,6 +188,7 @@ export const trapGuide = guide({
   title: 'The £100,000 tax trap explained: the 60% tax rate and how to avoid it | How Much Actually?',
   description: 'Why people earning between £100,000 and £125,140 keep only 38p of each extra pound, how it can cost you free childcare, and how pension contributions can win it back. Worked UK examples for 2026/27.',
   h1: 'The £100,000 tax trap, and how to get out of it',
+  photo: 'photo-planning-1200', photoAlt: 'A couple going through their finances with a calculator and a laptop at a kitchen table',
   standfirst: `Earn between £100,000 and £125,140 and you keep only about ${Math.round(keepTrap * 100)}p of every extra pound. That's more tax on each extra pound than someone earning £200,000 pays. Cross £100,000 by a single pound and some parents can lose thousands in childcare help too. Here's how the trap works, and the simple, legal way most people get out of it.`,
   body: (L) => `
   <h2>The short version</h2>
@@ -236,8 +238,8 @@ export const guidesIndex = page({
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']],
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
-      <a class="card guide-card" href="${L('uk/guides/100k-tax-trap/')}"><img src="${L('assets/img/thumb-savings.webp')}" alt="" width="408" height="304" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>The £100,000 tax trap, and how to get out of it</h3><p>Why you keep only 38p of each extra pound between £100,000 and £125,140, the childcare cliff edge, and how pension contributions win it back.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
-      <a class="card guide-card" href="${L('uk/guides/compound-interest-start-early/')}"><img src="${L('assets/img/thumb-savings.webp')}" alt="" width="408" height="304" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Compound interest: why starting early matters so much</h3><p>How your money grows on its growth, why waiting ten years can nearly halve a pension, and how tax relief and your employer give you a head start.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/100k-tax-trap/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>The £100,000 tax trap, and how to get out of it</h3><p>Why you keep only 38p of each extra pound between £100,000 and £125,140, the childcare cliff edge, and how pension contributions win it back.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/compound-interest-start-early/')}"><img src="${L('assets/img/photo-compound-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Compound interest: why starting early matters so much</h3><p>How your money grows on its growth, why waiting ten years can nearly halve a pension, and how tax relief and your employer give you a head start.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>January's energy price rise, explained</h3><p>What's changing, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read · Reviewed ${REVIEWED}</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h3>What does Christmas dinner cost to cook?</h3><p>We worked it out for a family of six, on an electric cooker and a gas one, plus the lights.</p><div class="guide-meta">4 min read · Reviewed ${REVIEWED}</div></div></a>
     </div></div>`

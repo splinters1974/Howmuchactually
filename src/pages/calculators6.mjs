@@ -101,7 +101,7 @@ pages6Extra.push(calcPage({
   description: 'See how regular saving grows with compound interest, pension tax relief and employer contributions, after charges and inflation. Compare starting now with starting later.',
   h1: 'What could my savings or pension grow to?',
   answer: `<strong>More than you might expect, if you give it time.</strong> Putting £100 a month away for 35 years, growing at an example 5% a year with 0.5% charges, could build about ${gbp(g35.pot)} from ${gbp(g35.paid)} paid in. Start ten years later and it's about ${gbp(g25.pot)}. That's compound growth: your money earns growth, then that growth earns more. These are examples, not promises. Investments can fall as well as rise.`,
-  photo: 'thumb-savings', photoAlt: 'Coins and a savings jar',
+  photo: 'thumb-savings-jar', photoAlt: 'A glass jar full of pound coins next to an open notebook',
   inputs: `<fieldset><legend>What you're saving into</legend>
       <div class="form-row">${sel('kind', "It's going into", [['pension', 'A pension', 1], ['save', 'Savings or an ISA']])}${sel('trate', 'Your top rate of tax', [['20', 'Basic rate (20%)', 1], ['40', 'Higher rate (40%)'], ['45', 'Additional rate (45%)']], 'For pensions only. Higher-rate relief is claimed back through Self Assessment')}</div></fieldset>
     <fieldset><legend>What goes in</legend>
