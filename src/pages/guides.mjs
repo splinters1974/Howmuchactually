@@ -233,11 +233,107 @@ export const trapGuide = guide({
   related: Object.assign(['pay-rise', 'savings-growth'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- Heating on all day? (9 December 2026) ----------
+export const heatingGuide = guide({
+  path: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', crumb: 'Heating on all day?',
+  published: '2026-12-09', reviewed: '9 December 2026',
+  meta: '<span>Reviewed 9 December 2026</span><span>Based on Energy Saving Trust advice</span>',
+  title: 'Is it cheaper to leave the heating on all day? The answer, and the exceptions | How Much Actually?',
+  description: "Is it cheaper to leave your heating on low all day or only when you need it? For most homes with a boiler, no. Here's why, the exceptions (including heat pumps), and what really saves money.",
+  h1: 'Is it cheaper to leave the heating on all day?',
+  photo: 'photo-home-heating-1200', photoAlt: 'A radiator warming a cosy living room',
+  standfirst: "For most homes with a gas boiler, no. Heating your home only when you need it uses less energy than keeping it warm all day, even if the boiler works harder when it comes on. But there are a few important exceptions, including heat pumps. Here's the short version, the why, and what actually cuts the bill.",
+  body: (L) => `
+  <h2>The short answer</h2>
+  <p>Your home loses heat all the time it's warmer inside than outside. The warmer it is, and the longer it stays warm, the more heat leaks out through the walls, windows and roof, and the more your boiler has to burn to replace it. Keep the house warm all day and you're paying to replace that lost heat all day. Let it cool while you're out or asleep, and it loses heat more slowly, because the gap between inside and outside is smaller.</p>
+  <p>Yes, the boiler works hard for a while when it comes back on. But warming the house back up uses less energy than keeping it warm for all the hours you didn't need it. That's why the Energy Saving Trust, the UK's main source of independent energy advice, calls the idea that low-all-day is cheaper a myth.</p>
+
+  <h2>Why it feels like it should be cheaper</h2>
+  <p>Coming home to a cold house, the heating runs flat out for an hour and it feels like that must cost a fortune. And the walls and furniture take a while to warm through, so the room can feel chilly even when the air is warm. Both are real. They just don't outweigh hours of heat leaking out while nobody's home.</p>
+
+  <h2>The exceptions</h2>
+  <ul>
+    <li><strong>Heat pumps.</strong> They work most efficiently running gently for long periods at a low temperature, rather than blasting heat in short bursts. With a heat pump, longer, lower heating is often the right way to run it. Follow your installer's advice.</li>
+    <li><strong>Storage heaters.</strong> These charge up overnight on cheaper electricity and release heat through the day, so they're designed to work all day. The thing to manage is how much they charge, not when they're on.</li>
+    <li><strong>Damp and condensation.</strong> In some homes, letting rooms get very cold lets condensation form on walls and windows. Keeping them from getting really cold can help. Ventilating and drying washing outdoors or with a dehumidifier helps more.</li>
+    <li><strong>Keeping safe.</strong> If you or someone you live with is older, unwell or has young children, it matters more to stay warm than to save a few pounds. The usual advice is to keep the rooms you use at 18°C or more.</li>
+    <li><strong>Away in a freeze.</strong> Leave the heating on a low or frost setting so pipes don't freeze. A burst pipe costs far more than the gas.</li>
+  </ul>
+
+  <h2>What actually cuts the bill</h2>
+  <ul>
+    <li><strong>Use a timer and a room thermostat.</strong> Have the heating come on shortly before you get up and before you get home, and go off when you leave or go to bed. That gives you the warmth without paying to heat an empty house.</li>
+    <li><strong>Turn the thermostat down a degree.</strong> Going from 22°C to 21°C saves around £90 a year in a typical home, according to the Energy Saving Trust, and most people don't notice the difference.</li>
+    <li><strong>Turn down the radiators in rooms you don't use,</strong> using the valves on each one, and keep their doors shut.</li>
+    <li><strong>Lower your boiler's flow temperature.</strong> Many combi boilers are set hotter than they need to be. A lower setting lets a condensing boiler run more efficiently, and it costs nothing to change.</li>
+    <li><strong>Close curtains at dusk</strong> and stop draughts under doors. Cheap, and it keeps the heat you've paid for.</li>
+  </ul>
+
+  <h2>Work out your own numbers</h2>
+  <p>See how much heating costs in your home, and whether gas or electric heaters are cheaper for you, with our <a href="${L('uk/home-energy/gas-vs-electric-heating/')}">gas or electric heating calculator</a>. Our <a href="${L('uk/home-energy/home-running-costs/')}">home running costs calculator</a> shows how heating compares with everything else. And if your boiler is old, <a href="${L('uk/home-energy/is-a-new-boiler-worth-it/')}">see what a new one would save</a>, or <a href="${L('uk/home-energy/is-a-heat-pump-worth-it/')}">compare a heat pump</a>.</p>`,
+  sources: ext('https://www.moneysavingexpert.com/utilities/energy-saving-myths/', "MoneySavingExpert: energy saving myths, including the Energy Saving Trust's answer on heating all day") + ext('https://www.which.co.uk/news/article/central-heating-wars-have-you-switched-off-yours-yet-aOHpY1P3kYZw', 'Which?: how to heat your home efficiently') + ext('https://www.moneysavingexpert.com/utilities/energy-saving-tips', 'MoneySavingExpert: energy saving tips, April 2026 (Energy Saving Trust: about £90 a year for 1°C lower)') + ext('https://www.islington.gov.uk/environment-and-energy/energy/energy-saving-guidance/no-cost-energy-saving-tips', 'Islington Council: no-cost energy saving tips, including keeping rooms at 18°C or more for vulnerable people'),
+  related: Object.assign(['gas-vs-electric-heating', 'home-running-costs'], { heading: 'Work it out for your home' })
+});
+
+// ---------- Higher-rate pension tax relief (9 December 2026) ----------
+const relMonthly = 200, relGross = relMonthly * 12 / 0.8, relExtra = relGross * 0.2, relAdd = relGross * 0.25;
+export const reliefGuide = guide({
+  path: 'uk/guides/claim-higher-rate-pension-tax-relief/', crumb: 'Higher-rate pension tax relief',
+  published: '2026-12-09', reviewed: '9 December 2026',
+  meta: '<span>Reviewed 9 December 2026</span><span>Rules for 2026/27</span><span>Examples, not advice</span>',
+  title: 'Higher-rate taxpayer? How to claim the pension tax relief you may be owed | How Much Actually?',
+  description: 'If you pay 40% or 45% tax and pay into a relief at source pension, you may be owed hundreds of pounds a year. How to check, how much, and how to claim, including up to four years back.',
+  h1: 'Higher-rate taxpayer? You may be owed pension tax relief',
+  photo: 'photo-savings-jar-1200', photoAlt: 'A glass jar full of pound coins next to an open notebook',
+  standfirst: `If you pay tax at 40% or 45% and your pension takes your payments after tax, there's a good chance HMRC owes you money. Paying ${gbp(relMonthly)} a month in, that's about ${gbp(relExtra)} a year, and you can usually claim up to four years back. Here's how to tell if it applies to you, and how to claim before the 31 January Self Assessment deadline.`,
+  body: (L) => `
+  <h2>The short version</h2>
+  <p>You get tax relief on pension payments at your top rate of Income Tax. Some pensions give you all of it automatically. Others, called "relief at source", only add the basic 20%. If you pay tax at a higher rate and you're in one of those, you have to claim the rest yourself. Plenty of people never do.</p>
+
+  <h2>Does it apply to you?</h2>
+  <p>It might if all of these are true:</p>
+  <ul>
+    <li>You pay Income Tax at 40% or 45% (or above 20% in Scotland).</li>
+    <li>You pay into a pension from your own money, not only through salary sacrifice.</li>
+    <li>That pension uses relief at source. All personal pensions and SIPPs do, and so do some big workplace schemes, including Nest.</li>
+  </ul>
+  <p><strong>How to tell from your payslip:</strong> if your pension payment comes off <em>before</em> tax is worked out, so your taxable pay is lower by that amount, you're in a "net pay" scheme and already get full relief. Nothing to do. If it comes off <em>after</em> tax, and your pension statement shows the provider adding 25% on top of what you paid, it's relief at source, and you may need to claim. If you're not sure, ask your HR team or pension provider which it is.</p>
+
+  <h2>How much you could be owed</h2>
+  <p>Say you pay ${gbp(relMonthly)} a month from your take-home pay into a relief at source pension. Your provider adds 20%, so ${gbp(relGross)} a year goes into your pension. As a higher-rate taxpayer you can claim a further 20% of that ${gbp(relGross)}:</p>
+  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Extra relief on ${gbp(relMonthly)} a month into a relief at source pension</caption>
+    <thead><tr><th scope="col">Your top rate</th><th scope="col">Extra relief a year</th><th scope="col">Over four years</th></tr></thead>
+    <tbody><tr><td>Higher rate (40%)</td><td>${gbp(relExtra)}</td><td>${gbp(relExtra * 4)}</td></tr><tr><td>Additional rate (45%)</td><td>${gbp(relAdd)}</td><td>${gbp(relAdd * 4)}</td></tr></tbody></table>
+  <p>One catch: you only get the extra relief on as much of your pension payments as you paid higher-rate tax on. If only part of your income is over the higher-rate threshold, only that part counts.</p>
+  <p>In Scotland the extra you can claim is 1% at the intermediate rate (21%), 22% at the higher rate (42%), 25% at the advanced rate (45%) and 28% at the top rate (48%).</p>
+
+  <h2>How to claim</h2>
+  <p><strong>If you fill in a Self Assessment tax return,</strong> put the total that went into your pension, including the 20% your provider added (the ${gbp(relGross)} in our example, not the ${gbp(relMonthly * 12)} you paid), in the pension section of your tax return. HMRC works out the extra relief. The deadline for the 2025/26 return is 31 January 2027.</p>
+  <p><strong>If you don't do Self Assessment,</strong> you can claim online through gov.uk, by phone or by letter. You'll need your National Insurance number, your pension details and what you paid in each year.</p>
+  <p><strong>Backdating:</strong> you can usually claim for the past four tax years. Claims for 2022/23 have to reach HMRC by 5 April 2027, so if you've never claimed, it's worth doing now before that year drops off.</p>
+  <p>The extra relief comes back to you as a tax refund or a lower tax bill, not into your pension. If you want it working for your retirement, you can pay it into your pension yourself, and that payment gets tax relief too.</p>
+
+  <h2>Things to watch</h2>
+  <ul>
+    <li>If your income is over £100,000, pension payments can also win back some of your Personal Allowance, which is worth even more. Our guide to <a href="${L('uk/guides/100k-tax-trap/')}">the £100,000 tax trap</a> explains how.</li>
+    <li>There's a limit on how much you can pay into pensions each year with tax relief. For most people it's £60,000, including your employer's payments, though it can be lower for very high earners.</li>
+    <li>Keep your pension statements and payslips. HMRC may ask how you worked out the figures.</li>
+  </ul>
+  <p class="hint">This guide explains how the rules work. It isn't personal tax advice. If your situation is complicated, a tax adviser can help, and MoneyHelper gives free pensions guidance.</p>
+
+  <h2>See what it adds up to</h2>
+  <p>Our <a href="${L('uk/money/savings-and-pension-growth-calculator/')}">savings and pension growth calculator</a> shows what your pension could grow to, and what it really costs you at a higher rate of tax once you've claimed your relief. For why it pays to start early, read our guide to <a href="${L('uk/guides/compound-interest-start-early/')}">compound interest</a>.</p>`,
+  sources: ext('https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief', 'gov.uk: tax relief on private pension contributions, including claiming above 20%') + ext('https://www.gov.uk/guidance/claim-tax-relief-on-your-private-pension-payments', 'gov.uk: claim tax relief on your private pension payments (without Self Assessment)') + ext('https://www.gov.uk/self-assessment-tax-returns/deadlines', 'gov.uk: Self Assessment deadlines') + ext('https://www.which.co.uk/news/article/5-questions-for-pension-savers-filing-their-2024-25-tax-return-axOyu4F72qwb', 'Which?: questions for pension savers filing a tax return, including backdating four years') + ext('https://www.ajbell.co.uk/news/40-taxpayers-urged-claim-pension-perk-hmrc-acts-net-pay-anomaly', 'AJ Bell: how to tell net pay from relief at source, and Nest using relief at source') + ext('https://www.gov.uk/tax-on-your-private-pension/annual-allowance', 'gov.uk: the pension annual allowance'),
+  related: Object.assign(['savings-growth', 'pay-rise'], { heading: 'Work it out for yourself' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'Guides | How Much Actually?', description: 'Plain-English guides to everyday UK costs, each linked to a calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']],
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/claim-higher-rate-pension-tax-relief/')}"><img src="${L('assets/img/photo-savings-jar-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Higher-rate taxpayer? You may be owed pension tax relief</h3><p>How to check if you're missing out, how much it could be, and how to claim up to four years back before the 31 January deadline.</p><div class="guide-meta">5 min read · Reviewed 9 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/is-it-cheaper-to-leave-heating-on-all-day/')}"><img src="${L('assets/img/photo-home-heating-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>Is it cheaper to leave the heating on all day?</h3><p>For most homes, no. Why, the exceptions (including heat pumps), and what really cuts your heating bill.</p><div class="guide-meta">4 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/100k-tax-trap/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>The £100,000 tax trap, and how to get out of it</h3><p>Why you keep only 38p of each extra pound between £100,000 and £125,140, the childcare cliff edge, and how pension contributions win it back.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/compound-interest-start-early/')}"><img src="${L('assets/img/photo-compound-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Compound interest: why starting early matters so much</h3><p>How your money grows on its growth, why waiting ten years can nearly halve a pension, and how tax relief and your employer give you a head start.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>January's energy price rise, explained</h3><p>What's changing, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read · Reviewed ${REVIEWED}</div></div></a>

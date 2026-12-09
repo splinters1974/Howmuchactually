@@ -28,7 +28,7 @@
   "date": "2026-12-06"
  },
  "uk/guides/": {
-  "hash": "366eb41ecfa833af",
+  "hash": "6a6f9f6cd712cf4f",
   "date": "2026-12-09"
  },
  "uk/money/": {
@@ -185,6 +185,14 @@
  },
  "uk/guides/100k-tax-trap/": {
   "hash": "3d989012ef8752aa",
+  "date": "2026-12-09"
+ },
+ "uk/guides/is-it-cheaper-to-leave-heating-on-all-day/": {
+  "hash": "5752e0652c412005",
+  "date": "2026-12-09"
+ },
+ "uk/guides/claim-higher-rate-pension-tax-relief/": {
+  "hash": "2e4ef7cac99924ac",
   "date": "2026-12-09"
  }
 }

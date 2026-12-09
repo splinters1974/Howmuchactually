@@ -276,6 +276,18 @@
   "kicker": "Guide"
  },
  {
+  "path": "uk/guides/is-it-cheaper-to-leave-heating-on-all-day/",
+  "slug": "guides-is-it-cheaper-to-leave-heating-on-all-day",
+  "headline": "Is it cheaper to leave the heating on all day?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/claim-higher-rate-pension-tax-relief/",
+  "slug": "guides-claim-higher-rate-pension-tax-relief",
+  "headline": "Higher-rate taxpayer? You may be owed pension tax relief",
+  "kicker": "Guide"
+ },
+ {
   "path": "uk/guides/",
   "slug": "guides",
   "headline": "Guides",

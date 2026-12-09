@@ -125,6 +125,10 @@ export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small 
 
 // Guides, for the site search (kept apart from CALCS so the calculator finder doesn't recommend them)
 export const GUIDE_INDEX = [
+  { q: 'Higher-rate taxpayer? You may be owed pension tax relief', path: 'uk/guides/claim-higher-rate-pension-tax-relief/', short: 'How to check if you\'re owed extra pension tax relief, how much, and how to claim up to four years back.',
+    keys: ['pension tax relief', 'tax relief', 'higher rate', '40%', 'relief at source', 'net pay', 'self assessment', 'tax return', 'claim', 'reclaim', 'backdate', 'sipp', 'nest', 'pension', 'tax refund'] },
+  { q: 'Is it cheaper to leave the heating on all day?', path: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', short: 'For most homes with a boiler, no. Why, the exceptions, and what really cuts the bill.',
+    keys: ['heating on all day', 'heating on low', 'leave the heating on', 'heating', 'central heating', 'thermostat', 'timer', 'boiler', 'heat pump', 'storage heater', 'myth', 'cheaper heating', 'radiator'] },
   { q: 'The £100,000 tax trap, and how to get out of it', path: 'uk/guides/100k-tax-trap/', short: 'Why you keep only 38p of each extra pound between £100,000 and £125,140, and how pension contributions win it back.',
     keys: ['100k', '100,000', '£100,000', 'tax trap', '60% tax', '60 percent', 'personal allowance', 'taper', 'adjusted net income', 'salary sacrifice', 'childcare', 'tax-free childcare', 'high earner', 'bonus', 'pension', 'tax'] },
   { q: 'Compound interest: why starting early matters so much', path: 'uk/guides/compound-interest-start-early/', short: 'How your money grows on its growth, why waiting ten years can nearly halve a pension, and how tax relief and your employer help.',
