@@ -122,3 +122,15 @@ export const CLUSTERS = [
 ];
 
 export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small but quick' };
+
+// Guides, for the site search (kept apart from CALCS so the calculator finder doesn't recommend them)
+export const GUIDE_INDEX = [
+  { q: 'The £100,000 tax trap, and how to get out of it', path: 'uk/guides/100k-tax-trap/', short: 'Why you keep only 38p of each extra pound between £100,000 and £125,140, and how pension contributions win it back.',
+    keys: ['100k', '100,000', '£100,000', 'tax trap', '60% tax', '60 percent', 'personal allowance', 'taper', 'adjusted net income', 'salary sacrifice', 'childcare', 'tax-free childcare', 'high earner', 'bonus', 'pension', 'tax'] },
+  { q: 'Compound interest: why starting early matters so much', path: 'uk/guides/compound-interest-start-early/', short: 'How your money grows on its growth, why waiting ten years can nearly halve a pension, and how tax relief and your employer help.',
+    keys: ['compound interest', 'compound', 'interest', 'investing', 'invest', 'pension', 'pensions', 'saving', 'savings', 'start early', 'retirement', 'workplace pension', 'tax relief', 'employer contribution', 'auto-enrolment'] },
+  { q: "January's energy price rise, explained", path: 'uk/guides/january-2027-energy-price-cap/', short: "What the January 2027 price cap rise means, who it affects, and what you can still do.",
+    keys: ['price cap', 'january', 'price rise', 'energy prices', 'ofgem', 'bill increase', 'energy bill', 'gas price', 'electricity price'] },
+  { q: 'What does Christmas dinner cost to cook?', path: 'uk/guides/cost-of-cooking-christmas-dinner/', short: 'The energy cost of a roast for six on an electric or gas cooker, plus the lights.',
+    keys: ['christmas dinner', 'christmas', 'turkey', 'roast', 'cooking', 'oven', 'christmas lights'] }
+].map((g) => ({ ...g, areaName: 'Guide' }));

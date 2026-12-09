@@ -102,7 +102,7 @@
 
   // Search: index generated at build time from src/data/calculators.mjs.
   // Results are real links (works in sandboxed previews and without scripted navigation).
-  const index = window.HMA_SEARCH || [];
+  const index = (window.HMA_SEARCH || []).concat(window.HMA_GUIDES || []);
   const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // Search: forgiving about spelling and everyday words. Scores phrases, then words, then near-misses.
   const SYN = { drier: 'dryer', driers: 'dryer', dryers: 'dryer', telly: 'tv', television: 'tv', leccy: 'electricity', lecky: 'electric', electricty: 'electricity', elec: 'electricity',

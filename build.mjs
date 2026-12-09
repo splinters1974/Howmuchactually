@@ -1,7 +1,7 @@
 // Generates every page from src/. Run: node build.mjs   (PREVIEW=1 for claude.ai preview links)
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { CALCS, AREAS } from './src/data/calculators.mjs';
+import { CALCS, AREAS, GUIDE_INDEX } from './src/data/calculators.mjs';
 import { SITE, INDEXING, OG } from './src/lib/layout.mjs';
 const PREVIEW = process.env.PREVIEW === '1';
 const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
@@ -49,7 +49,7 @@ writeFileSync(`${out}/uk/page-not-found/index.html`, nfs);
 writeFileSync(`${out}/404.html`, nfs.replace('<head>', '<head>\n<base href="/uk/page-not-found/">'));
 
 // Search index for site.js
-writeFileSync(`${out}/assets/js/search-index.js`, `window.HMA_SEARCH=${JSON.stringify(CALCS.map(({ q, path, keys, short, impact, score, why, seasonal, area }) => ({ q, path, keys, short, impact, score, why, seasonal: !!seasonal, areaName: AREAS[area].name })))};\n`);
+writeFileSync(`${out}/assets/js/search-index.js`, `window.HMA_SEARCH=${JSON.stringify(CALCS.map(({ q, path, keys, short, impact, score, why, seasonal, area }) => ({ q, path, keys, short, impact, score, why, seasonal: !!seasonal, areaName: AREAS[area].name })))};\nwindow.HMA_GUIDES=${JSON.stringify(GUIDE_INDEX)};\n`);
 
 // Sitemap
 const urls = Object.keys(files).map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${lastmod[p]}</lastmod></url>`).join('\n');
