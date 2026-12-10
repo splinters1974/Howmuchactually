@@ -119,7 +119,7 @@ export function page({ path, title, description, body, scripts = [], active = ''
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${img}">
 <meta name="theme-color" content="#10243C">
-${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${L('assets/img/brand/favicon.ico')}" sizes="32x32 48x48"><link rel="icon" href="${L('assets/img/brand/hma-icon-48.png')}" type="image/png" sizes="48x48">
+${NOINDEX ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="icon" href="${L('assets/img/brand/favicon.ico')}" sizes="32x32 48x48"><link rel="icon" href="${L('assets/img/brand/hma-icon-48.png')}" type="image/png" sizes="48x48"><link rel="icon" href="${L('assets/img/brand/hma-icon-192.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${L('assets/img/brand/hma-icon-180.png')}">
 <link rel="preload" href="${L('assets/fonts/inter-latin-opsz-var.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${L('assets/css/site.css')}">
