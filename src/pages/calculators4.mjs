@@ -66,8 +66,8 @@ calcPage({
 calcPage({
   calc: byId['pay-rise'], crumb: 'Pay rise calculator', script: 'calcs/payrise.js', areaBar: false, ofgem: false,
   meta: '<span>Tax year 2026 to 2027</span><span>From gov.uk tax rates</span>',
-  title: 'How much of my pay rise will I keep? UK take-home pay calculator 2026/27 | How Much Actually?',
-  description: 'See how much a pay rise really adds to your take-home pay after Income Tax, National Insurance, pension and student loan, for England, Wales, Northern Ireland and Scotland.',
+  title: 'Pay rise calculator UK 2026/27: how much will you actually keep?',
+  description: 'Free UK pay rise and wage increase calculator. See how much a pay rise really adds to your take-home pay after Income Tax, National Insurance, pension and student loan, for England, Wales, Northern Ireland and Scotland.',
   h1: 'How much of my pay rise will I actually keep?',
   answer: "<strong>If you pay the basic rate of tax, you keep about 72p of every extra pound. At the higher rate, it's about 58p.</strong> Income Tax and National Insurance take the rest, and a pension or student loan takes a little more. But at some salaries you keep far less, for example between £100,000 and £125,140, where you lose your tax-free allowance and keep only about 38p in the pound. Put in your salary before and after, and we'll show what really lands in your account.",
   photo: 'thumb-savings', photoAlt: 'Coins and a savings jar',
