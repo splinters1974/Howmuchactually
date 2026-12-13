@@ -4,11 +4,11 @@
   const root = document.querySelector('[data-calc]');
   const p2 = (n) => m(n);
   bind(root, () => {
-    const v = { sp: num(root, 'sp'), op: num(root, 'op'), earn: num(root, 'earn'), oth: num(root, 'oth'), sav: num(root, 'sav') };
+    const v = { sp: num(root, 'sp'), op: num(root, 'op'), earn: num(root, 'earn'), rent: num(root, 'rent'), sav: num(root, 'sav') };
     if (Object.values(v).some((x) => x === null)) return false;
     const scotland = root.querySelector('#nation').value === 'scot';
     const overSPA = root.querySelector('#spa').checked;
-    const r = statePensionTax({ statePension: v.sp, otherPension: v.op, earnings: v.earn, other: v.oth, savings: v.sav, scotland, overSPA });
+    const r = statePensionTax({ statePension: v.sp, otherPension: v.op, earnings: v.earn, property: v.rent, savings: v.sav, scotland, overSPA });
     out(root, 'tax', p2(r.tax)); out(root, 'month', p2(r.monthly));
     const rows = [['Total income', p2(r.total)], ['Tax before the Pension Tax Allowance', p2(r.before)], ['Pension Tax Allowance used', r.relief > 0 ? '−' + p2(r.relief) : p2(0)]];
     if (r.taxFreeSavings > 0) rows.splice(1, 0, ['Savings interest that\'s tax-free', p2(r.taxFreeSavings)]);

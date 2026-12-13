@@ -411,31 +411,37 @@
   }
 
   // ---------- Income tax on the State Pension, 2027/28 ----------
-  // Sources: gov.uk Pension Tax Allowance explainer (Oct 2026); gov.uk tax on savings interest.
-  const PENSION_TAX = { year: '2027 to 2028', fullNewSP: 13036.40, personalAllowance: 12570, basicBand: 37700, startingSavings: 5000, psaBasic: 1000, psaHigher: 500, ptaRate: 0.20, ptaTaper: 3 };
-  // nonSavings: state pension + other pensions + earnings + rent etc. savings: interest outside an ISA.
-  function statePensionTax({ statePension = 0, otherPension = 0, earnings = 0, other = 0, savings = 0, scotland = false, overSPA = true }) {
-    assertInputs({ statePension, otherPension, earnings, other, savings });
+  // Sources: gov.uk Pension Tax Allowance explainer (Oct 2026); gov.uk changes to tax rates for property and savings income
+  // (29 Oct 2026: savings 24/44/49% UK-wide, property 24/44/49% in England, Wales and NI from 6 April 2027); gov.uk tax on savings interest.
+  const PENSION_TAX = { year: '2027 to 2028', fullNewSP: 13036.40, personalAllowance: 12570, basicBand: 37700, startingSavings: 5000, psaBasic: 1000, psaHigher: 500, ptaRate: 0.20, ptaTaper: 3,
+    savBands: [[37700, 0.24], [125140, 0.44], [Infinity, 0.49]], propBands: [[37700, 0.24], [125140, 0.44], [Infinity, 0.49]] };
+  const slice = (from, to, bands) => bandTax(to, bands) - bandTax(from, bands);
+  // From April 2027 the Personal Allowance goes against pensions and earnings first, then property income, then savings.
+  function statePensionTax({ statePension = 0, otherPension = 0, earnings = 0, property = 0, other = 0, savings = 0, scotland = false, overSPA = true }) {
+    assertInputs({ statePension, otherPension, earnings, property, other, savings });
     const P = PENSION_TAX;
-    const nonSav = statePension + otherPension + earnings + other;
-    const total = nonSav + savings;
+    const main = statePension + otherPension + earnings + other;
+    const total = main + property + savings;
     const pa = Math.max(0, P.personalAllowance - Math.max(0, total - TAX.taperFrom) / 2);
-    // Non-savings income uses the allowance first
-    const taxNon = Math.max(0, nonSav - pa);
-    const nonTax = bandTax(taxNon, scotland ? TAX.scot : TAX.ruk);
+    const tMain = Math.max(0, main - pa); let left = Math.max(0, pa - main);
+    const tProp = Math.max(0, property - left); left = Math.max(0, left - property);
+    const mainBands = scotland ? TAX.scot : TAX.ruk;
+    const mainTax = bandTax(tMain, mainBands);
+    // Scotland sets its own property rates, not yet announced for 2027/28, so we use its normal rates
+    const propTax = scotland ? slice(tMain, tMain + tProp, TAX.scot) : slice(tMain, tMain + tProp, P.propBands);
     // Savings: any allowance left, then the starting rate for savings, then the Personal Savings Allowance
-    let s = Math.max(0, savings - Math.max(0, pa - nonSav));
-    const srs = Math.min(s, Math.max(0, P.startingSavings - taxNon)); s -= srs;
-    const higher = taxNon + srs + s > P.basicBand;
-    const psa = Math.min(s, higher ? P.psaHigher : P.psaBasic); s -= psa;
-    const used = taxNon + srs + psa;
-    const savTax = bandTax(used + s, TAX.ruk) - bandTax(used, TAX.ruk);
-    const before = nonTax + savTax;
+    const below = tMain + tProp;
+    let s = Math.max(0, savings - left);
+    const srs = Math.min(s, Math.max(0, P.startingSavings - below)); s -= srs;
+    const psa = Math.min(s, below + srs + s > P.basicBand ? P.psaHigher : P.psaBasic); s -= psa;
+    const used = below + srs + psa;
+    const savTax = slice(used, used + s, P.savBands);
+    const before = mainTax + propTax + savTax;
     const fullPta = P.ptaRate * (P.fullNewSP - P.personalAllowance);
     const pta = overSPA ? Math.max(0, fullPta - Math.max(0, total - P.fullNewSP) / P.ptaTaper) : 0;
     const relief = Math.min(pta, before);
     const tax = before - relief;
-    return { total, before, pta, relief, tax, monthly: tax / 12, taxFreeSavings: srs + psa };
+    return { total, before, pta, relief, tax, monthly: tax / 12, taxFreeSavings: srs + psa + Math.min(savings, Math.max(0, pa - main - property)), savTax, propTax };
   }
 
   // ---------- Mortgage rate change ----------

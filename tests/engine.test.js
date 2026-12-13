@@ -290,3 +290,11 @@ test('mortgage rate change: repayment payment matches mortgagePayment', () => {
   const r = E.mortgageRateChange({ balance: 150000, years: 20, fromPct: 4, toPct: 4.25 });
   close(r.from, E.mortgagePayment(150000, 4, 20)); close(r.to, E.mortgagePayment(150000, 4.25, 20)); assert.ok(r.month > 0);
 });
+test('state pension tax: savings above the allowances taxed at 24% from April 2027', () => {
+  const r = E.statePensionTax({ statePension: 13036.40, otherPension: 10000, savings: 7000 });
+  close(r.savTax, 1440, 0.01); close(r.tax, 2093.28 + 1440, 0.01);
+});
+test('state pension tax: rent taxed at the 24% property rate outside Scotland', () => {
+  const r = E.statePensionTax({ statePension: 13036.40, property: 1000 });
+  close(r.propTax, 240, 0.01); close(r.tax, 93.28 + 240, 0.01);
+});
