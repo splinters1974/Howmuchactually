@@ -35,7 +35,7 @@ export const pages2 = [
 calcPage({
   calc: byId['energy-bill-increase'], crumb: 'Energy bill increase', script: 'calcs/bill.js',
   title: 'How much will my energy bill go up in January 2027? UK calculator',
-  description: 'See your energy bill at October 2026 and January 2027 price cap rates for your region and payment method, for the year and for the January to March quarter.',
+  description: 'Bills rise 26% on 1 January, about £443 a year for a typical home. See your own bill at October 2026 and January 2027 price cap rates for your region and payment method, for the year and for the January to March quarter.',
   h1: 'How much will my energy bill go up?',
   answer: "<strong>For a typical home paying by Direct Debit, energy goes up from £1,723 to £2,166 a year from 1 January. That's about £37 more a month.</strong> We know that's a worry. Your own rise depends on how much you use, where you live and how you pay, so tell us where you live and how you pay, and put in the figures from your bill, to see what it means for you.",
   photo: 'photo-smart-meter-720', photoAlt: 'Smart energy display on a kitchen worktop',

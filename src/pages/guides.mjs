@@ -328,7 +328,7 @@ export const reliefGuide = guide({
 });
 
 export const guidesIndex = page({
-  path: 'uk/guides/', title: 'Guides | How Much Actually?', description: 'Plain-English guides to everyday UK costs, each linked to a calculator.', active: 'guides',
+  path: 'uk/guides/', title: 'UK money guides: energy bills, heating, tax and pensions | How Much Actually?', description: 'Plain-English guides with real figures: the January 2027 price cap rise, whether to leave the heating on, the £100k tax trap and claiming pension tax relief. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']],
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
