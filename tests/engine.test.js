@@ -265,3 +265,28 @@ test('growth: fees and inflation reduce the pot', () => {
   const c = E.savingsGrowth({ monthly: 100, years: 30, growthPct: 5, inflationPct: 2, real: true }).pot;
   assert.ok(b < a && c < a); close(c, a / Math.pow(1.02, 30), 0.01);
 });
+
+// ---- Low standing charge tariffs ----
+test('standing charge: break-even use where both cost the same', () => {
+  const r = E.standingChargeTradeOff({ kwh: 1000, stdStanding: 50, stdUnit: 30, lowStanding: 0, lowUnit: 40 });
+  close(r.std, 482.5); close(r.low, 400); close(r.breakEven, 1825);
+  const b = E.standingChargeTradeOff({ kwh: 1825, stdStanding: 50, stdUnit: 30, lowStanding: 0, lowUnit: 40 });
+  close(b.saving, 0, 0.001);
+});
+
+// ---- State pension tax 2027/28 (gov.uk Pension Tax Allowance examples) ----
+test('state pension tax: full new State Pension only pays nothing (Steph)', () => { const r = E.statePensionTax({ statePension: 13036.40 }); close(r.before, 93.28, 0.01); close(r.tax, 0, 0.001); });
+test('state pension tax: £12,970 total pays nothing (Anne)', () => { const r = E.statePensionTax({ statePension: 11000, otherPension: 1970 }); close(r.before, 80, 0.01); close(r.tax, 0, 0.001); });
+test('state pension tax: tapered allowance at £13,186.40 (Jonathan)', () => { const r = E.statePensionTax({ statePension: 10000, earnings: 3186.40 }); close(r.pta, 43.28, 0.01); close(r.tax, 80, 0.01); });
+test('state pension tax: no allowance at £13,400 (Nadia)', () => { const r = E.statePensionTax({ otherPension: 13400 }); close(r.pta, 0); close(r.tax, 166, 0.01); });
+test('state pension tax: savings interest is tax-free but still counts towards the limit', () => {
+  const r = E.statePensionTax({ statePension: 13036.40, savings: 2000 });
+  close(r.taxFreeSavings, 2000); close(r.pta, 0); close(r.tax, 93.28, 0.01);
+});
+
+// ---- Mortgage rate change ----
+test('mortgage rate change: interest-only rise of 1 point on £120,000 is £100 a month', () => close(E.mortgageRateChange({ balance: 120000, years: 20, fromPct: 4, toPct: 5, interestOnly: true }).month, 100));
+test('mortgage rate change: repayment payment matches mortgagePayment', () => {
+  const r = E.mortgageRateChange({ balance: 150000, years: 20, fromPct: 4, toPct: 4.25 });
+  close(r.from, E.mortgagePayment(150000, 4, 20)); close(r.to, E.mortgagePayment(150000, 4.25, 20)); assert.ok(r.month > 0);
+});

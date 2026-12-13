@@ -222,6 +222,24 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/home-energy/low-standing-charge-tariff/",
+  "slug": "home-energy-low-standing-charge-tariff",
+  "headline": "Would a low standing charge tariff save me money?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/money/state-pension-tax-calculator/",
+  "slug": "money-state-pension-tax-calculator",
+  "headline": "Will I pay tax on my State Pension?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/mortgage-rate-rise-calculator/",
+  "slug": "money-mortgage-rate-rise-calculator",
+  "headline": "How much will my mortgage go up?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",

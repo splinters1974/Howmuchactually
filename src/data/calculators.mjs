@@ -15,6 +15,9 @@ export const CALCS = [
   { id: 'economy-7', path: 'uk/home-energy/economy-7/', q: 'Is Economy 7 worth it for me?', short: "Find out whether you use enough at night for cheaper night rates to pay.", tag: 'Bills', cluster: 'bills', impact: 'big', thumb: 'photo-smart-meter-720',
     keys: ['economy 7', 'e7', 'night rate', 'off peak', 'time of use', 'storage heater', 'night storage', 'storage heaters', 'off-peak'],
     score: { base: 0, use_e7: 9, heat_electric: 4 }, why: { use_e7: "You're on Economy 7, so how much you use at night decides whether it's worth it.", heat_electric: 'With electric heating, cheap night rates can pay off if you can heat overnight.' } },
+  { id: 'low-standing-charge', path: 'uk/home-energy/low-standing-charge-tariff/', q: 'Would a low standing charge tariff save me money?', short: 'See whether a lower daily charge and higher unit rate would cost you more or less.', tag: 'Bills', cluster: 'bills', impact: 'medium', thumb: 'photo-smart-meter-720',
+    keys: ['standing charge', 'standing charges', 'daily charge', 'low standing charge', 'no standing charge', 'zero standing charge', 'low user', 'low use', 'small flat'],
+    score: { base: 1 }, why: { base: 'Standing charges are the most complained-about part of energy bills.' } },
   { id: 'electric-heater-running-costs', path: 'uk/home-energy/electric-heater-running-costs/', q: 'How much does an electric heater cost to run?', short: 'What a fan, oil-filled or convector heater costs by the hour, the day and the winter.', tag: 'Heating', cluster: 'heating', impact: 'big', thumb: 'thumb-thermostat',
     keys: ['heater', 'oil filled', 'radiator', 'fan heater', 'convector', 'halogen', '2kw'],
     score: { base: 0, use_heater: 7, heat_electric: 5 }, why: { use_heater: 'A 2kW heater is often the most expensive thing in the house to run.', heat_electric: 'With electric heating, this is most of your bill.' } },
@@ -85,6 +88,12 @@ export const CALCS = [
   { id: 'mortgage-overpay', area: 'money', path: 'uk/money/mortgage-overpayment-calculator/', q: 'What will my mortgage cost, and is it worth overpaying?', short: 'Your monthly payment, the total interest, and how much overpaying would save.', tag: 'Money', cluster: 'home-buying', impact: 'big', thumb: 'thumb-savings',
     keys: ['mortgage', 'mortgages', 'overpay', 'overpayment', 'overpaying', 'repayment', 'interest only', 'interest-only', 'remortgage', 'interest rate', 'lump sum', 'pay off mortgage', 'early repayment'],
     score: { base: 1, goal_cut: 2 }, why: { base: 'For most homeowners the mortgage is the biggest bill of all.', goal_cut: 'A small overpayment each month can save thousands in interest.' } },
+  { id: 'mortgage-rate-rise', area: 'money', path: 'uk/money/mortgage-rate-rise-calculator/', q: 'How much will my mortgage go up?', short: 'What a rate rise, or the end of a fixed deal, adds to your monthly payment.', tag: 'Money', cluster: 'home-buying', impact: 'big', thumb: 'thumb-savings',
+    keys: ['mortgage rate', 'rate rise', 'interest rate rise', 'base rate', 'bank rate', 'tracker', 'fixed rate ending', 'fix ending', 'svr', 'standard variable rate', 'remortgage', 'mortgage payment', 'mortgage go up'],
+    score: { base: 1 }, why: { base: 'Bank Rate rose to 4% in November 2026, and many fixed deals are ending.' } },
+  { id: 'state-pension-tax', area: 'money', path: 'uk/money/state-pension-tax-calculator/', q: 'Will I pay tax on my State Pension?', short: 'Your 2027/28 tax, including the new Pension Tax Allowance.', tag: 'Money', cluster: 'saving', impact: 'medium', thumb: 'photo-planning-720',
+    keys: ['state pension', 'state pension tax', 'pension tax', 'pensioner', 'pensioners', 'retired', 'retirement', 'pension tax allowance', 'simple assessment', 'personal allowance', 'tax on pension'],
+    score: { base: 0 }, why: { base: 'From April 2027 the full State Pension is above the tax-free allowance.' } },
   // ---- Car & travel ----
   { id: 'ev-vs-petrol', area: 'car', path: 'uk/car/electric-vs-petrol-car-running-costs/', q: 'Is an electric car cheaper to run than petrol?', short: 'Petrol against charging at home and on the road, per mile and per year.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-solar-home',
     keys: ['electric car', 'ev', 'petrol', 'diesel', 'charging', 'charge', 'car', 'mpg', 'miles', 'fuel', 'running costs'],
@@ -146,5 +155,5 @@ export const CALC_GUIDES = {
   'electric-heater-running-costs': [G.heat], 'gas-vs-electric-heating': [G.heat], 'electric-blanket-vs-heating': [G.heat],
   'economy-7': [G.heat], 'heat-pump-worth-it': [G.heat], 'new-boiler': [G.heat],
   'christmas-dinner': [G.xmas], 'christmas-lights': [G.xmas],
-  'pay-rise': [G.k100, G.relief], 'savings-growth': [G.relief], 'car-cost-per-mile': [G.k100]
+  'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief], 'car-cost-per-mile': [G.k100]
 };

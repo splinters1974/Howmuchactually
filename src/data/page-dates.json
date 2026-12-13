@@ -1,11 +1,11 @@
 {
  "uk/": {
-  "hash": "cf9d1d7ba4863d53",
-  "date": "2026-12-10"
+  "hash": "bed0b5fc327f4cbc",
+  "date": "2026-12-13"
  },
  "uk/home-energy/": {
-  "hash": "a872d78dc78f24bd",
-  "date": "2026-12-10"
+  "hash": "99509165af559919",
+  "date": "2026-12-13"
  },
  "uk/how-we-calculate/": {
   "hash": "3f604fb7f189826d",
@@ -32,16 +32,16 @@
   "date": "2026-12-13"
  },
  "uk/money/": {
-  "hash": "5317434a2f3c0e06",
-  "date": "2026-12-10"
+  "hash": "9306da4d188f7af5",
+  "date": "2026-12-13"
  },
  "uk/car/": {
   "hash": "5ea9c5a145fe4852",
   "date": "2026-12-10"
  },
  "uk/all-calculators/": {
-  "hash": "a2449eb6e9c2386b",
-  "date": "2026-12-10"
+  "hash": "9d974bfe1fb41c4d",
+  "date": "2026-12-13"
  },
  "uk/my-home/": {
   "hash": "e2e73446afa1c25d",
@@ -194,5 +194,17 @@
  "uk/guides/claim-higher-rate-pension-tax-relief/": {
   "hash": "41fe0c55ed68c977",
   "date": "2026-12-10"
+ },
+ "uk/home-energy/low-standing-charge-tariff/": {
+  "hash": "b8b67edb5f352475",
+  "date": "2026-12-13"
+ },
+ "uk/money/mortgage-rate-rise-calculator/": {
+  "hash": "b2980b28dc758fcc",
+  "date": "2026-12-13"
+ },
+ "uk/money/state-pension-tax-calculator/": {
+  "hash": "30cf18fccff8e6f9",
+  "date": "2026-12-13"
  }
 }

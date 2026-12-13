@@ -398,6 +398,54 @@
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+
+  // ---------- Low standing charge tariff against a normal one ----------
+  // Yearly cost of each, and the yearly use at which they cost the same.
+  function standingChargeTradeOff({ kwh, stdStanding, stdUnit, lowStanding, lowUnit, days = 365 }) {
+    assertInputs({ kwh, stdStanding, stdUnit, lowStanding, lowUnit });
+    const std = (kwh * stdUnit + days * stdStanding) / 100;
+    const low = (kwh * lowUnit + days * lowStanding) / 100;
+    const unitGap = lowUnit - stdUnit, standingGap = stdStanding - lowStanding;
+    const breakEven = unitGap > 0 && standingGap > 0 ? standingGap * days / unitGap : null;
+    return { std, low, saving: std - low, breakEven };
+  }
+
+  // ---------- Income tax on the State Pension, 2027/28 ----------
+  // Sources: gov.uk Pension Tax Allowance explainer (Oct 2026); gov.uk tax on savings interest.
+  const PENSION_TAX = { year: '2027 to 2028', fullNewSP: 13036.40, personalAllowance: 12570, basicBand: 37700, startingSavings: 5000, psaBasic: 1000, psaHigher: 500, ptaRate: 0.20, ptaTaper: 3 };
+  // nonSavings: state pension + other pensions + earnings + rent etc. savings: interest outside an ISA.
+  function statePensionTax({ statePension = 0, otherPension = 0, earnings = 0, other = 0, savings = 0, scotland = false, overSPA = true }) {
+    assertInputs({ statePension, otherPension, earnings, other, savings });
+    const P = PENSION_TAX;
+    const nonSav = statePension + otherPension + earnings + other;
+    const total = nonSav + savings;
+    const pa = Math.max(0, P.personalAllowance - Math.max(0, total - TAX.taperFrom) / 2);
+    // Non-savings income uses the allowance first
+    const taxNon = Math.max(0, nonSav - pa);
+    const nonTax = bandTax(taxNon, scotland ? TAX.scot : TAX.ruk);
+    // Savings: any allowance left, then the starting rate for savings, then the Personal Savings Allowance
+    let s = Math.max(0, savings - Math.max(0, pa - nonSav));
+    const srs = Math.min(s, Math.max(0, P.startingSavings - taxNon)); s -= srs;
+    const higher = taxNon + srs + s > P.basicBand;
+    const psa = Math.min(s, higher ? P.psaHigher : P.psaBasic); s -= psa;
+    const used = taxNon + srs + psa;
+    const savTax = bandTax(used + s, TAX.ruk) - bandTax(used, TAX.ruk);
+    const before = nonTax + savTax;
+    const fullPta = P.ptaRate * (P.fullNewSP - P.personalAllowance);
+    const pta = overSPA ? Math.max(0, fullPta - Math.max(0, total - P.fullNewSP) / P.ptaTaper) : 0;
+    const relief = Math.min(pta, before);
+    const tax = before - relief;
+    return { total, before, pta, relief, tax, monthly: tax / 12, taxFreeSavings: srs + psa };
+  }
+
+  // ---------- Mortgage rate change ----------
+  function mortgageRateChange({ balance, years, fromPct, toPct, interestOnly = false }) {
+    assertInputs({ balance, years, fromPct, toPct });
+    const pay = (r) => interestOnly ? balance * r / 100 / 12 : mortgagePayment(balance, r, years);
+    const from = pay(fromPct), to = pay(toPct);
+    return { from, to, month: to - from, year: (to - from) * 12, firstMonthInterest: balance * toPct / 100 / 12 };
+  }
+
   function formatMoney(pounds, { whole = false } = {}) {
     if (!Number.isFinite(pounds)) return '–';
     if (!whole && Math.abs(pounds) < 1 && pounds !== 0) return `${(pounds * 100).toFixed(1).replace(/\.0$/, '')}p`;
@@ -405,7 +453,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, mortgageRateChange, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
