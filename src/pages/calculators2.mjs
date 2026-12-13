@@ -260,7 +260,7 @@ calcPage({
 calcPage({
   calc: byId['solar-panels-worth-it'], crumb: 'Are solar panels worth it?', script: 'calcs/solar.js', metaNote: 'Swap in your own quote for the best answer',
   title: 'Are solar panels worth it? UK payback calculator with battery',
-  description: 'Estimate solar panel savings, Smart Export Guarantee income and payback in the UK, with and without a home battery.',
+  description: 'How much will solar panels save you? See your yearly savings, Smart Export Guarantee income and payback in years, with and without a home battery.',
   h1: 'Are solar panels worth it?',
   answer: "<strong>On typical figures, solar panels pay for themselves in around 9 to 12 years.</strong> Three things make the biggest difference: how much of the power you use yourself, what you're paid for the rest, and the price you're quoted. A battery lets you use more of your own power, but it adds to the cost, so it doesn't always pay.",
   photo: 'thumb-solar-home', photoAlt: 'Brick house with solar panels on the roof',

@@ -25,8 +25,8 @@ const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></l
 
 export const janGuide = guide({
   path: 'uk/guides/january-2027-energy-price-cap/', crumb: 'January 2027 price cap',
-  title: "January 2027's energy price rise, explained | How Much Actually?",
-  description: 'What the 26% price cap rise on 1 January 2027 means, who it affects, and what you can still control, with calculators to check your own bill.',
+  title: "Energy price cap January 2027: new rates per kWh, explained",
+  description: 'Prices rise 26% on 1 January 2027. Electricity goes up to 32.69p per kWh and gas to 10.96p. What it means for your bill, who it affects and what you can still do.',
   h1: "January's energy price rise, explained",
   standfirst: "From 1 January, energy prices for most homes go up by about a quarter. If that's got you worried, you're far from alone. Here's what's changing, who it affects, and what you can still do about it.",
   photo: 'photo-smart-meter-1200', photoAlt: 'Smart energy display on a kitchen worktop',
@@ -38,6 +38,9 @@ export const janGuide = guide({
     <tbody><tr><td>Electricity, per kWh</td><td>26.32p</td><td>32.69p</td></tr><tr><td>Electricity, per day</td><td>54.83p</td><td>54.77p</td></tr>
     <tr><td>Gas, per kWh</td><td>7.97p</td><td>10.96p</td></tr><tr><td>Gas, per day</td><td>29.68p</td><td>29.65p</td></tr>
     <tr><td>Typical yearly bill</td><td>£1,723</td><td>£2,166</td></tr></tbody></table>
+  <h2>How much is electricity going up in January?</h2>
+  <p>Electricity goes up from 26.32p to 32.69p per kWh, a rise of 24% on the unit price. Because the daily standing charge stays almost the same, a typical home's electricity bill goes up by about 19%, from around £858 to £1,017 a year.</p>
+  <p>Gas goes up more. The unit price rises from 7.97p to 10.96p per kWh, 38% higher, and a typical home's gas bill goes up by about 33%, from around £866 to £1,149 a year.</p>
   <p>All of the rise is in the price per unit. The daily standing charges hardly change, which means the more energy you use, the more the rise will cost you.</p>
   <h2>Why your bill could be higher or lower than £2,166</h2>
   <p>It's easy to read "£2,166" and think that's what your bill will be. It's what a typical home would pay over a year at January's prices, using 2,500 kWh of electricity and 9,500 kWh of gas. If you use more, you'll pay more, and if you use less, you'll pay less. Prices also vary a little by region and by how you pay. Prepayment prices per unit are slightly lower than Direct Debit, and paying when the bill arrives costs a bit more.</p>
