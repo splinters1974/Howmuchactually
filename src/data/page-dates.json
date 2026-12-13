@@ -28,7 +28,7 @@
   "date": "2026-12-10"
  },
  "uk/guides/": {
-  "hash": "7049ef87133404b4",
+  "hash": "a2b7378d53000f92",
   "date": "2026-12-13"
  },
  "uk/money/": {
@@ -48,7 +48,7 @@
   "date": "2026-12-10"
  },
  "uk/guides/january-2027-energy-price-cap/": {
-  "hash": "0be110841b290847",
+  "hash": "2d3882035d1d1669",
   "date": "2026-12-13"
  },
  "uk/guides/cost-of-cooking-christmas-dinner/": {
@@ -160,8 +160,8 @@
   "date": "2026-12-10"
  },
  "uk/money/mortgage-overpayment-calculator/": {
-  "hash": "b2165a6b3bddacee",
-  "date": "2026-12-10"
+  "hash": "aaf10037a14f1802",
+  "date": "2026-12-13"
  },
  "uk/car/lease-pcp-or-buy/": {
   "hash": "ce8b6f2bc8344bb4",
@@ -176,8 +176,8 @@
   "date": "2026-12-10"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
-  "hash": "2f39ba60007371f4",
-  "date": "2026-12-10"
+  "hash": "efd1dc2a6d51bb67",
+  "date": "2026-12-13"
  },
  "uk/guides/compound-interest-start-early/": {
   "hash": "3e0237b28af9aadc",
@@ -200,15 +200,27 @@
   "date": "2026-12-13"
  },
  "uk/money/mortgage-rate-rise-calculator/": {
-  "hash": "b2980b28dc758fcc",
+  "hash": "f15392bbed54573a",
   "date": "2026-12-13"
  },
  "uk/money/state-pension-tax-calculator/": {
-  "hash": "2693d7faff244abe",
+  "hash": "1ce07c8366ce37d9",
   "date": "2026-12-13"
  },
  "uk/money/savings-tax-calculator/": {
-  "hash": "acda79ba25193564",
+  "hash": "2afc507105efc540",
+  "date": "2026-12-13"
+ },
+ "uk/guides/state-pension-tax-2027/": {
+  "hash": "18d70d8a9b3415c6",
+  "date": "2026-12-13"
+ },
+ "uk/guides/savings-tax-2027/": {
+  "hash": "12ad8d643f14e65d",
+  "date": "2026-12-13"
+ },
+ "uk/guides/fixed-mortgage-ending/": {
+  "hash": "3253d3cb235c3c0a",
   "date": "2026-12-13"
  }
 }

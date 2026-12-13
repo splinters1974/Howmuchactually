@@ -55,6 +55,8 @@ export const janGuide = guide({
   <p>Next, see whether a fixed deal would help. Fixing locks in your prices, but it only saves you money if the price cap ends up higher than your fix. The <a href="${L('uk/home-energy/fixed-vs-variable-energy/')}">fixed or variable calculator</a> shows you how much prices would need to rise for it to pay off.</p>
   <p>Then look at where your money goes. In most homes it's heating, drying clothes and hot water that cost the most, far more than lights or chargers. <a href="${L('uk/home-energy/home-running-costs/')}">See what costs most in yours</a>.</p>
   <p>And if you're worried about paying, please don't wait. Get in touch with your supplier early and ask about a payment plan or any help they offer. Citizens Advice can help too, for free.</p>
+  <h2>Would a low standing charge tariff help?</h2>
+  <p>Some suppliers are now offering tariffs with a low or no daily standing charge, in exchange for a higher price for each unit. They suit homes that use little energy, like small flats, because the standing charge is a big part of their bill. Most other homes end up paying more, and with January's rise all in the unit price, a higher unit rate costs more than it did. Put your yearly use and the prices you're offered into our <a href="${L('uk/home-energy/low-standing-charge-tariff/')}">low standing charge calculator</a> to see which side of the line you're on.</p>
   <h2>What happens next</h2>
   <p>Ofgem will announce the price cap for 1 April to 30 June 2027 by 23 February. We'll update our calculators as soon as it does.</p>`,
   sources: ext('https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027', 'Ofgem: changes to the price cap, 1 January to 31 March 2027') + ext('https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges', 'Ofgem: price cap unit rates and standing charges') + ext('https://www.ofgem.gov.uk/energy-regulation/domestic-and-non-domestic/energy-pricing-rules/energy-price-cap', 'Ofgem: energy price cap dates'),
@@ -330,11 +332,183 @@ export const reliefGuide = guide({
   related: Object.assign(['savings-growth', 'pay-rise'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- State Pension tax, 2027/28 ----------
+const SP = E.PENSION_TAX;
+const spT = (o) => E.statePensionTax({ statePension: SP.fullNewSP, ...o });
+const sp0 = spT({}), sp150 = spT({ savings: 150 }), sp500 = spT({ savings: 500 }), sp3k = spT({ otherPension: 3000 });
+const spFullPta = SP.ptaRate * (SP.fullNewSP - SP.personalAllowance);
+const spLimit = SP.fullNewSP + spFullPta * SP.ptaTaper;
+const gbp2 = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const spGuide = guide({
+  path: 'uk/guides/state-pension-tax-2027/', crumb: 'Tax on the State Pension',
+  published: '2026-12-13', reviewed: '13 December 2026',
+  meta: '<span>Reviewed 13 December 2026</span><span>Rules for 2027/28</span><span>Examples, not advice</span>',
+  title: 'Will I pay tax on my State Pension from April 2027? The Pension Tax Allowance explained',
+  description: `From April 2027 the full new State Pension (${gbp2(SP.fullNewSP)}) is above the £12,570 tax-free allowance. Who will pay tax, how the new Pension Tax Allowance works, and worked examples.`,
+  h1: 'Will I pay tax on my State Pension from April 2027?',
+  photo: 'photo-planning-1200', photoAlt: 'An older couple going through paperwork together at a table',
+  standfirst: `From April 2027 the full new State Pension goes above the amount you can earn tax-free for the first time. If it's your only income, you still won't pay tax, because a new Pension Tax Allowance cancels it out. But even a small private pension, or a few hundred pounds of savings interest, can mean a tax bill. Here's who pays, and how much.`,
+  body: (L) => `
+  <h2>The short version</h2>
+  <ul>
+    <li>The full new State Pension will be ${gbp2(SP.fullNewSP)} a year from April 2027. The tax-free Personal Allowance stays at ${gbp(SP.personalAllowance)}.</li>
+    <li>On the State Pension alone, that would mean ${gbp2(sp0.before)} of tax. The new Pension Tax Allowance wipes it out, so you pay nothing.</li>
+    <li>The allowance shrinks as your other income goes up, and it's gone once your total income reaches about ${gbp(spLimit)}.</li>
+    <li>Above that, you pay tax at 20% on everything over ${gbp(SP.personalAllowance)}, like anyone else.</li>
+  </ul>
+
+  <h2>Why this is happening now</h2>
+  <p>The Personal Allowance has been frozen at ${gbp(SP.personalAllowance)} and stays there until 2031. The State Pension goes up every April. In April 2027 it overtakes the allowance, so for the first time, someone with nothing but the full new State Pension would owe Income Tax. The government brought in the Pension Tax Allowance so that they don't.</p>
+
+  <h2>How the Pension Tax Allowance works</h2>
+  <p>It takes up to ${gbp2(spFullPta)} off your tax bill. That's exactly the tax you'd otherwise pay on the full new State Pension: 20% of the gap between ${gbp2(SP.fullNewSP)} and ${gbp(SP.personalAllowance)}.</p>
+  <p>For every £3 your total income goes over ${gbp2(SP.fullNewSP)}, the allowance falls by £1. So it shrinks quickly, and it's gone at about ${gbp(spLimit)}. Total income means everything: pensions, earnings, rent and savings interest, including interest that isn't taxed itself.</p>
+  <p>You don't need to claim it. HMRC applies it if you're over State Pension age and your income qualifies. It can't be passed to a husband, wife or civil partner.</p>
+
+  <h2>Four examples</h2>
+  <table class="period-table num" style="max-width:640px"><caption class="sr-only">Tax in 2027/28 for someone on the full new State Pension</caption>
+    <thead><tr><th scope="col">Full new State Pension plus…</th><th scope="col">Tax before the allowance</th><th scope="col">Tax to pay</th></tr></thead>
+    <tbody>
+      <tr><td>Nothing else</td><td>${gbp2(sp0.before)}</td><td>${gbp2(sp0.tax)}</td></tr>
+      <tr><td>£150 of savings interest</td><td>${gbp2(sp150.before)}</td><td>${gbp2(sp150.tax)}</td></tr>
+      <tr><td>£500 of savings interest</td><td>${gbp2(sp500.before)}</td><td>${gbp2(sp500.tax)}</td></tr>
+      <tr><td>A £3,000 private pension</td><td>${gbp2(sp3k.before)}</td><td>${gbp2(sp3k.tax)}</td></tr>
+    </tbody></table>
+  <p>The savings examples catch people out. The interest itself is tax-free, thanks to the savings allowances, but it still counts towards your total income. That shrinks or removes the Pension Tax Allowance, so you pay tax on your State Pension instead.</p>
+
+  <h2>How you'll pay</h2>
+  <p>If you have a workplace or private pension, HMRC usually takes the tax on your State Pension through that pension's tax code, so it comes out bit by bit and you may not notice. If the State Pension is your main income and HMRC can't collect it that way, it usually sends a letter called a Simple Assessment after the tax year ends, telling you what you owe and when to pay. If the Pension Tax Allowance cancels all your tax, you won't get one.</p>
+  <p>Check any Simple Assessment letter against your own figures. If something looks wrong, you can ask HMRC to look again.</p>
+
+  <h2>Ways to pay less</h2>
+  <ul>
+    <li><strong>Move savings into a cash ISA.</strong> ISA interest doesn't count towards your total income at all, so it can't reduce your Pension Tax Allowance. The cash ISA limit is staying at £20,000 a year.</li>
+    <li><strong>Think about when you take a private pension.</strong> Drawing it in smaller amounts, or in years when your other income is lower, can keep more of it in the lower tax bands. A pension's tax-free lump sum doesn't count as income.</li>
+    <li><strong>Claim what you're owed.</strong> If you or your partner don't use all your Personal Allowance, the Marriage Allowance can move part of it across and save up to £252 a year, if neither of you pays higher-rate tax.</li>
+  </ul>
+  <p class="hint">This guide explains how the rules work. It isn't personal tax advice. MoneyHelper and Age UK give free guidance on pensions and tax in retirement.</p>
+
+  <h2>Check your own figures</h2>
+  <p>Put your State Pension and any other income into our <a href="${L('uk/money/state-pension-tax-calculator/')}">State Pension tax calculator</a> to see what you'd pay in 2027/28. If you have savings outside an ISA, our <a href="${L('uk/money/savings-tax-calculator/')}">savings tax calculator</a> shows how much of the interest is taxed.</p>`,
+  sources: ext('https://www.gov.uk/government/publications/pension-tax-allowance-explainer/pension-tax-allowance-explainer', 'gov.uk: Pension Tax Allowance explainer, 2027/28 figures and worked examples') + ext('https://www.gov.uk/new-state-pension/what-youll-get', "gov.uk: the new State Pension, what you'll get") + ext('https://www.gov.uk/simple-assessment', 'gov.uk: Simple Assessment') + ext('https://www.gov.uk/marriage-allowance', 'gov.uk: Marriage Allowance') + ext('https://www.which.co.uk/news/article/people-relying-solely-on-the-state-pension-will-not-pay-income-tax-a5PJu6c56BWB', 'Which?: most State Pensions could still be taxed despite the new exemption'),
+  related: Object.assign(['state-pension-tax', 'savings-tax'], { heading: 'Work it out for yourself' })
+});
+
+// ---------- Savings tax, 2027/28 ----------
+const sv = (i, x, y = '2027') => E.savingsTax({ income: i, interest: x, year: y }).tax;
+const svNow = sv(35000, 1800, '2026'), svNext = sv(35000, 1800);
+const svHiNow = sv(60000, 2500, '2026'), svHiNext = sv(60000, 2500);
+const svBondOnce = sv(35000, 2700), svBondYear = sv(35000, 900);
+const svCoupleHi = sv(60000, 2000), svCoupleLo = sv(20000, 2000);
+export const savGuide = guide({
+  path: 'uk/guides/savings-tax-2027/', crumb: 'Savings tax from April 2027',
+  published: '2026-12-13', reviewed: '13 December 2026',
+  meta: '<span>Reviewed 13 December 2026</span><span>Rates from the October 2026 Budget</span><span>Examples, not advice</span>',
+  title: 'Savings tax rises to 24% in April 2027: how to keep your interest tax-free',
+  description: 'From 6 April 2027, tax on savings interest rises to 24%, 44% and 49%. Who it affects, the allowances that still apply, the cash ISA limit and five ways to pay less.',
+  h1: 'Savings tax rises to 24%: how to keep your interest tax-free',
+  photo: 'photo-savings-tax-1200', photoAlt: 'A savings passbook and pound coins on a kitchen table beside a laptop showing a rising line',
+  standfirst: `From 6 April 2027, the tax on savings interest goes up by four percentage points. Most savers still won't pay any, thanks to the tax-free allowances, but with interest rates where they are, more people are going over them. Here's who it affects, and the simple ways to keep more of your interest.`,
+  body: (L) => `
+  <h2>What's changing</h2>
+  <p>The October 2026 Budget raised the tax on savings interest for a second time. From 6 April 2027 it will be:</p>
+  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Tax rates on savings interest</caption>
+    <thead><tr><th scope="col">You pay tax at</th><th scope="col">Now (2026/27)</th><th scope="col">From April 2027</th></tr></thead>
+    <tbody><tr><td>Basic rate</td><td>20%</td><td>24%</td></tr><tr><td>Higher rate</td><td>40%</td><td>44%</td></tr><tr><td>Additional rate</td><td>45%</td><td>49%</td></tr></tbody></table>
+  <p>These rates apply across the UK, including Scotland. If you read about 22%, 42% and 47%, that was last year's plan, and it's been overtaken.</p>
+
+  <h2>What hasn't changed</h2>
+  <ul>
+    <li><strong>The Personal Savings Allowance:</strong> £1,000 of interest a year is tax-free if you're a basic-rate taxpayer, £500 if you're a higher-rate taxpayer, and nothing at the additional rate.</li>
+    <li><strong>The starting rate for savings:</strong> if your other income is below £17,570, up to £5,000 more interest can be tax-free. It's frozen until 2031.</li>
+    <li><strong>The cash ISA limit:</strong> still £20,000 a year for everyone. The cut to £12,000 for under-65s was scrapped in the October 2026 Budget, so ignore older articles that say otherwise.</li>
+  </ul>
+
+  <h2>What it means in pounds</h2>
+  <p>Someone earning £35,000 with £40,000 saved at 4.5% gets £1,800 of interest a year. The first £1,000 is tax-free, so they pay tax on £800: ${gbp(svNow)} this year, and ${gbp(svNext)} from April.</p>
+  <p>A higher-rate taxpayer earning £60,000 with £2,500 of interest only gets a £500 allowance. They pay ${gbp(svHiNow)} this year, and ${gbp(svHiNext)} from April.</p>
+
+  <h2>Five ways to pay less</h2>
+  <p><strong>1. Use your cash ISA first.</strong> Interest in an ISA is tax-free and doesn't count towards your allowances or your income. You can put in up to £20,000 a year, and a new allowance starts on 6 April, so this tax year and next give you two chances in a few months.</p>
+  <p><strong>2. Watch fixed-rate bonds that pay out at the end.</strong> Interest is taxed in the tax year it's paid. A bond that pays all its interest when it matures puts several years' worth into one year. Take £20,000 in a three-year bond at 4.5%: paid in one go, the £2,700 of interest would mean ${gbp(svBondOnce)} of tax for a basic-rate taxpayer earning £35,000 from April. Paid yearly, at £900 a year, it would all be within the allowance. If you're choosing a bond, look for one that pays interest each year or each month.</p>
+  <p><strong>3. Share savings with a partner who pays less tax.</strong> Each of you has your own allowances. If a higher-rate taxpayer on £60,000 has £2,000 of interest, they pay ${gbp(svCoupleHi)} a year from April. If their partner earns £20,000 and holds the same savings instead, the tax is ${gbp(svCoupleLo)}. The money does become theirs, though, so only do it if you're both comfortable with that.</p>
+  <p><strong>4. Don't forget Premium Bonds.</strong> Prizes are tax-free and don't use up your allowances. You don't earn a fixed rate, and most people win less than the advertised prize rate, so treat them as a home for some savings, not all.</p>
+  <p><strong>5. If you're a pensioner, check the knock-on effect.</strong> From April 2027, savings interest can shrink the new Pension Tax Allowance even when the interest itself isn't taxed. Our guide on <a href="${L('uk/guides/state-pension-tax-2027/')}">tax on the State Pension</a> explains how.</p>
+
+  <h2>Do you need to do anything?</h2>
+  <p>Usually not. Banks and building societies tell HMRC how much interest you've earned. If you're employed or get a private pension, HMRC normally collects any tax by changing your tax code. Otherwise it may send a Simple Assessment letter. If you already fill in a Self Assessment return, include your interest on it.</p>
+  <p class="hint">This guide explains how the rules work. It isn't personal financial or tax advice.</p>
+
+  <h2>Check your own figures</h2>
+  <p>Our <a href="${L('uk/money/savings-tax-calculator/')}">savings tax calculator</a> shows what you'd pay this year and from April, and how much a cash ISA would save you.</p>`,
+  sources: ext('https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-and-savings-income/income-tax-changes-to-tax-rates-for-property-and-savings-income', 'gov.uk: tax rates for savings income from April 2027 (24%, 44% and 49%), published October 2026') + ext('https://www.gov.uk/apply-tax-free-interest-on-savings', 'gov.uk: tax on savings interest, the starting rate and Personal Savings Allowance') + ext('https://www.moneysavingexpert.com/news/2026/10/cash-isa-limit-cut-cancelled/', 'MoneySavingExpert: cash ISA limit to stay at £20,000') + ext('https://www.raisin.com/en-gb/newsroom/autumn-budget-2026/', 'Raisin: Autumn Budget 2026, what it means for savings') + ext('https://www.gov.uk/individual-savings-accounts', 'gov.uk: Individual Savings Accounts (ISAs)'),
+  related: Object.assign(['savings-tax', 'savings-growth'], { heading: 'Work it out for yourself' })
+});
+
+// ---------- Fixed mortgage ending ----------
+const mSvr = E.mortgageRateChange({ balance: 150000, years: 20, fromPct: 4, toPct: 6.74 });
+const mNew = E.mortgageRateChange({ balance: 150000, years: 20, fromPct: 4, toPct: 4.5 });
+const mLong = E.mortgageRateChange({ balance: 150000, years: 25, fromPct: 4, toPct: 4.5 });
+export const mortGuide = guide({
+  path: 'uk/guides/fixed-mortgage-ending/', crumb: 'Fixed mortgage ending',
+  published: '2026-12-13', reviewed: '13 December 2026',
+  meta: '<span>Reviewed 13 December 2026</span><span>Bank Rate 4% from 5 November 2026</span><span>Examples, not advice</span>',
+  title: 'Fixed-rate mortgage ending? What to do in the last six months',
+  description: 'Your fixed mortgage deal is ending. When to lock in a new rate, what happens if you drop onto the standard variable rate, whether to extend your term, and where to get help.',
+  h1: 'Your fixed mortgage deal is ending: what to do in the last six months',
+  photo: 'photo-mortgage-1200', photoAlt: 'Someone at a kitchen table reading a letter beside a laptop, with a row of houses outside',
+  standfirst: `If your fixed rate ends in the next six months, the most expensive thing you can do is nothing. Let it run out and you'll usually move onto your lender's standard variable rate, which can cost hundreds of pounds a month more. Here's what to do, and when.`,
+  body: (L) => `
+  <h2>The short version</h2>
+  <ul>
+    <li>Start looking about six months before your deal ends. Many lenders let you lock in a new rate that far ahead.</li>
+    <li>Lock in a rate, then keep watching. If rates fall before your deal ends, you can usually switch to a cheaper one.</li>
+    <li>Don't drift onto the standard variable rate. On a £150,000 mortgage with 20 years left, going from 4% to 6.74% would add about ${gbp(mSvr.month)} a month.</li>
+  </ul>
+
+  <h2>What happens when a fixed deal ends</h2>
+  <p>Unless you've arranged something new, your mortgage moves onto your lender's standard variable rate (SVR). It's usually much higher than the deals on offer, and your lender can change it whenever it likes. Nationwide's, for example, is 6.74% from 1 December 2026.</p>
+  <table class="period-table num" style="max-width:600px"><caption class="sr-only">Monthly payment on £150,000 over 20 years</caption>
+    <thead><tr><th scope="col">£150,000, 20 years left</th><th scope="col">Monthly payment</th><th scope="col">Change</th></tr></thead>
+    <tbody><tr><td>Your old fixed rate, 4%</td><td>${gbp(mNew.from)}</td><td>–</td></tr>
+    <tr><td>A new fixed rate, 4.5%</td><td>${gbp(mNew.to)}</td><td>+${gbp(mNew.month)}</td></tr>
+    <tr><td>Standard variable rate, 6.74%</td><td>${gbp(mSvr.to)}</td><td>+${gbp(mSvr.month)}</td></tr></tbody></table>
+  <p class="hint">The 4.5% is an example, not a rate we've found for you. Use what you're offered.</p>
+
+  <h2>Your two main options</h2>
+  <p><strong>Stay with your lender (a product transfer).</strong> Your lender offers you a new deal. It's usually quick, often needs no new affordability checks or valuation, and can have low or no fees. Your lender will usually write to you a few months before your deal ends, but you can ask sooner.</p>
+  <p><strong>Move to a new lender (a remortgage).</strong> You might get a better rate, especially if your home has gone up in value and you now owe a smaller share of it. It takes longer, and there are checks, a valuation and sometimes legal fees. Start earlier if you want to do this.</p>
+  <p>A fee-free broker can compare both for you. Look at the total cost over the deal, including fees, not just the rate. A low rate with a £1,000 fee can cost more than a slightly higher rate with none, especially on a smaller mortgage.</p>
+
+  <h2>Fixed or tracker?</h2>
+  <p>A fixed rate means your payment can't go up during the deal, but you'll usually pay a fee to leave early. A tracker follows Bank Rate, so it falls when rates fall and rises when they rise. Bank Rate went up to 4% on 5 November 2026, and the Bank of England's next decision is on 17 December. If certainty matters more to you than the chance of a lower payment, fixing makes more sense.</p>
+
+  <h2>If the new payment is too much</h2>
+  <p><strong>Extending your term</strong> lowers the monthly payment but means paying more interest overall. At 4.5%, taking our example from 20 years to 25 cuts the payment to about ${gbp(mLong.to)} a month, ${gbp(mNew.to - mLong.to)} less than over 20 years. You can often shorten it again later, or overpay to catch up.</p>
+  <p><strong>Talk to your lender early</strong> if you're worried about paying. Lenders have to look at options, such as a longer term or a short spell of lower payments. The FCA says just talking to your lender about your options won't affect your credit score. MoneyHelper gives free guidance, and StepChange and Citizens Advice give free debt advice.</p>
+
+  <h2>Before you sign</h2>
+  <ul>
+    <li>Check the date your current deal ends, and any early repayment charge if you leave before then.</li>
+    <li>Ask for the total cost over the new deal, fees included.</li>
+    <li>Keep the offer in writing, and diary a reminder a few weeks before the switch date to check rates again.</li>
+  </ul>
+  <p class="hint">This guide explains how things usually work. It isn't mortgage advice. Your lender's figures are the ones to go by.</p>
+
+  <h2>Check your own figures</h2>
+  <p>Our <a href="${L('uk/money/mortgage-rate-rise-calculator/')}">mortgage rate rise calculator</a> shows exactly what a new rate would do to your monthly payment. To compare a longer term with overpaying, use our <a href="${L('uk/money/mortgage-overpayment-calculator/')}">mortgage calculator</a>.</p>`,
+  sources: ext('https://www.moneyhelper.org.uk/en/homes/buying-a-home/remortgaging-to-cut-costs', 'MoneyHelper: remortgaging, and when to start looking') + ext('https://www.moneyhelper.org.uk/content/dam/maps/en/homes/problems-paying-your-mortgage-april-2026.pdf', 'MoneyHelper: problems paying your mortgage (April 2026)') + ext('https://www.nationwide.co.uk/mortgages/bank-of-england-base-rate-changes-and-your-mortgage', 'Nationwide: Bank Rate up to 4% on 5 November 2026, and its standard mortgage rate of 6.74% from 1 December 2026') + ext('https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate', 'Bank of England: Bank Rate and decision dates') + ext('https://www.fca.org.uk/news/press-releases/fca-confirms-help-mortgage-borrowers-struggling-payments', 'FCA: help for mortgage borrowers struggling with payments, and talking to your lender won\'t affect your credit rating'),
+  related: Object.assign(['mortgage-rate-rise', 'mortgage-overpay'], { heading: 'Work it out for yourself' })
+});
+
 export const guidesIndex = page({
-  path: 'uk/guides/', title: 'UK money guides: energy bills, heating, tax and pensions | How Much Actually?', description: 'Plain-English guides with real figures: the January 2027 price cap rise, whether to leave the heating on, the £100k tax trap and claiming pension tax relief. Each links to a free calculator.', active: 'guides',
+  path: 'uk/guides/', title: 'UK money guides: energy bills, tax, savings, pensions and mortgages | How Much Actually?', description: 'Plain-English guides with real figures: tax on the State Pension and savings from April 2027, fixed mortgages ending, the January price cap rise and the £100k tax trap. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']],
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/state-pension-tax-2027/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Will I pay tax on my State Pension from April 2027?</h3><p>Who pays, how the new Pension Tax Allowance works, and why a little savings interest can mean a tax bill.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/savings-tax-2027/')}"><img src="${L('assets/img/photo-savings-tax-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Savings tax rises to 24%: how to keep your interest tax-free</h3><p>What changes in April 2027, the allowances that don't, and five ways to pay less, including the fixed-bond trap.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/fixed-mortgage-ending/')}"><img src="${L('assets/img/photo-mortgage-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Home</span><h3>Your fixed mortgage deal is ending: what to do</h3><p>When to lock in a new rate, what the standard variable rate costs you, and what to do if the new payment is too much.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/claim-higher-rate-pension-tax-relief/')}"><img src="${L('assets/img/photo-savings-jar-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Higher-rate taxpayer? You may be owed pension tax relief</h3><p>How to check if you're missing out, how much it could be, and how to claim up to four years back before the 31 January deadline.</p><div class="guide-meta">5 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-it-cheaper-to-leave-heating-on-all-day/')}"><img src="${L('assets/img/photo-home-heating-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>Is it cheaper to leave the heating on all day?</h3><p>For most homes, no. Why, the exceptions (including heat pumps), and what really cuts your heating bill.</p><div class="guide-meta">4 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/100k-tax-trap/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>The £100,000 tax trap, and how to get out of it</h3><p>Why you keep only 38p of each extra pound between £100,000 and £125,140, the childcare cliff edge, and how pension contributions win it back.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>

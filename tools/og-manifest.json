@@ -312,9 +312,27 @@
   "kicker": "Guide"
  },
  {
+  "path": "uk/guides/state-pension-tax-2027/",
+  "slug": "guides-state-pension-tax-2027",
+  "headline": "Will I pay tax on my State Pension from April 2027?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/savings-tax-2027/",
+  "slug": "guides-savings-tax-2027",
+  "headline": "Savings tax rises to 24%: how to keep your interest tax-free",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/fixed-mortgage-ending/",
+  "slug": "guides-fixed-mortgage-ending",
+  "headline": "Your fixed mortgage deal is ending: what to do in the last six months",
+  "kicker": "Guide"
+ },
+ {
   "path": "uk/guides/",
   "slug": "guides",
-  "headline": "UK money guides: energy bills, heating, tax and pensions",
+  "headline": "UK money guides: energy bills, tax, savings, pensions and mortgages",
   "kicker": ""
  }
 ]

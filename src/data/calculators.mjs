@@ -137,6 +137,12 @@ export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small 
 
 // Guides, for the site search (kept apart from CALCS so the calculator finder doesn't recommend them)
 export const GUIDE_INDEX = [
+  { q: 'Will I pay tax on my State Pension from April 2027?', path: 'uk/guides/state-pension-tax-2027/', short: 'Who pays, how the new Pension Tax Allowance works, and worked examples.',
+    keys: ['state pension', 'state pension tax', 'pension tax allowance', 'pensioner', 'retired', 'simple assessment', 'personal allowance', 'tax', 'marriage allowance'] },
+  { q: 'Savings tax rises to 24%: how to keep your interest tax-free', path: 'uk/guides/savings-tax-2027/', short: 'What changes in April 2027, the allowances that stay, and five ways to pay less.',
+    keys: ['savings tax', 'tax on savings', 'interest', 'isa', 'cash isa', 'personal savings allowance', 'fixed rate bond', 'premium bonds', 'savings', '24%'] },
+  { q: 'Your fixed mortgage deal is ending: what to do', path: 'uk/guides/fixed-mortgage-ending/', short: 'When to lock in a new rate, the cost of the standard variable rate, and what to do if you can\'t afford it.',
+    keys: ['mortgage', 'fixed rate', 'remortgage', 'product transfer', 'standard variable rate', 'svr', 'tracker', 'bank rate', 'interest rate', 'mortgage ending'] },
   { q: 'Higher-rate taxpayer? You may be owed pension tax relief', path: 'uk/guides/claim-higher-rate-pension-tax-relief/', short: 'How to check if you\'re owed extra pension tax relief, how much, and how to claim up to four years back.',
     keys: ['pension tax relief', 'tax relief', 'higher rate', '40%', 'relief at source', 'net pay', 'self assessment', 'tax return', 'claim', 'reclaim', 'backdate', 'sipp', 'nest', 'pension', 'tax refund'] },
   { q: 'Is it cheaper to leave the heating on all day?', path: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', short: 'For most homes with a boiler, no. Why, the exceptions, and what really cuts the bill.',
@@ -152,11 +158,11 @@ export const GUIDE_INDEX = [
 ].map((g) => ({ ...g, areaName: 'Guide' }));
 
 // Which guides each calculator points to (shown as a "Read the guide" box on the calculator page)
-const G = { heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/' };
+const G = { heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/' };
 export const CALC_GUIDES = {
   'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'fixed-vs-variable-tariff': [G.cap],
   'electric-heater-running-costs': [G.heat], 'gas-vs-electric-heating': [G.heat], 'electric-blanket-vs-heating': [G.heat],
   'economy-7': [G.heat], 'heat-pump-worth-it': [G.heat], 'new-boiler': [G.heat],
   'christmas-dinner': [G.xmas], 'christmas-lights': [G.xmas],
-  'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief], 'car-cost-per-mile': [G.k100]
+  'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief, G.sav], 'state-pension-tax': [G.sp, G.sav], 'savings-tax': [G.sav, G.sp], 'mortgage-rate-rise': [G.mort], 'mortgage-overpay': [G.mort], 'car-cost-per-mile': [G.k100]
 };

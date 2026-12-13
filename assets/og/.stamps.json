@@ -36,7 +36,7 @@
  "accessibility": "61c6deab1f56",
  "guides-january-2027-energy-price-cap": "692a46d7271a",
  "guides-cost-of-cooking-christmas-dinner": "fd5fcdf944cc",
- "guides": "93613d37b78a",
+ "guides": "189f14b4ce46",
  "how-we-make-money": "1c55a0f74aa5",
  "money-cost-of-moving-house": "9bdaf94d5f9b",
  "money-mortgage-overpayment-calculator": "fce0f9025bfc",
@@ -51,5 +51,8 @@
  "home-energy-low-standing-charge-tariff": "e3776c940a2a",
  "money-state-pension-tax-calculator": "4c6700818cb2",
  "money-mortgage-rate-rise-calculator": "c298fea24255",
- "money-savings-tax-calculator": "8ff43a34a478"
+ "money-savings-tax-calculator": "8ff43a34a478",
+ "guides-state-pension-tax-2027": "a31bf989f61f",
+ "guides-savings-tax-2027": "0293dcc603f1",
+ "guides-fixed-mortgage-ending": "c1b283027502"
 }
