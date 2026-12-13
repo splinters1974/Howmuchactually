@@ -298,3 +298,24 @@ test('state pension tax: rent taxed at the 24% property rate outside Scotland', 
   const r = E.statePensionTax({ statePension: 13036.40, property: 1000 });
   close(r.propTax, 240, 0.01); close(r.tax, 93.28 + 240, 0.01);
 });
+test('savings tax: basic-rate saver, £2,000 interest, 20% now and 24% from April 2027', () => {
+  close(E.savingsTax({ income: 30000, interest: 2000, year: '2026' }).tax, 200, 0.01);
+  close(E.savingsTax({ income: 30000, interest: 2000, year: '2027' }).tax, 240, 0.01);
+});
+test('savings tax: low income uses the starting rate for savings', () => {
+  const r = E.savingsTax({ income: 15000, interest: 3000 });
+  close(r.srs, 2570, 0.01); close(r.tax, 0, 0.01);
+});
+test('savings tax: higher-rate saver gets £500 and pays 44%', () => {
+  const r = E.savingsTax({ income: 60000, interest: 3000 });
+  close(r.psa, 500, 0.01); close(r.tax, 1100, 0.01);
+});
+test('savings tax: interest that pushes into the higher band', () => {
+  // taxable 37,430 + 1,000 interest: the £500 PSA still uses up the basic band, so the other £500 is at 44%
+  const r = E.savingsTax({ income: 50000, interest: 1000 });
+  close(r.psa, 500, 0.01); close(r.tax, 220, 0.01);
+});
+test('savings tax: additional-rate taxpayer has no allowance', () => {
+  const r = E.savingsTax({ income: 200000, interest: 1000 });
+  close(r.psa, 0, 0.01); close(r.tax, 490, 0.01);
+});

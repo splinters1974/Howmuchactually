@@ -444,6 +444,30 @@
     return { total, before, pta, relief, tax, monthly: tax / 12, taxFreeSavings: srs + psa + Math.min(savings, Math.max(0, pa - main - property)), savTax, propTax };
   }
 
+  // ---------- Tax on savings interest ----------
+  // Sources: gov.uk tax on savings interest; gov.uk changes to tax rates for property and savings income (29 Oct 2026):
+  // 24/44/49% from 6 April 2027, UK-wide. Starting rate £5,000 and PSA £1,000/£500/£0 unchanged.
+  const SAVINGS_TAX = {
+    years: { '2026': { label: '2026/27', bands: [[37700, 0.20], [125140, 0.40], [Infinity, 0.45]] },
+             '2027': { label: '2027/28', bands: [[37700, 0.24], [125140, 0.44], [Infinity, 0.49]] } },
+    startingSavings: 5000, psa: { basic: 1000, higher: 500, additional: 0 }
+  };
+  function savingsTax({ income = 0, interest = 0, year = '2027' }) {
+    assertInputs({ income, interest });
+    const Y = SAVINGS_TAX.years[year];
+    const pa = Math.max(0, TAX.personalAllowance - Math.max(0, income + interest - TAX.taperFrom) / 2);
+    const tMain = Math.max(0, income - pa);
+    const fromPA = Math.min(interest, Math.max(0, pa - income));
+    let s = interest - fromPA;
+    const srs = Math.min(s, Math.max(0, SAVINGS_TAX.startingSavings - tMain)); s -= srs;
+    const taxableAll = tMain + srs + s;
+    const band = taxableAll > 125140 ? 'additional' : taxableAll > 37700 ? 'higher' : 'basic';
+    const psa = Math.min(s, SAVINGS_TAX.psa[band]); s -= psa;
+    const from = tMain + srs + psa;
+    const tax = bandTax(from + s, Y.bands) - bandTax(from, Y.bands);
+    return { interest, tax, taxed: s, taxFree: interest - s, fromPA, srs, psa, psaAllowance: SAVINGS_TAX.psa[band], band, label: Y.label };
+  }
+
   // ---------- Mortgage rate change ----------
   function mortgageRateChange({ balance, years, fromPct, toPct, interestOnly = false }) {
     assertInputs({ balance, years, fromPct, toPct });
@@ -459,7 +483,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, mortgageRateChange, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

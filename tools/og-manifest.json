@@ -234,6 +234,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/savings-tax-calculator/",
+  "slug": "money-savings-tax-calculator",
+  "headline": "How much tax will I pay on my savings?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/money/mortgage-rate-rise-calculator/",
   "slug": "money-mortgage-rate-rise-calculator",
   "headline": "How much will my mortgage go up?",

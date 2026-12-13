@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "bed0b5fc327f4cbc",
+  "hash": "716a2d38667ae310",
   "date": "2026-12-13"
  },
  "uk/home-energy/": {
@@ -32,7 +32,7 @@
   "date": "2026-12-13"
  },
  "uk/money/": {
-  "hash": "9306da4d188f7af5",
+  "hash": "c7ec88eb244b0536",
   "date": "2026-12-13"
  },
  "uk/car/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-10"
  },
  "uk/all-calculators/": {
-  "hash": "9d974bfe1fb41c4d",
+  "hash": "2969c6b9e21aad3a",
   "date": "2026-12-13"
  },
  "uk/my-home/": {
@@ -205,6 +205,10 @@
  },
  "uk/money/state-pension-tax-calculator/": {
   "hash": "2693d7faff244abe",
+  "date": "2026-12-13"
+ },
+ "uk/money/savings-tax-calculator/": {
+  "hash": "acda79ba25193564",
   "date": "2026-12-13"
  }
 }
