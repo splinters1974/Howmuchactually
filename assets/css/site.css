@@ -730,3 +730,13 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .more-appliances > summary::-webkit-details-marker { display: none; }
 .more-appliances > summary::before { content: '+'; display: inline-grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 50%; font-weight: 700; line-height: 1; }
 .more-appliances[open] > summary::before { content: '\2212'; }
+/* Energy bill: editable prices, grouped now / new */
+.calc-panel .price-boxes .price-group { margin: 6px 0 4px; padding: 12px 14px 4px; border: 1px solid var(--line); border-radius: 12px; }
+.calc-panel .price-boxes .price-group + .price-group { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.calc-panel .price-boxes .price-group legend { font-size: .98rem; padding: 0 6px; margin-bottom: 2px; }
+.calc-panel .price-boxes .form-row { margin: 8px 0; }
+.calc-panel .price-boxes [data-cap-reset] { margin-top: 10px; }
+.calc-panel .price-boxes .form-row { grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 10px; }
+.calc-panel .price-boxes label { font-size: .9rem; }
+.calc-panel .price-boxes .fuel-label { font-weight: 700; color: var(--navy-900); margin: 8px 0 0; font-size: .95rem; }
+.calc-panel .price-boxes .price-group { padding: 10px 12px 2px; }

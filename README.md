@@ -245,6 +245,10 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - **Economy 7 starting prices:** `TARIFFS.e7` in tariffs.js holds EDF Standard (Variable) Economy 7 day, night and standing charge by region (Direct Debit) for the current and next cap periods, from EDF's published price PDFs. UPDATE EVERY QUARTER with the price cap. Check: the 14-area average at 3,400 kWh, 42% night, should reproduce Ofgem's Economy 7 cap level (£1,046 for Oct-Dec 2026).
 - **v0.20 new calculators:** low standing charge tariff (uk/home-energy/low-standing-charge-tariff/, follows cap rates by area and period; example low tariff is cost-neutral at typical use), State Pension tax 2027/28 (uk/money/state-pension-tax-calculator/, `PENSION_TAX` in engine.js, Pension Tax Allowance with £1 per £3 taper, checked against gov.uk worked examples; UPDATE for 2028/29 each April and when Scottish 2027/28 rates are set), mortgage rate rise (uk/money/mortgage-rate-rise-calculator/; Nationwide SMR 6.74% is cited in the hint, check it when Bank Rate changes).
 
+## v0.22
+- Energy bill increase calculator: editable unit rates and standing charges for "now" and "from January", pre-filled from the cap for the chosen region and payment method. People can swap in a fixed deal or a quote; boxes they've typed in keep their value when the region changes, and "Go back to price cap prices" clears them. A saved fixed deal on My home fills both sets. Result labels switch to "your current/new prices" when edited, and the verdict handles a cheaper quote. Sense checks for pounds-not-pence and swapped figures.
+- Fixed a heading-level skip in the bill result card.
+
 ## v0.21: gym membership and new job calculators, two guides, guide photo refresh (14 December 2026)
 
 - **Is my gym membership worth it?** (`uk/money/is-my-gym-membership-worth-it/`, cluster `subscriptions`): cost per visit, break-even visits a month, pay-as-you-go comparison, minimum-term lock-in. Engine: `membershipValue`. Starting prices are labelled examples (£30 a month, £8 a visit), not a real gym. Photo `photo-gym-*` and `thumb-gym` from the owner's Drive (`gym-calculator-hero.png`, 14 Dec 2026).
