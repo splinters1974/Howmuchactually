@@ -200,6 +200,41 @@
     return { a, b, extraGross, extraNet, keep: extraGross > 0 ? extraNet / extraGross : 0, extraPension: b.pension - a.pension };
   }
 
+  // ---------- New job or stay? Take-home after tax, NI, pension, student loan and commuting, plus time spent travelling ----------
+  // Working weeks: 52 less the 5.6 weeks' statutory holiday = 46.4 (gov.uk holiday pay guidance).
+  const WORK_WEEKS = 46.4;
+  // job: gross, pensionPct (yours), employerPct, sacrifice, hoursWeek, officeDays (days a week travelling in),
+  // milesEachWay, pencePerMile (driving), travelMonth (tickets, parking and other travel a month), minsEachWay
+  function jobCosts(job, { scotland = false, loans = [], weeks = WORK_WEEKS } = {}) {
+    const { gross, pensionPct = 0, employerPct = 0, sacrifice = false, hoursWeek = 0, officeDays = 0, milesEachWay = 0, pencePerMile = 0, travelMonth = 0, minsEachWay = 0 } = job;
+    assertInputs({ gross, pensionPct, employerPct, hoursWeek, officeDays, milesEachWay, pencePerMile, travelMonth, minsEachWay });
+    const th = takeHome({ gross, scotland, pensionPct, sacrifice, loans });
+    const days = Math.min(officeDays, 7) * weeks;
+    const driving = days * 2 * milesEachWay * pencePerMile / 100;
+    const commute = driving + travelMonth * 12;
+    const commuteHours = days * 2 * minsEachWay / 60;
+    const workHours = hoursWeek * weeks;
+    const net = th.net - commute;
+    const hours = workHours + commuteHours;
+    return { th, days, driving, commute, net, employer: gross * employerPct / 100, commuteHours, workHours, hours, hourly: hours > 0 ? net / hours : 0 };
+  }
+  function jobCompare(current, offer, opts = {}) {
+    const a = jobCosts(current, opts), b = jobCosts(offer, opts);
+    return { a, b, net: b.net - a.net, pension: (b.th.pension + b.employer) - (a.th.pension + a.employer), commuteHours: b.commuteHours - a.commuteHours, hourly: b.hourly - a.hourly, weeks: opts.weeks || WORK_WEEKS };
+  }
+
+  // ---------- Is a membership worth it? Cost per visit against paying each time ----------
+  // monthly fee, joinFee (one-off, counted in the first year), visitsMonth, payg (price of one visit without membership), termMonths (minimum term)
+  function membershipValue({ monthly, joinFee = 0, visitsMonth, payg = 0, termMonths = 0 }) {
+    assertInputs({ monthly, joinFee, visitsMonth, payg, termMonths });
+    const year = monthly * 12 + joinFee;
+    const visitsYear = visitsMonth * 12;
+    const perVisit = visitsYear > 0 ? year / visitsYear : Infinity;
+    const paygYear = visitsYear * payg;
+    const breakEven = payg > 0 ? (monthly + joinFee / 12) / payg : Infinity; // visits a month where both cost the same
+    return { year, visitsYear, perVisit, paygYear, saving: paygYear - year, breakEven, lockedIn: monthly * termMonths + joinFee };
+  }
+
   // ---------- Estimating a home's yearly use from its size ----------
   // Anchored to Ofgem's 2026 Typical Domestic Consumption Values (from 1 July 2026):
   // low = flat or 1-bed, 1-2 people; medium = 2-3 bed, 2-3 people; high = 4+ bed, 4-5 people.
@@ -483,7 +518,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

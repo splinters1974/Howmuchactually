@@ -1,5 +1,6 @@
 import { page, relatedCard, CHECKED, SITE, ogSlug } from '../lib/layout.mjs';
 import { createRequire } from 'node:module';
+import { PPM, GYM_EX, JOB_EX } from './calculators8.mjs';
 
 const REVIEWED = '5 December 2026';
 const article = (path, headline, description, published = '2026-12-05') => ({ '@type': 'Article', '@id': SITE + path + '#article', headline, description, datePublished: published, dateModified: '%%UPDATED%%', inLanguage: 'en-GB', mainEntityOfPage: { '@id': SITE + path + '#page' }, image: SITE + 'assets/og/' + ogSlug(path) + '.png', author: { '@id': SITE + '#org' }, publisher: { '@id': SITE + '#org' } });
@@ -29,7 +30,7 @@ export const janGuide = guide({
   description: 'Prices rise 26% on 1 January 2027. Electricity goes up to 32.69p per kWh and gas to 10.96p. What it means for your bill, who it affects and what you can still do.',
   h1: "January's energy price rise, explained",
   standfirst: "From 1 January, energy prices for most homes go up by about a quarter. If that's got you worried, you're far from alone. Here's what's changing, who it affects, and what you can still do about it.",
-  photo: 'photo-smart-meter-1200', photoAlt: 'Smart energy display on a kitchen worktop',
+  photo: 'photo-household-budget-1200', photoAlt: 'A family going through their bills with a calculator at the kitchen table',
   body: (L) => `
   <h2>What's changing</h2>
   <p>Ofgem, the energy regulator, sets a limit on what suppliers can charge for each unit of energy, and for the daily standing charge, if you're on a standard variable tariff. That limit is the price cap. From 1 January to 31 March 2027 it goes up by 26% for a typical home that has gas and electricity and pays by Direct Debit.</p>
@@ -289,7 +290,7 @@ export const reliefGuide = guide({
   title: 'Higher-rate taxpayer? How to claim the pension tax relief you may be owed | How Much Actually?',
   description: 'If you pay 40% or 45% tax and pay into a relief at source pension, you may be owed hundreds of pounds a year. How to check, how much, and how to claim, including up to four years back.',
   h1: 'Higher-rate taxpayer? You may be owed pension tax relief',
-  photo: 'photo-savings-jar-1200', photoAlt: 'A glass jar full of pound coins next to an open notebook',
+  photo: 'photo-family-savings-1200', photoAlt: 'A family at the kitchen table with a tablet, a calculator and a jar of coins',
   standfirst: `If you pay tax at 40% or 45% and your pension takes your payments after tax, there's a good chance HMRC owes you money. Paying ${gbp(relMonthly)} a month in, that's about ${gbp(relExtra)} a year, and you can usually claim up to four years back. Here's how to tell if it applies to you, and how to claim before the 31 January Self Assessment deadline.`,
   body: (L) => `
   <h2>The short version</h2>
@@ -346,7 +347,7 @@ export const spGuide = guide({
   title: 'Will I pay tax on my State Pension from April 2027? The Pension Tax Allowance explained',
   description: `From April 2027 the full new State Pension (${gbp2(SP.fullNewSP)}) is above the £12,570 tax-free allowance. Who will pay tax, how the new Pension Tax Allowance works, and worked examples.`,
   h1: 'Will I pay tax on my State Pension from April 2027?',
-  photo: 'photo-planning-1200', photoAlt: 'An older couple going through paperwork together at a table',
+  photo: 'photo-pension-couple-1200', photoAlt: 'A couple going through their pension paperwork together at a table',
   standfirst: `From April 2027 the full new State Pension goes above the amount you can earn tax-free for the first time. If it's your only income, you still won't pay tax, because a new Pension Tax Allowance cancels it out. But even a small private pension, or a few hundred pounds of savings interest, can mean a tax bill. Here's who pays, and how much.`,
   body: (L) => `
   <h2>The short version</h2>
@@ -501,19 +502,125 @@ export const mortGuide = guide({
   related: Object.assign(['mortgage-rate-rise', 'mortgage-overpay'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- Gym membership guide ----------
+const gymRows = [1, 2, 4, 8].map((v) => [v, E.membershipValue({ ...GYM_EX, visitsMonth: v })]);
+const gymBE = E.membershipValue(GYM_EX).breakEven;
+const SUBS_GOV = 'https://www.gov.uk/government/news/pm-starts-roll-out-of-everyday-fixes-on-the-cost-of-living-ending-rip-off-discounts-and-subscription-traps';
+const gbp2g = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+export const gymGuide = guide({
+  path: 'uk/guides/gym-membership-cost-per-visit/', crumb: 'Is your gym membership worth it?',
+  published: '2026-12-14', reviewed: '14 December 2026',
+  meta: '<span>Reviewed 14 December 2026</span><span>New subscription rules from 1 January 2027</span>',
+  title: 'Is your gym membership worth it? Cost per visit, and the new rules from January 2027',
+  description: 'How to work out what each gym visit really costs, how often you need to go to beat paying as you go, and what the new subscription rules from 1 January 2027 mean for memberships.',
+  h1: 'Is your gym membership worth it?',
+  photo: 'photo-subscriptions-1200', photoAlt: 'A phone showing a list of monthly subscriptions on a kitchen table',
+  standfirst: `January is when most people join a gym, and new rules on subscriptions are due to start on 1 January 2027. Before you sign up, or keep paying for one you hardly use, it's worth working out what each visit really costs you.`,
+  body: (L) => `
+  <h2>The short version</h2>
+  <ul>
+    <li>Divide what the membership costs in a year by the number of times you actually go. That's your cost per visit.</li>
+    <li>Compare it with the price of a day pass, a single swim or one class. If paying each time is cheaper, the membership isn't saving you money.</li>
+    <li>With a £${GYM_EX.monthly} a month membership and £${GYM_EX.payg} visits, you need to go about ${Math.round(gymBE)} times a month to break even.</li>
+  </ul>
+
+  <h2>What each visit costs you</h2>
+  <p>Using our example of £${GYM_EX.monthly} a month, with a single visit costing £${GYM_EX.payg} if you pay as you go:</p>
+  <table class="period-table num" style="max-width:600px"><caption class="sr-only">Cost per visit by how often you go</caption>
+    <thead><tr><th scope="col">Visits a month</th><th scope="col">Cost per visit</th><th scope="col">Paying as you go instead</th></tr></thead>
+    <tbody>${gymRows.map(([v, r]) => `<tr><td>${v}</td><td>${gbp2g(r.perVisit)}</td><td>${r.saving >= 0 ? 'Costs ' + gbp(r.saving) + ' more a year' : 'Saves ' + gbp(-r.saving) + ' a year'}</td></tr>`).join('')}</tbody></table>
+  <p class="hint">These are example prices, not a gym we've looked at. Put in your own in the calculator.</p>
+
+  <h2>What changes on 1 January 2027</h2>
+  <p>The government says new subscription rules come into force in January 2027, timed for when many people sign up to new subscriptions. They're due to cover new contracts taken out from 1 January, once Parliament approves the regulations. How they apply when an older membership renews isn't settled yet, so check with your gym.</p>
+  <ul>
+    <li><strong>Clearer information before you sign</strong>, including the price and how to cancel.</li>
+    <li><strong>Regular reminders</strong>, so a membership doesn't roll on without you noticing.</li>
+    <li><strong>A new 14-day cooling-off period</strong> after a trial ends or a longer contract renews, so you can cancel then.</li>
+    <li><strong>An easier way to leave.</strong> The aim is to make leaving a subscription as easy as joining it.</li>
+  </ul>
+
+  <h2>Ways to pay less</h2>
+  <ul>
+    <li><strong>Go off-peak.</strong> Many gyms charge less if you can go at quieter times.</li>
+    <li><strong>Avoid a long minimum term</strong> if you're not sure you'll keep going. A 12-month contract you stop using after March still costs a full year.</li>
+    <li><strong>Freeze rather than cancel</strong> if you'll be away for a while. Some gyms let you pause for a small fee.</li>
+    <li><strong>Check your local leisure centre.</strong> Council-run centres often sell single swims and classes, which can be cheaper if you only go now and then.</li>
+    <li><strong>Read your contract before you stop paying.</strong> Cancelling the direct debit doesn't end the contract on its own, and the gym could chase you for what's owed.</li>
+  </ul>
+
+  <h2>Check your own figures</h2>
+  <p>Our <a href="${L('uk/money/is-my-gym-membership-worth-it/')}">gym membership calculator</a> works out your cost per visit and how often you need to go. For everything else you pay for each month, try our <a href="${L('uk/money/subscription-cost-calculator/')}">subscription audit</a>.</p>`,
+  sources: ext(SUBS_GOV, 'gov.uk: new subscription rules to come into force in January 2027 (9 August 2026)') + ext('https://www.osborneclarke.com/insights/draft-regulations-set-out-uk-dmcca-subscription-contracts-regime-ahead-january-2027-launch', 'Osborne Clarke: draft regulations set 1 January 2027 for new subscription contracts, subject to Parliament') + ext('https://www.gov.uk/consumer-protection-rights', 'gov.uk: consumer protection rights'),
+  related: Object.assign(['gym-membership', 'subscription-audit'], { heading: 'Work it out for yourself' })
+});
+
+// ---------- New job guide ----------
+const jobEx = E.jobCompare({ ...JOB_EX.now, pencePerMile: PPM }, { ...JOB_EX.offer, pencePerMile: PPM });
+const commuteRows = [[5, 20], [10, 30], [25, 45], [40, 60]].map(([mi, mins]) => [mi, mins, E.jobCosts({ gross: 35000, hoursWeek: 37.5, officeDays: 5, milesEachWay: mi, pencePerMile: PPM, minsEachWay: mins })]);
+const rise5 = E.payRise(35000, 40000, {});
+
+export const jobGuide = guide({
+  path: 'uk/guides/is-a-new-job-worth-it/', crumb: 'Is the new job worth it?',
+  published: '2026-12-14', reviewed: '14 December 2026',
+  meta: `<span>Reviewed 14 December 2026</span><span>Tax year ${E.TAX.year}</span>`,
+  title: 'Is a new job worth it? What to compare beyond the salary',
+  description: 'A higher salary can shrink fast once tax, National Insurance and a longer commute are taken off. How to compare a job offer properly, with real figures for the 2026 to 2027 tax year.',
+  h1: 'Is the new job worth it? What to compare beyond the salary',
+  photo: 'photo-budget-planning-1200', photoAlt: 'A family at the kitchen table working through figures with a calculator and a laptop',
+  standfirst: `A job offer usually comes with one number: the salary. But what you keep depends on tax, your pension, and what it costs you, in money and time, to get there. Here's how to compare an offer properly.`,
+  body: (L) => `
+  <h2>The short version</h2>
+  <ul>
+    <li>Compare take-home pay, not salary. On ${gbp(35000)}, a ${gbp(5000)} rise adds about ${gbp(rise5.extraNet)} a year to your take-home pay.</li>
+    <li>Take off what the commute costs. There's no tax relief on travel to your normal workplace, so it all comes out of your take-home pay.</li>
+    <li>Count your time. A job that pays more but takes longer to reach can pay less for every hour you give it.</li>
+  </ul>
+
+  <h2>Start with take-home pay</h2>
+  <p>In the ${E.TAX.year} tax year, most people pay 20% Income Tax and 8% National Insurance on pay between ${gbp(12570)} and ${gbp(50270)}. So of a ${gbp(5000)} rise on ${gbp(35000)}, you keep about ${Math.round(rise5.keep * 100)}p in every pound. Above ${gbp(50270)} you keep less, and between ${gbp(100000)} and ${gbp(125140)} much less. Our <a href="${L('uk/money/pay-rise-take-home-calculator/')}">pay rise calculator</a> shows the exact figure for you.</p>
+
+  <h2>Then take off the commute</h2>
+  <p>HMRC treats the journey between home and your normal workplace as ordinary commuting, and you can't get tax relief on it. Here's what driving in five days a week costs someone on ${gbp(35000)}, counting fuel only at ${PPM}p a mile:</p>
+  <table class="period-table num" style="max-width:640px"><caption class="sr-only">Cost and time of commuting by car, five days a week</caption>
+    <thead><tr><th scope="col">Each way</th><th scope="col">Fuel a year</th><th scope="col">Hours a year</th><th scope="col">Pay per hour, with travel</th></tr></thead>
+    <tbody>${commuteRows.map(([mi, mins, r]) => `<tr><td>${mi} miles, ${mins} mins</td><td>${gbp(r.commute)}</td><td>${Math.round(r.commuteHours)}</td><td>${gbp2g(r.hourly)}</td></tr>`).join('')}</tbody></table>
+  <p class="hint">Based on ${E.WORK_WEEKS} working weeks a year: 52 weeks less the 5.6 weeks' paid holiday most workers get. Fuel only: servicing, tyres and lost value add more.</p>
+
+  <h2>An example</h2>
+  <p>Say you earn ${gbp(JOB_EX.now.gross)}, work from home three days a week and drive 8 miles to the office on the other two. You're offered ${gbp(JOB_EX.offer.gross)}, but it's five days a week in an office 25 miles away. After tax, National Insurance, pension and fuel, the new job leaves you about ${gbp(jobEx.net)} a year better off. It also adds about ${Math.round(jobEx.commuteHours)} hours of travel a year, and your pay for each hour of work and travel falls from ${gbp2g(jobEx.a.hourly)} to ${gbp2g(jobEx.b.hourly)}.</p>
+
+  <h2>What the salary doesn't show</h2>
+  <ul>
+    <li><strong>Pension.</strong> By law, an employer must pay at least 3% of qualifying earnings into a workplace pension, but many pay more. An extra few per cent can be worth more than a small pay rise.</li>
+    <li><strong>Holiday.</strong> More paid holiday means more pay for each day you actually work.</li>
+    <li><strong>Flexibility.</strong> Days at home save travel costs and time. They can also cut childcare costs.</li>
+    <li><strong>Travel help.</strong> Some employers pay for parking, offer a season ticket loan or run a cycle to work scheme.</li>
+  </ul>
+  <p class="hint">This guide explains how things usually work. It isn't financial advice.</p>
+
+  <h2>Check your own figures</h2>
+  <p>Our <a href="${L('uk/money/is-a-new-job-worth-it/')}">new job calculator</a> compares your job now with an offer, side by side. For the full cost of each mile you drive, use our <a href="${L('uk/car/car-cost-per-mile/')}">car cost per mile calculator</a>.</p>`,
+  sources: ext('https://www.gov.uk/income-tax-rates', 'gov.uk: Income Tax rates and Personal Allowances, 2026 to 2027') + ext('https://www.gov.uk/guidance/ordinary-commuting-and-private-travel-490-chapter-3', 'gov.uk: ordinary commuting and private travel, no tax relief for travel to your permanent workplace') + ext('https://www.gov.uk/government/publications/simplifying-holiday-entitlement-and-holiday-pay-calculations/holiday-pay-and-entitlement-reforms-from-1-january-2024', 'gov.uk: holiday entitlement, 5.6 weeks and 46.4 working weeks a year') + ext('https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay', 'gov.uk: workplace pensions, 8% minimum with at least 3% from your employer'),
+  related: Object.assign(['new-job', 'pay-rise'], { heading: 'Work it out for yourself' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'UK money guides: energy bills, tax, savings, pensions and mortgages | How Much Actually?', description: 'Plain-English guides with real figures: tax on the State Pension and savings from April 2027, fixed mortgages ending, the January price cap rise and the £100k tax trap. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']],
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
-      <a class="card guide-card" href="${L('uk/guides/state-pension-tax-2027/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Will I pay tax on my State Pension from April 2027?</h3><p>Who pays, how the new Pension Tax Allowance works, and why a little savings interest can mean a tax bill.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/is-a-new-job-worth-it/')}"><img src="${L('assets/img/photo-budget-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Is the new job worth it? What to compare beyond the salary</h3><p>Take-home pay, the real cost of a longer commute, and what you earn for every hour including travel.</p><div class="guide-meta">5 min read · Reviewed 14 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/gym-membership-cost-per-visit/')}"><img src="${L('assets/img/photo-subscriptions-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Is your gym membership worth it?</h3><p>What each visit really costs, how often you need to go, and the new subscription rules from 1 January 2027.</p><div class="guide-meta">4 min read · Reviewed 14 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/state-pension-tax-2027/')}"><img src="${L('assets/img/photo-pension-couple-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Will I pay tax on my State Pension from April 2027?</h3><p>Who pays, how the new Pension Tax Allowance works, and why a little savings interest can mean a tax bill.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/savings-tax-2027/')}"><img src="${L('assets/img/photo-savings-tax-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Savings tax rises to 24%: how to keep your interest tax-free</h3><p>What changes in April 2027, the allowances that don't, and five ways to pay less, including the fixed-bond trap.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/fixed-mortgage-ending/')}"><img src="${L('assets/img/photo-mortgage-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Home</span><h3>Your fixed mortgage deal is ending: what to do</h3><p>When to lock in a new rate, what the standard variable rate costs you, and what to do if the new payment is too much.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
-      <a class="card guide-card" href="${L('uk/guides/claim-higher-rate-pension-tax-relief/')}"><img src="${L('assets/img/photo-savings-jar-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Higher-rate taxpayer? You may be owed pension tax relief</h3><p>How to check if you're missing out, how much it could be, and how to claim up to four years back before the 31 January deadline.</p><div class="guide-meta">5 min read · Reviewed 9 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/claim-higher-rate-pension-tax-relief/')}"><img src="${L('assets/img/photo-family-savings-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Higher-rate taxpayer? You may be owed pension tax relief</h3><p>How to check if you're missing out, how much it could be, and how to claim up to four years back before the 31 January deadline.</p><div class="guide-meta">5 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-it-cheaper-to-leave-heating-on-all-day/')}"><img src="${L('assets/img/photo-home-heating-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>Is it cheaper to leave the heating on all day?</h3><p>For most homes, no. Why, the exceptions (including heat pumps), and what really cuts your heating bill.</p><div class="guide-meta">4 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/100k-tax-trap/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>The £100,000 tax trap, and how to get out of it</h3><p>Why you keep only 38p of each extra pound between £100,000 and £125,140, the childcare cliff edge, and how pension contributions win it back.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/compound-interest-start-early/')}"><img src="${L('assets/img/photo-compound-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Compound interest: why starting early matters so much</h3><p>How your money grows on its growth, why waiting ten years can nearly halve a pension, and how tax relief and your employer give you a head start.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
-      <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>January's energy price rise, explained</h3><p>What's changing, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read · Reviewed ${REVIEWED}</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-household-budget-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>January's energy price rise, explained</h3><p>What's changing, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read · Reviewed ${REVIEWED}</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h3>What does Christmas dinner cost to cook?</h3><p>We worked it out for a family of six, on an electric cooker and a gas one, plus the lights.</p><div class="guide-meta">4 min read · Reviewed ${REVIEWED}</div></div></a>
     </div></div>`
 });

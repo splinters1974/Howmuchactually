@@ -246,6 +246,18 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/is-my-gym-membership-worth-it/",
+  "slug": "money-is-my-gym-membership-worth-it",
+  "headline": "Is my gym membership worth it?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/is-a-new-job-worth-it/",
+  "slug": "money-is-a-new-job-worth-it",
+  "headline": "Is the new job worth it?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",
@@ -327,6 +339,18 @@
   "path": "uk/guides/fixed-mortgage-ending/",
   "slug": "guides-fixed-mortgage-ending",
   "headline": "Your fixed mortgage deal is ending: what to do in the last six months",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/gym-membership-cost-per-visit/",
+  "slug": "guides-gym-membership-cost-per-visit",
+  "headline": "Is your gym membership worth it?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/is-a-new-job-worth-it/",
+  "slug": "guides-is-a-new-job-worth-it",
+  "headline": "Is the new job worth it? What to compare beyond the salary",
   "kicker": "Guide"
  },
  {

@@ -70,6 +70,9 @@ export const CALCS = [
   { id: 'subscription-audit', area: 'money', path: 'uk/money/subscription-cost-calculator/', q: 'Which subscriptions should I cancel?', short: 'List what you pay for, mark what you use, and see what to cancel first.', tag: 'Money', cluster: 'subscriptions', impact: 'medium', thumb: 'thumb-subscriptions',
     keys: ['subscription', 'subscriptions', 'cancel', 'streaming', 'gym', 'direct debit', 'standing order', 'monthly payments', 'apps', 'membership', 'netflix', 'spotify', 'disney'],
     score: { base: 2, goal_cut: 4 }, why: { base: 'Most of us pay for at least one thing we no longer use.', goal_cut: 'Cancelling one forgotten subscription can save more than months of switching lights off.' } },
+  { id: 'gym-membership', area: 'money', path: 'uk/money/is-my-gym-membership-worth-it/', q: 'Is my gym membership worth it?', short: 'See what each visit really costs you, and how often you need to go for it to beat paying as you go.', tag: 'Money', cluster: 'subscriptions', impact: 'medium', thumb: 'thumb-subscriptions',
+    keys: ['gym', 'gym membership', 'membership', 'fitness', 'leisure centre', 'swimming', 'classes', 'pay as you go', 'cost per visit', 'cancel gym', 'january', 'new year', 'subscription', 'subscriptions', 'puregym', 'david lloyd', 'the gym group'],
+    score: { base: 1, goal_cut: 3 }, why: { base: 'January is when people join, and February is when many stop going.', goal_cut: 'A membership you rarely use can cost more per visit than a day pass.' } },
   { id: 'tv-broadband', area: 'money', path: 'uk/money/tv-and-broadband-cost/', q: 'What am I really paying for TV and broadband?', short: 'See what your package costs over the next year, and whether switching now or later would save you money.', tag: 'Money', cluster: 'contracts', impact: 'big', thumb: 'thumb-broadband',
     keys: ['tv', 'broadband', 'sky', 'virgin', 'virgin media', 'freeview', 'bt', 'talktalk', 'internet', 'wifi', 'package', 'bundle', 'contract', 'price rise', 'streaming', 'cancel'],
     score: { base: 2, goal_cut: 4 }, why: { base: 'TV and broadband is one of the biggest monthly bills after energy.', goal_cut: 'Moving off an expensive package can save hundreds of pounds a year.' } },
@@ -79,6 +82,9 @@ export const CALCS = [
   { id: 'pay-rise', area: 'money', path: 'uk/money/pay-rise-take-home-calculator/', q: 'How much of my pay rise will I actually keep?', short: 'See what a pay rise really adds to your take-home pay, after tax, National Insurance, pension and student loan.', tag: 'Money', cluster: 'pay', impact: 'medium', thumb: 'thumb-payslip',
     keys: ['pay rise', 'payrise', 'salary', 'take home', 'take-home', 'tax', 'income tax', 'national insurance', 'ni', 'net pay', 'wage', 'promotion', 'bonus', 'student loan', '100k', 'scotland', 'scottish tax'],
     score: { base: 1 }, why: { base: 'Useful any time a pay rise or a new job is on the table.' } },
+  { id: 'new-job', area: 'money', path: 'uk/money/is-a-new-job-worth-it/', q: 'Is the new job worth it?', short: 'Compare take-home pay after tax, pension and the commute, and what you earn for every hour including travel.', tag: 'Money', cluster: 'pay', impact: 'medium', thumb: 'thumb-new-job',
+    keys: ['new job', 'job offer', 'job', 'salary', 'commute', 'commuting', 'travel to work', 'office', 'hybrid', 'work from home', 'season ticket', 'train', 'pension', 'employer pension', 'take home', 'take-home', 'pay rise', 'career', 'change jobs'],
+    score: { base: 1 }, why: { base: 'A bigger salary can shrink fast once tax and a longer commute are taken off.' } },
   { id: 'savings-growth', area: 'money', path: 'uk/money/savings-and-pension-growth-calculator/', q: 'What could my savings or pension grow to?', short: 'See how monthly saving grows with compound interest, tax relief and your employer\'s money, after fees and inflation.', tag: 'Money', cluster: 'saving', impact: 'big', thumb: 'thumb-savings-jar',
     keys: ['compound interest', 'compound', 'interest', 'savings', 'saving', 'invest', 'investing', 'investment', 'pension', 'pensions', 'retirement', 'isa', 'stocks and shares', 'grow', 'growth', 'workplace pension', 'tax relief', 'employer contribution'],
     score: { base: 1 }, why: { base: 'The earlier you start, the harder your money works. See it for yourself.' } },
@@ -137,6 +143,10 @@ export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small 
 
 // Guides, for the site search (kept apart from CALCS so the calculator finder doesn't recommend them)
 export const GUIDE_INDEX = [
+  { q: 'Is the new job worth it? What to compare beyond the salary', path: 'uk/guides/is-a-new-job-worth-it/', short: 'Take-home pay, the real cost of a longer commute, and your pay per hour including travel.',
+    keys: ['new job', 'job offer', 'salary', 'commute', 'commuting', 'take home', 'pension', 'hybrid', 'office', 'travel to work', 'tax relief', 'season ticket'] },
+  { q: 'Is your gym membership worth it?', path: 'uk/guides/gym-membership-cost-per-visit/', short: 'Cost per visit, how often you need to go, and the new subscription rules from 1 January 2027.',
+    keys: ['gym', 'gym membership', 'membership', 'cancel', 'subscription', 'subscriptions', 'subscription traps', 'cooling off', 'january', 'new year', 'leisure centre'] },
   { q: 'Will I pay tax on my State Pension from April 2027?', path: 'uk/guides/state-pension-tax-2027/', short: 'Who pays, how the new Pension Tax Allowance works, and worked examples.',
     keys: ['state pension', 'state pension tax', 'pension tax allowance', 'pensioner', 'retired', 'simple assessment', 'personal allowance', 'tax', 'marriage allowance'] },
   { q: 'Savings tax rises to 24%: how to keep your interest tax-free', path: 'uk/guides/savings-tax-2027/', short: 'What changes in April 2027, the allowances that stay, and five ways to pay less.',
@@ -158,11 +168,11 @@ export const GUIDE_INDEX = [
 ].map((g) => ({ ...g, areaName: 'Guide' }));
 
 // Which guides each calculator points to (shown as a "Read the guide" box on the calculator page)
-const G = { heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/' };
+const G = { heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
 export const CALC_GUIDES = {
   'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'fixed-vs-variable-tariff': [G.cap],
   'electric-heater-running-costs': [G.heat], 'gas-vs-electric-heating': [G.heat], 'electric-blanket-vs-heating': [G.heat],
   'economy-7': [G.heat], 'heat-pump-worth-it': [G.heat], 'new-boiler': [G.heat],
   'christmas-dinner': [G.xmas], 'christmas-lights': [G.xmas],
-  'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief, G.sav], 'state-pension-tax': [G.sp, G.sav], 'savings-tax': [G.sav, G.sp], 'mortgage-rate-rise': [G.mort], 'mortgage-overpay': [G.mort], 'car-cost-per-mile': [G.k100]
+  'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief, G.sav], 'state-pension-tax': [G.sp, G.sav], 'savings-tax': [G.sav, G.sp], 'mortgage-rate-rise': [G.mort], 'mortgage-overpay': [G.mort], 'car-cost-per-mile': [G.k100, G.job], 'gym-membership': [G.gym], 'subscription-audit': [G.gym], 'new-job': [G.job]
 };

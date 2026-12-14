@@ -28,11 +28,12 @@ const { pages4 } = await import('./src/pages/calculators4.mjs');
 const { pages5 } = await import('./src/pages/calculators5.mjs');
 const { pages6 } = await import('./src/pages/calculators6.mjs');
 const { pages7 } = await import('./src/pages/calculators7.mjs');
-const pages = [...p1, ...pages2, ...pages3, ...pages4, ...pages5, ...pages6, ...pages7];
+const { pages8 } = await import('./src/pages/calculators8.mjs');
+const pages = [...p1, ...pages2, ...pages3, ...pages4, ...pages5, ...pages6, ...pages7, ...pages8];
 
 const { about, terms, privacy, accessibility, money: moneyPage } = await import('./src/pages/legal.mjs');
-const { janGuide, xmasGuide, compoundGuide, trapGuide, heatingGuide, reliefGuide, spGuide, savGuide, mortGuide, guidesIndex } = await import('./src/pages/guides.mjs');
-const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method, 'uk/about/': about, 'uk/terms/': terms, 'uk/privacy/': privacy, 'uk/accessibility/': accessibility, 'uk/how-we-make-money/': moneyPage, 'uk/guides/': guidesIndex, 'uk/money/': moneyHub, 'uk/car/': carHub, 'uk/all-calculators/': allCalcs, 'uk/my-home/': myHome, 'uk/guides/january-2027-energy-price-cap/': janGuide, 'uk/guides/cost-of-cooking-christmas-dinner/': xmasGuide, 'uk/guides/compound-interest-start-early/': compoundGuide, 'uk/guides/100k-tax-trap/': trapGuide, 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/': heatingGuide, 'uk/guides/claim-higher-rate-pension-tax-relief/': reliefGuide, 'uk/guides/state-pension-tax-2027/': spGuide, 'uk/guides/savings-tax-2027/': savGuide, 'uk/guides/fixed-mortgage-ending/': mortGuide };
+const { janGuide, xmasGuide, compoundGuide, trapGuide, heatingGuide, reliefGuide, spGuide, savGuide, mortGuide, gymGuide, jobGuide, guidesIndex } = await import('./src/pages/guides.mjs');
+const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method, 'uk/about/': about, 'uk/terms/': terms, 'uk/privacy/': privacy, 'uk/accessibility/': accessibility, 'uk/how-we-make-money/': moneyPage, 'uk/guides/': guidesIndex, 'uk/money/': moneyHub, 'uk/car/': carHub, 'uk/all-calculators/': allCalcs, 'uk/my-home/': myHome, 'uk/guides/january-2027-energy-price-cap/': janGuide, 'uk/guides/cost-of-cooking-christmas-dinner/': xmasGuide, 'uk/guides/compound-interest-start-early/': compoundGuide, 'uk/guides/100k-tax-trap/': trapGuide, 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/': heatingGuide, 'uk/guides/claim-higher-rate-pension-tax-relief/': reliefGuide, 'uk/guides/state-pension-tax-2027/': spGuide, 'uk/guides/savings-tax-2027/': savGuide, 'uk/guides/fixed-mortgage-ending/': mortGuide, 'uk/guides/gym-membership-cost-per-visit/': gymGuide, 'uk/guides/is-a-new-job-worth-it/': jobGuide };
 CALCS.filter((c) => !c.path.includes('#')).forEach((c, i) => { files[c.path] = pages.find((p) => p.includes(`<link rel="canonical" href="${SITE}${c.path}">`)); });
 
 for (const [path, html] of Object.entries(files)) {

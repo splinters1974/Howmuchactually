@@ -319,3 +319,27 @@ test('savings tax: additional-rate taxpayer has no allowance', () => {
   const r = E.savingsTax({ income: 200000, interest: 1000 });
   close(r.psa, 0, 0.01); close(r.tax, 490, 0.01);
 });
+
+test('membership: cost per visit, break-even and minimum term', () => {
+  const r = E.membershipValue({ monthly: 30, joinFee: 24, visitsMonth: 4, payg: 8, termMonths: 12 });
+  close(r.year, 384); close(r.visitsYear, 48); close(r.perVisit, 8);
+  close(r.paygYear, 384); close(r.saving, 0); close(r.breakEven, 4); close(r.lockedIn, 384);
+  const none = E.membershipValue({ monthly: 30, visitsMonth: 0, payg: 8 });
+  assert.equal(none.perVisit, Infinity); close(none.saving, -360);
+  assert.throws(() => E.membershipValue({ monthly: -1, visitsMonth: 2 }), RangeError);
+});
+
+test('new job: commuting comes off take-home, time lowers the hourly rate', () => {
+  const now = { gross: 35000, hoursWeek: 37.5, officeDays: 0 };
+  const job = { gross: 40000, hoursWeek: 37.5, officeDays: 5, milesEachWay: 10, pencePerMile: 20, travelMonth: 50, minsEachWay: 30 };
+  const r = E.jobCompare(now, job);
+  const days = 5 * 46.4;
+  close(r.b.commute, days * 2 * 10 * 0.20 + 600, 1e-9);
+  close(r.b.commuteHours, days, 1e-9); // 30 mins each way = 1 hour a day
+  const extraTakeHome = E.takeHome({ gross: 40000 }).net - E.takeHome({ gross: 35000 }).net;
+  close(r.net, extraTakeHome - r.b.commute, 1e-9);
+  close(r.a.hourly, E.takeHome({ gross: 35000 }).net / (37.5 * 46.4), 1e-9);
+  close(r.pension, 0);
+  const p = E.jobCompare({ gross: 30000, pensionPct: 5, employerPct: 3 }, { gross: 30000, pensionPct: 5, employerPct: 6 });
+  close(p.pension, 900, 1e-9); close(p.net, 0, 1e-9);
+});

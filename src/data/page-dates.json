@@ -1,7 +1,7 @@
 {
  "uk/": {
-  "hash": "3decdb05fd80e5cb",
-  "date": "2026-12-13"
+  "hash": "2c0ebb46a37b01fe",
+  "date": "2026-12-14"
  },
  "uk/home-energy/": {
   "hash": "99509165af559919",
@@ -28,28 +28,28 @@
   "date": "2026-12-10"
  },
  "uk/guides/": {
-  "hash": "a2b7378d53000f92",
-  "date": "2026-12-13"
+  "hash": "77fc11a1439f1d4b",
+  "date": "2026-12-14"
  },
  "uk/money/": {
-  "hash": "c7ec88eb244b0536",
-  "date": "2026-12-13"
+  "hash": "4f40160876178e94",
+  "date": "2026-12-14"
  },
  "uk/car/": {
   "hash": "5ea9c5a145fe4852",
   "date": "2026-12-10"
  },
  "uk/all-calculators/": {
-  "hash": "2969c6b9e21aad3a",
-  "date": "2026-12-13"
+  "hash": "2af0179452451f29",
+  "date": "2026-12-14"
  },
  "uk/my-home/": {
   "hash": "e2e73446afa1c25d",
   "date": "2026-12-10"
  },
  "uk/guides/january-2027-energy-price-cap/": {
-  "hash": "2d3882035d1d1669",
-  "date": "2026-12-13"
+  "hash": "81b1b7939d19568b",
+  "date": "2026-12-14"
  },
  "uk/guides/cost-of-cooking-christmas-dinner/": {
   "hash": "2916b13e834a6a29",
@@ -132,8 +132,8 @@
   "date": "2026-12-10"
  },
  "uk/money/subscription-cost-calculator/": {
-  "hash": "625c72d3ebc2ff2a",
-  "date": "2026-12-10"
+  "hash": "43bf33340beeab2c",
+  "date": "2026-12-14"
  },
  "uk/money/tv-and-broadband-cost/": {
   "hash": "2a597050d40f47fc",
@@ -172,8 +172,8 @@
   "date": "2026-12-10"
  },
  "uk/car/car-cost-per-mile/": {
-  "hash": "a738521a7bd5b8c4",
-  "date": "2026-12-10"
+  "hash": "4e2d43607dbd7b78",
+  "date": "2026-12-14"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
   "hash": "efd1dc2a6d51bb67",
@@ -192,8 +192,8 @@
   "date": "2026-12-10"
  },
  "uk/guides/claim-higher-rate-pension-tax-relief/": {
-  "hash": "41fe0c55ed68c977",
-  "date": "2026-12-10"
+  "hash": "a4bf78578c9731a1",
+  "date": "2026-12-14"
  },
  "uk/home-energy/low-standing-charge-tariff/": {
   "hash": "b8b67edb5f352475",
@@ -212,8 +212,8 @@
   "date": "2026-12-13"
  },
  "uk/guides/state-pension-tax-2027/": {
-  "hash": "18d70d8a9b3415c6",
-  "date": "2026-12-13"
+  "hash": "9e47dcc7a91189f3",
+  "date": "2026-12-14"
  },
  "uk/guides/savings-tax-2027/": {
   "hash": "12ad8d643f14e65d",
@@ -222,5 +222,21 @@
  "uk/guides/fixed-mortgage-ending/": {
   "hash": "3253d3cb235c3c0a",
   "date": "2026-12-13"
+ },
+ "uk/money/is-my-gym-membership-worth-it/": {
+  "hash": "b6016bc49e3562dc",
+  "date": "2026-12-14"
+ },
+ "uk/money/is-a-new-job-worth-it/": {
+  "hash": "90c577d77cebd286",
+  "date": "2026-12-14"
+ },
+ "uk/guides/gym-membership-cost-per-visit/": {
+  "hash": "835b9d99128bac91",
+  "date": "2026-12-14"
+ },
+ "uk/guides/is-a-new-job-worth-it/": {
+  "hash": "f7d37e54a8df4a20",
+  "date": "2026-12-14"
  }
 }
