@@ -1,5 +1,5 @@
 // Shared page shell. Every page is generated through page(); nothing is hand-copied.
-import { CALCS, IMPACT, AREAS, GUIDE_INDEX, CALC_GUIDES } from '../data/calculators.mjs';
+import { CALCS, IMPACT, AREAS, GUIDE_INDEX, CALC_GUIDES, CLUSTERS } from '../data/calculators.mjs';
 
 export const SITE = 'https://howmuchactually.com/';
 export const CHECKED = '4 Dec 2026';
@@ -12,7 +12,7 @@ export const SITE_NAME = 'How Much Actually?';
 // Every page registers its preview-image headline here; build.mjs writes tools/og-manifest.json from it
 export const OG = [];
 export const ogSlug = (path) => (path.replace(/^uk\/?/, '').replace(/\/$/, '').replace(/\//g, '-') || 'home');
-const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: SITE_NAME, slogan: 'Find out what things really cost.', url: SITE + 'uk/', logo: { '@type': 'ImageObject', url: SITE + 'assets/img/brand/hma-icon-192.png', width: 192, height: 192 } };
+const ORG = { '@type': 'Organization', '@id': SITE + '#org', name: SITE_NAME, slogan: 'Find out what things really cost.', url: SITE + 'uk/', logo: { '@type': 'ImageObject', url: SITE + 'assets/img/brand/hma-icon-192.png', width: 192, height: 192 }, email: 'enquiries@howmuchactually.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'enquiries@howmuchactually.com', availableLanguage: 'en-GB' } };
 export const TAGLINE = 'Find out what things really cost.';
 const WEBSITE = { '@type': 'WebSite', '@id': SITE + '#website', name: SITE_NAME, slogan: TAGLINE, url: SITE + 'uk/', inLanguage: 'en-GB', publisher: { '@id': ORG['@id'] } };
 
@@ -72,9 +72,9 @@ function footer(L) {
     <div><img class="footer-logo" src="${L('assets/img/brand/hma-stacked-dark.png')}" width="200" height="87" alt="How Much Actually?">
       <p class="footer-tagline">${TAGLINE}</p>
       <p style="font-size:.92rem;max-width:36ch">Free calculators. Real UK costs. Better decisions. We don't sell energy, and we don't earn anything if you switch.</p></div>
-    <div><h4>Calculators</h4><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
-    <div><h4>About</h4><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we work things out</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/how-we-make-money/')}">How we make money</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>
-    <div><h4>Legal</h4><ul><li><a href="${L('uk/terms/')}">Terms of use</a></li><li><a href="${L('uk/privacy/')}">Privacy</a></li><li><a href="${L('uk/privacy/#cookies')}">Cookies and storage</a></li><li><a href="${L('uk/accessibility/')}">Accessibility</a></li></ul></div>
+    <div><h2 class="foot-h">Calculators</h2><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
+    <div><h2 class="foot-h">About</h2><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we work things out</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/how-we-make-money/')}">How we make money</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>
+    <div><h2 class="foot-h">Legal</h2><ul><li><a href="${L('uk/terms/')}">Terms of use</a></li><li><a href="${L('uk/privacy/')}">Privacy</a></li><li><a href="${L('uk/privacy/#cookies')}">Cookies and storage</a></li><li><a href="${L('uk/accessibility/')}">Accessibility</a></li></ul></div>
   </div>
   <div class="footer-small"><span>© 2026 HowMuchActually.com · UK edition</span><span>Our figures are estimates to help you think things through, not financial or professional advice. Always check your own bill and supplier.</span></div>
   <p class="footer-licence">Price cap data © Crown copyright, Ofgem. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Other figures are credited to their sources on each page; their use doesn't imply endorsement.</p>
@@ -82,7 +82,7 @@ function footer(L) {
 <div class="toast" role="status" data-toast></div>`;
 }
 
-export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null, pageType = 'WebPage', mainEntity = null, ogType = 'website', ogHeadline = null, ogKicker = null, area = false, festive = false }) {
+export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null, pageType = 'WebPage', mainEntity = null, listItems = null, ogType = 'website', ogHeadline = null, ogKicker = null, area = false, festive = false }) {
   const L = linker(path);
   const url = SITE + path;
   const slug = ogSlug(path);
@@ -92,6 +92,8 @@ export function page({ path, title, description, body, scripts = [], active = ''
   const webPage = { '@type': pageType, '@id': url + '#page', url, name: title, description, inLanguage: 'en-GB', isPartOf: { '@id': WEBSITE['@id'] }, publisher: { '@id': ORG['@id'] }, dateModified: '%%UPDATED%%', primaryImageOfPage: { '@type': 'ImageObject', url: img, width: 1200, height: 630 } };
   if (crumbs) webPage.breadcrumb = { '@id': url + '#crumbs' };
   if (mainEntity) webPage.mainEntity = mainEntity;
+  // Hubs and indexes: say what the page lists, so search engines see the collection, not just a page of links
+  if (listItems && listItems.length) { webPage['@type'] = 'CollectionPage'; webPage.mainEntity = { '@type': 'ItemList', numberOfItems: listItems.length, itemListElement: listItems.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: String(n).replace(/&amp;/g, '&'), url: SITE + p })) }; }
   const crumbLd = crumbs && { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n.replace(/&amp;/g, '&'), item: SITE + p })) };
   const extra = (Array.isArray(jsonld) ? jsonld : [jsonld]).filter(Boolean).map((o) => { const { '@context': _c, ...rest } = o; return rest; });
   const graph = { '@context': 'https://schema.org', '@graph': [ORG, WEBSITE, webPage, crumbLd, ...extra].filter(Boolean) };
@@ -186,9 +188,18 @@ export function calcPage(o) {
     ${o.faq ? `<h2>Questions people ask</h2>${o.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}` : ''}
     <h2>You might also want to check</h2>
     <div class="grid grid-2" style="margin-top:8px">${(o.related || []).map((id) => relatedCard(L, id)).join('')}</div>
+    ${siblingLinks(L, c, o.related || [])}
   </div>
 </div>`
   });
+}
+
+// Every other calculator in the same topic, as plain links, so each topic's pages link to one another
+function siblingLinks(L, c, related) {
+  const cl = CLUSTERS.find(([k]) => k === c.cluster);
+  const sibs = CALCS.filter((x) => x.cluster === c.cluster && x.id !== c.id && !related.includes(x.id) && !x.path.includes('#'));
+  if (!cl || !sibs.length) return '';
+  return `<nav class="sibling-links" aria-label="More calculators: ${cl[1]}"><h2>More calculators like this</h2><ul>${sibs.map((x) => `<li><a href="${L(x.path)}">${x.q}</a></li>`).join('')}</ul><p><a href="${L(AREAS[c.area].path)}">See all ${AREAS[c.area].name.toLowerCase()} calculators</a></p></nav>`;
 }
 
 function guideLinks(L, id) {

@@ -1,242 +1,242 @@
 {
  "uk/": {
-  "hash": "2c0ebb46a37b01fe",
-  "date": "2026-12-14"
+  "hash": "0d49e3a6d904ef8f",
+  "date": "2026-12-16"
  },
  "uk/home-energy/": {
-  "hash": "99509165af559919",
-  "date": "2026-12-13"
+  "hash": "5e2fd37df5f198f9",
+  "date": "2026-12-16"
  },
  "uk/how-we-calculate/": {
-  "hash": "3f604fb7f189826d",
-  "date": "2026-12-10"
+  "hash": "70836aa625b98e25",
+  "date": "2026-12-16"
  },
  "uk/about/": {
-  "hash": "7c46e8719bf9d453",
-  "date": "2026-12-10"
+  "hash": "c0a9ee91828d23ac",
+  "date": "2026-12-16"
  },
  "uk/terms/": {
-  "hash": "5251e7a077cc1178",
-  "date": "2026-12-10"
+  "hash": "f1eff47087a91a1f",
+  "date": "2026-12-16"
  },
  "uk/privacy/": {
-  "hash": "273c52e43caec52e",
-  "date": "2026-12-10"
+  "hash": "c7313979b51075a5",
+  "date": "2026-12-16"
  },
  "uk/accessibility/": {
-  "hash": "2c5225536e658778",
-  "date": "2026-12-10"
+  "hash": "c38028379499820f",
+  "date": "2026-12-16"
  },
  "uk/guides/": {
-  "hash": "419e3ffca18ff34b",
-  "date": "2026-12-14"
+  "hash": "b5e3d6f6b490f2bb",
+  "date": "2026-12-16"
  },
  "uk/money/": {
-  "hash": "4f40160876178e94",
-  "date": "2026-12-14"
+  "hash": "9d7d454a8bbc0620",
+  "date": "2026-12-16"
  },
  "uk/car/": {
-  "hash": "5ea9c5a145fe4852",
-  "date": "2026-12-10"
+  "hash": "0896155ce64a89fd",
+  "date": "2026-12-16"
  },
  "uk/all-calculators/": {
-  "hash": "2af0179452451f29",
-  "date": "2026-12-14"
+  "hash": "8d31242d48cfffaa",
+  "date": "2026-12-16"
  },
  "uk/my-home/": {
-  "hash": "e2e73446afa1c25d",
-  "date": "2026-12-10"
+  "hash": "7e8003856f2b1fae",
+  "date": "2026-12-16"
  },
  "uk/guides/january-2027-energy-price-cap/": {
-  "hash": "81b1b7939d19568b",
-  "date": "2026-12-14"
+  "hash": "4e06275d25275c69",
+  "date": "2026-12-16"
  },
  "uk/guides/cost-of-cooking-christmas-dinner/": {
-  "hash": "2916b13e834a6a29",
-  "date": "2026-12-10"
+  "hash": "6f79d96853d8bdcd",
+  "date": "2026-12-16"
  },
  "uk/home-energy/home-running-costs/": {
-  "hash": "c6929db79cd2cff2",
-  "date": "2026-12-10"
+  "hash": "0e1d22465d8387fb",
+  "date": "2026-12-16"
  },
  "uk/home-energy/energy-bill-increase/": {
-  "hash": "24289e4378561b1e",
-  "date": "2026-12-14"
+  "hash": "e335475ab3762dd0",
+  "date": "2026-12-16"
  },
  "uk/home-energy/fixed-vs-variable-energy/": {
-  "hash": "74f8c0b5a5540df8",
-  "date": "2026-12-10"
+  "hash": "91a563ba7cb35565",
+  "date": "2026-12-16"
  },
  "uk/home-energy/economy-7/": {
-  "hash": "ab2d0edc9b36718e",
-  "date": "2026-12-10"
+  "hash": "e01eb8794f79b1bf",
+  "date": "2026-12-16"
  },
  "uk/home-energy/electric-heater-running-costs/": {
-  "hash": "018133d9281350ed",
-  "date": "2026-12-10"
+  "hash": "00bc1384379e86df",
+  "date": "2026-12-16"
  },
  "uk/home-energy/gas-vs-electric-heating/": {
-  "hash": "c3466da85f460e4a",
-  "date": "2026-12-10"
+  "hash": "ca4c1e5f3a4fe35a",
+  "date": "2026-12-16"
  },
  "uk/home-energy/electric-blanket-running-costs/": {
-  "hash": "1849bdbbd5c8cf6c",
-  "date": "2026-12-10"
+  "hash": "746a5fbe50b72cb5",
+  "date": "2026-12-16"
  },
  "uk/home-energy/shower-cost/": {
-  "hash": "fd2cc69048c5aa7a",
-  "date": "2026-12-10"
+  "hash": "dc70767ce580dc78",
+  "date": "2026-12-16"
  },
  "uk/home-energy/heated-airer-vs-tumble-dryer/": {
-  "hash": "32b38442be2ce96c",
-  "date": "2026-12-10"
+  "hash": "18b472b1681ffdbb",
+  "date": "2026-12-16"
  },
  "uk/home-energy/washing-machine-and-dishwasher/": {
-  "hash": "dcd102fd6f6142a6",
-  "date": "2026-12-10"
+  "hash": "3b68bc3874570708",
+  "date": "2026-12-16"
  },
  "uk/home-energy/dehumidifier-running-costs/": {
-  "hash": "a9e0908042799209",
-  "date": "2026-12-10"
+  "hash": "d9d80559e99a5aec",
+  "date": "2026-12-16"
  },
  "uk/home-energy/cooking-costs/": {
-  "hash": "8c0cb5256db9d5c7",
-  "date": "2026-12-10"
+  "hash": "65ec7b9bffad1bf4",
+  "date": "2026-12-16"
  },
  "uk/home-energy/air-fryer-vs-oven/": {
-  "hash": "d7a2972044d93156",
-  "date": "2026-12-10"
+  "hash": "d48097cf21d421c0",
+  "date": "2026-12-16"
  },
  "uk/home-energy/appliance-running-costs/": {
-  "hash": "07240e94dab6606c",
-  "date": "2026-12-10"
+  "hash": "b762eccf43e26c1b",
+  "date": "2026-12-16"
  },
  "uk/home-energy/device-charging-cost/": {
-  "hash": "9076461f6b290294",
-  "date": "2026-12-10"
+  "hash": "07efe9f8fedac91d",
+  "date": "2026-12-16"
  },
  "uk/home-energy/is-a-heat-pump-worth-it/": {
-  "hash": "80679602bdf5efea",
-  "date": "2026-12-10"
+  "hash": "9ec8a28e29f1ecd5",
+  "date": "2026-12-16"
  },
  "uk/home-energy/are-solar-panels-worth-it/": {
-  "hash": "4f46ef38bc22d12d",
-  "date": "2026-12-13"
+  "hash": "52e1a5c21b879767",
+  "date": "2026-12-16"
  },
  "uk/home-energy/christmas-lights-cost/": {
-  "hash": "52266af4d94654bc",
-  "date": "2026-12-10"
+  "hash": "d028dbe0d31f548f",
+  "date": "2026-12-16"
  },
  "uk/home-energy/cost-of-cooking-christmas-dinner/": {
-  "hash": "087c7114ea048b52",
-  "date": "2026-12-10"
+  "hash": "3a7a5041e5d9a2f0",
+  "date": "2026-12-16"
  },
  "uk/money/subscription-cost-calculator/": {
-  "hash": "43bf33340beeab2c",
-  "date": "2026-12-14"
+  "hash": "7a2e0bcba0bb6f32",
+  "date": "2026-12-16"
  },
  "uk/money/tv-and-broadband-cost/": {
-  "hash": "2a597050d40f47fc",
-  "date": "2026-12-10"
+  "hash": "d1127bcb8cfbb6b3",
+  "date": "2026-12-16"
  },
  "uk/money/phone-contract-or-sim-only/": {
-  "hash": "1f8a98ad456e1fca",
-  "date": "2026-12-10"
+  "hash": "e026b93a2db1b81f",
+  "date": "2026-12-16"
  },
  "uk/money/pay-rise-take-home-calculator/": {
-  "hash": "ddfa9e7cc8c77fc3",
-  "date": "2026-12-13"
+  "hash": "745609fa7c6fb7d9",
+  "date": "2026-12-16"
  },
  "uk/car/electric-vs-petrol-car-running-costs/": {
-  "hash": "ab49b82cfa0a8775",
-  "date": "2026-12-10"
+  "hash": "571bad385f8f5f36",
+  "date": "2026-12-16"
  },
  "uk/how-we-make-money/": {
-  "hash": "cd398ec9e4ad8518",
-  "date": "2026-12-10"
+  "hash": "b3da08955cfb59a5",
+  "date": "2026-12-16"
  },
  "uk/money/cost-of-moving-house/": {
-  "hash": "bb53b0811cca809b",
-  "date": "2026-12-10"
+  "hash": "675f02293fa2b446",
+  "date": "2026-12-16"
  },
  "uk/money/mortgage-overpayment-calculator/": {
-  "hash": "aaf10037a14f1802",
-  "date": "2026-12-13"
+  "hash": "d56e0e98a4f072d3",
+  "date": "2026-12-16"
  },
  "uk/car/lease-pcp-or-buy/": {
-  "hash": "ce8b6f2bc8344bb4",
-  "date": "2026-12-10"
+  "hash": "abfc0fe2accb7238",
+  "date": "2026-12-16"
  },
  "uk/home-energy/is-a-new-boiler-worth-it/": {
-  "hash": "fae34eba463325ba",
-  "date": "2026-12-10"
+  "hash": "9ae0a22972fe12bb",
+  "date": "2026-12-16"
  },
  "uk/car/car-cost-per-mile/": {
-  "hash": "4e2d43607dbd7b78",
-  "date": "2026-12-14"
+  "hash": "d8dc955d6e4bd5be",
+  "date": "2026-12-16"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
-  "hash": "efd1dc2a6d51bb67",
-  "date": "2026-12-13"
+  "hash": "11936bb57a3b1fbc",
+  "date": "2026-12-16"
  },
  "uk/guides/compound-interest-start-early/": {
-  "hash": "3e0237b28af9aadc",
-  "date": "2026-12-10"
+  "hash": "294dc400a46f20f4",
+  "date": "2026-12-16"
  },
  "uk/guides/100k-tax-trap/": {
-  "hash": "701b5cedba69c12a",
-  "date": "2026-12-10"
+  "hash": "42a0cd396623100e",
+  "date": "2026-12-16"
  },
  "uk/guides/is-it-cheaper-to-leave-heating-on-all-day/": {
-  "hash": "c85f8e44b40ba7cf",
-  "date": "2026-12-10"
+  "hash": "1efe81543fab8eaa",
+  "date": "2026-12-16"
  },
  "uk/guides/claim-higher-rate-pension-tax-relief/": {
-  "hash": "a4bf78578c9731a1",
-  "date": "2026-12-14"
+  "hash": "b42467ff3f1a6ca2",
+  "date": "2026-12-16"
  },
  "uk/home-energy/low-standing-charge-tariff/": {
-  "hash": "b8b67edb5f352475",
-  "date": "2026-12-13"
+  "hash": "8bfcc136957c1f9c",
+  "date": "2026-12-16"
  },
  "uk/money/mortgage-rate-rise-calculator/": {
-  "hash": "f15392bbed54573a",
-  "date": "2026-12-13"
+  "hash": "2e6d078a38df4429",
+  "date": "2026-12-16"
  },
  "uk/money/state-pension-tax-calculator/": {
-  "hash": "1ce07c8366ce37d9",
-  "date": "2026-12-13"
+  "hash": "4010c4b836e390fb",
+  "date": "2026-12-16"
  },
  "uk/money/savings-tax-calculator/": {
-  "hash": "2afc507105efc540",
-  "date": "2026-12-13"
+  "hash": "bbc9d80741c1e6ef",
+  "date": "2026-12-16"
  },
  "uk/guides/state-pension-tax-2027/": {
-  "hash": "9e47dcc7a91189f3",
-  "date": "2026-12-14"
+  "hash": "f825d1a83b0dc653",
+  "date": "2026-12-16"
  },
  "uk/guides/savings-tax-2027/": {
-  "hash": "12ad8d643f14e65d",
-  "date": "2026-12-13"
+  "hash": "076aaa1bcaafec26",
+  "date": "2026-12-16"
  },
  "uk/guides/fixed-mortgage-ending/": {
-  "hash": "3253d3cb235c3c0a",
-  "date": "2026-12-13"
+  "hash": "fe5e6991596b1abf",
+  "date": "2026-12-16"
  },
  "uk/money/is-my-gym-membership-worth-it/": {
-  "hash": "b6016bc49e3562dc",
-  "date": "2026-12-14"
+  "hash": "4e3ecf266cec93d6",
+  "date": "2026-12-16"
  },
  "uk/money/is-a-new-job-worth-it/": {
-  "hash": "90c577d77cebd286",
-  "date": "2026-12-14"
+  "hash": "79e9ef929fb2419c",
+  "date": "2026-12-16"
  },
  "uk/guides/gym-membership-cost-per-visit/": {
-  "hash": "19086ae8f285b2d6",
-  "date": "2026-12-14"
+  "hash": "41ca8e0bcd8fd1a8",
+  "date": "2026-12-16"
  },
  "uk/guides/is-a-new-job-worth-it/": {
-  "hash": "f7d37e54a8df4a20",
-  "date": "2026-12-14"
+  "hash": "1dd93282d50bb8fd",
+  "date": "2026-12-16"
  }
 }

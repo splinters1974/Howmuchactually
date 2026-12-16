@@ -245,6 +245,14 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - **Economy 7 starting prices:** `TARIFFS.e7` in tariffs.js holds EDF Standard (Variable) Economy 7 day, night and standing charge by region (Direct Debit) for the current and next cap periods, from EDF's published price PDFs. UPDATE EVERY QUARTER with the price cap. Check: the 14-area average at 3,400 kWh, 42% night, should reproduce Ofgem's Economy 7 cap level (£1,046 for Oct-Dec 2026).
 - **v0.20 new calculators:** low standing charge tariff (uk/home-energy/low-standing-charge-tariff/, follows cap rates by area and period; example low tariff is cost-neutral at typical use), State Pension tax 2027/28 (uk/money/state-pension-tax-calculator/, `PENSION_TAX` in engine.js, Pension Tax Allowance with £1 per £3 taper, checked against gov.uk worked examples; UPDATE for 2028/29 each April and when Scottish 2027/28 rates are set), mortgage rate rise (uk/money/mortgage-rate-rise-calculator/; Nationwide SMR 6.74% is cited in the hint, check it when Bank Rate changes).
 
+## v0.23 (SEO brief)
+- Home page title "Free UK Cost Calculators: Energy, Money, Cars & Everyday Bills" and a description covering money, tax, mortgages, cars and subscriptions, not just energy.
+- Internal links: every calculator now lists the other calculators in its topic ("More calculators like this") plus a link to its hub. More guide links where they fit (January cap guide on the appliance calculators, compound interest on savings and overpayments, new job on pay rise, Christmas dinner on cooking, fixed mortgage on moving house).
+- Structured data: hubs, All calculators and the guides index are CollectionPage with an ItemList; the Organization has a contact email. All JSON-LD parses on every page.
+- Sitemap: guides register themselves (GUIDE_PAGES in guides.mjs), and the build fails if any calculator or guide in the search index isn't built, so nothing new is missed.
+- Speed: guide photos serve the 720px version on phones with fetchpriority=high; fonts cached a year, images and share images a week (netlify.toml). Lighthouse mobile (local, uncompressed): 94-95 performance, 100 SEO.
+- Accessibility: footer headings are now h2 and guide cards h2, fixing heading-order skips site-wide.
+
 ## v0.22
 - Energy bill increase calculator: editable unit rates and standing charges for "now" and "from January", pre-filled from the cap for the chosen region and payment method. People can swap in a fixed deal or a quote; boxes they've typed in keep their value when the region changes, and "Go back to price cap prices" clears them. A saved fixed deal on My home fills both sets. Result labels switch to "your current/new prices" when edited, and the verdict handles a cheaper quote. Sense checks for pounds-not-pence and swapped figures.
 - Fixed a heading-level skip in the bill result card.

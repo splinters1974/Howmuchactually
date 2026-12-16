@@ -3,6 +3,7 @@ import { CALCS, CLUSTERS } from '../data/calculators.mjs';
 
 export const hub = page({
   path: 'uk/home-energy/', active: 'hub',
+  listItems: CALCS.filter((c) => c.area === 'home-energy' && !c.path.includes('#')).map((c) => [c.q, c.path]),
   title: 'Home and energy calculators UK | How Much Actually?',
   description: 'Free UK calculators for heating, laundry, cooking and energy bills. See what things actually cost to run at current and January 2027 rates.',
   crumbs: [['Home', 'uk/'], ['Home & energy', 'uk/home-energy/']],

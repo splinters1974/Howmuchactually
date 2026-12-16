@@ -7,7 +7,7 @@ function areaHub(key, { title, description, h1, lede, next }) {
   const a = AREAS[key];
   const calcs = CALCS.filter((c) => c.area === key);
   return page({
-    path: a.path, active: a.nav, title, description,
+    path: a.path, active: a.nav, title, description, listItems: calcs.filter((c) => !c.path.includes('#')).map((c) => [c.q, c.path]),
     crumbs: [['Home', 'uk/'], [a.name, a.path]],
     body: (L) => `<div class="wrap" style="padding-bottom:48px">
   <h1 class="calc-h1">${h1}</h1>
@@ -39,7 +39,7 @@ export const carHub = areaHub('car', {
 export const allCalcs = page({
   path: 'uk/all-calculators/', active: '', title: 'All calculators, A to Z | How Much Actually?',
   description: 'Every How Much Actually? calculator in one list, A to Z.',
-  crumbs: [['Home', 'uk/'], ['All calculators', 'uk/all-calculators/']],
+  crumbs: [['Home', 'uk/'], ['All calculators', 'uk/all-calculators/']], listItems: CALCS.filter((c) => !c.path.includes('#')).map((c) => [c.q, c.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:48px">
   <h1 class="calc-h1">All calculators, A to Z</h1>
   <p class="hero-lede" style="margin:12px 0 0">All ${CALCS.length} of our calculators in one list. You can change every figure in them, and each one shows where its numbers come from.</p>

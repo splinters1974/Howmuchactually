@@ -24,6 +24,23 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# Browser caching. Fonts never change name, so they can be kept for a year. Photos and share images are swapped
+# under new names, so a week is safe. HTML, CSS and JS keep Netlify's default (check for a new version every visit).
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/assets/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
 # Pings Bing via IndexNow after each production deploy, only once robots.txt allows crawling
 [[plugins]]
   package = "./netlify-plugins/indexnow"

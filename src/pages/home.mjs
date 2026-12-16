@@ -14,8 +14,8 @@ const svg = {
 
 export const home = page({
   path: 'uk/', active: '',
-  title: 'How Much Actually? Find out what things really cost | Free UK calculators',
-  description: 'Free calculators and straightforward comparisons for everyday spending. See what your appliances, heating and energy bills actually cost you, using current UK rates.',
+  title: 'Free UK Cost Calculators: Energy, Money, Cars & Everyday Bills',
+  description: 'Free UK calculators for energy bills, take-home pay, tax, savings, mortgages, car costs and subscriptions. Put in your own numbers and see what things really cost.',
   ogHeadline: 'Find out what things really cost.', ogKicker: 'Free UK calculators',
   scripts: ['home.js'],
   body: (L) => `
