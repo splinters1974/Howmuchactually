@@ -158,7 +158,7 @@
  {
   "path": "uk/all-calculators/",
   "slug": "all-calculators",
-  "headline": "All calculators, A to Z",
+  "headline": "All UK cost calculators, A to Z",
   "kicker": ""
  },
  {
@@ -320,7 +320,7 @@
  {
   "path": "uk/guides/claim-higher-rate-pension-tax-relief/",
   "slug": "guides-claim-higher-rate-pension-tax-relief",
-  "headline": "Higher-rate taxpayer? You may be owed pension tax relief",
+  "headline": "How to claim higher-rate pension tax relief, and how much you could be owed",
   "kicker": "Guide"
  },
  {
@@ -356,7 +356,7 @@
  {
   "path": "uk/guides/",
   "slug": "guides",
-  "headline": "UK money guides: energy bills, tax, savings, pensions and mortgages",
+  "headline": "UK money guides: energy bills, tax, pensions and mortgages",
   "kicker": ""
  }
 ]

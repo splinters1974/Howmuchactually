@@ -33,7 +33,7 @@ export const carHub = areaHub('car', {
   description: 'Free UK calculators for running a car: electric against petrol, charging at home and on the road.',
   h1: 'Car &amp; travel',
   lede: "What a car really costs to run, per mile and over a year, using your own mileage and prices.",
-  next: "We're working on lease, PCP or buying outright, and what your car really costs a mile once you add everything up."
+  next: ''
 });
 
 export const allCalcs = page({

@@ -1,5 +1,6 @@
 // Shared page shell. Every page is generated through page(); nothing is hand-copied.
 import { CALCS, IMPACT, AREAS, GUIDE_INDEX, CALC_GUIDES, CLUSTERS } from '../data/calculators.mjs';
+import { SEO } from '../data/seo.mjs';
 
 export const SITE = 'https://howmuchactually.com/';
 export const CHECKED = '4 Dec 2026';
@@ -82,7 +83,12 @@ function footer(L) {
 <div class="toast" role="status" data-toast></div>`;
 }
 
-export function page({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null, pageType = 'WebPage', mainEntity = null, listItems = null, ogType = 'website', ogHeadline = null, ogKicker = null, area = false, festive = false }) {
+export function page(opts) {
+  // Search titles and descriptions set centrally in src/data/seo.mjs override the ones written on each page
+  const o = SEO[opts.path];
+  return pageInner(o ? { ...opts, title: o.title || opts.title, description: o.description || opts.description } : opts);
+}
+function pageInner({ path, title, description, body, scripts = [], active = '', crumbs = null, jsonld = null, pageType = 'WebPage', mainEntity = null, listItems = null, ogType = 'website', ogHeadline = null, ogKicker = null, area = false, festive = false }) {
   const L = linker(path);
   const url = SITE + path;
   const slug = ogSlug(path);

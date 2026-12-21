@@ -245,6 +245,17 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - **Economy 7 starting prices:** `TARIFFS.e7` in tariffs.js holds EDF Standard (Variable) Economy 7 day, night and standing charge by region (Direct Debit) for the current and next cap periods, from EDF's published price PDFs. UPDATE EVERY QUARTER with the price cap. Check: the 14-area average at 3,400 kWh, 42% night, should reproduce Ofgem's Economy 7 cap level (£1,046 for Oct-Dec 2026).
 - **v0.20 new calculators:** low standing charge tariff (uk/home-energy/low-standing-charge-tariff/, follows cap rates by area and period; example low tariff is cost-neutral at typical use), State Pension tax 2027/28 (uk/money/state-pension-tax-calculator/, `PENSION_TAX` in engine.js, Pension Tax Allowance with £1 per £3 taper, checked against gov.uk worked examples; UPDATE for 2028/29 each April and when Scottish 2027/28 rates are set), mortgage rate rise (uk/money/mortgage-rate-rise-calculator/; Nationwide SMR 6.74% is cited in the hint, check it when Bank Rate changes).
 
+## v0.24 (SEO audit, 21 December 2026)
+Based on Search Console 21 Nov - 20 Dec: 3,523 impressions, 2 clicks, average position 47. Full audit and plan in the "HowMuchActually SEO audit" Claude doc.
+- Titles and descriptions: now set in one place, src/data/seo.mjs, which overrides the page's own. 48 pages changed. To undo any page, delete its entry. Prices in descriptions are worked out from tariffs.js, so they update with the rates file. Home page title left as set on 16 December.
+- Headline figures in the static HTML (src/data/figures.mjs): answers and FAQs on gas vs electric heating, electric heater, device charging and the energy bill calculator now state the actual pence and pounds, so Google can read them without running JavaScript.
+- New FAQs matching real searches: gas vs electric (2), electric heater per hour and per month, iPhone and iPad charging, January bill rise, Stamp Duty when moving home, PCP worth it and PCP vs buying, savings tax when retired.
+- H1s: moving house now mentions Stamp Duty (people search "stamp duty moving home"); pension relief guide H1 matches "how to claim".
+- Home page topic cards lead with the calculators people search for (energy bill, gas vs electric, electric heater; savings tax, moving house, pay rise; lease/PCP, EV, cost per mile).
+- Car hub: removed "coming soon" text for lease/PCP and cost per mile, which both exist.
+- Heading order fixed on gas vs electric, washing machine and EV pages; empty table header on EV page labelled.
+- Tested: 14 pages x phone and desktop, axe clean, calculators respond to input, 67 engine tests pass.
+
 ## v0.23 (SEO brief)
 - Home page title "Free UK Cost Calculators: Energy, Money, Cars & Everyday Bills" and a description covering money, tax, mortgages, cars and subscriptions, not just energy.
 - Internal links: every calculator now lists the other calculators in its topic ("More calculators like this") plus a link to its hub. More guide links where they fit (January cap guide on the appliance calculators, compound interest on savings and overpayments, new job on pay rise, Christmas dinner on cooking, fixed mortgage on moving house).

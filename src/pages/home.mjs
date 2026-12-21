@@ -12,6 +12,13 @@ const svg = {
 };
 
 
+// Calculators shown first on the home page topic cards: the ones people are already searching for (Search Console, December 2026)
+const FEATURED = {
+  'home-energy': ['energy-bill-increase', 'gas-vs-electric-heating', 'electric-heater-running-costs'],
+  money: ['savings-tax', 'moving-house', 'pay-rise'],
+  car: ['lease-pcp-buy', 'ev-vs-petrol', 'car-cost-per-mile']
+};
+
 export const home = page({
   path: 'uk/', active: '',
   title: 'Free UK Cost Calculators: Energy, Money, Cars & Everyday Bills',
@@ -57,7 +64,7 @@ export const home = page({
 <section class="section" aria-labelledby="areas-h">
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">What would you like to work out?</h2></div></div>
-    <div class="grid grid-3 area-cards">${Object.entries(AREAS).map(([k, a]) => { const cs = CALCS.filter((c) => c.area === k); const top = cs.filter((c) => c.impact === 'big').concat(cs.filter((c) => c.impact !== 'big')).slice(0, 3); return `<div class="card area-card area-${k}">
+    <div class="grid grid-3 area-cards">${Object.entries(AREAS).map(([k, a]) => { const cs = CALCS.filter((c) => c.area === k); const top = [...cs.filter((c) => (FEATURED[k] || []).includes(c.id)).sort((x, y) => FEATURED[k].indexOf(x.id) - FEATURED[k].indexOf(y.id)), ...cs.filter((c) => !(FEATURED[k] || []).includes(c.id) && c.impact === 'big'), ...cs.filter((c) => !(FEATURED[k] || []).includes(c.id) && c.impact !== 'big')].slice(0, 3); return `<div class="card area-card area-${k}">
       <div class="area-head"><div><h3><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></h3><p class="area-count">${cs.length} calculator${cs.length === 1 ? '' : 's'}</p></div></div>
       <ul>${top.map((c) => `<li><a href="${L(c.path)}">${c.q}</a></li>`).join('')}${(a.soon || []).slice(0, 3 - top.length).map((t) => `<li class="soon-item">${t} <span>Coming soon</span></li>`).join('')}</ul>
       <a class="link-arrow" href="${L(a.path)}">See them all</a></div>`; }).join('')}</div>

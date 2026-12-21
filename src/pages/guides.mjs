@@ -292,7 +292,7 @@ export const reliefGuide = guide({
   meta: '<span>Reviewed 9 December 2026</span><span>Rules for 2026/27</span><span>Examples, not advice</span>',
   title: 'Higher-rate taxpayer? How to claim the pension tax relief you may be owed | How Much Actually?',
   description: 'If you pay 40% or 45% tax and pay into a relief at source pension, you may be owed hundreds of pounds a year. How to check, how much, and how to claim, including up to four years back.',
-  h1: 'Higher-rate taxpayer? You may be owed pension tax relief',
+  h1: 'How to claim higher-rate pension tax relief, and how much you could be owed',
   photo: 'photo-family-savings-1200', photoAlt: 'A family at the kitchen table with a tablet, a calculator and a jar of coins',
   standfirst: `If you pay tax at 40% or 45% and your pension takes your payments after tax, there's a good chance HMRC owes you money. Paying ${gbp(relMonthly)} a month in, that's about ${gbp(relExtra)} a year, and you can usually claim up to four years back. Here's how to tell if it applies to you, and how to claim before the 31 January Self Assessment deadline.`,
   body: (L) => `
