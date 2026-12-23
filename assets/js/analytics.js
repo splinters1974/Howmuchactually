@@ -1,9 +1,10 @@
-/* Google Analytics through Google Tag Manager (GTM-PKFW7VCR).
-   Runs before the GTM script finishes loading, so the choices below apply from the first hit.
+/* Google Analytics 4, measurement ID G-GLKBMS967K, loaded directly with gtag.js (no Tag Manager).
+   Runs before gtag.js finishes loading, so the choices below apply from the first hit.
    - Statistics only: advertising storage and personalisation are always denied.
    - Opt-out: anyone who presses "Turn off analytics" on the privacy page gets hma-analytics-off in local storage,
-     and every Google tag is blocked for them (gtm.blocklist), so nothing is sent at all. */
+     and GA is disabled for them (ga-disable flag), so nothing is sent at all. */
 (function () {
+  var ID = 'G-GLKBMS967K';
   var KEY = 'hma-analytics-off';
   var off = false;
   try { off = localStorage.getItem(KEY) === '1'; } catch (e) {}
@@ -11,10 +12,12 @@
   function gtag() { dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: off ? 'denied' : 'granted' });
-  if (off) dataLayer.push({ 'gtm.blocklist': ['google', 'customScripts', 'html', 'nonGoogleScripts'] });
+  if (off) window['ga-disable-' + ID] = true;
   // Share links carry the figures someone typed after the # sign. Never send that part: page address only.
   gtag('set', { page_location: location.origin + location.pathname + location.search });
   gtag('js', new Date());
+  // Statistics only: Google Signals and ad personalisation off
+  gtag('config', ID, { page_location: location.origin + location.pathname + location.search, allow_google_signals: false, allow_ad_personalization_signals: false });
 
   // Events. Names and ids only: no calculator inputs, results, or anything someone typed ever goes in.
   window.hmaTrack = function (name, params) { if (!off) gtag('event', name, params || {}); };

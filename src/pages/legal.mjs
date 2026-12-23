@@ -71,7 +71,7 @@ export const privacy = page({
   </ul>
   <p>We don't sell personal information and we don't use advertising tracking.</p>
   <h2 id="analytics">Analytics</h2>
-  <p>We use Google Analytics, loaded through Google Tag Manager, to count visits and see which pages and calculators people use, so we know what to improve. We use it only for these statistics. Advertising features are switched off, and we don't use it to build a profile of you or to show you ads.</p>
+  <p>We use Google Analytics to count visits and see which pages and calculators people use, so we know what to improve. We use it only for these statistics. Advertising features are switched off, and we don't use it to build a profile of you or to show you ads.</p>
   <p>Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_</code> followed by a code) that recognise a returning browser, kept for up to 2 years. It records things like the pages you view, roughly where you are (from your IP address, which Google doesn't store), your device and browser, and how you arrived. It doesn't see the figures you type into a calculator. Google processes this data for us, and some of it may be handled outside the UK under appropriate safeguards.</p>
   <p>UK law allows cookies used only for statistics like this without asking first, as long as we explain them and make it easy to say no. To turn analytics off on this device, press the button. We'll then send nothing to Google from this browser.</p>
   <p><button type="button" class="btn btn-ghost" data-analytics-toggle hidden>Turn off analytics</button> <span class="hint" data-analytics-state></span></p>

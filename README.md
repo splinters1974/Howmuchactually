@@ -245,6 +245,9 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - **Economy 7 starting prices:** `TARIFFS.e7` in tariffs.js holds EDF Standard (Variable) Economy 7 day, night and standing charge by region (Direct Debit) for the current and next cap periods, from EDF's published price PDFs. UPDATE EVERY QUARTER with the price cap. Check: the 14-area average at 3,400 kWh, 42% night, should reproduce Ofgem's Economy 7 cap level (£1,046 for Oct-Dec 2026).
 - **v0.20 new calculators:** low standing charge tariff (uk/home-energy/low-standing-charge-tariff/, follows cap rates by area and period; example low tariff is cost-neutral at typical use), State Pension tax 2027/28 (uk/money/state-pension-tax-calculator/, `PENSION_TAX` in engine.js, Pension Tax Allowance with £1 per £3 taper, checked against gov.uk worked examples; UPDATE for 2028/29 each April and when Scottish 2027/28 rates are set), mortgage rate rise (uk/money/mortgage-rate-rise-calculator/; Nationwide SMR 6.74% is cited in the hint, check it when Bank Rate changes).
 
+## v0.26 (GA4 direct, 23 December 2026)
+- Switched from the GTM container to gtag.js with GA4 measurement ID G-GLKBMS967K (one Google tag per page). Config sends page_location without the # part, allow_google_signals false, allow_ad_personalization_signals false. Opt-out now sets window['ga-disable-G-GLKBMS967K']. Events unchanged: calculator_start, calculation_complete, outbound_link.
+
 ## v0.25 (analytics, 23 December 2026)
 - Google tag (GTM-PKFW7VCR) straight after <head> on every page, then assets/js/analytics.js, which runs before GTM loads.
 - analytics.js: advertising storage always denied; page_location sent without the # part (share links carry typed figures); events via window.hmaTrack.
