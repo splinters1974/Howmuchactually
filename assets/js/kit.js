@@ -27,11 +27,25 @@
   // Runs fn on every change; fn returns false if inputs were invalid
   function bind(root, fn) {
     const err = root.querySelector('[data-err]');
+    let lastRes;
     const run = () => {
-      const res = fn();
+      const res = fn(); lastRes = res;
       if (err) err.textContent = typeof res === 'string' ? res : res === false ? 'Please check the boxes in red. They need a number of zero or more.' : '';
       autoCheck(root);
     };
+    // Analytics: one "started" and one "completed" per calculator per page view. Only the calculator's name is sent,
+    // never what was typed or the result. Completed = a valid result 2 seconds after the person last changed something.
+    const calcId = root.getAttribute('data-calc') || location.pathname.split('/').filter(Boolean).pop() || 'calculator';
+    let started = false, completed = false, timer = null;
+    const track = (n) => window.hmaTrack && window.hmaTrack(n, { calculator_id: calcId });
+    const touched = (e) => {
+      if (!e.isTrusted) return;
+      if (!started) { started = true; track('calculator_start'); }
+      clearTimeout(timer);
+      if (!completed) timer = setTimeout(() => { if (lastRes !== false && typeof lastRes !== 'string') { completed = true; track('calculation_complete'); } }, 2000);
+    };
+    root.addEventListener('input', touched);
+    root.addEventListener('change', touched);
     root.addEventListener('input', run);
     root.addEventListener('change', run);
     root.querySelector('form')?.addEventListener('submit', (e) => e.preventDefault());

@@ -107,6 +107,8 @@ function pageInner({ path, title, description, body, scripts = [], active = '', 
   return `<!doctype html>
 <html lang="en-GB" data-root="${L('')}" data-preview="${PREVIEW ? 1 : 0}">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PKFW7VCR"></script>
+<script src="${L('assets/js/analytics.js')}"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>

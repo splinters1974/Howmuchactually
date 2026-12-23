@@ -245,6 +245,15 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - **Economy 7 starting prices:** `TARIFFS.e7` in tariffs.js holds EDF Standard (Variable) Economy 7 day, night and standing charge by region (Direct Debit) for the current and next cap periods, from EDF's published price PDFs. UPDATE EVERY QUARTER with the price cap. Check: the 14-area average at 3,400 kWh, 42% night, should reproduce Ofgem's Economy 7 cap level (£1,046 for Oct-Dec 2026).
 - **v0.20 new calculators:** low standing charge tariff (uk/home-energy/low-standing-charge-tariff/, follows cap rates by area and period; example low tariff is cost-neutral at typical use), State Pension tax 2027/28 (uk/money/state-pension-tax-calculator/, `PENSION_TAX` in engine.js, Pension Tax Allowance with £1 per £3 taper, checked against gov.uk worked examples; UPDATE for 2028/29 each April and when Scottish 2027/28 rates are set), mortgage rate rise (uk/money/mortgage-rate-rise-calculator/; Nationwide SMR 6.74% is cited in the hint, check it when Bank Rate changes).
 
+## v0.25 (analytics, 23 December 2026)
+- Google tag (GTM-PKFW7VCR) straight after <head> on every page, then assets/js/analytics.js, which runs before GTM loads.
+- analytics.js: advertising storage always denied; page_location sent without the # part (share links carry typed figures); events via window.hmaTrack.
+- Events: calculator_start and calculation_complete (calculator_id only, once per page view; complete = valid result 2s after the last change), outbound_link (link_domain, link_url without query or #, social yes/no). Page views and traffic sources, social referrals included, come from GA4 itself.
+- Never sent: calculator inputs, results, search terms, anything typed.
+- Opt-out on the privacy page (hma-analytics-off in local storage) blocks every Google tag via gtm.blocklist. Relies on the UK analytics exemption (Data (Use and Access) Act 2025): statistics only, explained, easy to refuse. Keep Google Signals and ads personalisation off in GA4.
+- CSP widened for googletagmanager.com and google-analytics.com only. Privacy page rewritten (Analytics section, local storage table, who we share with), updated 23 December 2026.
+- Search Console verification is DNS (domain property), unaffected. No titles, descriptions, canonicals or structured data changed.
+
 ## v0.24 (SEO audit, 21 December 2026)
 Based on Search Console 21 Nov - 20 Dec: 3,523 impressions, 2 clicks, average position 47. Full audit and plan in the "HowMuchActually SEO audit" Claude doc.
 - Titles and descriptions: now set in one place, src/data/seo.mjs, which overrides the page's own. 48 pages changed. To undo any page, delete its entry. Prices in descriptions are worked out from tariffs.js, so they update with the rates file. Home page title left as set on 16 December.
