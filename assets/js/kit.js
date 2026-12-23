@@ -35,7 +35,7 @@
     };
     // Analytics: one "started" and one "completed" per calculator per page view. Only the calculator's name is sent,
     // never what was typed or the result. Completed = a valid result 2 seconds after the person last changed something.
-    const calcId = root.getAttribute('data-calc') || location.pathname.split('/').filter(Boolean).pop() || 'calculator';
+    const calcId = calcIdOf(root);
     let started = false, completed = false, timer = null;
     const track = (n) => window.hmaTrack && window.hmaTrack(n, { calculator_id: calcId });
     const touched = (e) => {
@@ -236,6 +236,7 @@
   document.addEventListener('wheel', (e) => { const a = document.activeElement; if (a && a.type === 'number' && e.target === a) a.blur(); }, { passive: true });
 
   // ---------- Result actions: share link and PDF report, added to every calculator ----------
+  const calcIdOf = (root) => root.getAttribute('data-calc') || location.pathname.split('/').filter(Boolean).pop() || 'calculator';
   function addActions(root) {
     const card = root.querySelector('.result-card'); if (!card || card.querySelector('.result-actions')) return;
     const box = document.createElement('div'); box.className = 'result-actions';
@@ -255,13 +256,14 @@
       const url = location.href.split('#')[0] + '#' + encodeInputs(form);
       if (b.dataset.act === 'share') {
         const title = document.querySelector('h1')?.textContent.trim() || document.title;
-        if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title, url }); return; } catch (err) { if (err.name === 'AbortError') return; } }
-        try { await navigator.clipboard.writeText(url); window.HMA.say('Link copied. It opens this page with your numbers already filled in.'); }
-        catch (err) { history.replaceState(null, '', url); window.HMA.say('The link is in your address bar now. Copy it or bookmark it.'); }
+        const shared = (method) => window.hmaTrack && window.hmaTrack('share_result', { calculator_id: calcIdOf(root), method });
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title, url }); shared('native_share'); return; } catch (err) { if (err.name === 'AbortError') return; } }
+        try { await navigator.clipboard.writeText(url); shared('copy_link'); window.HMA.say('Link copied. It opens this page with your numbers already filled in.'); }
+        catch (err) { history.replaceState(null, '', url); shared('address_bar'); window.HMA.say('The link is in your address bar now. Copy it or bookmark it.'); }
         return;
       }
       b.disabled = true; const label = b.textContent; b.textContent = 'Making your PDF…';
-      try { await loadScript('vendor/jspdf.umd.min.js'); await loadScript('report.js'); await window.HMA.report(root, url); }
+      try { await loadScript('vendor/jspdf.umd.min.js'); await loadScript('report.js'); await window.HMA.report(root, url); window.hmaTrack && window.hmaTrack('report_export', { calculator_id: calcIdOf(root), report_type: 'pdf' }); }
       catch (err) { window.HMA.say("Sorry, the PDF didn't work. Please try again, or use your browser's print option instead."); console.warn(err); }
       finally { b.disabled = false; b.textContent = label; }
     });

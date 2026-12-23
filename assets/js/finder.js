@@ -35,7 +35,7 @@
     const picks = rank(a).slice(0, 3);
     box.querySelector('[data-picks-title]').textContent = a.size ? 'Your top three' : 'Good places to start';
     out.innerHTML = picks.map(({ c, why }, i) => `
-      <a class="pick" href="${url(c.path)}">
+      <a class="pick" data-ga-link="finder_pick" href="${url(c.path)}">
         <span class="pick-n">${i + 1}</span>
         <span class="pick-body"><span class="impact impact-${c.impact}">${IMPACT[c.impact]}</span>
           <strong>${c.q}</strong><span class="pick-why">${why}</span></span>
@@ -45,7 +45,7 @@
     document.querySelectorAll('[data-calc-row]').forEach((el) => el.classList.toggle('is-pick', picks.some((p) => p.c.path === el.dataset.calcRow)));
   }
   try { if (remember.checked) (JSON.parse(localStorage.getItem(KEY)) || []).forEach((v) => { const i = box.querySelector(`input[value="${v}"]`); if (i) i.checked = true; }); } catch (e) { /* ignore */ }
-  box.addEventListener('change', render);
+  box.addEventListener('change', (e) => { render(); if (e.isTrusted && !e.target.hasAttribute('data-remember') && window.hmaTrack) window.hmaTrack('tool_action', { calculator_id: 'finder', action: 'answer' }, { once: 'finder' }); });
   box.querySelector('[data-jump]')?.addEventListener('click', () => { const a = box.querySelector('[data-answers]'); a.scrollIntoView({ behavior: 'smooth', block: 'start' }); a.focus({ preventScroll: true }); });
   box.querySelector('[data-reset]')?.addEventListener('click', () => { box.querySelectorAll('input:not([data-remember])').forEach((i) => { i.checked = false; }); render(); });
   render();

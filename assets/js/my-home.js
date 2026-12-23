@@ -80,14 +80,14 @@
       localStorage.setItem('hma-home', JSON.stringify(h));
       T.setArea(h.region, h.pay);
       if (h.region === 'gb' && h.pay === 'dd') localStorage.removeItem('hma-area'); else localStorage.setItem('hma-area', JSON.stringify(T.area));
-      show(h); say('Saved. Every calculator will now start with your figures.');
+      show(h); say('Saved. Every calculator will now start with your figures.'); window.hmaTrack && window.hmaTrack('tool_action', { calculator_id: 'my_home', action: 'save' });
     } catch (x) { say("Sorry, your browser wouldn't let us save. Private browsing can stop this."); }
   });
   forget.addEventListener('click', () => {
     try { localStorage.removeItem('hma-home'); localStorage.removeItem('hma-area'); } catch (x) { /* ignore */ }
-    T.setArea('gb', 'dd'); form.reset(); fill(null); sync(); show(null); say("Done. We've cleared your details from this device.");
+    T.setArea('gb', 'dd'); form.reset(); fill(null); sync(); show(null); say("Done. We've cleared your details from this device."); window.hmaTrack && window.hmaTrack('tool_action', { calculator_id: 'my_home', action: 'forget' });
   });
-  fixBtn.addEventListener('click', () => ics({ date: fixBtn.dataset.date, title: 'Energy fix ends in 6 weeks', desc: 'Your fixed energy deal ends in about six weeks. Compare a new fix with the price cap before it rolls onto a standard tariff.', url: location.origin + location.pathname.replace(/my-home\/(index\.html)?$/, 'home-energy/fixed-vs-variable-energy/') }));
+  fixBtn.addEventListener('click', () => (window.hmaTrack && window.hmaTrack('tool_action', { calculator_id: 'my_home', action: 'calendar_reminder' }), ics({ date: fixBtn.dataset.date, title: 'Energy fix ends in 6 weeks', desc: 'Your fixed energy deal ends in about six weeks. Compare a new fix with the price cap before it rolls onto a standard tariff.', url: location.origin + location.pathname.replace(/my-home\/(index\.html)?$/, 'home-energy/fixed-vs-variable-energy/') })));
 
   const h = kit.readHome(); fill(h); sync(); show(h);
 })();
