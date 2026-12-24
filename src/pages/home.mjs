@@ -30,7 +30,7 @@ export const home = page({
   <div class="wrap hero-grid">
     <div>
       <h1>Find out what things <span class="swoosh">really cost.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
-      <p class="hero-lede">Free calculators that show what everyday things really cost, from the tumble dryer to your January energy bill. Put in your own numbers and get an honest answer, with nothing to sign up for.</p>
+      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Free calculators for your energy, bills, pay and car. Put in your own numbers and get an honest answer, with nothing to sign up for.</p>
       <form class="big-search" role="search" data-search>
         <label class="sr-only" for="q">What would you like to work out?</label>
         <input id="q" type="search" placeholder="What would you like to work out?" autocomplete="off">
