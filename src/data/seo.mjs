@@ -22,7 +22,7 @@ export const SEO = {
     description: 'The terms for using How Much Actually?: our calculators and guides give general estimates, not financial, tax or legal advice. What you can rely on.'
   },
   'uk/privacy/': {
-    description: "No account, no name or email, and the numbers you type stay on your device. What How Much Actually? collects, what our host logs, and your rights."
+    description: "No account needed, and the numbers you type stay on your device. What How Much Actually? collects, what our host logs, and your rights."
   },
   'uk/accessibility/': {
     description: 'How we make How Much Actually? usable for everyone: keyboard and screen reader support, the WCAG standard we aim for, known limits and how to report problems.'

@@ -44,7 +44,7 @@
   <div class="wrap hero-grid">
     <div>
       <h1>Find out what things <span class="swoosh">really cost.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
-      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Pick a topic, put in your own numbers and get a straight answer. It's free, with nothing to sign up for.</p>
+      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Pick a topic, put in your own numbers and get a straight answer. It's free, and you don't need an account.</p>
       <h2 class="choices-h" id="choices-h">What do you want to sort out?</h2>
       <ul class="choices" aria-labelledby="choices-h">
         <li><a class="choice" href="../uk/home-energy/energy-bill-increase/" data-ga-link="home_choice"><strong>My energy bill</strong><span>What January's price rise adds</span></a></li>
@@ -175,6 +175,15 @@
 
 
 
+<div class="wrap" style="padding-bottom:clamp(40px, 6vw, 72px)"><section class="signup" aria-labelledby="su-h">
+    <div><h2 id="su-h">Get a heads-up before your bills go up</h2><p>One short email, only when it matters.</p></div>
+    <form name="bill-alerts" method="POST" action="/uk/thanks/" data-netlify="true" netlify-honeypot="website" data-ga-form="bill_alerts" data-ga-event="sign_up" data-ga-success="page">
+      <input type="hidden" name="form-name" value="bill-alerts"><input type="hidden" name="consent" value="bill-alerts-v1-2027-01"><input type="hidden" name="place" value="home">
+      <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <div class="signup-row"><label class="sr-only" for="su-email">Your email address</label><input id="su-email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="Your email address"><button class="btn btn-primary" type="submit">Tell me</button></div>
+      <p class="hint">Sign up and How Much Actually? will email you about changes to UK household bills. Unsubscribe whenever you like. We won't share your address. <a href="../uk/privacy/#alerts">How we look after it</a></p>
+    </form></section></div>
+
 <section class="section" style="padding-top:0" aria-labelledby="g-h">
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Guides</div><h2 id="g-h">Worth a read this month</h2></div><a class="btn btn-ghost btn-sm" href="../uk/guides/">All guides</a></div>
@@ -193,7 +202,7 @@
 <section class="section" style="padding-top:0" aria-label="Why you can trust these numbers">
   <div class="wrap">
     <div class="trust">
-      <div><p style="margin:0"><strong>Free, with nothing to sign up for</strong><span>And no pop-ups asking for your email.</span></p></div>
+      <div><p style="margin:0"><strong>Free, with no account needed</strong><span>You'll never have to give an email to see your answer.</span></p></div>
       <div><p style="margin:0"><strong>Your numbers, not ours</strong><span>You can change every figure we start you with.</span></p></div>
       <div><p style="margin:0"><strong>We show our working</strong><span>Every page links to where our figures come from.</span></p></div>
       <div><p style="margin:0"><strong>Kept up to date</strong><span>Each page says when we last checked the prices.</span></p></div>

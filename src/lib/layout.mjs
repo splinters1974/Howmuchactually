@@ -83,6 +83,22 @@ function footer(L) {
 <div class="toast" role="status" data-toast></div>`;
 }
 
+// Bill alerts sign-up. Handled by Netlify Forms: form detection must be switched on for the project, then the site redeployed.
+// Set to false and rebuild to take every box off the site. Change CONSENT whenever the wording people agree to changes.
+export const SIGNUP = true;
+const CONSENT = 'bill-alerts-v1-2027-01';
+export function signup(L, place) {
+  if (!SIGNUP) return '';
+  return `<section class="signup" aria-labelledby="su-h">
+    <div><h2 id="su-h">Get a heads-up before your bills go up</h2><p>One short email, only when it matters.</p></div>
+    <form name="bill-alerts" method="POST" action="/uk/thanks/" data-netlify="true" netlify-honeypot="website" data-ga-form="bill_alerts" data-ga-event="sign_up" data-ga-success="page">
+      <input type="hidden" name="form-name" value="bill-alerts"><input type="hidden" name="consent" value="${CONSENT}"><input type="hidden" name="place" value="${place}">
+      <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <div class="signup-row"><label class="sr-only" for="su-email">Your email address</label><input id="su-email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="Your email address"><button class="btn btn-primary" type="submit">Tell me</button></div>
+      <p class="hint">Sign up and How Much Actually? will email you about changes to UK household bills. Unsubscribe whenever you like. We won't share your address. <a href="${L('uk/privacy/#alerts')}">How we look after it</a></p>
+    </form></section>`;
+}
+
 export function page(opts) {
   // Search titles and descriptions set centrally in src/data/seo.mjs override the ones written on each page
   const o = SEO[opts.path];
@@ -194,6 +210,7 @@ export function calcPage(o) {
     <h2 id="method">How we worked it out</h2>${o.method}
     <h2 id="sources">Where our figures come from</h2><ul>${o.ofgem === false ? '' : `<li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>`}${o.sources || ''}</ul>
     ${o.faq ? `<h2>Questions people ask</h2>${o.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}` : ''}
+    ${['energy-bill-increase', 'fixed-vs-variable-tariff'].includes(c.id) ? signup(L, c.id) : ''}
     <h2>You might also want to check</h2>
     <div class="grid grid-2" style="margin-top:8px">${(o.related || []).map((id) => relatedCard(L, id)).join('')}</div>
     ${siblingLinks(L, c, o.related || [])}

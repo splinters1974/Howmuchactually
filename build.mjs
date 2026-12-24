@@ -33,7 +33,7 @@ const { pages8 } = await import('./src/pages/calculators8.mjs');
 const { pages10 } = await import('./src/pages/calculators10.mjs');
 const pages = [...p1, ...pages2, ...pages3, ...pages4, ...pages5, ...pages6, ...pages7, ...pages8, ...pages10];
 
-const { about, terms, privacy, accessibility, money: moneyPage } = await import('./src/pages/legal.mjs');
+const { about, terms, privacy, accessibility, thanks, money: moneyPage } = await import('./src/pages/legal.mjs');
 const { GUIDE_PAGES, guidesIndex } = await import('./src/pages/guides.mjs');
 const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method, 'uk/about/': about, 'uk/terms/': terms, 'uk/privacy/': privacy, 'uk/accessibility/': accessibility, 'uk/how-we-make-money/': moneyPage, 'uk/guides/': guidesIndex, 'uk/money/': moneyHub, 'uk/car/': carHub, 'uk/all-calculators/': allCalcs, 'uk/my-home/': myHome, ...GUIDE_PAGES };
 CALCS.filter((c) => !c.path.includes('#')).forEach((c, i) => { files[c.path] = pages.find((p) => p.includes(`<link rel="canonical" href="${SITE}${c.path}">`)); });
@@ -55,6 +55,11 @@ const nf = notFound.includes('name="robots"') ? notFound : notFound.replace('<he
 const nfs = nf.replaceAll('%%UPDATED%%', TODAY).replaceAll('assets/og/page-not-found.png', 'assets/og/home.png');
 writeFileSync(`${out}/uk/page-not-found/index.html`, nfs);
 writeFileSync(`${out}/404.html`, nfs.replace('<head>', '<head>\n<base href="/uk/page-not-found/">'));
+
+// Thank-you page for bill alerts: real page, but not for search engines
+mkdirSync(`${out}/uk/thanks`, { recursive: true });
+const ty = thanks.includes('name="robots"') ? thanks : thanks.replace('<head>', '<head>\n<meta name="robots" content="noindex">');
+writeFileSync(`${out}/uk/thanks/index.html`, ty.replaceAll('%%UPDATED%%', TODAY).replaceAll('assets/og/thanks.png', 'assets/og/home.png'));
 
 // Search index for site.js
 writeFileSync(`${out}/assets/js/search-index.js`, `window.HMA_SEARCH=${JSON.stringify(CALCS.map(({ q, path, keys, short, impact, score, why, seasonal, area }) => ({ q, path, keys, short, impact, score, why, seasonal: !!seasonal, areaName: AREAS[area].name })))};\nwindow.HMA_GUIDES=${JSON.stringify(GUIDE_INDEX)};\n`);
