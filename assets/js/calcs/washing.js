@@ -1,6 +1,6 @@
 /* Washing machine and dishwasher */
 (function () {
-  const { kit, hotWaterKwh } = window.HMA; const { num, rate, bind, out, m, T } = kit;
+  const { kit, hotWaterKwh } = window.HMA; const { num, rate, gasFor, bind, out, m } = kit;
   const root = document.querySelector('[data-calc]');
   bind(root, () => {
     const metered = root.querySelector('#metered').checked; root.querySelector('#water').disabled = !metered;
@@ -17,7 +17,7 @@
     out(root, 'temp-save', f === 1 ? `Washing at 30°C instead of 40°C would save about <strong>${m(s30, { whole: s30 >= 10 })} a year</strong>.` : "You're already washing cool, which keeps the cost down.");
     const gasHeat = root.querySelector('#hand-heat').value === 'g';
     const handKwh = hotWaterKwh({ litres: v.hl, riseC: 40 }) / (gasHeat ? 0.85 : 1);
-    const hand = handKwh * (gasHeat ? T.current.gas.unit : v.p) / 100 + water(v.hl);
+    const hand = handKwh * (gasHeat ? gasFor(root, 'rate') : v.p) / 100 + water(v.hl);
     const dish = v.dw * v.p / 100 + water(v.dl);
     out(root, 'dw', m(dish)); out(root, 'hand', m(hand));
     root.querySelector('[data-box="a"]').classList.toggle('winner', dish < hand);

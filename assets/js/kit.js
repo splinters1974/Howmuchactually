@@ -24,6 +24,9 @@
   }
   const period = (root, name) => root.querySelector(`[data-rate="${name}"] input:checked`).value;
 
+  // Gas price that goes with a rate picker: the period chosen, or today's price cap when someone types their own electricity rate
+  const gasFor = (root, name) => { const sel = period(root, name); return T[sel === 'own' ? T.active : sel].gas.unit; };
+
   // Runs fn on every change; fn returns false if inputs were invalid
   function bind(root, fn) {
     const err = root.querySelector('[data-err]');
@@ -335,5 +338,5 @@
     follow(ppl, T.fuel); follow(document.querySelector('[data-calc] #mpg'), T.mpg);
   })();
 
-  window.HMA.kit = { waterSelects, wireWater, num, rate, period, bind, out, m, anyNull, table, T, paintRates, home, readHome, encodeInputs, shared, loadScript };
+  window.HMA.kit = { waterSelects, wireWater, num, rate, period, gasFor, bind, out, m, anyNull, table, T, paintRates, home, readHome, encodeInputs, shared, loadScript };
 })();

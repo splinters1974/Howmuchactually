@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { CALCS, AREAS, GUIDE_INDEX } from './src/data/calculators.mjs';
 import { SITE, INDEXING, OG } from './src/lib/layout.mjs';
 const PREVIEW = process.env.PREVIEW === '1';
-const TODAY = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+// BUILD_DATE=YYYY-MM-DD stamps changed pages with a set date, for updates prepared ahead of time
+const TODAY = process.env.BUILD_DATE || new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
 // Each page keeps the date its content last changed. Only the real build updates the record; preview builds just read it.
 const DATES_FILE = './src/data/page-dates.json';
 const dates = existsSync(DATES_FILE) ? JSON.parse(readFileSync(DATES_FILE, 'utf8')) : {};

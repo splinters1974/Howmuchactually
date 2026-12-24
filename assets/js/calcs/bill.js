@@ -29,7 +29,7 @@
     capBtn.hidden = own.size === 0;
     if (!from || !to) return false;
     const ownNow = ownIn('now'), ownNew = ownIn('new');
-    const nowName = ownNow ? 'your current prices' : "today's prices", newName = ownNew ? 'your new prices' : "January's prices";
+    const nowName = ownNow ? 'your current prices' : T.active === 'next' ? "last year's prices" : "today's prices", newName = ownNew ? 'your new prices' : "January's prices";
     out(root, 'l-before', 'A year at ' + nowName); out(root, 'l-after', 'A year at ' + newName);
     out(root, 'lq-before', 'At ' + nowName); out(root, 'lq-after', 'At ' + newName);
     out(root, 'h-before', ownNow ? 'Now' : 'Oct–Dec'); out(root, 'h-after', ownNew ? 'New' : 'Jan–Mar');

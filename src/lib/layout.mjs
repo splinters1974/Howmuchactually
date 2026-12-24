@@ -244,7 +244,7 @@ export function finder({ heading = 'Not sure where to start?', intro = "Answer t
       <fieldset><legend>2. Do you have or use any of these?</legend><div class="chip-row">
         ${chip('checkbox', 'use', 'use_dryer', 'Tumble dryer')}${chip('checkbox', 'use', 'use_eshower', 'Electric shower')}${chip('checkbox', 'use', 'use_heater', 'Plug-in heater')}${chip('checkbox', 'use', 'use_dehum', 'Dehumidifier')}${chip('checkbox', 'use', 'use_airfryer', 'Air fryer')}${chip('checkbox', 'use', 'use_blanket', 'Electric blanket')}${chip('checkbox', 'use', 'use_e7', 'Economy 7 meter')}${chip('checkbox', 'use', 'use_solar', 'Solar panels')}${chip('checkbox', 'use', 'use_ebike', 'E-bike or scooter')}</div></fieldset>
       <fieldset><legend>3. What would help most?</legend><div class="chip-row">
-        ${chip('radio', 'goal', 'goal_cut', 'Cut my bills')}${chip('radio', 'goal', 'goal_jan', "Understand January's rise")}${chip('radio', 'goal', 'goal_buy', 'Decide on a big purchase')}${chip('radio', 'goal', 'goal_xmas', 'Christmas costs')}</div></fieldset>
+        ${chip('radio', 'goal', 'goal_cut', 'Cut my bills')}${chip('radio', 'goal', 'goal_jan', "Understand January's rise")}${chip('radio', 'goal', 'goal_buy', 'Decide on a big purchase')}</div></fieldset>
       <div class="finder-actions"><button type="button" class="btn btn-primary finder-jump" data-jump>See my top three ↓</button><button type="button" class="link-btn" data-reset>Clear answers</button></div>
     </div>
     <div class="finder-a" aria-live="polite" tabindex="-1" data-answers>

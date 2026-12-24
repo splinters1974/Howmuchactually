@@ -30,14 +30,14 @@ export const home = page({
   <div class="wrap hero-grid">
     <div>
       <h1>Find out what things <span class="swoosh">really cost.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
-      <p class="hero-lede">Free calculators that show what everyday things really cost, from the tumble dryer to your January energy bill. Put in your own numbers and get an honest answer, with nothing to sign up for.</p>
+      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Free calculators for your energy, bills, pay and car. Put in your own numbers and get an honest answer, with nothing to sign up for.</p>
       <form class="big-search" role="search" data-search>
         <label class="sr-only" for="q">What would you like to work out?</label>
         <input id="q" type="search" placeholder="What would you like to work out?" autocomplete="off">
         <button class="btn btn-primary" type="submit">Find it</button>
       </form>
       <div class="chips"><span>Try:</span>
-        <a class="chip" href="${L(byId['energy-bill-increase'].path)}">January bill</a>
+        <a class="chip" href="${L(byId['energy-bill-increase'].path)}">Energy bill</a>
         <a class="chip" href="${L(byId['heated-airer-vs-tumble-dryer'].path)}">Drying clothes</a>
         <a class="chip" href="${L(byId['subscription-audit'].path)}">Subscriptions</a>
         <a class="chip" href="${L(byId['ev-vs-petrol'].path)}">Electric car</a>
@@ -46,7 +46,7 @@ export const home = page({
     <div class="hero-art">
       <picture><source media="(max-width: 700px)" srcset="${L('assets/img/photo-family-kitchen-720.webp')}"><img class="hero-photo" src="${L('assets/img/photo-family-kitchen-1200.webp')}" width="1200" height="675" alt="A family round a kitchen table looking at a laptop, with a calculator and notepad" fetchpriority="high"></picture>
       <div class="hero-badge">
-        <div><strong class="num">£2,166</strong><small>A typical yearly energy bill from 1 January, up 26% (Ofgem)</small></div>
+        <div><strong class="num">£2,166</strong><small>A typical yearly energy bill since 1 January, up 26% (Ofgem)</small></div>
       </div>
     </div>
   </div>
@@ -81,9 +81,9 @@ export const home = page({
   <div class="wrap">
     <div class="feature">
       <div>
-        <div class="eyebrow"><span data-until="2026-12-31">Energy prices go up on 1 January 2027</span><span data-from="2027-01-01" hidden>Energy prices went up on 1 January 2027</span></div>
-        <h2 id="jan-h"><span data-until="2026-12-31">What will January's price rise mean for you?</span><span data-from="2027-01-01" hidden>What does January's price rise mean for you?</span></h2>
-        <p>Ofgem's price cap goes up 26% for a typical home paying by Direct Debit. That's the figure you'll hear on the news, but your own bill could be quite a bit higher or lower, depending on how much you use, where you live and how you pay. Here's how the prices are changing, and a quick way to see your own.</p>
+        <div class="eyebrow">Energy prices went up on 1 January 2027</div>
+        <h2 id="jan-h">What does January's price rise mean for you?</h2>
+        <p>Ofgem's price cap went up 26% on 1 January for a typical home paying by Direct Debit. That's the figure you'll hear on the news, but your own bill could be quite a bit higher or lower, depending on how much you use, where you live and how you pay. Here's how the prices have changed, and a quick way to see your own.</p>
         <table class="rate-table num">
           <caption class="sr-only">Price cap unit rates and standing charges for the area chosen above</caption>
           <thead><tr><th scope="col" data-area-name>GB average, Direct Debit</th><th scope="col">Oct–Dec 2026</th><th scope="col">Jan–Mar 2027</th></tr></thead>
@@ -126,9 +126,8 @@ export const home = page({
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Guides</div><h2 id="g-h">Worth a read this month</h2></div><a class="btn btn-ghost btn-sm" href="${L('uk/guides/')}">All guides</a></div>
     <div class="grid grid-2">
-      <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-household-budget-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>January's energy price rise, explained</h3><p>What's changing, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read</div></div></a>
-      <a class="card guide-card" data-until="2026-12-26" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h3>What does Christmas dinner cost to cook?</h3><p>We worked it out for a family of six, on an electric cooker and a gas one, plus the lights.</p><div class="guide-meta">4 min read</div></div></a>
-      <a class="card guide-card" data-from="2026-12-27" hidden href="${L('uk/money/subscription-cost-calculator/')}"><img src="${L('assets/img/photo-subscriptions-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag green">New year</span><h3>A ten-minute money check for the new year</h3><p>Go through your subscriptions, then your phone and broadband contracts. Most people find at least one thing they no longer need.</p><div class="guide-meta">Start with your subscriptions</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-household-budget-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>January's energy price rise, explained</h3><p>What's changed, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read</div></div></a>
+      <a class="card guide-card" href="${L('uk/money/subscription-cost-calculator/')}"><img src="${L('assets/img/photo-subscriptions-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag green">New year</span><h3>A ten-minute money check for the new year</h3><p>Go through your subscriptions, then your phone and broadband contracts. Most people find at least one thing they no longer need.</p><div class="guide-meta">Start with your subscriptions</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-it-cheaper-to-leave-heating-on-all-day/')}"><img src="${L('assets/img/photo-home-heating-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h3>Is it cheaper to leave the heating on all day?</h3><p>For most homes, no. Why, the exceptions, and what really cuts your heating bill.</p><div class="guide-meta">4 min read</div></div></a>
       <a class="card guide-card" data-until="2027-01-31" href="${L('uk/guides/claim-higher-rate-pension-tax-relief/')}"><img src="${L('assets/img/photo-family-savings-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Before 31 January</span><h3>Higher-rate taxpayer? You may be owed pension tax relief</h3><p>How to check, how much it could be, and how to claim up to four years back.</p><div class="guide-meta">5 min read</div></div></a>
       <a class="card guide-card" data-from="2027-02-01" hidden href="${L('uk/guides/compound-interest-start-early/')}"><img src="${L('assets/img/photo-compound-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h3>Compound interest: why starting early matters so much</h3><p>How your money grows on its growth, and how tax relief and your employer give you a head start.</p><div class="guide-meta">6 min read</div></div></a>

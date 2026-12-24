@@ -18,7 +18,7 @@ export const about = page({
   path: 'uk/about/', title: 'About us | How Much Actually?', description: 'Who runs How Much Actually?, how we stay independent, and how to contact us or report a mistake.',
   crumbs: [['Home', 'uk/'], ['About us', 'uk/about/']],
   body: () => wrap('About us', `
-  <p class="hero-lede">We built this site because working out what things actually cost shouldn't need a spreadsheet. If you've ever wondered whether the tumble dryer is worth it, or what January's price rise means for your bill, this is for you.</p>
+  <p class="hero-lede">We built this site because working out what things actually cost shouldn't need a spreadsheet. If you've ever wondered whether the tumble dryer is worth it, or what January's price rise has done to your bill, this is for you.</p>
   <h2>Whose side we're on</h2>
   <p>Yours. We don't sell energy, appliances, heat pumps or solar panels, and nobody pays us when you switch supplier or buy something. If that ever changes, for example if we carry adverts or links that earn us money, we'll label them clearly on every page where they appear, and they won't change how we work anything out.</p>
   <h2>How we work</h2>

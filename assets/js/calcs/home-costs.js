@@ -76,7 +76,7 @@
     sync(); stateInput.value = JSON.stringify(items);
     const p = rate(root, 'rate');
     const sel = period(root, 'rate');
-    const tariff = sel === 'next' ? T.next : T.current;
+    const tariff = T[sel === 'own' ? T.active : sel];
     const noGas = root.querySelector('#nogas').checked;
     root.querySelector('#gas').disabled = noGas;
     const gas = noGas ? 0 : num(root, 'gas');

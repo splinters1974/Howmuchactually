@@ -1,19 +1,19 @@
 {
  "uk/": {
-  "hash": "c118c01a2c8edeaa",
-  "date": "2026-12-23"
+  "hash": "0778ab78a1ea52c0",
+  "date": "2027-01-01"
  },
  "uk/home-energy/": {
-  "hash": "8f9a1bbb63a5d2bb",
-  "date": "2026-12-23"
+  "hash": "3fd2f6b5e60f679f",
+  "date": "2027-01-01"
  },
  "uk/how-we-calculate/": {
-  "hash": "a9e8b2b1ce70c830",
-  "date": "2026-12-23"
+  "hash": "0c684396c8f7ddd8",
+  "date": "2027-01-01"
  },
  "uk/about/": {
-  "hash": "91b5814f54e0625d",
-  "date": "2026-12-23"
+  "hash": "89e114efd68c21bd",
+  "date": "2027-01-01"
  },
  "uk/terms/": {
   "hash": "053910b46c7b76a0",
@@ -28,8 +28,8 @@
   "date": "2026-12-23"
  },
  "uk/guides/": {
-  "hash": "5d2df0f47e70b027",
-  "date": "2026-12-23"
+  "hash": "3dfbf840c73e847e",
+  "date": "2027-01-01"
  },
  "uk/money/": {
   "hash": "a2896adb2af8f659",
@@ -40,44 +40,44 @@
   "date": "2026-12-23"
  },
  "uk/all-calculators/": {
-  "hash": "b9c63eb8a77214c8",
-  "date": "2026-12-23"
+  "hash": "ef7e5a26ade05c69",
+  "date": "2027-01-01"
  },
  "uk/my-home/": {
   "hash": "5b425cac503093f8",
   "date": "2026-12-23"
  },
  "uk/guides/january-2027-energy-price-cap/": {
-  "hash": "4c297cf70f2caac9",
-  "date": "2026-12-23"
+  "hash": "0510815d965ee9bb",
+  "date": "2027-01-01"
  },
  "uk/guides/cost-of-cooking-christmas-dinner/": {
   "hash": "a0db1e5199de5d43",
   "date": "2026-12-23"
  },
  "uk/home-energy/home-running-costs/": {
-  "hash": "9a25fccb5a73f603",
-  "date": "2026-12-23"
+  "hash": "b50ea132e57aa31a",
+  "date": "2027-01-01"
  },
  "uk/home-energy/energy-bill-increase/": {
-  "hash": "94effc1d2c83f23b",
-  "date": "2026-12-23"
+  "hash": "ab98f5e969c78ecb",
+  "date": "2027-01-01"
  },
  "uk/home-energy/fixed-vs-variable-energy/": {
-  "hash": "77b42fe49fc98a6e",
-  "date": "2026-12-23"
+  "hash": "224154d47b8a4c46",
+  "date": "2027-01-01"
  },
  "uk/home-energy/economy-7/": {
-  "hash": "240e61e7cafee9bc",
-  "date": "2026-12-23"
+  "hash": "931fb2a4a4be8675",
+  "date": "2027-01-01"
  },
  "uk/home-energy/electric-heater-running-costs/": {
-  "hash": "6e50fd03245e9782",
-  "date": "2026-12-23"
+  "hash": "b986d3e5e5adf248",
+  "date": "2027-01-01"
  },
  "uk/home-energy/gas-vs-electric-heating/": {
-  "hash": "cd328a3eae06ceee",
-  "date": "2026-12-23"
+  "hash": "b272f4ca3b095d4e",
+  "date": "2027-01-01"
  },
  "uk/home-energy/electric-blanket-running-costs/": {
   "hash": "9e4dbdbf77800f0b",
@@ -96,24 +96,24 @@
   "date": "2026-12-23"
  },
  "uk/home-energy/dehumidifier-running-costs/": {
-  "hash": "a99ccf2ed5146c9f",
-  "date": "2026-12-23"
+  "hash": "30670615f064ab9f",
+  "date": "2027-01-01"
  },
  "uk/home-energy/cooking-costs/": {
   "hash": "828dd1968027cb31",
   "date": "2026-12-23"
  },
  "uk/home-energy/air-fryer-vs-oven/": {
-  "hash": "a308195d5918e76d",
-  "date": "2026-12-23"
+  "hash": "a90833b814de54f4",
+  "date": "2027-01-01"
  },
  "uk/home-energy/appliance-running-costs/": {
-  "hash": "c9adc57afe67b1d2",
-  "date": "2026-12-23"
+  "hash": "a01c8210930660ee",
+  "date": "2027-01-01"
  },
  "uk/home-energy/device-charging-cost/": {
-  "hash": "008d06f4510082f6",
-  "date": "2026-12-23"
+  "hash": "cadf010851a3e2c2",
+  "date": "2027-01-01"
  },
  "uk/home-energy/is-a-heat-pump-worth-it/": {
   "hash": "4a87c46ee67d58f1",
@@ -124,16 +124,16 @@
   "date": "2026-12-23"
  },
  "uk/home-energy/christmas-lights-cost/": {
-  "hash": "804248802d3636b2",
-  "date": "2026-12-23"
+  "hash": "9f812656c4807f4c",
+  "date": "2027-01-01"
  },
  "uk/home-energy/cost-of-cooking-christmas-dinner/": {
   "hash": "2d588b45037048df",
   "date": "2026-12-23"
  },
  "uk/money/subscription-cost-calculator/": {
-  "hash": "53a6afc7645ad6f9",
-  "date": "2026-12-23"
+  "hash": "5564537b20908af3",
+  "date": "2027-01-01"
  },
  "uk/money/tv-and-broadband-cost/": {
   "hash": "c91c305d41f7478a",
@@ -196,8 +196,8 @@
   "date": "2026-12-23"
  },
  "uk/home-energy/low-standing-charge-tariff/": {
-  "hash": "b3e36cdc291663ba",
-  "date": "2026-12-23"
+  "hash": "30a10948aee01469",
+  "date": "2027-01-01"
  },
  "uk/money/mortgage-rate-rise-calculator/": {
   "hash": "a76caf2f0f3ed659",
@@ -220,8 +220,8 @@
   "date": "2026-12-23"
  },
  "uk/guides/fixed-mortgage-ending/": {
-  "hash": "43ce5d7a02629c5e",
-  "date": "2026-12-23"
+  "hash": "2271a2fe17b3b154",
+  "date": "2027-01-01"
  },
  "uk/money/is-my-gym-membership-worth-it/": {
   "hash": "d5353572adfbf5f9",
