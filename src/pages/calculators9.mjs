@@ -34,11 +34,11 @@ export const pages9 = [
   const ex = E.habitSaving([{ price: p, now: n }]);
   const half = E.habitSaving([{ price: p, now: n, after: 2 }]);
   return calcPage({
-    calc: byId['habit-savings'], crumb: 'Give It Up calculator', script: 'calcs/habit.js', areaBar: false, explain: false, ofgem: false,
+    calc: byId['habit-savings'], crumb: 'What would I save if I quit?', script: 'calcs/habit.js', areaBar: false, explain: false, ofgem: false,
     meta: '<span>Your own figures</span><span>Nothing leaves your phone or computer</span>',
-    title: 'Give It Up calculator: what would quitting a habit save? UK',
+    title: 'What would I save if I quit? Coffee, smoking, alcohol UK',
     description: 'See what you would save by giving up or cutting down on coffee, cigarettes, alcohol or takeaways, over 1, 3, 6 and 12 months, using your own prices.',
-    h1: 'Give It Up calculator: how much would I save?',
+    h1: 'What would I save if I quit?',
     answer: `<strong>A ${gbp2(p)} coffee ${n} days a week comes to about ${gbp(ex.year)} a year.</strong> Stop, and that's about ${gbp(ex.month)} a month back in your pocket. You don't have to stop completely, either: going down to two a week would still save about ${gbp(half.year)} a year. Whether it's a New Year's resolution, Lent or just time for a change, tick your own habits and put in what you really pay.`,
     photo: 'photo-savings-jar-720', photoAlt: 'A jar of savings on a table at home',
     inputs: `<fieldset><legend>What would you give up, or cut down on?</legend>
