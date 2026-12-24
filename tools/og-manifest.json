@@ -258,6 +258,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/give-it-up-calculator/",
+  "slug": "money-give-it-up-calculator",
+  "headline": "How much would I save if I gave it up?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",

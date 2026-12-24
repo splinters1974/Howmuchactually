@@ -235,6 +235,18 @@
     return { year, visitsYear, perVisit, paygYear, saving: paygYear - year, breakEven, lockedIn: monthly * termMonths + joinFee };
   }
 
+  // ---------- Giving up, or cutting down on, a habit ----------
+  // items: [{ price (each), now (how many a week), after (how many a week from now on), swap (cost of what you'd have instead, each) }]
+  // A year is 52 weeks and a month is a twelfth of a year, so 3, 6 and 12 months always add up.
+  function habitSaving(items) {
+    const rows = items.map(({ price, now, after = 0, swap = 0 }) => {
+      assertInputs({ price, now, after, swap });
+      return { spend: price * now * 52, year: (now - after) * (price - swap) * 52 };
+    });
+    const year = rows.reduce((s, r) => s + r.year, 0), spend = rows.reduce((s, r) => s + r.spend, 0);
+    return { rows, spend, year, month: year / 12, quarter: year / 4, half: year / 2 };
+  }
+
   // ---------- Estimating a home's yearly use from its size ----------
   // Anchored to Ofgem's 2026 Typical Domestic Consumption Values (from 1 July 2026):
   // low = flat or 1-bed, 1-2 people; medium = 2-3 bed, 2-3 people; high = 4+ bed, 4-5 people.
@@ -518,7 +530,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
