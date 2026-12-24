@@ -48,8 +48,8 @@ export const SEO = {
     description: 'The energy cost of cooking Christmas dinner for six on an electric or gas cooker, worked through step by step, plus what your Christmas lights cost.'
   },
   'uk/guides/compound-interest-start-early/': {
-    title: 'Compound interest explained: why starting early matters',
-    description: 'How compound interest works, why ten years can halve your pension, and how tax relief and your employer give a pension a head start. UK examples.'
+    title: 'The power of compound interest: it is never too late',
+    description: 'What £100 a month could grow to if you start at 25, 35, 45 or 55, what a Junior ISA could do from birth, and why ten years still counts. UK examples.'
   },
   'uk/guides/100k-tax-trap/': {
     title: 'The £100,000 tax trap: the 60% rate and how to avoid it',

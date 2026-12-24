@@ -105,8 +105,15 @@ const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
 const G = (o) => E.savingsGrowth({ growthPct: 5, feePct: 0.5, ...o });
 // £1,000 left alone at 5%
 const lump = [1, 10, 20, 30].map((y) => [y, E.savingsGrowth({ start: 1000, years: y, growthPct: 5 }).pot]);
-// £100 a month to 65, starting at 25, 35 and 45
-const starts = [25, 35, 45].map((a) => { const r = G({ monthly: 100, years: 65 - a }); return [a, 65 - a, r.paid, r.pot]; });
+// £100 a month to 65, starting at 25, 35, 45 and 55: [age, years, paid in, pot, pot in today's money at 2% inflation]
+const starts = [25, 35, 45, 55].map((a) => { const o = { monthly: 100, years: 65 - a }; const r = G(o); return [a, 65 - a, r.paid, r.pot, G({ ...o, inflationPct: 2, real: true }).pot]; });
+// £25 a month from birth to 18, then left alone until 65
+const JISA = 25, at18 = G({ monthly: JISA, years: 18 }), jisa65 = G({ start: at18.pot, years: 47 }).pot;
+const at18Today = at18.pot / 1.02 ** 18, jisa65Today = jisa65 / 1.02 ** 65;
+// Starting at 55 and paying in more, for ten years
+const late300 = G({ monthly: 300, years: 10 });
+const late = starts[3];
+const latePension = G({ monthly: 100, years: 10, pension: true, taxRatePct: 20 });
 // Auto-enrolment minimums on a £30,000 salary
 const QE = [6240, 50270], SAL = 30000;
 const qe = Math.min(SAL, QE[1]) - QE[0];
@@ -119,38 +126,50 @@ const real35 = G({ monthly: 100, years: 35, inflationPct: 2, real: true });
 
 export const compoundGuide = guide({
   path: 'uk/guides/compound-interest-start-early/', crumb: 'Compound interest',
-  published: '2026-12-09', reviewed: '9 December 2026',
-  meta: '<span>Reviewed 9 December 2026</span><span>Pension rules for 2026/27</span><span>Examples, not advice</span>',
-  title: 'Compound interest explained: why starting early matters so much | How Much Actually?',
+  published: '2026-12-09', reviewed: '24 December 2026',
+  meta: '<span>Reviewed 24 December 2026</span><span>Pension and ISA rules for 2026/27</span><span>Examples, not advice</span>',
+  title: 'The power of compound interest: start early, but it is never too late | How Much Actually?',
   description: 'How compound interest works, why ten years can halve your pension, and how tax relief and your employer give a pension a head start. Plain English, with worked UK examples.',
-  h1: 'Compound interest: why starting early matters so much',
+  h1: "The power of compound interest: start early, but it's never too late",
   photo: 'photo-compound-1200', photoAlt: 'Stacks of pound coins growing taller from left to right on a wooden table',
-  standfirst: `Put £100 a month away from 25 and you could have about ${gbp(starts[0][3])} by 65. Wait until 35 and it's about ${gbp(starts[1][3])}, even though you'd only have paid in ${gbp(starts[0][2] - starts[1][2])} less. That gap is compound interest at work, and a pension gives it a head start.`,
+  standfirst: `It's the thing a lot of us wish we'd been told in our twenties. Put £100 a month away from 25 and you could have about ${gbp(starts[0][3])} by 65, having paid in ${gbp(starts[0][2])}. Start at 55 and ten years still turns ${gbp(late[2])} into about ${gbp(late[3])}. Early is best, but late is a lot better than never.`,
   body: (L) => `
   <h2>The short version</h2>
   <p>Compound interest means your money earns growth, and then that growth earns growth of its own. It's slow at first, so slow you'll barely notice. But give it twenty or thirty years and the growth on earlier growth becomes the biggest part of what you've got. That's why the most powerful thing you have isn't a big salary or a clever fund. It's time.</p>
 
   <h2>How it works, with £1,000</h2>
-  <p>Say you put £1,000 somewhere that grows by 5% a year, and you leave it alone. After a year you've got £1,050. The next year, the 5% is on £1,050, not £1,000, so you gain £52.50 rather than £50. It doesn't sound like much. Here's what happens if you keep going:</p>
+  <p>Say you put £1,000 somewhere that grows by 5% a year, and you leave it alone. After a year you've got £1,050. The next year, the 5% is on £1,050, not £1,000, so you gain £52.50 rather than £50. It doesn't sound like much. Keep going, though, and it adds up:</p>
   <table class="period-table num" style="max-width:520px"><caption class="sr-only">£1,000 growing at 5% a year</caption>
     <thead><tr><th scope="col">After</th><th scope="col">Worth</th><th scope="col">Of which, growth</th></tr></thead>
     <tbody>${lump.map(([y, v]) => `<tr><td>${y} year${y > 1 ? 's' : ''}</td><td>${gbp(v)}</td><td>${gbp(v - 1000)}</td></tr>`).join('')}</tbody></table>
   <p>In the first ten years it grows by about ${gbp(lump[1][1] - 1000)}. In the last ten, from year 20 to year 30, it grows by about ${gbp(lump[3][1] - lump[2][1])}. Same money, same rate. The only difference is time.</p>
   <p class="hint">We've used 5% a year to keep the maths simple. It's an example, not a forecast. Cash savings often pay less, and investments go up and down, sometimes a lot.</p>
 
-  <h2>The real cost of waiting</h2>
-  <p>Now imagine three people who each put £100 a month away until they're 65, all growing at 5% a year with 0.5% taken off in charges. The only difference is when they start.</p>
-  <table class="period-table num" style="max-width:620px"><caption class="sr-only">£100 a month until 65, by starting age</caption>
-    <thead><tr><th scope="col">Starts at</th><th scope="col">Pays in</th><th scope="col">Could have at 65</th></tr></thead>
-    <tbody>${starts.map(([a, y, paid, pot]) => `<tr><td>${a} (${y} years)</td><td>${gbp(paid)}</td><td>${gbp(pot)}</td></tr>`).join('')}</tbody></table>
+  <h2>What starting age does to it</h2>
+  <p>Now imagine four people who each put £100 a month away until they're 65, all growing at 5% a year with 0.5% taken off in charges. The only difference is when they start.</p>
+  <div class="table-scroll"><table class="period-table num" style="max-width:660px"><caption class="sr-only">£100 a month until 65, by starting age</caption>
+    <thead><tr><th scope="col">Starts at</th><th scope="col">Pays in</th><th scope="col">Could have at 65</th><th scope="col">In today's money</th></tr></thead>
+    <tbody>${starts.map(([a, y, paid, pot, real]) => `<tr><td>${a} (${y} years)</td><td>${gbp(paid)}</td><td>${gbp(pot)}</td><td>${gbp(real)}</td></tr>`).join('')}</tbody></table></div>
   <p>The person who starts at 25 pays in ${gbp(starts[0][2] - starts[1][2])} more than the one who starts at 35, but ends up with about ${gbp(starts[0][3] - starts[1][3])} more. Almost all of that extra is growth on the money they put in during their twenties, which had ten more years to compound.</p>
-  <p>If you're in your thirties or forties, that isn't a reason to give up. It's a reason to start now rather than next year, because the same rule works from wherever you are. A year sooner is always worth more than a year later.</p>
+  <p class="hint">"Today's money" allows for prices rising by 2% a year, so you can picture what it would buy.</p>
+
+  <h2>Starting from birth</h2>
+  <p>Nobody has more time than a baby. Say you put ${gbp(JISA)} a month into a Junior ISA from the day your child is born until they turn 18. You'd pay in ${gbp(at18.paid)}, and with the same 5% growth and 0.5% charges it could be worth about ${gbp(at18.pot)} on their 18th birthday, or about ${gbp(at18Today)} in today's money.</p>
+  <p>Then suppose they leave it alone and never add another penny. By 65 it could be about ${gbp(jisa65)}. Prices will have gone up a lot over 65 years, so that's more like ${gbp(jisa65Today)} in today's money, but it's still far more than the ${gbp(at18.paid)} you put in.</p>
+  <p>You can pay up to £9,000 a year into a child's Junior ISA in 2026/27, and there's no tax on the growth. Only a parent or guardian can open one, but anyone can pay in, so it's a good answer when grandparents ask what to get. Bear in mind that the money belongs to the child. They can't take it out until they're 18, and after that it's theirs to spend as they like.</p>
+
+  <h2>Why it's never too late</h2>
+  <p>If you're in your forties or fifties, it's easy to look at that table and feel you've missed it. You haven't. Ten years is still long enough for compounding to do something useful. Starting at 55, £100 a month could turn ${gbp(late[2])} into about ${gbp(late[3])} by 65. That's about ${gbp(late[3] - late[2])} you wouldn't have had.</p>
+  <p>A pension can do more over the same ten years. If you pay basic-rate tax, tax relief turns £100 from your pocket into £125 in your pension, so the same £100 a month could reach about ${gbp(latePension.pot)}. You'd usually pay some tax when you take it out, and you can't touch it until you reach the minimum pension age.</p>
+  <p>Later on, you may also be able to put more in, because the mortgage is smaller or the kids have left home. At £300 a month, the same ten years could give you about ${gbp(late300.pot)} from ${gbp(late300.paid)} paid in. And 65 doesn't have to be the finish line. Money you don't need straight away can carry on growing.</p>
+  <p>With less time, there's less room to recover from a bad year in the markets, so think about when you'll need the money before you choose where to put it. If you've got expensive debt, like a credit card, clearing that usually comes first.</p>
+  <p>You can't go back and start at 25. But next to starting next year, starting now wins at any age.</p>
 
   <h2>Why a pension gets a head start</h2>
   <p>A pension grows in exactly the same way, but two things put more money in before any growth happens at all.</p>
   <p><strong>Tax relief.</strong> The government adds back the Income Tax you paid on what you put in. In many schemes, every £80 you pay becomes £100 in your pension straight away. If you pay tax at 40% or 45%, you can claim even more back through your tax return, so £100 in your pension can cost you as little as £60 or £55. In some workplace schemes it's taken before tax instead, which works out the same.</p>
   <p><strong>Your employer.</strong> If you're 22 or over, under State Pension age and earn at least £10,000 a year, your employer has to put you in a workplace pension and pay in too. Together you must pay at least 8% of your pay between £6,240 and £50,270, and at least 3% of that has to come from your employer.</p>
-  <p>Here's what the minimum looks like on a £30,000 salary:</p>
+  <p>On a £30,000 salary, the minimum looks like this:</p>
   <table class="period-table num" style="max-width:560px"><caption class="sr-only">Minimum workplace pension payments on £30,000</caption>
     <tbody><tr><td>From your take-home pay</td><td>${gbp(empNet)} a month</td></tr><tr><td>Tax relief</td><td>${gbp(empGross - empNet)} a month</td></tr><tr><td>From your employer</td><td>${gbp(er)} a month</td></tr><tr class="total-row"><td>Into your pension</td><td>${gbp(empNet + (empGross - empNet) + er)} a month</td></tr></tbody></table>
   <p>So every pound that leaves your pay puts about two in your pension. Keep that up for 35 years at our example 5% growth, and it could grow to about ${gbp(ae.pot)}, from ${gbp(ae.paid)} out of your own pocket. In today's money, allowing for 2% inflation a year, that's about ${gbp(ae2.pot)}.</p>
@@ -161,9 +180,6 @@ export const compoundGuide = guide({
   <p><strong>Charges.</strong> A charge of 0.5% or 1.5% a year sounds tiny either way. But it comes off every year, including off the growth from every year before. Over 35 years, £100 a month with 1.5% charges could end up about ${gbp(fee05.pot - fee15.pot)} smaller than with 0.5% (${gbp(fee15.pot)} rather than ${gbp(fee05.pot)}). For workplace pensions, the default fund's charges are capped at 0.75% a year, which helps. If you've picked your own funds or have an older pension, it's worth checking what you pay.</p>
   <p><strong>Inflation.</strong> Prices rise, so a pound in 35 years will buy less than a pound today. The ${gbp(fee05.pot)} in our example would buy about what ${gbp(real35.pot)} buys now, if inflation averages 2% a year, the Bank of England's target. It's still a big number. It's just smaller than it looks.</p>
   <p><strong>The ups and downs.</strong> Real growth isn't a smooth 5% a year. Some years investments fall, sometimes sharply. Over long periods, shares have usually beaten cash, but there's no guarantee, and the value can go down as well as up. Time helps here too: the longer you have, the more chance there is to ride out a bad patch.</p>
-
-  <h2>It works on debt too</h2>
-  <p>Compound interest doesn't care which side you're on. On a credit card or an overdraft, the interest is added to what you owe, and then you're charged interest on that interest. Card rates are usually far higher than anything you could expect to earn by saving. So if you've got expensive debt, paying it off is usually the best return you'll find, before you think about investing.</p>
 
   <h2>Three things worth doing this week</h2>
   <ul>
@@ -176,7 +192,7 @@ export const compoundGuide = guide({
 
   <h2>Try it with your own numbers</h2>
   <p>Our <a href="${L('uk/money/savings-and-pension-growth-calculator/')}">savings and pension growth calculator</a> shows how your own payments could grow, with tax relief, your employer's money, charges and inflation, and what waiting ten years would cost you.</p>`,
-  sources: ext('https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief', 'gov.uk: tax relief on private pension contributions') + ext('https://www.litrg.org.uk/pensions/paying-pensions/pensions-auto-enrolment-workplace-pensions/pensions-auto-enrolment-contributions', 'LITRG: auto-enrolment minimum contributions, 2026/27 (8% total, 3% from your employer, on £6,240 to £50,270)') + ext('https://www.gov.uk/workplace-pensions', 'gov.uk: workplace pensions and who gets automatically enrolled') + ext('https://www.gov.uk/government/publications/the-charge-cap-guidance-for-trustees-and-managers-of-occupational-schemes/the-charge-cap-guidance-for-trustees-and-managers-of-occupational-schemes', 'gov.uk: the 0.75% charge cap on default funds') + ext('https://www.bankofengland.co.uk/monetary-policy/inflation', 'Bank of England: the 2% inflation target') + ext('https://www.gov.uk/find-pension-contact-details', 'gov.uk: Pension Tracing Service') + ext('https://www.moneyhelper.org.uk/en/pensions-and-retirement', 'MoneyHelper: free, impartial pensions guidance'),
+  sources: ext('https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief', 'gov.uk: tax relief on private pension contributions') + ext('https://www.litrg.org.uk/pensions/paying-pensions/pensions-auto-enrolment-workplace-pensions/pensions-auto-enrolment-contributions', 'LITRG: auto-enrolment minimum contributions, 2026/27 (8% total, 3% from your employer, on £6,240 to £50,270)') + ext('https://www.gov.uk/workplace-pensions', 'gov.uk: workplace pensions and who gets automatically enrolled') + ext('https://www.gov.uk/government/publications/the-charge-cap-guidance-for-trustees-and-managers-of-occupational-schemes/the-charge-cap-guidance-for-trustees-and-managers-of-occupational-schemes', 'gov.uk: the 0.75% charge cap on default funds') + ext('https://www.gov.uk/junior-individual-savings-accounts', 'gov.uk: Junior ISAs, the £9,000 limit for 2026/27 and who can take the money out') + ext('https://www.bankofengland.co.uk/monetary-policy/inflation', 'Bank of England: the 2% inflation target') + ext('https://www.gov.uk/find-pension-contact-details', 'gov.uk: Pension Tracing Service') + ext('https://www.moneyhelper.org.uk/en/pensions-and-retirement', 'MoneyHelper: free, impartial pensions guidance'),
   related: Object.assign(['savings-growth', 'pay-rise'], { heading: 'Work it out for yourself' })
 });
 
@@ -622,7 +638,7 @@ export const guidesIndex = page({
       <a class="card guide-card" href="${L('uk/guides/claim-higher-rate-pension-tax-relief/')}"><img src="${L('assets/img/photo-family-savings-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Higher-rate taxpayer? You may be owed pension tax relief</h2><p>How to check if you're missing out, how much it could be, and how to claim up to four years back before the 31 January deadline.</p><div class="guide-meta">5 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-it-cheaper-to-leave-heating-on-all-day/')}"><img src="${L('assets/img/photo-home-heating-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>Is it cheaper to leave the heating on all day?</h2><p>For most homes, no. Why, the exceptions (including heat pumps), and what really cuts your heating bill.</p><div class="guide-meta">4 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/100k-tax-trap/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>The £100,000 tax trap, and how to get out of it</h2><p>Why you keep only 38p of each extra pound between £100,000 and £125,140, the childcare cliff edge, and how pension contributions win it back.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
-      <a class="card guide-card" href="${L('uk/guides/compound-interest-start-early/')}"><img src="${L('assets/img/photo-compound-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Compound interest: why starting early matters so much</h2><p>How your money grows on its growth, why waiting ten years can nearly halve a pension, and how tax relief and your employer give you a head start.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/compound-interest-start-early/')}"><img src="${L('assets/img/photo-compound-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>The power of compound interest: start early, but it's never too late</h2><p>What £100 a month could grow to from 25, 35, 45 or 55, what a Junior ISA could do from birth, and how tax relief and your employer give you a head start.</p><div class="guide-meta">7 min read · Reviewed 24 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-household-budget-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>January's energy price rise, explained</h2><p>What's changed, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read · Reviewed ${REVIEWED}</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h2>What does Christmas dinner cost to cook?</h2><p>We worked it out for a family of six, on an electric cooker and a gas one, plus the lights.</p><div class="guide-meta">4 min read · Reviewed ${REVIEWED}</div></div></a>
     </div></div>`

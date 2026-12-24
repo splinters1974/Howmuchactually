@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "31296be6ddda90d4",
+  "hash": "9fa0b275552bc1af",
   "date": "2027-01-01"
  },
  "uk/home-energy/": {
@@ -28,7 +28,7 @@
   "date": "2026-12-23"
  },
  "uk/guides/": {
-  "hash": "3dfbf840c73e847e",
+  "hash": "d31e5ba33119d826",
   "date": "2027-01-01"
  },
  "uk/money/": {
@@ -160,8 +160,8 @@
   "date": "2026-12-23"
  },
  "uk/money/mortgage-overpayment-calculator/": {
-  "hash": "c970d7fa422febf7",
-  "date": "2026-12-23"
+  "hash": "5d85524f27e24b17",
+  "date": "2027-01-01"
  },
  "uk/car/lease-pcp-or-buy/": {
   "hash": "823fb075cdffa541",
@@ -176,11 +176,11 @@
   "date": "2026-12-23"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
-  "hash": "9728fa0137f20634",
-  "date": "2026-12-23"
+  "hash": "9d8f3c96ebc5bbf2",
+  "date": "2027-01-01"
  },
  "uk/guides/compound-interest-start-early/": {
-  "hash": "2c7e2f886d58bf13",
+  "hash": "3cd3a74978dfca10",
   "date": "2027-01-01"
  },
  "uk/guides/100k-tax-trap/": {
