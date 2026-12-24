@@ -19,6 +19,14 @@ const FEATURED = {
   car: ['lease-pcp-buy', 'ev-vs-petrol', 'car-cost-per-mile']
 };
 
+// The four big choices at the top of the home page: [label, what you get, where it goes]
+const CHOICES = [
+  ['My energy bill', "What January's price rise adds", byId['energy-bill-increase'].path],
+  ['What costs most at home', 'Your appliances and heating, ranked', byId['home-running-costs'].path],
+  ['My pay, tax and savings', 'What you really get to keep', AREAS.money.path],
+  ['My car', 'Fuel, finance and cost per mile', AREAS.car.path]
+];
+
 export const home = page({
   path: 'uk/', active: '',
   title: 'Free UK Cost Calculators: Energy, Money, Cars & Everyday Bills',
@@ -30,21 +38,20 @@ export const home = page({
   <div class="wrap hero-grid">
     <div>
       <h1>Find out what things <span class="swoosh">really cost.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
-      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Free calculators for your energy, bills, pay and car. Put in your own numbers and get an honest answer, with nothing to sign up for.</p>
-      <form class="big-search" role="search" data-search>
-        <label class="sr-only" for="q">What would you like to work out?</label>
-        <input id="q" type="search" placeholder="What would you like to work out?" autocomplete="off">
-        <button class="btn btn-primary" type="submit">Find it</button>
+      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Pick a topic, put in your own numbers and get a straight answer. It's free, with nothing to sign up for.</p>
+      <h2 class="choices-h" id="choices-h">What do you want to sort out?</h2>
+      <ul class="choices" aria-labelledby="choices-h">${CHOICES.map(([label, hint, path]) => `
+        <li><a class="choice" href="${L(path)}" data-ga-link="home_choice"><strong>${label}</strong><span>${hint}</span></a></li>`).join('')}
+      </ul>
+      <p class="choices-more"><a class="link-arrow" href="#popular">Not sure? Answer three quick questions</a></p>
+      <form class="big-search small" role="search" data-search>
+        <label class="sr-only" for="q">Search all ${CALCS.length} calculators</label>
+        <input id="q" type="search" placeholder="Or search all ${CALCS.length} tools" autocomplete="off">
+        <button class="btn btn-ghost" type="submit">Search</button>
       </form>
-      <div class="chips"><span>Try:</span>
-        <a class="chip" href="${L(byId['energy-bill-increase'].path)}">January bill</a>
-        <a class="chip" href="${L(byId['heated-airer-vs-tumble-dryer'].path)}">Drying clothes</a>
-        <a class="chip" href="${L(byId['subscription-audit'].path)}">Subscriptions</a>
-        <a class="chip" href="${L(byId['ev-vs-petrol'].path)}">Electric car</a>
-      </div>
     </div>
     <div class="hero-art">
-      <picture><source media="(max-width: 700px)" srcset="${L('assets/img/photo-family-kitchen-720.webp')}"><img class="hero-photo" src="${L('assets/img/photo-family-kitchen-1200.webp')}" width="1200" height="675" alt="A family round a kitchen table looking at a laptop, with a calculator and notepad" fetchpriority="high"></picture>
+      <picture><source media="(max-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="hero-photo" src="${L('assets/img/photo-family-kitchen-1200.webp')}" width="1200" height="675" alt="A family round a kitchen table looking at a laptop, with a calculator and notepad" fetchpriority="high"></picture>
       <div class="hero-badge">
         <div><strong class="num">£2,166</strong><small>A typical yearly energy bill from 1 January, up 26% (Ofgem)</small></div>
       </div>
@@ -52,18 +59,15 @@ export const home = page({
   </div>
 </section>
 
-<section class="section" style="padding-bottom:0" aria-label="My home">
-  <div class="wrap">
-    <div class="home-strip" data-home-strip>
-      <p data-home-text><strong>Want answers that fit your home?</strong> Tell us your area, your tariff and how much you use, once, and every calculator will start with your figures. It's only saved on your phone or computer.</p>
-      <a class="btn btn-primary" href="${L('uk/my-home/')}" data-home-btn>Set up My home</a>
-    </div>
+<section class="section" id="popular" aria-label="Find my savings">
+  <div class="wrap">${finder()}
+    <p style="margin:16px 4px 0"><a class="link-arrow" href="${L('uk/all-calculators/')}">Or browse all ${CALCS.length} calculators, A to Z</a></p>
   </div>
 </section>
 
-<section class="section" aria-labelledby="areas-h">
+<section class="section" style="padding-top:0" aria-labelledby="areas-h">
   <div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">What would you like to work out?</h2></div></div>
+    <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">Every calculator, by topic</h2></div></div>
     <div class="grid grid-3 area-cards">${Object.entries(AREAS).map(([k, a]) => { const cs = CALCS.filter((c) => c.area === k); const top = [...cs.filter((c) => (FEATURED[k] || []).includes(c.id)).sort((x, y) => FEATURED[k].indexOf(x.id) - FEATURED[k].indexOf(y.id)), ...cs.filter((c) => !(FEATURED[k] || []).includes(c.id) && c.impact === 'big'), ...cs.filter((c) => !(FEATURED[k] || []).includes(c.id) && c.impact !== 'big')].slice(0, 3); return `<div class="card area-card area-${k}">
       <div class="area-head"><div><h3><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></h3><p class="area-count">${cs.length} calculator${cs.length === 1 ? '' : 's'}</p></div></div>
       <ul>${top.map((c) => `<li><a href="${L(c.path)}">${c.q}</a></li>`).join('')}${(a.soon || []).slice(0, 3 - top.length).map((t) => `<li class="soon-item">${t} <span>Coming soon</span></li>`).join('')}</ul>
@@ -71,9 +75,12 @@ export const home = page({
   </div>
 </section>
 
-<section class="section" id="popular" style="padding-top:0" aria-label="Find my savings">
-  <div class="wrap">${finder()}
-    <p style="margin:16px 4px 0"><a class="link-arrow" href="${L('uk/all-calculators/')}">Or browse all ${CALCS.length} calculators, A to Z</a></p>
+<section class="section" style="padding-top:0" aria-label="My home">
+  <div class="wrap">
+    <div class="home-strip" data-home-strip>
+      <p data-home-text><strong>Want answers that fit your home?</strong> Tell us your area, your tariff and how much you use, once, and every calculator will start with your figures. It's only saved on your phone or computer.</p>
+      <a class="btn btn-primary" href="${L('uk/my-home/')}" data-home-btn>Set up My home</a>
+    </div>
   </div>
 </section>
 

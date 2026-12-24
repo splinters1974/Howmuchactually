@@ -51,7 +51,7 @@ calcPage({
   title: 'How much will my energy bill go up in January 2027? UK calculator',
   description: 'Bills rise 26% on 1 January, about £443 a year for a typical home. See your own bill at October 2026 and January 2027 price cap rates for your region and payment method, for the year and for the January to March quarter.',
   h1: 'How much will my energy bill go up?',
-  answer: "<strong>For a typical home paying by Direct Debit, energy goes up from £1,723 to £2,166 a year from 1 January. That's about £37 more a month.</strong> We know that's a worry. Your own rise depends on how much you use, where you live and how you pay, so tell us where you live and how you pay, and put in the figures from your bill, to see what it means for you. Got a quote for a new deal? Put its prices in to compare.",
+  answer: "<strong>For a typical home paying by Direct Debit, energy goes up from £1,723 to £2,166 a year from 1 January. That's about £37 more a month.</strong> Your own rise depends on how much you use, where you live and how you pay, so tell us where you live and how you pay, and put in the figures from your bill, to see what it means for you. Got a quote for a new deal? Put its prices in to compare.",
   photo: 'photo-smart-meter-720', photoAlt: 'Smart energy display on a kitchen worktop',
   inputs: `<fieldset><legend>Your yearly use</legend><p class="hint" style="margin-top:0">We've started you off with a typical home. Your annual statement or your supplier's app will show how much you really use, in kWh.</p>
       <div class="form-row">${field('e', 'Electricity', 2500, 'kWh', { step: 50 })}${field('g', 'Gas', 9500, 'kWh', { step: 50 })}</div>
@@ -65,7 +65,10 @@ calcPage({
     <table class="period-table num"><thead><tr><th scope="col">Per year</th><th scope="col" data-out="h-before">Oct–Dec</th><th scope="col" data-out="h-after">Jan–Mar</th><th scope="col">Change</th></tr></thead><tbody data-out="table"></tbody></table>
     <h2 style="margin:18px 0 6px;font-size:1rem">What you'll pay from January to March</h2>
     <div class="cost-split num"><div><div class="label" data-out="lq-before">At today's prices</div><div class="val" data-out="q-old">–</div></div><div><div class="label" data-out="lq-after">At January's prices</div><div class="val" data-out="q-new">–</div></div></div>
-    <div class="result-panel" style="margin-top:10px" data-out="q-diff"></div>`,
+    <div class="result-panel" style="margin-top:10px" data-out="q-diff"></div>
+    <div class="result-panel" style="margin-top:10px"><strong>Finding this hard to pay?</strong> Speak to your supplier before you miss a payment. You can ask for:
+      <ul style="margin:8px 0;padding-left:20px"><li>a payment plan you can afford</li><li>a payment break, or lower payments for a while</li><li>help from its hardship fund, if it has one</li></ul>
+      Citizens Advice will help you for free. <a href="https://www.ofgem.gov.uk/information-consumers/energy-advice-households/getting-help-if-you-cant-afford-your-energy-bills" rel="noopener">Ofgem lists who to call</a>.</div>`,
   extra: regionTable(),
   changes: `<ul><li>If you're on a fixed deal, your prices won't change on 1 January. Put your fixed prices in both sets of boxes, or <a href="../fixed-vs-variable-energy/">see whether fixing now would help</a>.</li><li>The yearly figure imagines January's prices lasting all year, which they may not. The January to March figure is closer to what you'll really pay this winter.</li><li>The price cap doesn't cover Northern Ireland, so if you live there, use the prices from your supplier.</li></ul>`,
   method: "<p>For each fuel, we multiply the kWh you use by the price per kWh, then add the daily standing charge for every day of the year. For January to March, we do the same with your winter use and 90 days of standing charges. We start with Ofgem's price cap for your area and how you pay, and you can swap in your own prices or a quote. Gas includes 5% VAT. Electricity has no VAT from 1 October 2026 to 30 June 2027.</p>",
@@ -124,7 +127,7 @@ calcPage({
   title: 'What does it cost to cook Christmas dinner? UK energy calculator',
   description: 'The energy cost of cooking Christmas dinner in an electric or gas oven, on the hob, in an air fryer and microwave, at 2026 UK price cap rates.',
   h1: 'What does Christmas dinner cost to cook?',
-  answer: "<strong>Cooking Christmas dinner for the family costs about a couple of pounds in energy.</strong> Most of that is the oven, because the turkey's in for hours. It's one of the cheapest parts of the day, so don't let it spoil anything. If you'd like to trim it, doing the sides in the microwave or air fryer instead of a second oven helps a little.",
+  answer: "<strong>Cooking Christmas dinner for the family costs about a couple of pounds in energy.</strong> Most of that is the oven, because the turkey's in for hours. It's one of the cheapest parts of the day. If you'd like to trim it, doing the sides in the microwave or air fryer instead of a second oven helps a little.",
   photo: 'photo-family-kitchen-720', photoAlt: 'A family together at the kitchen table',
   inputs: `<fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend><div class="segmented" role="radiogroup">
       <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">Christmas Day prices</label>

@@ -51,7 +51,7 @@
     const pctText = Math.abs(pct) < 1 ? 'less than 1%' : Math.round(pct) + '%';
     const qd = qNew - qOld;
     out(root, 'verdict', `From January to March, you'll pay about <strong>${m(qNew, { whole: true })}</strong>, which is ` + (Math.abs(qd) < 0.5 ? `the same as at ${nowName}.` : `${m(Math.abs(qd), { whole: true })} ${qd > 0 ? 'more' : 'less'} than at ${nowName}.`));
-    out(root, 'q-diff', (r.diff >= 0.5 ? `If ${newName} lasted a whole year, you'd pay about <strong>${m(r.diff / 12)}</strong> more a month, a rise of ${pctText}.` : r.diff <= -0.5 ? `If ${newName} lasted a whole year, you'd pay about <strong>${m(-r.diff / 12)}</strong> less a month.` : `Over a whole year, you'd pay about the same.`) + (r.diff > 0 ? ` If finding the extra is going to be hard, talk to your supplier early. Suppliers are expected to work with you on a payment plan you can afford.` : ''));
+    out(root, 'q-diff', (r.diff >= 0.5 ? `If ${newName} lasted a whole year, you'd pay about <strong>${m(r.diff / 12)}</strong> more a month, a rise of ${pctText}.` : r.diff <= -0.5 ? `If ${newName} lasted a whole year, you'd pay about <strong>${m(-r.diff / 12)}</strong> less a month.` : `Over a whole year, you'd pay about the same.`));
     // Gentle sense checks: the sums still run, but we flag figures that look like typing slips
     const fmt = (n) => Math.round(n).toLocaleString('en-GB');
     const checks = [];
