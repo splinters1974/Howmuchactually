@@ -343,3 +343,14 @@ test('new job: commuting comes off take-home, time lowers the hourly rate', () =
   const p = E.jobCompare({ gross: 30000, pensionPct: 5, employerPct: 3 }, { gross: 30000, pensionPct: 5, employerPct: 6 });
   close(p.pension, 900, 1e-9); close(p.net, 0, 1e-9);
 });
+
+test('habit saving: stopping, cutting down, a cheaper swap, and periods that add up', () => {
+  const stop = E.habitSaving([{ price: 4, now: 5 }]);
+  close(stop.year, 1040); close(stop.spend, 1040); close(stop.month * 12, stop.year); close(stop.quarter * 4, stop.year); close(stop.half * 2, stop.year);
+  close(E.habitSaving([{ price: 4, now: 5, after: 2 }]).year, 624);
+  close(E.habitSaving([{ price: 4, now: 5, swap: 0.5 }]).year, 910);
+  const two = E.habitSaving([{ price: 4, now: 5 }, { price: 15, now: 1 }]);
+  close(two.year, 1820); close(two.rows[1].year, 780);
+  close(E.habitSaving([]).year, 0);
+  assert.throws(() => E.habitSaving([{ price: -1, now: 5 }]), RangeError);
+});

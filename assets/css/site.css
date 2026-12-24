@@ -764,3 +764,10 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .hero { overflow: visible; overflow-x: clip; z-index: 2; } /* search suggestions can drop below the hero */
 .big-search.small .btn { border-radius: 999px; padding-left: 18px; padding-right: 18px; }
 @media (max-width: 400px) { .big-search.small input { padding-left: 14px; font-size: 16px; } .big-search.small .btn { padding-left: 14px; padding-right: 14px; } }
+
+/* Habit calculator: each habit opens its own boxes when ticked */
+.habit { border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 4px 16px; margin: 0 0 10px; }
+.habit.on { border-color: var(--line-strong); padding-bottom: 14px; }
+.habit .check { margin: 0; min-height: 48px; display: flex; align-items: center; }
+.cost-split + .cost-split { margin-top: 10px; }
+[data-calc="habit-savings"] .bars:not(:empty) { margin-top: 16px; }
