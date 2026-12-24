@@ -44,21 +44,23 @@
   <div class="wrap hero-grid">
     <div>
       <h1>Find out what things <span class="swoosh">really cost.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
-      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Free calculators for your energy, bills, pay and car. Put in your own numbers and get an honest answer, with nothing to sign up for.</p>
-      <form class="big-search" role="search" data-search>
-        <label class="sr-only" for="q">What would you like to work out?</label>
-        <input id="q" type="search" placeholder="What would you like to work out?" autocomplete="off">
-        <button class="btn btn-primary" type="submit">Find it</button>
+      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Pick a topic, put in your own numbers and get a straight answer. It's free, with nothing to sign up for.</p>
+      <h2 class="choices-h" id="choices-h">What do you want to sort out?</h2>
+      <ul class="choices" aria-labelledby="choices-h">
+        <li><a class="choice" href="../uk/home-energy/energy-bill-increase/" data-ga-link="home_choice"><strong>My energy bill</strong><span>What January's price rise adds</span></a></li>
+        <li><a class="choice" href="../uk/home-energy/home-running-costs/" data-ga-link="home_choice"><strong>What costs most at home</strong><span>Your appliances and heating, ranked</span></a></li>
+        <li><a class="choice" href="../uk/money/" data-ga-link="home_choice"><strong>My pay, tax and savings</strong><span>What you really get to keep</span></a></li>
+        <li><a class="choice" href="../uk/car/" data-ga-link="home_choice"><strong>My car</strong><span>Fuel, finance and cost per mile</span></a></li>
+      </ul>
+      <p class="choices-more"><a class="link-arrow" href="#popular">Not sure? Answer three quick questions</a></p>
+      <form class="big-search small" role="search" data-search>
+        <label class="sr-only" for="q">Search all 36 calculators</label>
+        <input id="q" type="search" placeholder="Or search all 36 tools" autocomplete="off">
+        <button class="btn btn-ghost" type="submit">Search</button>
       </form>
-      <div class="chips"><span>Try:</span>
-        <a class="chip" href="../uk/home-energy/energy-bill-increase/">Energy bill</a>
-        <a class="chip" href="../uk/home-energy/heated-airer-vs-tumble-dryer/">Drying clothes</a>
-        <a class="chip" href="../uk/money/subscription-cost-calculator/">Subscriptions</a>
-        <a class="chip" href="../uk/car/electric-vs-petrol-car-running-costs/">Electric car</a>
-      </div>
     </div>
     <div class="hero-art">
-      <picture><source media="(max-width: 700px)" srcset="../assets/img/photo-family-kitchen-720.webp"><img class="hero-photo" src="../assets/img/photo-family-kitchen-1200.webp" width="1200" height="675" alt="A family round a kitchen table looking at a laptop, with a calculator and notepad" fetchpriority="high"></picture>
+      <picture><source media="(max-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="hero-photo" src="../assets/img/photo-family-kitchen-1200.webp" width="1200" height="675" alt="A family round a kitchen table looking at a laptop, with a calculator and notepad" fetchpriority="high"></picture>
       <div class="hero-badge">
         <div><strong class="num">£2,166</strong><small>A typical yearly energy bill since 1 January, up 26% (Ofgem)</small></div>
       </div>
@@ -66,32 +68,7 @@
   </div>
 </section>
 
-<section class="section" style="padding-bottom:0" aria-label="My home">
-  <div class="wrap">
-    <div class="home-strip" data-home-strip>
-      <p data-home-text><strong>Want answers that fit your home?</strong> Tell us your area, your tariff and how much you use, once, and every calculator will start with your figures. It's only saved on your phone or computer.</p>
-      <a class="btn btn-primary" href="../uk/my-home/" data-home-btn>Set up My home</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="areas-h">
-  <div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">What would you like to work out?</h2></div></div>
-    <div class="grid grid-3 area-cards"><div class="card area-card area-home-energy">
-      <div class="area-head"><div><h3><a href="../uk/home-energy/">Home &amp; energy</a></h3><p class="area-count">21 calculators</p></div></div>
-      <ul><li><a href="../uk/home-energy/energy-bill-increase/">How much has my energy bill gone up?</a></li><li><a href="../uk/home-energy/gas-vs-electric-heating/">Is gas or electric heating cheaper?</a></li><li><a href="../uk/home-energy/electric-heater-running-costs/">How much does an electric heater cost to run?</a></li></ul>
-      <a class="link-arrow" href="../uk/home-energy/">See them all</a></div><div class="card area-card area-money">
-      <div class="area-head"><div><h3><a href="../uk/money/">Money &amp; bills</a></h3><p class="area-count">12 calculators</p></div></div>
-      <ul><li><a href="../uk/money/savings-tax-calculator/">How much tax will I pay on my savings?</a></li><li><a href="../uk/money/cost-of-moving-house/">How much will it cost to move house?</a></li><li><a href="../uk/money/pay-rise-take-home-calculator/">How much of my pay rise will I actually keep?</a></li></ul>
-      <a class="link-arrow" href="../uk/money/">See them all</a></div><div class="card area-card area-car">
-      <div class="area-head"><div><h3><a href="../uk/car/">Car &amp; travel</a></h3><p class="area-count">3 calculators</p></div></div>
-      <ul><li><a href="../uk/car/lease-pcp-or-buy/">Should I lease, take PCP or buy my next car?</a></li><li><a href="../uk/car/electric-vs-petrol-car-running-costs/">Is an electric car cheaper to run than petrol?</a></li><li><a href="../uk/car/car-cost-per-mile/">What does my car cost a mile?</a></li></ul>
-      <a class="link-arrow" href="../uk/car/">See them all</a></div></div>
-  </div>
-</section>
-
-<section class="section" id="popular" style="padding-top:0" aria-label="Find my savings">
+<section class="section" id="popular" aria-label="Find my savings">
   <div class="wrap"><div class="finder card" data-finder>
     <div class="finder-q">
       <div class="eyebrow">Find my savings</div>
@@ -113,6 +90,31 @@
     </div>
   </div>
     <p style="margin:16px 4px 0"><a class="link-arrow" href="../uk/all-calculators/">Or browse all 36 calculators, A to Z</a></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="areas-h">
+  <div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">Every calculator, by topic</h2></div></div>
+    <div class="grid grid-3 area-cards"><div class="card area-card area-home-energy">
+      <div class="area-head"><div><h3><a href="../uk/home-energy/">Home &amp; energy</a></h3><p class="area-count">21 calculators</p></div></div>
+      <ul><li><a href="../uk/home-energy/energy-bill-increase/">How much has my energy bill gone up?</a></li><li><a href="../uk/home-energy/gas-vs-electric-heating/">Is gas or electric heating cheaper?</a></li><li><a href="../uk/home-energy/electric-heater-running-costs/">How much does an electric heater cost to run?</a></li></ul>
+      <a class="link-arrow" href="../uk/home-energy/">See them all</a></div><div class="card area-card area-money">
+      <div class="area-head"><div><h3><a href="../uk/money/">Money &amp; bills</a></h3><p class="area-count">12 calculators</p></div></div>
+      <ul><li><a href="../uk/money/savings-tax-calculator/">How much tax will I pay on my savings?</a></li><li><a href="../uk/money/cost-of-moving-house/">How much will it cost to move house?</a></li><li><a href="../uk/money/pay-rise-take-home-calculator/">How much of my pay rise will I actually keep?</a></li></ul>
+      <a class="link-arrow" href="../uk/money/">See them all</a></div><div class="card area-card area-car">
+      <div class="area-head"><div><h3><a href="../uk/car/">Car &amp; travel</a></h3><p class="area-count">3 calculators</p></div></div>
+      <ul><li><a href="../uk/car/lease-pcp-or-buy/">Should I lease, take PCP or buy my next car?</a></li><li><a href="../uk/car/electric-vs-petrol-car-running-costs/">Is an electric car cheaper to run than petrol?</a></li><li><a href="../uk/car/car-cost-per-mile/">What does my car cost a mile?</a></li></ul>
+      <a class="link-arrow" href="../uk/car/">See them all</a></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-label="My home">
+  <div class="wrap">
+    <div class="home-strip" data-home-strip>
+      <p data-home-text><strong>Want answers that fit your home?</strong> Tell us your area, your tariff and how much you use, once, and every calculator will start with your figures. It's only saved on your phone or computer.</p>
+      <a class="btn btn-primary" href="../uk/my-home/" data-home-btn>Set up My home</a>
+    </div>
   </div>
 </section>
 

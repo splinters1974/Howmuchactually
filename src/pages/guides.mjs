@@ -32,7 +32,7 @@ export const janGuide = guide({
   title: "Energy price cap January 2027: new rates per kWh, explained",
   description: 'Prices rose 26% on 1 January 2027. Electricity went up to 32.69p per kWh and gas to 10.96p. What it means for your bill, who it affects and what you can still do.',
   h1: "January's energy price rise, explained",
-  standfirst: "On 1 January, energy prices for most homes went up by about a quarter. If that's got you worried, you're far from alone. Here's what's changed, who it affects, and what you can still do about it.",
+  standfirst: "On 1 January, energy prices for most homes went up by about a quarter. If you're on a fixed deal, nothing changes until it ends. If you're not, there are still a few things you can do, and the first is to work out your own figure.",
   photo: 'photo-household-budget-1200', photoAlt: 'A family going through their bills with a calculator at the kitchen table',
   body: (L) => `
   <h2>What's changed</h2>
@@ -55,7 +55,7 @@ export const janGuide = guide({
   <h2>VAT</h2>
   <p>Gas has 5% VAT on it, and that's already included in the prices above. Electricity on the price cap has no VAT at all from 1 October 2026 to 30 June 2027.</p>
   <h2>What you can still do</h2>
-  <p>First, find out what it means for you rather than an average home. Put your yearly use, your area and how you pay into the <a href="${L('uk/home-energy/energy-bill-increase/')}">bill increase calculator</a>. It takes a minute, and it's usually less frightening once you've got a real number.</p>
+  <p>First, find out what it means for you rather than an average home. Put your yearly use, your area and how you pay into the <a href="${L('uk/home-energy/energy-bill-increase/')}">bill increase calculator</a>. It takes a minute, and then you're working with a real number.</p>
   <p>Next, see whether a fixed deal would help. Fixing locks in your prices, but it only saves you money if the price cap ends up higher than your fix. The <a href="${L('uk/home-energy/fixed-vs-variable-energy/')}">fixed or variable calculator</a> shows you how much prices would need to rise for it to pay off.</p>
   <p>Then look at where your money goes. In most homes it's heating, drying clothes and hot water that cost the most, far more than lights or chargers. <a href="${L('uk/home-energy/home-running-costs/')}">See what costs most in yours</a>.</p>
   <p>And if you're worried about paying, please don't wait. Get in touch with your supplier early and ask about a payment plan or any help they offer. Citizens Advice can help too, for free.</p>
@@ -73,7 +73,7 @@ export const xmasGuide = guide({
   title: 'What does Christmas dinner cost to cook? UK energy guide 2026 | How Much Actually?',
   description: 'The energy cost of cooking Christmas dinner on an electric or gas cooker, worked through for six people, plus what your Christmas lights cost.',
   h1: 'What does Christmas dinner cost to cook?',
-  standfirst: "Less than you might think. A full roast for six costs about £2.28 to cook on an electric cooker, and about 82p on gas, at the prices that apply on Christmas Day. Here's how we worked it out, and a few easy ways to trim it.",
+  standfirst: "Less than you might think. A full roast for six costs about £2.28 to cook on an electric cooker, and about 82p on gas, at the prices that apply on Christmas Day. The oven does most of the damage, so that's where the savings are.",
   photo: 'photo-kitchen-1200', photoAlt: 'Sunny kitchen with an oven and a red kettle',
   body: (L) => `
   <h2>Our worked example</h2>
@@ -91,7 +91,7 @@ export const xmasGuide = guide({
     <li>Boil the kettle and pour it into the pan, rather than heating cold water on an electric ring.</li>
     <li>On Boxing Day, warm the leftovers in the microwave rather than heating the oven up again.</li>
   </ul>
-  <p>To be fair, the energy is a tiny part of what Christmas dinner costs. The turkey costs a lot more than cooking it, so don't let the oven spoil your day.</p>
+  <p>To be fair, the energy is a tiny part of what Christmas dinner costs. The turkey costs a lot more than cooking it, so the shopping is the place to save.</p>
   <h2>And the lights?</h2>
   <p>Modern LED lights use about 5 to 10 watts for every 100 bulbs. A 10W set that's on for six hours a day costs less than 2p a day, or about 61p from 1 December to Twelfth Night, even with January's higher prices. Older-style bulbs use several times more.</p>`,
   sources: ext('https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges', 'Ofgem: price cap unit rates, 1 October to 31 December 2026') + ext('https://www.edfenergy.com/energywise/how-much-electricity-do-christmas-lights-use', 'EDF: how much electricity Christmas lights use'),
@@ -125,7 +125,7 @@ export const compoundGuide = guide({
   description: 'How compound interest works, why ten years can halve your pension, and how tax relief and your employer give a pension a head start. Plain English, with worked UK examples.',
   h1: 'Compound interest: why starting early matters so much',
   photo: 'photo-compound-1200', photoAlt: 'Stacks of pound coins growing taller from left to right on a wooden table',
-  standfirst: `Put £100 a month away from 25 and you could have about ${gbp(starts[0][3])} by 65. Wait until 35 and it's about ${gbp(starts[1][3])}, even though you'd only have paid in ${gbp(starts[0][2] - starts[1][2])} less. That gap is compound interest at work. Here's how it works, why pensions get a head start, and the few things worth doing now.`,
+  standfirst: `Put £100 a month away from 25 and you could have about ${gbp(starts[0][3])} by 65. Wait until 35 and it's about ${gbp(starts[1][3])}, even though you'd only have paid in ${gbp(starts[0][2] - starts[1][2])} less. That gap is compound interest at work, and a pension gives it a head start.`,
   body: (L) => `
   <h2>The short version</h2>
   <p>Compound interest means your money earns growth, and then that growth earns growth of its own. It's slow at first, so slow you'll barely notice. But give it twenty or thirty years and the growth on earlier growth becomes the biggest part of what you've got. That's why the most powerful thing you have isn't a big salary or a clever fund. It's time.</p>
@@ -198,7 +198,7 @@ export const trapGuide = guide({
   description: 'Why people earning between £100,000 and £125,140 keep only 38p of each extra pound, how it can cost you free childcare, and how pension contributions can win it back. Worked UK examples for 2026/27.',
   h1: 'The £100,000 tax trap, and how to get out of it',
   photo: 'photo-planning-1200', photoAlt: 'A couple going through their finances with a calculator and a laptop at a kitchen table',
-  standfirst: `Earn between £100,000 and £125,140 and you keep only about ${Math.round(keepTrap * 100)}p of every extra pound. That's more tax on each extra pound than someone earning £200,000 pays. Cross £100,000 by a single pound and some parents can lose thousands in childcare help too. Here's how the trap works, and the simple, legal way most people get out of it.`,
+  standfirst: `Earn between £100,000 and £125,140 and you keep only about ${Math.round(keepTrap * 100)}p of every extra pound. That's more tax on each extra pound than someone earning £200,000 pays. Cross £100,000 by a single pound and some parents can lose thousands in childcare help too. There's a simple, legal way out, and for most people it's paying more into a pension.`,
   body: (L) => `
   <h2>The short version</h2>
   <p>Everyone gets a tax-free Personal Allowance of £12,570. Once your income goes over £100,000, you lose £1 of that allowance for every £2 you earn above it, until it's gone completely at £125,140. So on each extra £1 in that band, you pay 40p in higher-rate tax, plus another 20p because £0.50 of your allowance is now taxed too. That's 60% Income Tax, and with 2% National Insurance on top, you keep 38p.</p>
@@ -251,7 +251,7 @@ export const heatingGuide = guide({
   description: "Is it cheaper to leave your heating on low all day or only when you need it? For most homes with a boiler, no. Here's why, the exceptions (including heat pumps), and what really saves money.",
   h1: 'Is it cheaper to leave the heating on all day?',
   photo: 'photo-home-heating-1200', photoAlt: 'A radiator warming a cosy living room',
-  standfirst: "For most homes with a gas boiler, no. Heating your home only when you need it uses less energy than keeping it warm all day, even if the boiler works harder when it comes on. But there are a few important exceptions, including heat pumps. Here's the short version, the why, and what actually cuts the bill.",
+  standfirst: "For most homes with a gas boiler, no. Heating your home only when you need it uses less energy than keeping it warm all day, even if the boiler works harder when it comes on. Heat pumps are the main exception, and there are a few others.",
   body: (L) => `
   <h2>The short answer</h2>
   <p>Your home loses heat all the time it's warmer inside than outside. The warmer it is, and the longer it stays warm, the more heat leaks out through the walls, windows and roof, and the more your boiler has to burn to replace it. Keep the house warm all day and you're paying to replace that lost heat all day. Let it cool while you're out or asleep, and it loses heat more slowly, because the gap between inside and outside is smaller.</p>
@@ -294,7 +294,7 @@ export const reliefGuide = guide({
   description: 'If you pay 40% or 45% tax and pay into a relief at source pension, you may be owed hundreds of pounds a year. How to check, how much, and how to claim, including up to four years back.',
   h1: 'How to claim higher-rate pension tax relief, and how much you could be owed',
   photo: 'photo-family-savings-1200', photoAlt: 'A family at the kitchen table with a tablet, a calculator and a jar of coins',
-  standfirst: `If you pay tax at 40% or 45% and your pension takes your payments after tax, there's a good chance HMRC owes you money. Paying ${gbp(relMonthly)} a month in, that's about ${gbp(relExtra)} a year, and you can usually claim up to four years back. Here's how to tell if it applies to you, and how to claim before the 31 January Self Assessment deadline.`,
+  standfirst: `If you pay tax at 40% or 45% and your pension takes your payments after tax, there's a good chance HMRC owes you money. Paying ${gbp(relMonthly)} a month in, that's about ${gbp(relExtra)} a year, and you can usually claim up to four years back. One look at your payslip should tell you. If you claim through Self Assessment, the deadline is 31 January.`,
   body: (L) => `
   <h2>The short version</h2>
   <p>You get tax relief on pension payments at your top rate of Income Tax. Some pensions give you all of it automatically. Others, called "relief at source", only add the basic 20%. If you pay tax at a higher rate and you're in one of those, you have to claim the rest yourself. Plenty of people never do.</p>
@@ -351,7 +351,7 @@ export const spGuide = guide({
   description: `From April 2027 the full new State Pension (${gbp2(SP.fullNewSP)}) is above the £12,570 tax-free allowance. Who will pay tax, how the new Pension Tax Allowance works, and worked examples.`,
   h1: 'Will I pay tax on my State Pension from April 2027?',
   photo: 'photo-pension-couple-1200', photoAlt: 'A couple going through their pension paperwork together at a table',
-  standfirst: `From April 2027 the full new State Pension goes above the amount you can earn tax-free for the first time. If it's your only income, you still won't pay tax, because a new Pension Tax Allowance cancels it out. But even a small private pension, or a few hundred pounds of savings interest, can mean a tax bill. Here's who pays, and how much.`,
+  standfirst: `From April 2027 the full new State Pension goes above the amount you can earn tax-free for the first time. If it's your only income, you still won't pay tax, because a new Pension Tax Allowance cancels it out. But even a small private pension, or a few hundred pounds of savings interest, can mean a tax bill.`,
   body: (L) => `
   <h2>The short version</h2>
   <ul>
@@ -412,7 +412,7 @@ export const savGuide = guide({
   description: 'From 6 April 2027, tax on savings interest rises to 24%, 44% and 49%. Who it affects, the allowances that still apply, the cash ISA limit and five ways to pay less.',
   h1: 'Savings tax rises to 24%: how to keep your interest tax-free',
   photo: 'photo-savings-tax-1200', photoAlt: 'A savings passbook and pound coins on a kitchen table beside a laptop showing a rising line',
-  standfirst: `From 6 April 2027, the tax on savings interest goes up by four percentage points. Most savers still won't pay any, thanks to the tax-free allowances, but with interest rates where they are, more people are going over them. Here's who it affects, and the simple ways to keep more of your interest.`,
+  standfirst: `From 6 April 2027, the tax on savings interest goes up by four percentage points. Most savers still won't pay any, thanks to the tax-free allowances, but with interest rates where they are, more people are going over them. There are five simple ways to pay less.`,
   body: (L) => `
   <h2>What's changing</h2>
   <p>The October 2026 Budget raised the tax on savings interest for a second time. From 6 April 2027 it will be:</p>
