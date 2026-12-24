@@ -354,3 +354,17 @@ test('habit saving: stopping, cutting down, a cheaper swap, and periods that add
   close(E.habitSaving([]).year, 0);
   assert.throws(() => E.habitSaving([{ price: -1, now: 5 }]), RangeError);
 });
+
+test('bill split: by take-home pay, 50/50 and a chosen share always add up', () => {
+  const pay = E.splitBills({ netA: 3000, netB: 2000, total: 1500, mode: 'pay' });
+  close(pay.shareA, 0.6); close(pay.a, 900); close(pay.b, 600); close(pay.leftA, 2100); close(pay.leftB, 1400);
+  const half = E.splitBills({ netA: 3000, netB: 2000, total: 1501, mode: 'half' });
+  close(half.a + half.b, 1501);
+  const own = E.splitBills({ netA: 3000, netB: 2000, total: 2000, mode: 'own', pctA: 65 });
+  close(own.a, 1300); close(own.b, 700);
+  close(E.splitBills({ netA: 0, netB: 0, total: 100, mode: 'pay' }).a, 50);
+  // £100,000 isn't twice £50,000 after tax
+  const n = (g) => E.takeHome({ gross: g }).net; const r = n(100000) / n(50000);
+  assert.ok(r > 1.7 && r < 1.76, String(r));
+  assert.throws(() => E.splitBills({ netA: -1, netB: 0, total: 1 }), RangeError);
+});

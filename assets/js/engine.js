@@ -247,6 +247,16 @@
     return { rows, spend, year, month: year / 12, quarter: year / 4, half: year / 2 };
   }
 
+  // ---------- Splitting a home's bills between two people ----------
+  // mode: 'pay' (in line with take-home pay), 'half', or 'own' (pctA is what the first person pays)
+  function splitBills({ netA, netB, total, mode = 'pay', pctA = 50 }) {
+    assertInputs({ netA, netB, total, pctA });
+    const shareA = mode === 'pay' ? (netA + netB > 0 ? netA / (netA + netB) : 0.5) : mode === 'half' ? 0.5 : Math.min(100, pctA) / 100;
+    // Whole pounds, so the two shares always add up to the total
+    const a = Math.round(total * shareA), b = Math.round(total) - a;
+    return { shareA, a, b, leftA: netA - a, leftB: netB - b };
+  }
+
   // ---------- Estimating a home's yearly use from its size ----------
   // Anchored to Ofgem's 2026 Typical Domestic Consumption Values (from 1 July 2026):
   // low = flat or 1-bed, 1-2 people; medium = 2-3 bed, 2-3 people; high = 4+ bed, 4-5 people.
@@ -530,7 +540,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
+  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

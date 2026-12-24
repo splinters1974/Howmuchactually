@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "31296be6ddda90d4",
+  "hash": "2def87fc2cc3b240",
   "date": "2027-01-01"
  },
  "uk/home-energy/": {
@@ -32,7 +32,7 @@
   "date": "2027-01-01"
  },
  "uk/money/": {
-  "hash": "355aba9c2e3d4a6c",
+  "hash": "b196925336c26bd5",
   "date": "2027-01-01"
  },
  "uk/car/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-23"
  },
  "uk/all-calculators/": {
-  "hash": "50c42551fb25b9b6",
+  "hash": "8e344e85aeab3525",
   "date": "2027-01-01"
  },
  "uk/my-home/": {
@@ -132,7 +132,7 @@
   "date": "2027-01-01"
  },
  "uk/money/subscription-cost-calculator/": {
-  "hash": "ada637bc104d9d4f",
+  "hash": "449277a2b9699b76",
   "date": "2027-01-01"
  },
  "uk/money/tv-and-broadband-cost/": {
@@ -224,8 +224,8 @@
   "date": "2027-01-01"
  },
  "uk/money/is-my-gym-membership-worth-it/": {
-  "hash": "d5353572adfbf5f9",
-  "date": "2026-12-23"
+  "hash": "90ed698c0fe47e14",
+  "date": "2027-01-01"
  },
  "uk/money/is-a-new-job-worth-it/": {
   "hash": "ff077afa0f7394ca",
@@ -241,6 +241,10 @@
  },
  "uk/money/what-would-i-save-if-i-quit/": {
   "hash": "124a6d380bd8732c",
+  "date": "2027-01-01"
+ },
+ "uk/money/moving-in-together-bill-split/": {
+  "hash": "48afef3bf67e0bed",
   "date": "2027-01-01"
  }
 }

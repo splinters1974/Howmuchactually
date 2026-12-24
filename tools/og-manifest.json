@@ -264,6 +264,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/moving-in-together-bill-split/",
+  "slug": "money-moving-in-together-bill-split",
+  "headline": "Moving in together: how should we split the bills?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",
