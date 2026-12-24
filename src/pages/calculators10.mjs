@@ -46,7 +46,7 @@ export const pages10 = [
     description: 'Split rent and bills with your partner by take-home pay, 50/50 or your own percentages. See what you each pay, what you have left and what moving in saves.',
     h1: 'Moving in together: how should we split the bills?',
     answer: `<strong>If one of you earns more, splitting by take-home pay means you both give up the same share of your pay.</strong> In our example, ${gbp(COUPLE.a)} and ${gbp(COUPLE.b)} salaries share bills of ${gbp(total)} a month. Split by take-home pay, that's ${gbp(pay.a)} and ${gbp(pay.b)}. Split 50/50 it's ${gbp(half.a)} each, which takes a bigger bite out of the lower wage. There's no right answer, so try each one and see what feels fair.`,
-    photo: 'photo-moving-house-720', photoAlt: 'Moving into a new home',
+    photo: 'photo-moving-house-720', photoAlt: 'Moving boxes in a hallway, with house keys on a table',
     inputs: `${person('a', 'You', COUPLE.a, a)}
     ${person('b', 'Your partner', COUPLE.b, b)}
     <label class="check"><input type="checkbox" id="scot"> We live in Scotland</label>
