@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "7c03ea75c86bd384",
+  "hash": "31296be6ddda90d4",
   "date": "2027-01-01"
  },
  "uk/home-energy/": {
@@ -32,15 +32,15 @@
   "date": "2027-01-01"
  },
  "uk/money/": {
-  "hash": "a2896adb2af8f659",
-  "date": "2026-12-23"
+  "hash": "e185e4e6eb3e1be2",
+  "date": "2027-01-01"
  },
  "uk/car/": {
   "hash": "47c40c55bae0811a",
   "date": "2026-12-23"
  },
  "uk/all-calculators/": {
-  "hash": "ef7e5a26ade05c69",
+  "hash": "6f9c4d3e0d92700d",
   "date": "2027-01-01"
  },
  "uk/my-home/": {
@@ -132,7 +132,7 @@
   "date": "2027-01-01"
  },
  "uk/money/subscription-cost-calculator/": {
-  "hash": "ada637bc104d9d4f",
+  "hash": "449277a2b9699b76",
   "date": "2027-01-01"
  },
  "uk/money/tv-and-broadband-cost/": {
@@ -145,7 +145,7 @@
  },
  "uk/money/pay-rise-take-home-calculator/": {
   "hash": "96be7b9805c6068d",
-  "date": "2026-12-23"
+  "date": "2027-01-01"
  },
  "uk/car/electric-vs-petrol-car-running-costs/": {
   "hash": "f62f1af768870e95",
@@ -224,12 +224,12 @@
   "date": "2027-01-01"
  },
  "uk/money/is-my-gym-membership-worth-it/": {
-  "hash": "d5353572adfbf5f9",
-  "date": "2026-12-23"
+  "hash": "90ed698c0fe47e14",
+  "date": "2027-01-01"
  },
  "uk/money/is-a-new-job-worth-it/": {
   "hash": "ff077afa0f7394ca",
-  "date": "2026-12-23"
+  "date": "2027-01-01"
  },
  "uk/guides/gym-membership-cost-per-visit/": {
   "hash": "bbab5ae71a54a19b",
@@ -238,5 +238,9 @@
  "uk/guides/is-a-new-job-worth-it/": {
   "hash": "1fb4c00428276ec6",
   "date": "2026-12-23"
+ },
+ "uk/money/moving-in-together-bill-split/": {
+  "hash": "48afef3bf67e0bed",
+  "date": "2027-01-01"
  }
 }
