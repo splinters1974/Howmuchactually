@@ -9,7 +9,7 @@ export const OPERATOR = {
   address: '21 Alresford Road, Winchester SO23 0HG',
   email: `<a href="mailto:${EMAIL}">${EMAIL}</a>`,
   host: 'Netlify, Inc.',
-  updated: '23 December 2026'
+  updated: '1 January 2027'
 };
 const O = OPERATOR;
 const wrap = (h1, body) => `<div class="wrap prose legal" style="padding-bottom:48px"><h1 class="calc-h1">${h1}</h1>${body}<p class="hint">Last updated ${O.updated}.</p></div>`;
@@ -60,13 +60,14 @@ export const privacy = page({
   path: 'uk/privacy/', title: 'Privacy and cookies | How Much Actually?', description: 'What information How Much Actually? collects, what we store on your device, and your rights.',
   crumbs: [['Home', 'uk/'], ['Privacy and cookies', 'uk/privacy/']],
   body: () => wrap('Privacy and cookies', `
-  <p class="hero-lede">The short version: you don't need an account, we never ask for your name or email, and the numbers you type into our calculators stay on your phone or computer.</p>
+  <p class="hero-lede">The short version: you don't need an account, and the numbers you type into our calculators stay on your phone or computer. We only have your email address if you sign up for bill alerts or write to us.</p>
   <h2>Who is responsible for your data</h2>
   <p>The data controller is ${O.person}, trading as How Much Actually?, ${O.address}. Contact: ${O.email}.</p>
   <h2>What we collect</h2>
   <ul>
     <li><strong>What you type into calculators.</strong> The calculations run in your browser. We don't receive or store the figures you enter.</li>
     <li><strong>Server logs.</strong> Like any website, our hosting provider automatically records technical details such as your IP address, browser type and the pages requested. These are used to keep the site running and secure, are kept for a limited time, and aren't used to identify you. Our legal basis is our legitimate interest in running a secure website.</li>
+    <li id="alerts"><strong>If you sign up for bill alerts.</strong> We collect your email address, the date, which page you signed up on and the wording you agreed to. We use them only to email you about changes to UK household bills. Our legal basis is your consent, and you can withdraw it at any time by unsubscribing or emailing us. We keep your address until you do. Our hosting provider stores the sign-ups for us and checks them for spam. We don't sell your address or share it with anyone for their own marketing.</li>
     <li><strong>If you email us.</strong> We use your email and message to reply, and keep them only as long as needed to deal with your query.</li>
   </ul>
   <p>We don't sell personal information and we don't use advertising tracking.</p>
@@ -91,10 +92,10 @@ export const privacy = page({
   <ul>
     <li><strong>Share or save link.</strong> Puts the figures you entered into the part of the web address after the # sign. Browsers don't send that part to websites, so we never receive it. Anyone you send the link to can see those figures, so think before you share a link containing personal details, such as subscription names.</li>
     <li><strong>Download PDF.</strong> Your report is built inside your browser and saved straight to your device. Nothing is uploaded.</li>
-    <li><strong>Calendar reminders.</strong> These are calendar files made in your browser. We don't collect your email or send you anything.</li>
+    <li><strong>Calendar reminders.</strong> These are calendar files made in your browser. We don't collect your email for these or send you anything.</li>
   </ul>
   <h2>Who we share data with</h2>
-  <p>Our hosting provider, ${O.host}, which processes server logs for us under contract, and Google, which provides our analytics. Where this involves transfer outside the UK, it's covered by appropriate safeguards.</p>
+  <p>Our hosting provider, ${O.host}, which processes server logs and bill alert sign-ups for us under contract, and Google, which provides our analytics. Where this involves transfer outside the UK, it's covered by appropriate safeguards.</p>
   <h2>Your rights</h2>
   <p>You have rights over your personal data, including to access it, correct it, ask us to delete it and object to how we use it. Email us to use them. If you're unhappy with how we've handled your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</p>`)
 });
@@ -110,6 +111,15 @@ export const accessibility = page({
   <p>Automated tools only catch some problems, and we haven't yet had an independent audit or testing with people who use assistive technology, so there may be problems we don't know about. Some bar charts are visual summaries of numbers that are also shown in text or tables.</p>
   <h2>Tell us about a problem</h2>
   <p>If something doesn't work for you, email ${O.email} and say which page and what happened. We'll aim to reply within five working days.</p>`)
+});
+
+// Shown after someone signs up for bill alerts. Kept out of search engines and the sitemap.
+export const thanks = page({
+  path: 'uk/thanks/', title: "You're on the list | How Much Actually?", description: 'Thanks for signing up for bill alerts from How Much Actually?.',
+  body: (L) => `<div class="wrap prose" style="padding-bottom:48px"><h1 class="calc-h1">You're on the list</h1>
+  <p class="hero-lede">Thanks. We'll email you when something's about to change on your bills, and leave you alone the rest of the time.</p>
+  <p>If you change your mind, every email will have an unsubscribe link, or you can email us at ${O.email}.</p>
+  <p><a class="btn btn-primary" href="${L('uk/home-energy/energy-bill-increase/')}">See what January did to your energy bill</a></p></div>`
 });
 
 export const money = page({

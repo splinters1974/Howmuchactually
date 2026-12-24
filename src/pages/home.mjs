@@ -1,4 +1,4 @@
-import { page, toolCard, finder, priceSetting, CHECKED } from '../lib/layout.mjs';
+import { page, toolCard, finder, priceSetting, signup, CHECKED } from '../lib/layout.mjs';
 import { CALCS, AREAS, byId } from '../data/calculators.mjs';
 
 const AREA_ICONS = {"home-energy": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg>", "money": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 5.5a4 4 0 0 0-7 2.6V12\"/><path d=\"M6 12h8\"/><path d=\"M8 12v3c0 2-1 3-2.5 4H17\"/></svg>", "car": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 17h14v-5l-2-5H7l-2 5z\"/><path d=\"M3 12h18\"/><circle cx=\"7.5\" cy=\"17\" r=\"1.8\"/><circle cx=\"16.5\" cy=\"17\" r=\"1.8\"/></svg>"};
@@ -38,7 +38,7 @@ export const home = page({
   <div class="wrap hero-grid">
     <div>
       <h1>Find out what things <span class="swoosh">really cost.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
-      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Pick a topic, put in your own numbers and get a straight answer. It's free, with nothing to sign up for.</p>
+      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Pick a topic, put in your own numbers and get a straight answer. It's free, and you don't need an account.</p>
       <h2 class="choices-h" id="choices-h">What do you want to sort out?</h2>
       <ul class="choices" aria-labelledby="choices-h">${CHOICES.map(([label, hint, path]) => `
         <li><a class="choice" href="${L(path)}" data-ga-link="home_choice"><strong>${label}</strong><span>${hint}</span></a></li>`).join('')}
@@ -129,6 +129,8 @@ export const home = page({
 
 
 
+<div class="wrap" style="padding-bottom:clamp(40px, 6vw, 72px)">${signup(L, 'home')}</div>
+
 <section class="section" style="padding-top:0" aria-labelledby="g-h">
   <div class="wrap">
     <div class="section-head"><div><div class="eyebrow">Guides</div><h2 id="g-h">Worth a read this month</h2></div><a class="btn btn-ghost btn-sm" href="${L('uk/guides/')}">All guides</a></div>
@@ -147,7 +149,7 @@ export const home = page({
 <section class="section" style="padding-top:0" aria-label="Why you can trust these numbers">
   <div class="wrap">
     <div class="trust">
-      <div><p style="margin:0"><strong>Free, with nothing to sign up for</strong><span>And no pop-ups asking for your email.</span></p></div>
+      <div><p style="margin:0"><strong>Free, with no account needed</strong><span>You'll never have to give an email to see your answer.</span></p></div>
       <div><p style="margin:0"><strong>Your numbers, not ours</strong><span>You can change every figure we start you with.</span></p></div>
       <div><p style="margin:0"><strong>We show our working</strong><span>Every page links to where our figures come from.</span></p></div>
       <div><p style="margin:0"><strong>Kept up to date</strong><span>Each page says when we last checked the prices.</span></p></div>
