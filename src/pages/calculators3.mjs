@@ -52,7 +52,7 @@ calcPage({
       <div class="subs-list" data-subs></div>
       <div class="subs-add"><button type="button" class="btn btn-ghost btn-sm" data-add>Add a subscription</button><button type="button" class="btn btn-ghost btn-sm" data-clear>Clear the list</button></div>
       <p class="hint">Or tap to add:</p>
-      <div class="chips" data-chips>${['Video streaming', 'Music', 'Gym', 'Cloud storage', 'News or magazine', 'Gaming', 'Fitness app', 'Food or delivery club', 'Software', 'Phone insurance', 'Breakdown cover', 'Charity'].map((c) => `<button type="button" class="chip" data-chip="${c}">+ ${c}</button>`).join('')}</div>
+      <div class="chips" data-chips>${['Video streaming', 'Music', 'Gym', 'Cloud storage', 'AI assistant', 'News or magazine', 'Gaming', 'Fitness app', 'Food or delivery club', 'Software', 'Phone insurance', 'Breakdown cover', 'Charity'].map((c) => `<button type="button" class="chip" data-chip="${c}">+ ${c}</button>`).join('')}</div>
     </fieldset>
     <div class="save-row" data-no-share><label class="check"><input type="checkbox" id="subs-save"> Remember my list on this device</label><p class="hint field-hint">It's saved only on this phone or computer, so you can come back and tick things off as you cancel them. Untick the box and it's deleted.</p></div>`,
   result: `${head('Your subscriptions')}<div class="cost-split num"><div><div class="label">Per month</div><div class="val" data-out="month">–</div></div><div><div class="label">Per year</div><div class="val" data-out="year">–</div></div></div>

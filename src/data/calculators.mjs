@@ -68,7 +68,7 @@ export const CALCS = [
     score: { base: 0, goal_xmas: 8 }, why: { goal_xmas: 'See what the big day costs to cook. It\'s less than you might think.', base: 'Seasonal: worth a quick check this month.' } },
   // ---- Money & bills ----
   { id: 'subscription-audit', area: 'money', path: 'uk/money/subscription-cost-calculator/', q: 'Which subscriptions should I cancel?', short: 'List what you pay for, mark what you use, and see what to cancel first.', tag: 'Money', cluster: 'subscriptions', impact: 'medium', thumb: 'thumb-subscriptions',
-    keys: ['subscription', 'subscriptions', 'cancel', 'streaming', 'gym', 'direct debit', 'standing order', 'monthly payments', 'apps', 'membership', 'netflix', 'spotify', 'disney'],
+    keys: ['subscription', 'subscriptions', 'cancel', 'streaming', 'gym', 'direct debit', 'standing order', 'monthly payments', 'apps', 'membership', 'netflix', 'spotify', 'disney', 'ai', 'ai assistant', 'chatgpt', 'claude', 'gemini', 'copilot'],
     score: { base: 2, goal_cut: 4 }, why: { base: 'Most of us pay for at least one thing we no longer use.', goal_cut: 'Cancelling one forgotten subscription can save more than months of switching lights off.' } },
   { id: 'gym-membership', area: 'money', path: 'uk/money/is-my-gym-membership-worth-it/', q: 'Is my gym membership worth it?', short: 'See what each visit really costs you, and how often you need to go for it to beat paying as you go.', tag: 'Money', cluster: 'subscriptions', impact: 'medium', thumb: 'thumb-gym',
     keys: ['gym', 'gym membership', 'membership', 'fitness', 'leisure centre', 'swimming', 'classes', 'pay as you go', 'cost per visit', 'cancel gym', 'january', 'new year', 'subscription', 'subscriptions', 'puregym', 'david lloyd', 'the gym group'],
