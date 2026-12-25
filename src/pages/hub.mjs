@@ -5,12 +5,12 @@ export const hub = page({
   path: 'uk/home-energy/', active: 'hub',
   listItems: CALCS.filter((c) => c.area === 'home-energy' && !c.path.includes('#')).map((c) => [c.q, c.path]),
   title: 'Home and energy calculators UK | How Much Actually?',
-  description: 'Free UK calculators for heating, laundry, cooking and energy bills. See what things actually cost to run at current and January 2027 rates.',
+  description: 'Free UK calculators for heating, laundry, cooking and energy bills. See what things actually cost to run at January to March 2027 rates.',
   crumbs: [['Home', 'uk/'], ['Home & energy', 'uk/home-energy/']],
   body: (L) => `<div class="wrap">
   <div class="hub-hero">
     <div><h1 class="calc-h1">Home &amp; energy calculators</h1>
-      <p class="hero-lede" style="margin:12px 0 0">What things really cost to run in a UK home, at today's prices and January's. We start you off with typical figures, and you can change every one of them.</p>
+      <p class="hero-lede" style="margin:12px 0 0">What things really cost to run in a UK home, at today's prices. We start you off with typical figures, and you can change every one of them.</p>
       <div class="page-meta"><span>Rates checked ${CHECKED}</span><span>${CALCS.filter((c) => c.area === 'home-energy').length} calculators</span><span>Answer three questions to see your top picks</span></div></div>
     <img src="${L('assets/img/photo-smart-meter-720.webp')}" alt="Kitchen with a smart energy display on the worktop" width="720" height="405" class="hub-photo">
   </div>
@@ -34,7 +34,7 @@ export const method = page({
   <p>Almost everything comes back to one calculation. Take the watts, divide by 1,000 to get kilowatts, and multiply by the hours it's on. That gives you the kWh it uses. Then multiply by the price you pay for each kWh. A 2,000W heater on for four hours uses 8 kWh, so at 26.32p a kWh that's about £2.11.</p>
   <h2>The prices we use</h2>
   <p>Unless you tell us otherwise, we use Ofgem's price cap for Direct Debit customers, averaged across England, Scotland and Wales. You can choose your own area in each calculator, or put in the price from your bill, which will always be more accurate.</p>
-  <table class="period-table num" style="max-width:560px"><thead><tr><th>Rate</th><th>To 31 Dec 2026</th><th>From 1 Jan 2027</th></tr></thead><tbody>
+  <table class="period-table num" style="max-width:560px"><thead><tr><th>Rate</th><th>Oct–Dec 2026</th><th>Jan–Mar 2027</th></tr></thead><tbody>
     <tr><td>Electricity unit</td><td>26.32p/kWh</td><td>32.69p/kWh</td></tr><tr><td>Electricity standing</td><td>54.83p/day</td><td>54.77p/day</td></tr>
     <tr><td>Gas unit</td><td>7.97p/kWh</td><td>10.96p/kWh</td></tr><tr><td>Gas standing</td><td>29.68p/day</td><td>29.65p/day</td></tr></tbody></table>
   <p>When we talk about a typical home, we mean Ofgem's figure of 2,500 kWh of electricity and 9,500 kWh of gas a year.</p>
