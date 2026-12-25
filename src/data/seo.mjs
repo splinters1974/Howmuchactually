@@ -1,7 +1,7 @@
 // Search titles and descriptions, set in one place (SEO audit, 21 December 2026).
 // page() uses these in place of the title and description written on each page, so every change is listed here
 // and deleting an entry puts that page back as it was. Titles stay at 60 characters or fewer, descriptions 120-158.
-// Prices are worked out from the rates file and stated as January to March 2027 prices, which stays true until the April cap.
+// Prices are worked out from the rates file and stated "from 1 January", which stays true until the April cap.
 import { createRequire } from 'node:module';
 const T = createRequire(import.meta.url)('../../assets/js/tariffs.js');
 
@@ -41,7 +41,7 @@ export const SEO = {
 
   // Guides
   'uk/guides/january-2027-energy-price-cap/': {
-    description: `Prices rose ${rise}% on 1 January 2027: electricity to ${N.electricity.unit}p a kWh and gas to ${N.gas.unit}p. What it means for your bill and what you can still do.`
+    description: `Prices rise ${rise}% on 1 January 2027: electricity to ${N.electricity.unit}p a kWh and gas to ${N.gas.unit}p. What it means for your bill and what you can still do.`
   },
   'uk/guides/cost-of-cooking-christmas-dinner/': {
     title: 'What does Christmas dinner cost to cook? UK energy guide',
@@ -85,19 +85,19 @@ export const SEO = {
 
   // Home and energy calculators
   'uk/home-energy/gas-vs-electric-heating/': {
-    description: `A kWh of heat now costs about ${p(N.gas.unit / BOILER)} from a gas boiler, ${p(N.electricity.unit)} from a plug-in heater and ${p(N.electricity.unit / SCOP)} from a heat pump. Compare for your home.`
+    description: `From 1 January a kWh of heat costs about ${p(N.gas.unit / BOILER)} from a gas boiler, ${p(N.electricity.unit)} from a plug-in heater and ${p(N.electricity.unit / SCOP)} from a heat pump. Compare for your home.`
   },
   'uk/home-energy/electric-heater-running-costs/': {
     title: '2kW heater cost per hour UK: electric heater running costs',
-    description: `A 2kW electric heater costs about ${p(2 * N.electricity.unit)} an hour at January 2027 prices. See the cost per hour, day and month for 1kW, 2kW and 3kW heaters, at your rates.`
+    description: `A 2kW electric heater costs about ${p(2 * N.electricity.unit)} an hour from 1 January. See the cost per hour, day and month for 1kW, 2kW and 3kW heaters, at your rates.`
   },
   'uk/home-energy/device-charging-cost/': {
     title: 'Cost to charge a phone, iPad or laptop: UK calculator',
-    description: "What it costs to charge a phone, iPad, laptop, watch or e-bike, per charge and per year, at January to March 2027 UK electricity prices or your own."
+    description: "What it costs to charge a phone, iPad, laptop, watch or e-bike, per charge and per year, at today's UK electricity prices and January's."
   },
   'uk/home-energy/energy-bill-increase/': {
-    title: 'How much has my energy bill gone up? Free UK calculator',
-    description: `Bills rose about ${rise}% on 1 January. See your own increase by region and payment method, or enter a quote to compare, per month, quarter and year.`
+    title: 'How much will my energy bill go up? Free UK calculator',
+    description: `Bills rise about ${rise}% on 1 January. See your own increase by region and payment method, or enter a quote to compare, per month, quarter and year.`
   },
   'uk/home-energy/home-running-costs/': {
     title: 'What does my home cost to run? UK energy calculator',
@@ -123,7 +123,7 @@ export const SEO = {
   },
   'uk/home-energy/air-fryer-vs-oven/': {
     title: 'Is an air fryer cheaper than an oven? UK calculator',
-    description: 'Compare the cost of cooking the same meal in an air fryer and an oven, with your own appliance and January to March 2027 UK energy prices.'
+    description: 'Compare the cost of cooking the same meal in an air fryer and an oven, with your own appliance and UK energy prices now and from 1 January.'
   },
   'uk/home-energy/is-a-heat-pump-worth-it/': {
     title: 'Is a heat pump worth it? UK running cost and payback',

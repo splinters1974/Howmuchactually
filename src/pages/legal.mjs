@@ -9,7 +9,7 @@ export const OPERATOR = {
   address: '21 Alresford Road, Winchester SO23 0HG',
   email: `<a href="mailto:${EMAIL}">${EMAIL}</a>`,
   host: 'Netlify, Inc.',
-  updated: '1 January 2027'
+  updated: '25 December 2026'
 };
 const O = OPERATOR;
 const wrap = (h1, body) => `<div class="wrap prose legal" style="padding-bottom:48px"><h1 class="calc-h1">${h1}</h1>${body}<p class="hint">Last updated ${O.updated}.</p></div>`;
@@ -18,7 +18,7 @@ export const about = page({
   path: 'uk/about/', title: 'About us | How Much Actually?', description: 'Who runs How Much Actually?, how we stay independent, and how to contact us or report a mistake.',
   crumbs: [['Home', 'uk/'], ['About us', 'uk/about/']],
   body: () => wrap('About us', `
-  <p class="hero-lede">We built this site because working out what things actually cost shouldn't need a spreadsheet. If you've ever wondered whether the tumble dryer is worth it, or what January's price rise has done to your bill, this is for you.</p>
+  <p class="hero-lede">We built this site because working out what things actually cost shouldn't need a spreadsheet. If you've ever wondered whether the tumble dryer is worth it, or what January's price rise means for your bill, this is for you.</p>
   <h2>Whose side we're on</h2>
   <p>Yours. We don't sell energy, appliances, heat pumps or solar panels, and nobody pays us when you switch supplier or buy something. If that ever changes, for example if we carry adverts or links that earn us money, we'll label them clearly on every page where they appear, and they won't change how we work anything out.</p>
   <h2>How we work</h2>
@@ -119,7 +119,7 @@ export const thanks = page({
   body: (L) => `<div class="wrap prose" style="padding-bottom:48px"><h1 class="calc-h1">You're on the list</h1>
   <p class="hero-lede">Thanks. We'll email you when something's about to change on your bills, and leave you alone the rest of the time.</p>
   <p>If you change your mind, every email will have an unsubscribe link, or you can email us at ${O.email}.</p>
-  <p><a class="btn btn-primary" href="${L('uk/home-energy/energy-bill-increase/')}">See what January did to your energy bill</a></p></div>`
+  <p><a class="btn btn-primary" href="${L('uk/home-energy/energy-bill-increase/')}">See what January does to your energy bill</a></p></div>`
 });
 
 export const money = page({

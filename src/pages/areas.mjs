@@ -133,7 +133,7 @@ export const notFound = page({
   <ul class="myhome-links" style="max-width:560px">
     <li><a href="${L('uk/')}">The homepage</a></li>
     <li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li>
-    <li><a href="${L('uk/home-energy/energy-bill-increase/')}">How much has my energy bill gone up?</a></li>
+    <li><a href="${L('uk/home-energy/energy-bill-increase/')}">How much will my energy bill go up?</a></li>
   </ul>
 </div>`
 });

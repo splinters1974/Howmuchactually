@@ -11,9 +11,9 @@ export const pages = [
 calcPage({
   calc: byId['appliance-running-costs'], crumb: 'Appliance running costs', script: 'calcs/appliance.js',
   title: 'Appliance running cost calculator UK | How Much Actually?',
-  description: 'Work out what any appliance costs to run per hour, day, month and year from its watts, using January to March 2027 UK electricity rates.',
+  description: 'Work out what any appliance costs to run per hour, day, month and year from its watts, using current and January 2027 UK electricity rates.',
   h1: 'What does any appliance cost to run?',
-  answer: "<strong>It comes down to two things: how many watts the appliance uses, and how long it's on.</strong> A 2,000W heater left on for four hours uses 8 kWh, which costs about £2.62 at today's price cap. Pick something from the list below, or type in the watts from the label on yours.",
+  answer: "<strong>It comes down to two things: how many watts the appliance uses, and how long it's on.</strong> A 2,000W heater left on for four hours uses 8 kWh, which costs about £2.11 at today's price cap. Pick something from the list below, or type in the watts from the label on yours.",
   photo: 'photo-kitchen-720', photoAlt: 'Kitchen with a red kettle, oven and fridge',
   inputs: `${rateField('rate')}
     <fieldset><legend>Your appliance</legend>
@@ -72,9 +72,9 @@ calcPage({
 calcPage({
   calc: byId['electric-heater-running-costs'], crumb: 'Electric heater running costs', script: 'calcs/heater.js',
   title: 'How much does an electric heater cost to run? UK calculator',
-  description: 'Running costs for 1kW, 2kW and 3kW electric heaters per hour, day and winter, at January to March 2027 UK rates.',
+  description: 'Running costs for 1kW, 2kW and 3kW electric heaters per hour, day and winter, at current and January 2027 UK rates.',
   h1: 'How much does an electric heater cost to run?',
-  answer: `<strong>A typical 2kW heater costs about ${HEATER['2kW'].jan} an hour to run at January to March prices, up from ${HEATER['2kW'].now} before 1 January.</strong> It doesn't really matter what type it is. Every plug-in heater turns electricity into heat just as efficiently, so the cost comes down to its wattage and how long you have it on.`,
+  answer: `<strong>A typical 2kW heater costs about ${HEATER['2kW'].now} an hour to run until the end of December, and about ${HEATER['2kW'].jan} an hour from 1 January.</strong> It doesn't really matter what type it is. Every plug-in heater turns electricity into heat just as efficiently, so the cost comes down to its wattage and how long you have it on.`,
   photo: 'thumb-thermostat', photoAlt: 'Hand adjusting a wall thermostat',
   inputs: `${rateField('rate')}
     <fieldset><legend>Your heater</legend>
@@ -101,8 +101,8 @@ calcPage({
   result: `${resultHead()}<div class="cost-split num"><div><div class="label">Per hour</div><div class="val" data-out="hour">–</div></div><div><div class="label">This winter</div><div class="val" data-out="season">–</div></div></div>${periodTable(['Cost'])}`,
   changes: `<ul><li>A heater with a thermostat switches off once the room is warm, so in a room that holds its heat it can cost a lot less than our full-power figure.</li><li>If you've got gas central heating, gas costs about a third as much as electricity for the same amount of heat. Even so, warming just the room you're sitting in with a plug-in heater can work out cheaper than heating the whole house. <a href="../gas-vs-electric-heating/">See how they compare</a>.</li><li>Oil-filled radiators give a gentler, steadier warmth than fan heaters, but they don't make the heat any cheaper.</li></ul>`,
   method: "<p>We multiply the heater's power in kilowatts by the hours it's on. If you tick the thermostat box, we assume it's only drawing power 60% of the time, which is an estimate. Then we multiply by your price per kWh. The winter figure is the daily cost times the days a week times the weeks you use it.</p>",
-  faq: [['How much does a 2kW heater cost per hour?', `About ${HEATER['2kW'].jan} an hour on full power, at the January to March price cap average. It was ${HEATER['2kW'].now} until 31 December. A 1kW heater costs half that (${HEATER['1kW'].jan} an hour) and a 3kW heater ${HEATER['3kW'].jan}. With a thermostat it often costs less, because it switches off once the room is warm.`],
-    ['How much does electric heating cost a month?', `Running a 2kW heater for 4 hours a day costs about ${HEATER['2kW'].monthJan} a month, up from ${HEATER['2kW'].monthNow} at December's prices. A 3kW heater for the same time costs about ${HEATER['3kW'].monthJan}. Put your own hours and days into the calculator above to see yours.`],
+  faq: [['How much does a 2kW heater cost per hour?', `About ${HEATER['2kW'].now} an hour on full power until 31 December and ${HEATER['2kW'].jan} from 1 January, at the price cap average. A 1kW heater costs half that (${HEATER['1kW'].jan} an hour from January) and a 3kW heater ${HEATER['3kW'].jan}. With a thermostat it often costs less, because it switches off once the room is warm.`],
+    ['How much does electric heating cost a month?', `Running a 2kW heater for 4 hours a day costs about ${HEATER['2kW'].monthJan} a month from 1 January, or ${HEATER['2kW'].monthNow} at December's prices. A 3kW heater for the same time costs about ${HEATER['3kW'].monthJan}. Put your own hours and days into the calculator above to see yours.`],
     ['What is the cheapest electric heater to run?', "The one with the lowest wattage that still keeps you comfortable, on for as little time as you can manage. Plug-in heaters are all equally good at turning electricity into heat, so there's no magic model that's cheaper per hour of warmth."], ['Is an oil-filled radiator cheaper than a fan heater?', "Only because most of them use fewer watts. A 1.5kW oil-filled radiator costs less an hour than a 2kW fan heater, but it may take longer to warm the room up."]],
   related: ['gas-vs-electric-heating', 'electric-blanket-vs-heating']
 }),
@@ -113,7 +113,7 @@ calcPage({
   title: 'Gas vs electric heating: which is cheaper? UK calculator',
   description: 'Compare the cost of a kWh of heat from a gas boiler, a plug-in electric heater and a heat pump, and test heating one room versus the whole house.',
   h1: 'Is gas or electric heating cheaper?',
-  answer: `<strong>At January to March prices, a kWh of heat costs about ${HEAT.jan.gas} from a gas boiler, ${HEAT.jan.hp} from a heat pump and ${HEAT.jan.elec} from a plug-in electric heater.</strong> So for the same heat, gas or a heat pump costs well under half as much. But if you only need one room warm, a heater in that room can still cost less than heating the whole house with gas. It depends how much of your home you need to keep warm.`,
+  answer: `<strong>From 1 January, a kWh of heat costs about ${HEAT.jan.gas} from a gas boiler, ${HEAT.jan.hp} from a heat pump and ${HEAT.jan.elec} from a plug-in electric heater.</strong> So for the same heat, gas or a heat pump costs well under half as much. But if you only need one room warm, a heater in that room can still cost less than heating the whole house with gas. It depends how much of your home you need to keep warm.`,
   photo: 'thumb-heat-pump', photoAlt: 'Air source heat pump outside a brick house',
   inputs: `<fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend>
       <div class="segmented" role="radiogroup">
@@ -148,8 +148,8 @@ calcPage({
   changes: `<ul><li>A big or draughty room needs more than a 2kW heater to stay warm, and that tips things back towards central heating.</li><li>Turning off the radiators in rooms you're not using cuts how much gas the whole house burns, which narrows the gap with heating one room.</li><li>Some electricity tariffs have cheap overnight rates or special rates for heat pumps. On those, a heat pump can be a lot cheaper than gas.</li></ul>`,
   method: "<p>We take the price of each fuel and divide by how efficiently it's turned into heat. A gas boiler turns about 85% of the gas into heat. A plug-in heater turns all of its electricity into heat. A heat pump gathers heat from the air outside, so it gives you several units of heat for each unit of electricity (that's its SCOP). For your day, we multiply the heat needed by the hours, adjust for efficiency, and multiply by the price. How much heat a whole house needs varies a lot, so if you know your figure, use it instead of our 6kW guess.</p>",
   sources: ext('https://octopus.energy/heat-pump-hub/', 'Octopus Energy: typical UK gas boiler efficiency of 85%') + ext('https://ovoenergy.com/guides/energy-guides/air-source-heat-pump-efficiency', 'OVO: UK average heat pump SCOP of 2.8'),
-  faq: [['Is electric heating cheaper than gas?', `Not for the same amount of heat. Since 1 January electricity costs ${HEAT.rateJan.elec}p a kWh and gas ${HEAT.rateJan.gas}p. Even allowing for a boiler losing about 15% of its gas, a kWh of heat costs about ${HEAT.jan.gas} from gas against ${HEAT.jan.elec} from a plug-in heater. Electric heating wins when you only heat one room, and a heat pump at the UK average efficiency costs about ${HEAT.jan.hp}, close to gas.`],
-    ['Which is cheaper per kWh, gas or electricity?', `Gas, by about three times. Under the January to March price cap, gas is ${HEAT.rateJan.gas}p a kWh and electricity ${HEAT.rateJan.elec}p (Direct Debit, GB average, including VAT). Until 31 December it was ${HEAT.rateNow.gas}p and ${HEAT.rateNow.elec}p. Your own rates are on your bill.`],
+  faq: [['Is electric heating cheaper than gas?', `Not for the same amount of heat. From 1 January electricity costs ${HEAT.rateJan.elec}p a kWh and gas ${HEAT.rateJan.gas}p. Even allowing for a boiler losing about 15% of its gas, a kWh of heat costs about ${HEAT.jan.gas} from gas against ${HEAT.jan.elec} from a plug-in heater. Electric heating wins when you only heat one room, and a heat pump at the UK average efficiency costs about ${HEAT.jan.hp}, close to gas.`],
+    ['Which is cheaper per kWh, gas or electricity?', `Gas, by about three times. Under the price cap from 1 January, gas is ${HEAT.rateJan.gas}p a kWh and electricity ${HEAT.rateJan.elec}p (Direct Debit, GB average, including VAT). Until 31 December it's ${HEAT.rateNow.gas}p and ${HEAT.rateNow.elec}p. Your own rates are on your bill.`],
     ['Is it cheaper to heat one room with an electric heater?', "Often, yes, as long as the rest of the house can stay cool. Each unit of electric heat costs more, but you need far fewer of them."], ['Are heat pumps cheaper to run than gas boilers?', "On our standard figures, a little cheaper at January's prices. With a well-fitted heat pump or a heat pump tariff, the difference gets bigger."]],
   related: ['electric-heater-running-costs', 'electric-blanket-vs-heating']
 }),
@@ -209,7 +209,7 @@ calcPage({
 calcPage({
   calc: byId['dehumidifier-running-costs'], crumb: 'Dehumidifier running costs', script: 'calcs/dehumidifier.js',
   title: 'How much does a dehumidifier cost to run? UK calculator',
-  description: 'Running costs for compressor and desiccant dehumidifiers per hour, day, month and year at January to March 2027 UK rates.',
+  description: 'Running costs for compressor and desiccant dehumidifiers per hour, day, month and year at current and January 2027 UK rates.',
   h1: 'How much does a dehumidifier cost to run?',
   answer: "<strong>Most home dehumidifiers cost around 5p to 7p an hour to run.</strong> Desiccant ones use more electricity, but they keep working well in cold spaces like a garage or conservatory, where the usual kind struggles.",
   photo: 'photo-appliances-720', photoAlt: 'Clothes drying on an airer near a washing machine',
@@ -230,7 +230,7 @@ calcPage({
 calcPage({
   calc: byId['air-fryer-vs-oven'], crumb: 'Air fryer vs oven', script: 'air-fryer.js',
   title: 'Is an air fryer cheaper to run than an oven? Calculator | How Much Actually?',
-  description: "Compare the cost of cooking the same meal in an air fryer and an oven, using your own appliance and January to March 2027 UK energy rates.",
+  description: "Compare the cost of cooking the same meal in an air fryer and an oven, using your own appliance and October 2026 or January 2027 UK energy rates.",
   h1: 'Is an air fryer cheaper to run than an oven?',
   answer: "<strong>For one or two people, usually yes.</strong> An air fryer only has to heat a small space, and it does it quickly, so it uses less electricity for each meal. If you're feeding a family and would need two or three batches, or you're filling the oven anyway, the oven can catch up and even come out cheaper.",
   photo: 'thumb-air-fryer', photoAlt: 'Air fryer with chips at 180°C',
@@ -284,7 +284,7 @@ calcPage({
 calcPage({
   calc: byId['home-running-costs'], crumb: 'Home running costs', script: 'calcs/home-costs.js', active: 'home-running-costs',
   title: 'What does my home cost to run? Household energy calculator UK',
-  description: 'Add up what your appliances, heating and standing charges cost each month, ranked from most to least expensive, at January to March 2027 UK rates.',
+  description: 'Add up what your appliances, heating and standing charges cost each month, ranked from most to least expensive, at current and January 2027 UK rates.',
   h1: 'What does my home cost to run?',
   answer: "<strong>Tick the things you use and roughly how long they're on, and we'll show you where your money goes each month.</strong> We put everything in order from most to least expensive and add your gas and daily standing charges. In most homes, anything that makes heat, like a heater, an electric shower or a tumble dryer, ends up at the top.",
   photo: 'photo-smart-meter-720', photoAlt: 'Smart energy display on a kitchen worktop',
@@ -303,7 +303,7 @@ calcPage({
     <div class="result-panel" style="margin-top:12px" data-out="recon" hidden></div>
     <p class="hint" style="margin-top:12px">We've worked out each appliance at full power, so these are the most they're likely to cost. Add your yearly use from your bill and we'll show what's missing, like the fridge, lights and things on standby.</p>`,
   changes: `<ul><li>Heating and drying take over in winter, so the same home can easily cost twice as much in January as in July.</li><li>How you pay makes a small difference. Tap "Change" at the top of the calculator to see prepayment, or paying when the bill arrives.</li></ul>`,
-  method: "<p>For each appliance, we turn the time you give us into hours a month (a month is 30.4 days, or 52 weeks divided by 12), then multiply by its power in kilowatts and by your electricity price per kWh. For gas, we multiply the kWh by the gas price. Standing charges are the daily charge times 30.4 days. Gas follows the prices you choose. If you enter your own electricity price, we use today's gas price.</p>",
+  method: "<p>For each appliance, we turn the time you give us into hours a month (a month is 30.4 days, or 52 weeks divided by 12), then multiply by its power in kilowatts and by your electricity price per kWh. For gas, we multiply the kWh by the gas price. Standing charges are the daily charge times 30.4 days. If you choose January's prices, gas follows too. If you enter your own electricity price, we use today's gas price.</p>",
   faq: [["What is the standing charge?", "It's a set amount you pay every day for each fuel, whatever you use, to cover keeping your home connected. You pay it even on days you use nothing, which is why it shows up in this calculator as a fixed cost."], ["Why is my winter bill so much higher than my summer one?", "Heating, hot water, lighting and drying clothes all go up in winter, and in many homes gas use in January is several times what it is in July. Tick what you use in winter to see the difference."], ["Which appliances cost the most to run?", "Usually the ones that make heat: plug-in heaters, electric showers, tumble dryers and ovens. Things like phone chargers, routers and LED bulbs cost very little, even if they're on all the time."]],
   related: ['appliance-running-costs', 'fixed-vs-variable-tariff']
 })

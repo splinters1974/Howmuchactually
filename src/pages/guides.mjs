@@ -31,28 +31,28 @@ const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></l
 export const janGuide = guide({
   path: 'uk/guides/january-2027-energy-price-cap/', crumb: 'January 2027 price cap',
   title: "Energy price cap January 2027: new rates per kWh, explained",
-  description: 'Prices rose 26% on 1 January 2027. Electricity went up to 32.69p per kWh and gas to 10.96p. What it means for your bill, who it affects and what you can still do.',
+  description: 'Prices rise 26% on 1 January 2027. Electricity goes up to 32.69p per kWh and gas to 10.96p. What it means for your bill, who it affects and what you can still do.',
   h1: "January's energy price rise, explained",
-  standfirst: "On 1 January, energy prices for most homes went up by about a quarter. If you're on a fixed deal, nothing changes until it ends. If you're not, there are still a few things you can do, and the first is to work out your own figure.",
+  standfirst: "From 1 January, energy prices for most homes go up by about a quarter. If you're on a fixed deal, nothing changes until it ends. If you're not, there are still a few things you can do, and the first is to work out your own figure.",
   photo: 'photo-household-budget-1200', photoAlt: 'A family going through their bills with a calculator at the kitchen table',
   body: (L) => `
-  <h2>What's changed</h2>
-  <p>Ofgem, the energy regulator, sets a limit on what suppliers can charge for each unit of energy, and for the daily standing charge, if you're on a standard variable tariff. That limit is the price cap. From 1 January to 31 March 2027 it's 26% higher than it was in the autumn for a typical home that has gas and electricity and pays by Direct Debit.</p>
+  <h2>What's changing</h2>
+  <p>Ofgem, the energy regulator, sets a limit on what suppliers can charge for each unit of energy, and for the daily standing charge, if you're on a standard variable tariff. That limit is the price cap. From 1 January to 31 March 2027 it goes up by 26% for a typical home that has gas and electricity and pays by Direct Debit.</p>
   <table class="period-table num" style="max-width:620px"><caption class="sr-only">GB average price cap rates, Direct Debit</caption>
     <thead><tr><th scope="col">GB average, Direct Debit</th><th scope="col">Oct–Dec 2026</th><th scope="col">Jan–Mar 2027</th></tr></thead>
     <tbody><tr><td>Electricity, per kWh</td><td>26.32p</td><td>32.69p</td></tr><tr><td>Electricity, per day</td><td>54.83p</td><td>54.77p</td></tr>
     <tr><td>Gas, per kWh</td><td>7.97p</td><td>10.96p</td></tr><tr><td>Gas, per day</td><td>29.68p</td><td>29.65p</td></tr>
     <tr><td>Typical yearly bill</td><td>£1,723</td><td>£2,166</td></tr></tbody></table>
-  <h2>How much did electricity go up in January?</h2>
-  <p>Electricity went up from 26.32p to 32.69p per kWh, a rise of 24% on the unit price. Because the daily standing charge stayed almost the same, a typical home's electricity bill went up by about 19%, from around £858 to £1,017 a year.</p>
-  <p>Gas went up more. The unit price rose from 7.97p to 10.96p per kWh, 38% higher, and a typical home's gas bill went up by about 33%, from around £866 to £1,149 a year.</p>
-  <p>All of the rise is in the price per unit. The daily standing charges hardly changed, which means the more energy you use, the more the rise costs you.</p>
+  <h2>How much is electricity going up in January?</h2>
+  <p>Electricity goes up from 26.32p to 32.69p per kWh, a rise of 24% on the unit price. Because the daily standing charge stays almost the same, a typical home's electricity bill goes up by about 19%, from around £858 to £1,017 a year.</p>
+  <p>Gas goes up more. The unit price rises from 7.97p to 10.96p per kWh, 38% higher, and a typical home's gas bill goes up by about 33%, from around £866 to £1,149 a year.</p>
+  <p>All of the rise is in the price per unit. The daily standing charges hardly change, which means the more energy you use, the more the rise will cost you.</p>
   <h2>Why your bill could be higher or lower than £2,166</h2>
   <p>It's easy to read "£2,166" and think that's what your bill will be. It's what a typical home would pay over a year at January's prices, using 2,500 kWh of electricity and 9,500 kWh of gas. If you use more, you'll pay more, and if you use less, you'll pay less. Prices also vary a little by region and by how you pay. Prepayment prices per unit are slightly lower than Direct Debit, and paying when the bill arrives costs a bit more.</p>
   <h2>Who it affects</h2>
-  <p>If you're on a standard variable tariff, which is where you end up if you've never switched or your fixed deal has ended, your prices changed on 1 January.</p>
+  <p>If you're on a standard variable tariff, which is where you end up if you've never switched or your fixed deal has ended, your prices change on 1 January.</p>
   <p>If you're on a fixed deal, nothing changes until it ends. It's worth checking the end date, though, because that's when you'll move onto the capped prices.</p>
-  <p>The price cap doesn't cover Northern Ireland, so if you live there, check with your supplier for its prices.</p>
+  <p>The price cap doesn't cover Northern Ireland, so if you live there, your supplier will tell you about any changes.</p>
   <h2>VAT</h2>
   <p>Gas has 5% VAT on it, and that's already included in the prices above. Electricity on the price cap has no VAT at all from 1 October 2026 to 30 June 2027.</p>
   <h2>What you can still do</h2>
@@ -505,7 +505,7 @@ export const mortGuide = guide({
   <p>A fee-free broker can compare both for you. Look at the total cost over the deal, including fees, not just the rate. A low rate with a £1,000 fee can cost more than a slightly higher rate with none, especially on a smaller mortgage.</p>
 
   <h2>Fixed or tracker?</h2>
-  <p>A fixed rate means your payment can't go up during the deal, but you'll usually pay a fee to leave early. A tracker follows Bank Rate, so it falls when rates fall and rises when they rise. Bank Rate went up to 4% on 5 November 2026, where the Bank of England kept it on 17 December. Its next decision is on 4 February 2027. If certainty matters more to you than the chance of a lower payment, fixing makes more sense.</p>
+  <p>A fixed rate means your payment can't go up during the deal, but you'll usually pay a fee to leave early. A tracker follows Bank Rate, so it falls when rates fall and rises when they rise. Bank Rate went up to 4% on 5 November 2026, and the Bank of England kept it there on 17 December. Its next decision is on 4 February 2027. If certainty matters more to you than the chance of a lower payment, fixing makes more sense.</p>
 
   <h2>If the new payment is too much</h2>
   <p><strong>Extending your term</strong> lowers the monthly payment but means paying more interest overall. At 4.5%, taking our example from 20 years to 25 cuts the payment to about ${gbp(mLong.to)} a month, ${gbp(mNew.to - mLong.to)} less than over 20 years. You can often shorten it again later, or overpay to catch up.</p>
@@ -643,7 +643,7 @@ export const guidesIndex = page({
       <a class="card guide-card" href="${L('uk/guides/is-it-cheaper-to-leave-heating-on-all-day/')}"><img src="${L('assets/img/photo-home-heating-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>Is it cheaper to leave the heating on all day?</h2><p>For most homes, no. Why, the exceptions (including heat pumps), and what really cuts your heating bill.</p><div class="guide-meta">4 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/100k-tax-trap/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>The £100,000 tax trap, and how to get out of it</h2><p>Why you keep only 38p of each extra pound between £100,000 and £125,140, the childcare cliff edge, and how pension contributions win it back.</p><div class="guide-meta">6 min read · Reviewed 9 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/compound-interest-start-early/')}"><img src="${L('assets/img/photo-compound-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>The power of compound interest: start early, but it's never too late</h2><p>What £100 a month could grow to from 25, 35, 45 or 55, what a Junior ISA could do from birth, and how tax relief and your employer give you a head start.</p><div class="guide-meta">7 min read · Reviewed 24 December 2026</div></div></a>
-      <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-household-budget-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>January's energy price rise, explained</h2><p>What's changed, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read · Reviewed ${REVIEWED}</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/january-2027-energy-price-cap/')}"><img src="${L('assets/img/photo-household-budget-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>January's energy price rise, explained</h2><p>What's changing, who it affects, and the things you can still do about it.</p><div class="guide-meta">5 min read · Reviewed ${REVIEWED}</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/cost-of-cooking-christmas-dinner/')}"><img src="${L('assets/img/photo-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag orange">December</span><h2>What does Christmas dinner cost to cook?</h2><p>We worked it out for a family of six, on an electric cooker and a gas one, plus the lights.</p><div class="guide-meta">4 min read · Reviewed ${REVIEWED}</div></div></a>
     </div></div>`
 });
