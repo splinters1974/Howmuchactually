@@ -127,7 +127,7 @@ calcPage({
   description: 'The energy cost of cooking Christmas dinner in an electric or gas oven, on the hob, in an air fryer and microwave, at 2026 UK price cap rates.',
   h1: 'What does Christmas dinner cost to cook?',
   answer: "<strong>Cooking Christmas dinner for the family costs about a couple of pounds in energy.</strong> Most of that is the oven, because the turkey's in for hours. It's one of the cheapest parts of the day. If you'd like to trim it, doing the sides in the microwave or air fryer instead of a second oven helps a little.",
-  photo: 'photo-family-kitchen-720', photoAlt: 'A family together at the kitchen table',
+  photo: 'thumb-family-evening', photoAlt: 'A family at the kitchen table in the evening, the children drawing and playing while the parents look at a laptop',
   inputs: `<fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend><div class="segmented" role="radiogroup">
       <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">Christmas Day prices</label>
       <input type="radio" name="period" id="p-own" value="own"><label for="p-own">From my bill</label></div>
