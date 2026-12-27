@@ -366,6 +366,18 @@
   "kicker": "Guide"
  },
  {
+  "path": "uk/guides/is-an-electric-car-cheaper-to-run/",
+  "slug": "guides-is-an-electric-car-cheaper-to-run",
+  "headline": "Is an electric car cheaper to run than petrol?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/lease-pcp-or-buy-car-finance-explained/",
+  "slug": "guides-lease-pcp-or-buy-car-finance-explained",
+  "headline": "Lease, PCP or buy? Car finance explained",
+  "kicker": "Guide"
+ },
+ {
   "path": "uk/guides/",
   "slug": "guides",
   "headline": "UK money guides: energy bills, tax, pensions and mortgages",

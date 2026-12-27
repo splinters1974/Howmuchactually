@@ -28,8 +28,8 @@
   "date": "2026-12-25"
  },
  "uk/guides/": {
-  "hash": "4cac7eb1a9f9fb97",
-  "date": "2026-12-25"
+  "hash": "6e8230db7043fd96",
+  "date": "2026-12-27"
  },
  "uk/money/": {
   "hash": "b196925336c26bd5",
@@ -132,48 +132,48 @@
   "date": "2026-12-25"
  },
  "uk/money/subscription-cost-calculator/": {
-  "hash": "c6d55f20eba3702e",
-  "date": "2026-12-25"
+  "hash": "477c72df33a8d650",
+  "date": "2026-12-27"
  },
  "uk/money/tv-and-broadband-cost/": {
-  "hash": "97f6b7d1be6e4d72",
-  "date": "2026-12-25"
+  "hash": "820ffcaaab1f3dfb",
+  "date": "2026-12-27"
  },
  "uk/money/phone-contract-or-sim-only/": {
-  "hash": "9e5388dbc018c5b6",
-  "date": "2026-12-25"
+  "hash": "b808fd5c9f111323",
+  "date": "2026-12-27"
  },
  "uk/money/pay-rise-take-home-calculator/": {
-  "hash": "c69ba06d9c211bb9",
-  "date": "2026-12-25"
+  "hash": "596bf42049a11136",
+  "date": "2026-12-27"
  },
  "uk/car/electric-vs-petrol-car-running-costs/": {
-  "hash": "1644b0b0107e9eee",
-  "date": "2026-12-25"
+  "hash": "f8e7b48c50f19c07",
+  "date": "2026-12-27"
  },
  "uk/how-we-make-money/": {
   "hash": "7abbe8e83fd24464",
   "date": "2026-12-25"
  },
  "uk/money/cost-of-moving-house/": {
-  "hash": "bb0a7868e7825edc",
-  "date": "2026-12-25"
+  "hash": "214e6ae99f2698d0",
+  "date": "2026-12-27"
  },
  "uk/money/mortgage-overpayment-calculator/": {
-  "hash": "f0bf547db5d91acd",
-  "date": "2026-12-25"
+  "hash": "8ae4afab36e53f86",
+  "date": "2026-12-27"
  },
  "uk/car/lease-pcp-or-buy/": {
-  "hash": "133a260728013629",
-  "date": "2026-12-25"
+  "hash": "3646451b39df1777",
+  "date": "2026-12-27"
  },
  "uk/home-energy/is-a-new-boiler-worth-it/": {
   "hash": "4258d003752d527a",
   "date": "2026-12-25"
  },
  "uk/car/car-cost-per-mile/": {
-  "hash": "65c7878a41f4fd17",
-  "date": "2026-12-25"
+  "hash": "54d48b3c3f1785db",
+  "date": "2026-12-27"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
   "hash": "10cd5092797057d7",
@@ -246,5 +246,13 @@
  "uk/money/moving-in-together-bill-split/": {
   "hash": "1a363c14a9e76714",
   "date": "2026-12-25"
+ },
+ "uk/guides/is-an-electric-car-cheaper-to-run/": {
+  "hash": "8b3287bc4635d78f",
+  "date": "2026-12-27"
+ },
+ "uk/guides/lease-pcp-or-buy-car-finance-explained/": {
+  "hash": "05e928ef47771efc",
+  "date": "2026-12-27"
  }
 }
