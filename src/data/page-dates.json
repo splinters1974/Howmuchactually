@@ -28,7 +28,11 @@
   "date": "2026-12-25"
  },
  "uk/guides/": {
+<<<<<<< HEAD
   "hash": "79d770b412416e74",
+=======
+  "hash": "c58e4ac9c7a64adf",
+>>>>>>> mockup
   "date": "2026-12-27"
  },
  "uk/money/": {
@@ -212,8 +216,8 @@
   "date": "2026-12-27"
  },
  "uk/guides/state-pension-tax-2027/": {
-  "hash": "b55d1dfc063fc4cc",
-  "date": "2026-12-25"
+  "hash": "feecfd3d283b8773",
+  "date": "2026-12-27"
  },
  "uk/guides/savings-tax-2027/": {
   "hash": "573c0b27317ffbb9",
