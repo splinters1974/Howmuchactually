@@ -40,7 +40,7 @@ export const pages10 = [
   const share100 = Math.round(n100 / (n50 + n100) * 100);
   const standing = (T.next.electricity.standing + T.next.gas.standing) * 365 / 100;
   return calcPage({
-    calc: byId['bill-split'], photo: 'thumb-couple-bills', photoAlt: 'A couple on a sofa going through bills with a laptop', crumb: 'Splitting the bills', script: 'calcs/bill-split.js', areaBar: false, explain: false, ofgem: false,
+    calc: byId['bill-split'], photo: 'thumb-moving-in-couple', photoAlt: 'A couple who have just moved in together looking at a laptop on the sofa, with boxes behind them', crumb: 'Splitting the bills', script: 'calcs/bill-split.js', areaBar: false, explain: false, ofgem: false,
     meta: `<span>Tax year ${E.TAX.year}</span><span>Nothing leaves your phone or computer</span>`,
     title: 'Moving in together: how should we split the bills? UK',
     description: 'Split rent and bills with your partner by take-home pay, 50/50 or your own percentages. See what you each pay, what you have left and what moving in saves.',

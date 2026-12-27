@@ -22,7 +22,7 @@ const low1000 = sc(1000), high4000 = sc(4000);
 
 export const pages7 = [
 calcPage({
-  calc: byId['low-standing-charge'], photo: 'thumb-energy-bill', photoAlt: 'An energy bill on a kitchen worktop beside a smart meter display', crumb: 'Low standing charge tariffs', script: 'calcs/standing.js',
+  calc: byId['low-standing-charge'], photo: 'thumb-energy-bill-couple', photoAlt: 'An older couple reading their energy bill at the kitchen table, with a smart meter display behind them', crumb: 'Low standing charge tariffs', script: 'calcs/standing.js',
   title: 'Would a low or no standing charge tariff save me money? UK calculator',
   description: 'Low standing charge tariffs swap a smaller daily charge for a higher price per kWh. See whether one would cost you more or less, and the yearly use where they cost the same.',
   h1: 'Would a low standing charge tariff save me money?',
