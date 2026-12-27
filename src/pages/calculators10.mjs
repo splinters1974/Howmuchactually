@@ -40,13 +40,13 @@ export const pages10 = [
   const share100 = Math.round(n100 / (n50 + n100) * 100);
   const standing = (T.next.electricity.standing + T.next.gas.standing) * 365 / 100;
   return calcPage({
-    calc: byId['bill-split'], crumb: 'Splitting the bills', script: 'calcs/bill-split.js', areaBar: false, explain: false, ofgem: false,
+    calc: byId['bill-split'], photo: 'thumb-couple-bills', photoAlt: 'A couple on a sofa going through bills with a laptop', crumb: 'Splitting the bills', script: 'calcs/bill-split.js', areaBar: false, explain: false, ofgem: false,
     meta: `<span>Tax year ${E.TAX.year}</span><span>Nothing leaves your phone or computer</span>`,
     title: 'Moving in together: how should we split the bills? UK',
     description: 'Split rent and bills with your partner by take-home pay, 50/50 or your own percentages. See what you each pay, what you have left and what moving in saves.',
     h1: 'Moving in together: how should we split the bills?',
     answer: `<strong>If one of you earns more, splitting by take-home pay means you both give up the same share of your pay.</strong> In our example, ${gbp(COUPLE.a)} and ${gbp(COUPLE.b)} salaries share bills of ${gbp(total)} a month. Split by take-home pay, that's ${gbp(pay.a)} and ${gbp(pay.b)}. Split 50/50 it's ${gbp(half.a)} each, which takes a bigger bite out of the lower wage. There's no right answer, so try each one and see what feels fair.`,
-    photo: 'photo-moving-house-720', photoAlt: 'Moving boxes in a hallway, with house keys on a table',
+    
     inputs: `${person('a', 'You', COUPLE.a, a)}
     ${person('b', 'Your partner', COUPLE.b, b)}
     <label class="check"><input type="checkbox" id="scot"> We live in Scotland</label>
