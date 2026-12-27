@@ -641,12 +641,12 @@ const nTerm = E.nurseryCost({ ...NX, stretched: false });
 
 export const nurseryGuide = guide({
   path: 'uk/guides/what-nursery-really-costs/', crumb: 'What nursery really costs',
-  published: '2026-12-27', reviewed: '27 December 2026',
+  published: '2027-01-01', reviewed: '27 December 2026',
   meta: '<span>Reviewed 27 December 2026</span><span>England, 2026/27</span><span>Examples, not advice</span>',
   title: 'What does nursery really cost? Free hours and Tax-Free Childcare explained (England) | How Much Actually?',
   description: 'How the 15 and 30 free hours and Tax-Free Childcare cut a nursery bill in England, who qualifies, the £100,000 limit, the extra charges to ask about, and a worked example for a working couple.',
   h1: 'What does nursery really cost once the free hours and Tax-Free Childcare are taken off?',
-  photo: 'photo-family-kitchen-1200', photoAlt: 'A family round a kitchen table looking at a laptop, with a calculator and notebook beside them',
+  photo: 'photo-nursery-play-1200', photoAlt: 'Four young children building with wooden blocks at a nursery table while a member of staff smiles beside them',
   standfirst: `A nursery's price list can look like a second mortgage. But for a working couple in England, the free hours and Tax-Free Childcare can cut the bill by around two thirds. In our example, ${gbp(nSessions)} a year becomes about ${gbp(nr.net)}, or ${gbp(nr.month)} a month.`,
   body: (L) => `
   <h2>The short version</h2>
@@ -710,7 +710,7 @@ export const guidesIndex = page({
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
-      <a class="card guide-card" href="${L('uk/guides/what-nursery-really-costs/')}"><img src="${L('assets/img/photo-family-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>What does nursery really cost?</h2><p>How the free hours and Tax-Free Childcare cut the bill in England, who qualifies, the extra charges to ask about, and a worked example.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/what-nursery-really-costs/')}"><img src="${L('assets/img/photo-nursery-play-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>What does nursery really cost?</h2><p>How the free hours and Tax-Free Childcare cut the bill in England, who qualifies, the extra charges to ask about, and a worked example.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-a-new-job-worth-it/')}"><img src="${L('assets/img/photo-budget-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is the new job worth it? What to compare beyond the salary</h2><p>Take-home pay, the real cost of a longer commute, and what you earn for every hour including travel.</p><div class="guide-meta">5 min read · Reviewed 14 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/gym-membership-cost-per-visit/')}"><img src="${L('assets/img/photo-gym-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is your gym membership worth it?</h2><p>What each visit really costs, how often you need to go, and the new subscription rules from 1 January 2027.</p><div class="guide-meta">4 min read · Reviewed 14 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/state-pension-tax-2027/')}"><img src="${L('assets/img/photo-pension-couple-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Will I pay tax on my State Pension from April 2027?</h2><p>Who pays, how the new Pension Tax Allowance works, and why a little savings interest can mean a tax bill.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
