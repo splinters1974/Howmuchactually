@@ -234,7 +234,7 @@ export const trapGuide = guide({
 
   <h2>The childcare cliff edge</h2>
   <p>For parents, there's a sharper drop. If either parent's adjusted net income is expected to be over £100,000, the family loses Tax-Free Childcare, worth up to £2,000 a year for each child, and in England the free hours of childcare for working parents too. It isn't tapered. A pound over the line and it all goes.</p>
-  <p>For a family with two young children in nursery, that can easily be worth more than the whole pay rise that pushed them over. In Scotland, the 30 hours for three and four year olds don't depend on income, but Tax-Free Childcare still does.</p>
+  <p>For a family with two young children in nursery, that can easily be worth more than the whole pay rise that pushed them over. In Scotland, the 30 hours for three and four year olds don't depend on income, but Tax-Free Childcare still does. Our <a href="${L('uk/money/nursery-costs-calculator/')}">nursery costs calculator</a> shows what you'd lose in England, and how much extra pension would bring you back under.</p>
 
   <h2>What counts as "income"</h2>
   <p>The test isn't just your salary. It's your adjusted net income: your pay, bonuses and benefits in kind such as a company car, plus things like rent, savings interest and dividends. Then you take off certain pension contributions and Gift Aid donations. That last part is the key to getting out of the trap.</p>
