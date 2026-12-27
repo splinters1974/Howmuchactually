@@ -164,15 +164,15 @@
   "date": "2026-12-27"
  },
  "uk/car/lease-pcp-or-buy/": {
-  "hash": "3646451b39df1777",
+  "hash": "25af5c809452f7cc",
   "date": "2026-12-27"
  },
  "uk/home-energy/is-a-new-boiler-worth-it/": {
-  "hash": "4258d003752d527a",
-  "date": "2026-12-25"
+  "hash": "20189ed8a7c4e9a5",
+  "date": "2026-12-27"
  },
  "uk/car/car-cost-per-mile/": {
-  "hash": "54d48b3c3f1785db",
+  "hash": "ab57773992315d2b",
   "date": "2026-12-27"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
@@ -196,20 +196,20 @@
   "date": "2026-12-25"
  },
  "uk/home-energy/low-standing-charge-tariff/": {
-  "hash": "88d1009a6d96341d",
-  "date": "2026-12-25"
+  "hash": "e8ace3cf5fc73287",
+  "date": "2026-12-27"
  },
  "uk/money/mortgage-rate-rise-calculator/": {
-  "hash": "09bcc89d8e859daf",
-  "date": "2026-12-25"
+  "hash": "9dc98b720b5db793",
+  "date": "2026-12-27"
  },
  "uk/money/state-pension-tax-calculator/": {
-  "hash": "b85e8500602698a2",
-  "date": "2026-12-25"
+  "hash": "ffd85d68271ea60b",
+  "date": "2026-12-27"
  },
  "uk/money/savings-tax-calculator/": {
-  "hash": "c2e31d0ce26ec454",
-  "date": "2026-12-25"
+  "hash": "5d90103ef3625e9d",
+  "date": "2026-12-27"
  },
  "uk/guides/state-pension-tax-2027/": {
   "hash": "b55d1dfc063fc4cc",
@@ -224,11 +224,11 @@
   "date": "2026-12-25"
  },
  "uk/money/is-my-gym-membership-worth-it/": {
-  "hash": "1a6699ea7882e411",
-  "date": "2026-12-25"
+  "hash": "29dc5b5c82c14909",
+  "date": "2026-12-27"
  },
  "uk/money/is-a-new-job-worth-it/": {
-  "hash": "ec2cb0f3c26b9982",
+  "hash": "6a8a0aab8c222589",
   "date": "2026-12-27"
  },
  "uk/guides/gym-membership-cost-per-visit/": {

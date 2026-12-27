@@ -32,7 +32,7 @@ export const pages6 = [
 
 // NEW BOILER
 calcPage({
-  calc: byId['new-boiler'], crumb: 'Is a new boiler worth it?', script: 'calcs/boiler.js',
+  calc: byId['new-boiler'], photo: 'thumb-new-boiler', photoAlt: 'A white combi boiler on a navy kitchen wall above a radiator', crumb: 'Is a new boiler worth it?', script: 'calcs/boiler.js',
   title: 'Is a new boiler worth it? Boiler replacement savings and payback calculator UK | How Much Actually?',
   description: 'Work out what a new A-rated gas boiler would save on your gas bill compared with your old one, and how many years it takes to pay for itself.',
   h1: 'Is a new boiler worth it?',
@@ -57,7 +57,7 @@ calcPage({
 
 // CAR COST PER MILE
 calcPage({
-  calc: byId['car-cost-per-mile'], crumb: 'Car cost per mile', script: 'calcs/car-mile.js', areaBar: false, explain: false,
+  calc: byId['car-cost-per-mile'], photo: 'thumb-petrol-pump', photoAlt: 'Someone filling up a car at a petrol pump', crumb: 'Car cost per mile', script: 'calcs/car-mile.js', areaBar: false, explain: false,
   meta: '<span>Car tax and mileage rates for 2026/27</span><span>Your own figures</span>',
   title: 'What does my car cost per mile? UK car running cost calculator | How Much Actually?',
   description: 'Add up fuel or charging, insurance, car tax, servicing, repairs and the value your car loses each year, then see the real cost per mile and per month.',

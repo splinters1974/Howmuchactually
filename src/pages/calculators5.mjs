@@ -102,7 +102,7 @@ calcPage({
 
 // LEASE, PCP OR BUY
 calcPage({
-  calc: byId['lease-pcp-buy'], crumb: 'Lease, PCP or buy', script: 'calcs/carfinance.js', areaBar: false, ofgem: false, explain: false,
+  calc: byId['lease-pcp-buy'], photo: 'thumb-car-finance', photoAlt: 'Car keys and a finance agreement on a kitchen table, with a car parked outside the window', crumb: 'Lease, PCP or buy', script: 'calcs/carfinance.js', areaBar: false, ofgem: false, explain: false,
   meta: '<span>Your own quotes</span><span>Compared over the same length of time</span>',
   title: 'Lease vs PCP vs buying a car: which is cheapest? UK calculator | How Much Actually?',
   description: 'Compare a car lease (PCH), a PCP deal and buying outright over the same period, counting deposits, fees, final payments, mileage charges and what the car is worth at the end.',
