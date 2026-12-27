@@ -28,8 +28,8 @@
   "date": "2026-12-25"
  },
  "uk/guides/": {
-  "hash": "4cac7eb1a9f9fb97",
-  "date": "2026-12-25"
+  "hash": "b4742985e11c4e83",
+  "date": "2026-12-27"
  },
  "uk/money/": {
   "hash": "3266297bee3b68a5",
@@ -248,7 +248,11 @@
   "date": "2026-12-25"
  },
  "uk/money/nursery-costs-calculator/": {
-  "hash": "09ccd87648027a9d",
+  "hash": "15e23d1e732f2c44",
+  "date": "2026-12-27"
+ },
+ "uk/guides/what-nursery-really-costs/": {
+  "hash": "86effd317d35e0c0",
   "date": "2026-12-27"
  }
 }

@@ -2,6 +2,7 @@ import { page, relatedCard, CHECKED, SITE, ogSlug, signup } from '../lib/layout.
 import { GUIDE_INDEX } from '../data/calculators.mjs';
 import { createRequire } from 'node:module';
 import { PPM, GYM_EX, JOB_EX } from './calculators8.mjs';
+import { NURSERY_EX } from './calculators11.mjs';
 
 const REVIEWED = '5 December 2026';
 const article = (path, headline, description, published = '2026-12-05') => ({ '@type': 'Article', '@id': SITE + path + '#article', headline, description, datePublished: published, dateModified: '%%UPDATED%%', inLanguage: 'en-GB', mainEntityOfPage: { '@id': SITE + path + '#page' }, image: SITE + 'assets/og/' + ogSlug(path) + '.png', author: { '@id': SITE + '#org' }, publisher: { '@id': SITE + '#org' } });
@@ -629,11 +630,87 @@ export const jobGuide = guide({
   related: Object.assign(['new-job', 'pay-rise'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- What nursery really costs (England), alongside the nursery calculator ----------
+const NX = NURSERY_EX;
+const nr = E.nurseryCost(NX);
+const nC = E.CHILDCARE;
+const nSessions = nr.fee + nr.extras;
+const nHourly = NX.dayRate / NX.hoursDay;
+const nYouTH = nr.people[0].th.net, nPartnerTH = nr.people[1].th.net;
+const nTerm = E.nurseryCost({ ...NX, stretched: false });
+
+export const nurseryGuide = guide({
+  path: 'uk/guides/what-nursery-really-costs/', crumb: 'What nursery really costs',
+  published: '2026-12-27', reviewed: '27 December 2026',
+  meta: '<span>Reviewed 27 December 2026</span><span>England, 2026/27</span><span>Examples, not advice</span>',
+  title: 'What does nursery really cost? Free hours and Tax-Free Childcare explained (England) | How Much Actually?',
+  description: 'How the 15 and 30 free hours and Tax-Free Childcare cut a nursery bill in England, who qualifies, the £100,000 limit, the extra charges to ask about, and a worked example for a working couple.',
+  h1: 'What does nursery really cost once the free hours and Tax-Free Childcare are taken off?',
+  photo: 'photo-family-kitchen-1200', photoAlt: 'A family round a kitchen table looking at a laptop, with a calculator and notebook beside them',
+  standfirst: `A nursery's price list can look like a second mortgage. But for a working couple in England, the free hours and Tax-Free Childcare can cut the bill by around two thirds. In our example, ${gbp(nSessions)} a year becomes about ${gbp(nr.net)}, or ${gbp(nr.month)} a month.`,
+  body: (L) => `
+  <h2>The short version</h2>
+  <p>In England, working parents of children from 9 months old can get 30 hours of free childcare a week for 38 weeks of the year. Every 3 and 4-year-old gets at least 15 hours, whatever their parents earn. On top of that, Tax-Free Childcare pays £2 for every £8 you pay, so it covers 20% of what's left, up to ${gbp(nC.tfcCap)} a year per child.</p>
+  <p>You'll still pay for hours over the free ones, and for extras like meals and nappies if you choose them. Our <a href="${L('uk/money/nursery-costs-calculator/')}">nursery costs calculator</a> works it out from your nursery's price and your pay.</p>
+
+  <h2>What help you get, by age</h2>
+  <table class="period-table" style="max-width:680px"><caption class="sr-only">Free childcare hours in England by age</caption>
+    <thead><tr><th scope="col" style="text-align:left">Child's age</th><th scope="col" style="text-align:left">Both parents working</th><th scope="col" style="text-align:left">Otherwise</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left">Under 9 months</td><td style="text-align:left">No free hours yet. Tax-Free Childcare only</td><td style="text-align:left">Nothing</td></tr>
+      <tr><td style="text-align:left">9 months to 2</td><td style="text-align:left">30 hours a week, 38 weeks a year, plus Tax-Free Childcare</td><td style="text-align:left">15 hours for some 2-year-olds if the family gets certain benefits</td></tr>
+      <tr><td style="text-align:left">3 and 4, before school</td><td style="text-align:left">30 hours a week, 38 weeks a year, plus Tax-Free Childcare</td><td style="text-align:left">15 hours a week, 38 weeks a year, for every child</td></tr>
+    </tbody></table>
+  <p>The 30 hours don't start on the day your child turns 9 months. They start on the next 1 January, 1 April or 1 September, so a baby who turns 9 months in October gets them from January. You can apply from when your child is 23 weeks old, and you have to reconfirm your details every 3 months or the hours stop.</p>
+
+  <h2>A worked example</h2>
+  <p>Take a couple in England with a 2-year-old at nursery ${NX.daysWeek} days a week, for ${NX.weeks} weeks a year. The nursery charges £${NX.dayRate} for a ${NX.hoursDay}-hour day, plus about £${NX.extrasWeek} a week for meals and nappies. One parent earns ${gbp(NX.parents[0].gross)} and the other ${gbp(NX.parents[1].gross)}, and both pay ${NX.parents[0].pensionPct}% into a pension.</p>
+  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Worked example: yearly nursery cost after free hours and Tax-Free Childcare</caption>
+    <tbody>
+      <tr><td>Nursery fees (${NX.daysWeek} days × £${NX.dayRate} × ${NX.weeks} weeks)</td><td style="white-space:nowrap">${gbp(nr.fee)}</td></tr>
+      <tr><td>Meals and nappies</td><td style="white-space:nowrap">${gbp(nr.extras)}</td></tr>
+      <tr><td>Free hours (${Math.round(nr.freeHours).toLocaleString('en-GB')} hours at £${nHourly.toFixed(2)})</td><td style="white-space:nowrap">−${gbp(nr.freeValue)}</td></tr>
+      <tr><td>Tax-Free Childcare (20% of what's left)</td><td style="white-space:nowrap">−${gbp(nr.tfc)}</td></tr>
+      <tr class="total-row"><td>They pay a year</td><td style="white-space:nowrap">${gbp(nr.net)}</td></tr>
+      <tr class="total-row"><td>A month</td><td style="white-space:nowrap">${gbp(nr.month)}</td></tr>
+    </tbody></table>
+  <p>That's about a third of the ${gbp(nSessions)} on the price list. Against the lower earner's take-home pay of ${gbp(nYouTH)} a year, it leaves ${gbp(nYouTH - nr.net)}. Set against the higher earner's ${gbp(nPartnerTH)}, the bill looks smaller still. Which pay you count is up to you; the cost is the family's either way.</p>
+  <p class="hint">We value the free hours at the nursery's own hourly rate (the day rate divided by the hours in a day). Nurseries work out funded and paid hours in different ways, so your bill can differ by a few hundred pounds a year.</p>
+
+  <h2>Why your bill may not match the sums</h2>
+  <ul>
+    <li><strong>How the hours are spread.</strong> The 30 hours are for 38 weeks. If your nursery is open 51 weeks, many spread the same ${nC.workingHours.toLocaleString('en-GB')} hours across the year, so you get fewer free hours each week but some in every month. In our example the total is the same either way, ${gbp(nr.net)} with the hours spread and ${gbp(nTerm.net)} if they're used in term time only, but the monthly bills look very different.</li>
+    <li><strong>Extra charges.</strong> Nurseries can charge for meals, nappies, trips and activities. Government guidance says the free hours must be free, and these charges can't be a condition of getting them. Ask for the nursery's list of chargeable extras and what happens if you provide your own food or nappies.</li>
+    <li><strong>Which sessions you can use.</strong> Some nurseries only take free hours in set sessions, such as mornings, so a full day may be part free and part paid. Ask how they'd fit your pattern of days.</li>
+    <li><strong>Price rises.</strong> Many nurseries put prices up each spring or September. A rise only applies to the paid hours, not the free ones.</li>
+  </ul>
+
+  <h2>Who qualifies</h2>
+  <p>For the 30 hours and Tax-Free Childcare, you and your partner, if you have one, must each expect to earn at least ${gbp(nC.minEarnYear / 4)} over the next 3 months if you're 21 or over. That's 16 hours a week at the National Living Wage, or ${gbp(nC.minEarnYear)} a year. Maternity, paternity, shared parental and adoption leave count as working, and so does sick leave.</p>
+  <p>There's an upper limit too. If either of you expects adjusted net income over ${gbp(nC.aniLimit)} this tax year, the family loses both the 30 hours and Tax-Free Childcare. Your 3 or 4-year-old still gets the universal 15 hours. Pension contributions lower adjusted net income, so paying more into a pension can bring you back under. Our guide to <a href="${L('uk/guides/100k-tax-trap/')}">the £100,000 tax trap</a> explains how.</p>
+  <p>If you get Universal Credit, you can claim back up to 85% of childcare costs through it instead. You can't get Tax-Free Childcare at the same time, so compare the two before you choose.</p>
+
+  <h2>Ways to bring the cost down</h2>
+  <ul>
+    <li><strong>Open a Tax-Free Childcare account.</strong> It's free and you pay the nursery through it. Have more than one child in childcare? Each gets their own ${gbp(nC.tfcCap)} limit.</li>
+    <li><strong>Apply for the hours on time.</strong> Miss the deadline and the hours start a term later. The deadlines are 31 December, 31 March and 31 August.</li>
+    <li><strong>Check your income if you're near ${gbp(nC.aniLimit)}.</strong> A bonus can push you over. A larger pension payment before 5 April may keep the family's help.</li>
+    <li><strong>Ask about funded-place prices.</strong> Get the nursery's costs for your exact pattern of days with the free hours taken off, not just its day rate.</li>
+  </ul>
+  <p class="hint">This guide covers England. Scotland, Wales and Northern Ireland have their own free childcare schemes, though Tax-Free Childcare works across the UK. It explains the rules, and isn't personal financial advice.</p>
+
+  <h2>Check your own numbers</h2>
+  <p>Put your nursery's price, your days and both salaries into our <a href="${L('uk/money/nursery-costs-calculator/')}">nursery costs calculator</a>. It shows what you'd pay after the free hours and Tax-Free Childcare, what's left of your take-home pay, and what you'd lose if either of you went over ${gbp(nC.aniLimit)}.</p>`,
+  sources: ext('https://www.gov.uk/free-childcare-if-working/check-youre-eligible', "gov.uk: Free Childcare for Working Parents, check if you're eligible") + ext('https://www.gov.uk/free-childcare-if-working/when-to-apply', 'gov.uk: Free Childcare for Working Parents, when to apply and when the hours start') + ext('https://www.gov.uk/tax-free-childcare', 'gov.uk: Tax-Free Childcare') + ext('https://www.gov.uk/help-with-childcare-costs/free-childcare-and-education-for-3-to-4-year-olds', 'gov.uk: 15 hours free childcare for 3 and 4-year-olds') + ext('https://www.gov.uk/government/publications/early-education-and-childcare--2', 'Department for Education: early education and childcare statutory guidance, including charging') + ext('https://www.gov.uk/help-with-childcare-costs/universal-credit', 'gov.uk: Universal Credit childcare costs'),
+  related: Object.assign(['nursery', 'new-job'], { heading: 'Work it out for yourself' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'UK money guides: energy bills, tax, savings, pensions and mortgages | How Much Actually?', description: 'Plain-English guides with real figures: tax on the State Pension and savings from April 2027, fixed mortgages ending, the January price cap rise and the £100k tax trap. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/what-nursery-really-costs/')}"><img src="${L('assets/img/photo-family-kitchen-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>What does nursery really cost?</h2><p>How the free hours and Tax-Free Childcare cut the bill in England, who qualifies, the extra charges to ask about, and a worked example.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-a-new-job-worth-it/')}"><img src="${L('assets/img/photo-budget-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is the new job worth it? What to compare beyond the salary</h2><p>Take-home pay, the real cost of a longer commute, and what you earn for every hour including travel.</p><div class="guide-meta">5 min read · Reviewed 14 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/gym-membership-cost-per-visit/')}"><img src="${L('assets/img/photo-gym-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is your gym membership worth it?</h2><p>What each visit really costs, how often you need to go, and the new subscription rules from 1 January 2027.</p><div class="guide-meta">4 min read · Reviewed 14 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/state-pension-tax-2027/')}"><img src="${L('assets/img/photo-pension-couple-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Will I pay tax on my State Pension from April 2027?</h2><p>Who pays, how the new Pension Tax Allowance works, and why a little savings interest can mean a tax bill.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
