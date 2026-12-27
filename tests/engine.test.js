@@ -368,3 +368,31 @@ test('bill split: by take-home pay, 50/50 and a chosen share always add up', () 
   assert.ok(r > 1.7 && r < 1.76, String(r));
   assert.throws(() => E.splitBills({ netA: -1, netB: 0, total: 1 }), RangeError);
 });
+
+test('nursery: free hours, Tax-Free Childcare and the £100,000 limit', () => {
+  const base = { age: 'toddler', daysWeek: 4, hoursDay: 10, dayRate: 75, weeks: 51, parents: [{ gross: 32000, pensionPct: 5 }, { gross: 45000, pensionPct: 5 }] };
+  const r = E.nurseryCost(base);
+  // 2,040 hours at £7.50, 1,140 free; 20% of the rest from Tax-Free Childcare
+  assert.ok(r.working); close(r.fee, 15300); close(r.freeHours, 1140); close(r.freeValue, 8550); close(r.payable, 6750); close(r.tfc, 1350); close(r.net, 5400);
+  close(r.left, E.takeHome({ gross: 32000, pensionPct: 5 }).net - 5400);
+  // Under 9 months: nothing free, but Tax-Free Childcare still applies
+  const baby = E.nurseryCost({ ...base, age: 'baby' }); close(baby.freeHours, 0); close(baby.tfc, 2000); // 20% of £15,300 is over the £2,000 cap
+  close(E.nurseryCost({ ...base, age: 'baby', disabled: true }).tfc, 3060);
+  // A partner over £100,000 adjusted net income: no 30 hours, no top-up for a 2-year-old, and the pension that fixes it
+  const over = E.nurseryCost({ ...base, parents: [{ gross: 32000, pensionPct: 5 }, { gross: 110000, pensionPct: 5 }] });
+  assert.ok(!over.working && over.anyOver); close(over.freeHours, 0); close(over.tfc, 0); close(over.net, 15300);
+  close(over.lost, 15300 - 5400); assert.deepEqual(over.pensionToFix, [4500]);
+  // 3 or 4: the universal 570 hours still apply when the family isn't eligible
+  const pre = E.nurseryCost({ ...base, age: 'preschool', parents: [{ gross: 32000, pensionPct: 5 }, { gross: 8000 }] });
+  assert.ok(!pre.working && !pre.allEarn); close(pre.freeHours, 570); close(pre.tfc, 0); close(pre.lost, 0);
+  // Single parent, earning just enough
+  assert.ok(E.nurseryCost({ ...base, parents: [{ gross: 10575 }] }).working);
+  assert.ok(!E.nurseryCost({ ...base, parents: [{ gross: 10500 }] }).working);
+  // Term time only: up to 30 a week for 38 weeks. Spread out: the same 1,140 over the year, capped at the hours attended
+  close(E.nurseryCost({ ...base, daysWeek: 2, stretched: false }).freeHours, 20 * 38);
+  close(E.nurseryCost({ ...base, daysWeek: 2 }).freeHours, 20 * 51);
+  close(E.nurseryCost({ ...base, daysWeek: 1 }).freeHours, 10 * 51);
+  // Extras (meals, nappies) are paid by the family but can go through Tax-Free Childcare
+  const ex = E.nurseryCost({ ...base, extrasWeek: 10 }); close(ex.payable, 6750 + 510); close(ex.tfc, (6750 + 510) * 0.2);
+  assert.throws(() => E.nurseryCost({ ...base, dayRate: -1 }), RangeError);
+});

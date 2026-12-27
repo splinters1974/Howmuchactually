@@ -223,6 +223,65 @@
     return { a, b, net: b.net - a.net, pension: (b.th.pension + b.employer) - (a.th.pension + a.employer), commuteHours: b.commuteHours - a.commuteHours, hourly: b.hourly - a.hourly, weeks: opts.weeks || WORK_WEEKS };
   }
 
+  // ---------- Nursery costs after free hours and Tax-Free Childcare (England) ----------
+  // Sources (checked 27 Dec 2026): gov.uk Free Childcare for Working Parents, check if you're eligible (30 hours a week for 38 weeks,
+  // 9 months to 4 years; minimum earnings £2,643.68 over 3 months for 21 and over; neither parent over £100,000 adjusted net income);
+  // gov.uk 15 hours free childcare for 3 and 4-year-olds (570 hours a year); gov.uk Tax-Free Childcare (£2 for every £8, up to £2,000 a
+  // year per child, £4,000 if disabled). UPDATE EACH APRIL with the new National Living Wage.
+  const CHILDCARE = {
+    year: TAX.year, nlw: 12.71,
+    workingHours: 1140, universalHours: 570, termWeeks: 38,
+    minEarnYear: 10574.72, // £2,643.68 every 3 months = 16 hours a week at the National Living Wage
+    aniLimit: 100000, tfcShare: 0.2, tfcCap: 2000, tfcCapDisabled: 4000
+  };
+  // age: 'baby' (under 9 months), 'toddler' (9 months to 2), 'preschool' (3 or 4, before reception)
+  // parents: [{ gross, pensionPct, sacrifice }] (one or two). dayRate: nursery price a day. hoursDay: hours in a nursery day.
+  // daysWeek, weeks: days a week and weeks a year at nursery. extrasWeek: meals, nappies and other charges a week.
+  // stretched: free hours spread over the weeks attended (true) or term time only (false).
+  // worker: index of the parent whose take-home pay we set the cost against.
+  function nurseryCost({ age, daysWeek, hoursDay, dayRate, weeks, extrasWeek = 0, stretched = true, disabled = false, parents, worker = 0 }) {
+    assertInputs({ daysWeek, hoursDay, dayRate, weeks, extrasWeek });
+    parents.forEach((p) => assertInputs({ gross: p.gross, pensionPct: p.pensionPct || 0 }));
+    const C = CHILDCARE;
+    const people = parents.map((p) => {
+      const th = takeHome({ gross: p.gross, pensionPct: p.pensionPct || 0, sacrifice: !!p.sacrifice });
+      const ani = Math.max(0, p.gross - th.pension); // pension paid before tax lowers adjusted net income
+      return { ...p, th, ani, earnsEnough: p.gross >= C.minEarnYear, overLimit: ani > C.aniLimit };
+    });
+    const allEarn = people.every((p) => p.earnsEnough);
+    const anyOver = people.some((p) => p.overLimit);
+    const working = allEarn && !anyOver; // the test for both the 30 hours and Tax-Free Childcare
+    const hoursWeek = daysWeek * hoursDay;
+    const hoursYear = hoursWeek * weeks;
+    const fee = dayRate * daysWeek * weeks;
+    const extras = extrasWeek * weeks;
+    const hourly = hoursDay > 0 ? dayRate / hoursDay : 0;
+    const entitled = (w) => age === 'preschool' ? (w ? C.workingHours : C.universalHours) : age === 'toddler' ? (w ? C.workingHours : 0) : 0;
+    const usedHours = (allowance) => {
+      if (!allowance || !weeks) return 0;
+      const termWeekly = allowance / C.termWeeks; // 30 or 15 a week in term time
+      if (!stretched) return Math.min(hoursWeek, termWeekly) * Math.min(weeks, C.termWeeks);
+      const perWeek = weeks >= C.termWeeks ? allowance / weeks : termWeekly;
+      return Math.min(hoursWeek, perWeek) * weeks;
+    };
+    const cap = disabled ? C.tfcCapDisabled : C.tfcCap;
+    const cost = (w) => {
+      const freeHours = usedHours(entitled(w));
+      const freeValue = Math.min(fee, freeHours * hourly);
+      const payable = fee - freeValue + extras;
+      const tfc = w ? Math.min(payable * C.tfcShare, cap) : 0;
+      return { freeHours, freeValue, payable, tfc, net: payable - tfc };
+    };
+    const now = cost(working);
+    // What a parent over the £100,000 limit is missing, and the pension that would bring them back under it
+    const ifEligible = allEarn ? cost(true) : now;
+    const lost = anyOver && allEarn ? now.net - ifEligible.net : 0;
+    const pensionToFix = people.filter((p) => p.overLimit).map((p) => Math.ceil(p.ani - C.aniLimit));
+    const w = people[Math.min(worker, people.length - 1)];
+    const left = w.th.net - now.net;
+    return { ...now, fee, extras, hoursYear, hoursWeek, hourly, working, allEarn, anyOver, people, entitledHours: entitled(working), lost, pensionToFix, worker: w, left, month: now.net / 12, leftMonth: left / 12 };
+  }
+
   // ---------- Is a membership worth it? Cost per visit against paying each time ----------
   // monthly fee, joinFee (one-off, counted in the first year), visitsMonth, payg (price of one visit without membership), termMonths (minimum term)
   function membershipValue({ monthly, joinFee = 0, visitsMonth, payg = 0, termMonths = 0 }) {
@@ -540,7 +599,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

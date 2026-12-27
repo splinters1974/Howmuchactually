@@ -270,6 +270,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/nursery-costs-calculator/",
+  "slug": "money-nursery-costs-calculator",
+  "headline": "What will nursery really cost us?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",
