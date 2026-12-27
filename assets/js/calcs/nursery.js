@@ -53,7 +53,7 @@
       notes.push(`To get the 30 hours and Tax-Free Childcare, ${single ? 'you need' : 'you both need'} to expect to earn at least ${m(CHILDCARE.minEarnYear, { whole: true })} a year. Parental leave and some benefits count, see the gov.uk eligibility check.`);
     }
     if (age === 'baby') notes.push('Free hours start the term after your child turns 9 months. Tax-Free Childcare can help before then.');
-    if (age === 'preschool' && !r.working) notes.push(`Every 3 and 4-year-old gets ${CHILDCARE.universalHours} free hours a year, whatever their parents earn.`);
+    if (age === 'preschool' && !r.working) notes.push(`${r.anyOver ? 'You still get' : 'You get'} the 15 free hours a week for 38 weeks (${CHILDCARE.universalHours} a year) that every 3 and 4-year-old gets, whatever their parents earn.`);
     if (r.freeHours > 0 && r.freeHours < r.entitledHours - 1) notes.push(`Your child is entitled to ${hrs(r.entitledHours)} free hours a year but only attends enough to use ${hrs(r.freeHours)}.`);
     out(root, 'note', notes.join(' '));
     out(root, 'rate-label', `England, tax year ${TAX.year}`);
