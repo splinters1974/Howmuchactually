@@ -52,7 +52,7 @@ calcPage({
   const fullPta = P.ptaRate * (P.fullNewSP - P.personalAllowance);
   const limit = P.fullNewSP + fullPta * P.ptaTaper;
   return calcPage({
-    calc: byId['state-pension-tax'], photo: 'thumb-savings-jar', photoAlt: 'A glass jar full of pound coins on a table', crumb: 'Tax on your State Pension', script: 'calcs/sp-tax.js', areaBar: false, explain: false,
+    calc: byId['state-pension-tax'], photo: 'thumb-retired-couple', photoAlt: 'A retired couple smiling on a sofa at home with mugs of tea', crumb: 'Tax on your State Pension', script: 'calcs/sp-tax.js', areaBar: false, explain: false,
     meta: '<span>Tax rules for 2027/28, including the October 2026 Budget</span><span>Your own figures</span>',
     title: 'Will I pay tax on my State Pension in 2027/28? UK calculator',
     description: 'From April 2027 the full new State Pension (£13,036.40) is above the £12,570 Personal Allowance. See what tax you would pay, including the new Pension Tax Allowance.',

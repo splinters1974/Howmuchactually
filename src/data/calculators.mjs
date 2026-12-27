@@ -106,7 +106,7 @@ export const CALCS = [
   { id: 'savings-tax', area: 'money', path: 'uk/money/savings-tax-calculator/', q: 'How much tax will I pay on my savings?', short: 'Tax on your savings interest now and from April 2027, when the rates rise to 24%, 44% and 49%.', tag: 'Money', cluster: 'saving', impact: 'medium', thumb: 'thumb-savings-tax',
     keys: ['savings tax', 'tax on savings', 'savings interest', 'interest tax', 'personal savings allowance', 'psa', 'starting rate for savings', 'isa', 'cash isa', 'savings', 'interest', 'tax', '24%', 'budget'],
     score: { base: 0 }, why: { base: 'Tax on savings interest rises to 24% for basic-rate taxpayers from April 2027.' } },
-  { id: 'state-pension-tax', area: 'money', path: 'uk/money/state-pension-tax-calculator/', q: 'Will I pay tax on my State Pension?', short: 'Your 2027/28 tax, including the new Pension Tax Allowance.', tag: 'Money', cluster: 'saving', impact: 'medium', thumb: 'photo-planning-720',
+  { id: 'state-pension-tax', area: 'money', path: 'uk/money/state-pension-tax-calculator/', q: 'Will I pay tax on my State Pension?', short: 'Your 2027/28 tax, including the new Pension Tax Allowance.', tag: 'Money', cluster: 'saving', impact: 'medium', thumb: 'thumb-retired-couple',
     keys: ['state pension', 'state pension tax', 'pension tax', 'pensioner', 'pensioners', 'retired', 'retirement', 'pension tax allowance', 'simple assessment', 'personal allowance', 'tax on pension'],
     score: { base: 0 }, why: { base: 'From April 2027 the full State Pension is above the tax-free allowance.' } },
   // ---- Car & travel ----
