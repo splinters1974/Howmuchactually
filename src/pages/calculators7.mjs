@@ -22,7 +22,7 @@ const low1000 = sc(1000), high4000 = sc(4000);
 
 export const pages7 = [
 calcPage({
-  calc: byId['low-standing-charge'], crumb: 'Low standing charge tariffs', script: 'calcs/standing.js',
+  calc: byId['low-standing-charge'], photo: 'thumb-energy-bill', photoAlt: 'An energy bill on a kitchen worktop beside a smart meter display', crumb: 'Low standing charge tariffs', script: 'calcs/standing.js',
   title: 'Would a low or no standing charge tariff save me money? UK calculator',
   description: 'Low standing charge tariffs swap a smaller daily charge for a higher price per kWh. See whether one would cost you more or less, and the yearly use where they cost the same.',
   h1: 'Would a low standing charge tariff save me money?',
@@ -52,7 +52,7 @@ calcPage({
   const fullPta = P.ptaRate * (P.fullNewSP - P.personalAllowance);
   const limit = P.fullNewSP + fullPta * P.ptaTaper;
   return calcPage({
-    calc: byId['state-pension-tax'], crumb: 'Tax on your State Pension', script: 'calcs/sp-tax.js', areaBar: false, explain: false,
+    calc: byId['state-pension-tax'], photo: 'thumb-savings-jar', photoAlt: 'A glass jar full of pound coins on a table', crumb: 'Tax on your State Pension', script: 'calcs/sp-tax.js', areaBar: false, explain: false,
     meta: '<span>Tax rules for 2027/28, including the October 2026 Budget</span><span>Your own figures</span>',
     title: 'Will I pay tax on my State Pension in 2027/28? UK calculator',
     description: 'From April 2027 the full new State Pension (£13,036.40) is above the £12,570 Personal Allowance. See what tax you would pay, including the new Pension Tax Allowance.',
@@ -80,7 +80,7 @@ calcPage({
   const now = E.savingsTax({ income: ex.income, interest: int0, year: '2026' });
   const next = E.savingsTax({ income: ex.income, interest: int0, year: '2027' });
   return calcPage({
-    calc: byId['savings-tax'], crumb: 'Tax on savings interest', script: 'calcs/savings-tax.js', areaBar: false, explain: false,
+    calc: byId['savings-tax'], photo: 'thumb-savings-tax', photoAlt: 'A laptop showing a rising savings chart, with coins and a notebook on a table', crumb: 'Tax on savings interest', script: 'calcs/savings-tax.js', areaBar: false, explain: false,
     meta: '<span>Rates from the October 2026 Budget</span><span>Your own figures</span>',
     title: 'Savings tax calculator UK: tax on interest from April 2027 (24%)',
     description: 'From 6 April 2027 savings interest is taxed at 24%, 44% or 49%. See how much tax you will pay on your interest, what is tax-free and how much a cash ISA would save.',
@@ -106,7 +106,7 @@ calcPage({
   const small = E.mortgageRateChange({ balance: 150000, years: 20, fromPct: 4, toPct: 4.25 });
   const svr = E.mortgageRateChange({ balance: 150000, years: 20, fromPct: 4, toPct: 6.74 });
   return calcPage({
-    calc: byId['mortgage-rate-rise'], crumb: 'Mortgage rate rise', script: 'calcs/rate-rise.js', areaBar: false, explain: false,
+    calc: byId['mortgage-rate-rise'], photo: 'thumb-mortgage', photoAlt: 'Someone reading a mortgage statement at a laptop', crumb: 'Mortgage rate rise', script: 'calcs/rate-rise.js', areaBar: false, explain: false,
     meta: '<span>Bank Rate 4% from 5 November 2026</span><span>Your own figures</span>',
     title: 'How much will my mortgage go up? Mortgage rate rise calculator UK',
     description: 'See how much your monthly mortgage payment changes when your rate goes up, whether your tracker moves with Bank Rate, your fixed deal ends or you move to your lender\'s standard rate.',
