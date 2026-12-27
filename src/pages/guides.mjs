@@ -705,12 +705,148 @@ export const nurseryGuide = guide({
   related: Object.assign(['nursery', 'new-job'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- Is an electric car cheaper to run? (27 December 2026) ----------
+const T_ = createRequire(import.meta.url)('../../assets/js/tariffs.js');
+const EV_MILES = 8000, EV_MPK = 3.5, EV_LOSS = 0.1, EV_PUB = 54, EV_RAP = 82;
+const evHomeP = T_.GB.next.dd[0]; // January to March 2027 price cap, Direct Debit
+const evRun = (o) => E.carRunningCost({ miles: EV_MILES, mpg: T_.mpg.petrol, pencePerLitre: T_.fuel.petrol, milesPerKwh: EV_MPK, chargeLoss: EV_LOSS, homePence: evHomeP, publicPence: EV_PUB, rapidPence: EV_RAP, homeShare: 0, publicShare: 0, rapidShare: 0, ...o });
+const evRows = [
+  ['Petrol, at ' + T_.fuel.petrol + 'p a litre and ' + T_.mpg.petrol + ' mpg', evRun({ homeShare: 1 }).fuel],
+  ['Electric, overnight EV tariff at 8p', evRun({ homeShare: 1, homePence: 8 }).ev],
+  [`Electric, charged at home at the price cap (${evHomeP}p)`, evRun({ homeShare: 1 }).ev],
+  ['Electric, 80% at home, 10% street, 10% rapid', evRun({ homeShare: 0.8, publicShare: 0.1, rapidShare: 0.1 }).ev],
+  [`Electric, street chargers only (${EV_PUB}p)`, evRun({ publicShare: 1 }).ev],
+  [`Electric, rapid chargers only (${EV_RAP}p)`, evRun({ rapidShare: 1 }).ev]
+];
+const evPetrol = evRows[0][1], evMix = evRows[3][1];
+const eVED = EV_MILES * 0.03;
+
+export const evGuide = guide({
+  path: 'uk/guides/is-an-electric-car-cheaper-to-run/', crumb: 'Is an electric car cheaper to run?',
+  published: '2026-12-27', reviewed: '27 December 2026',
+  meta: `<span>Reviewed 27 December 2026</span><span>Prices from 1 January 2027</span><span>Examples, not advice</span>`,
+  title: 'Is an electric car cheaper to run than petrol? Charging, tax and the 2028 pay-per-mile charge | How Much Actually?',
+  description: 'What an electric car really costs to run in the UK: home, street and rapid charging against petrol, vehicle tax, the Electric Car Grant, and the 3p-a-mile charge due from April 2028. Worked examples.',
+  h1: 'Is an electric car cheaper to run than petrol?',
+  photo: 'photo-ev-charging-1200', photoAlt: 'An electric car charging on the gravel driveway of a red-brick house at sunset',
+  standfirst: `Yes, if you can charge at home. Driving ${EV_MILES.toLocaleString('en-GB')} miles a year, petrol costs about ${gbp(evPetrol)}, while an electric car charged mostly on the driveway costs about ${gbp(evMix)}. Rely on rapid chargers, though, and it can cost more than petrol.`,
+  body: (L) => `
+  <h2>The short version</h2>
+  <p>Electricity is cheaper per mile than petrol, but only at home prices. At typical prices, street chargers cost over one and a half times as much per kWh as charging at home on the price cap, and rapid chargers about two and a half times as much. Rely on them and the saving can disappear. Where you charge makes more difference than which car you buy.</p>
+  <p>Our <a href="${L('uk/car/electric-vs-petrol-car-running-costs/')}">electric vs petrol calculator</a> works it out with your mileage and prices.</p>
+
+  <h2>What it costs a year, by where you charge</h2>
+  <table class="period-table num" style="max-width:640px"><caption class="sr-only">Yearly fuel or charging cost for ${EV_MILES.toLocaleString('en-GB')} miles</caption>
+    <thead><tr><th scope="col" style="text-align:left">${EV_MILES.toLocaleString('en-GB')} miles a year</th><th scope="col">A year</th><th scope="col">A mile</th></tr></thead>
+    <tbody>${evRows.map(([l, c]) => `<tr><td style="text-align:left">${l}</td><td style="white-space:nowrap">${gbp(c)}</td><td style="white-space:nowrap">${(c / EV_MILES * 100).toFixed(1)}p</td></tr>`).join('')}</tbody></table>
+  <p class="hint">Our assumptions: the electric car does ${EV_MPK} miles per kWh and loses ${EV_LOSS * 100}% of the energy as heat when charging at home. Street and rapid prices are Zapmap's averages for October 2026. The 8p overnight rate is an example: check your own tariff. Fuel and charging only.</p>
+  <p>The price cap rate goes up to ${evHomeP}p a kWh on 1 January 2027. Even at that price, home charging is far cheaper than petrol. On an overnight EV tariff the gap gets much wider.</p>
+
+  <h2>Why public charging costs so much more</h2>
+  <p>At home you pay 5% VAT on electricity. At public chargers you pay 20%, and the price includes the cost of the charger, the grid connection and the operator's profit. Rapid chargers cost the most because they're the most expensive to build.</p>
+  <p>Help is coming. From spring 2027 the government is putting £100 million over two years into cutting prices at lower-powered public chargers near homes, the kind found on residential streets. It says this should save drivers who rely on them around £150 a year. Since October 2026, you also no longer need planning permission for a cross-pavement charger running from your house to your car, which can open up home charging if you park on the street.</p>
+
+  <h2>Vehicle tax</h2>
+  <p>Electric cars have paid vehicle tax since April 2025. A new electric car pays £10 in its first year, then the standard rate, which is £200 a year in 2026/27, the same as a petrol car.</p>
+  <p>If an electric car registered from April 2025 had a list price over £50,000, you also pay the expensive car supplement of £440 a year for five years, starting in the second year. For petrol and diesel cars the threshold is £40,000.</p>
+
+  <h2>The pay-per-mile charge from April 2028</h2>
+  <p>From 1 April 2028, electric cars will pay an extra 3p a mile, and plug-in hybrids 1.5p, on top of vehicle tax. You'll give a mileage reading and an estimate for the year when you tax the car, and the rate will rise with inflation from 2029.</p>
+  <p>At ${EV_MILES.toLocaleString('en-GB')} miles a year that's about ${gbp(eVED)}. It narrows the gap, but an electric car charged mostly at home would still cost about ${gbp(evPetrol - evMix - eVED)} a year less to fuel than petrol in our example.</p>
+
+  <h2>Buying one: the Electric Car Grant</h2>
+  <p>Some new electric cars priced at £37,000 or less come with a government discount of up to £3,750 (Band 1) or £1,500 (Band 2). You don't apply: the dealer takes it off the price. The list of eligible cars on gov.uk changes, so check it before you buy.</p>
+
+  <h2>What else to weigh up</h2>
+  <ul>
+    <li><strong>The price of the car.</strong> Electric cars often cost more to buy, so the running cost saving needs time to pay it back. Our <a href="${L('uk/car/car-cost-per-mile/')}">car cost per mile calculator</a> adds in insurance, servicing and lost value.</li>
+    <li><strong>Insurance.</strong> It can cost more for some electric models. Get quotes before you choose.</li>
+    <li><strong>Winter.</strong> Range and efficiency drop in cold weather, so you'll use more electricity per mile in winter.</li>
+    <li><strong>A home charger.</strong> A wall charger has to be fitted by an electrician, so get quotes. A normal socket works, but slowly.</li>
+  </ul>
+
+  <h2>Check your own numbers</h2>
+  <p>Put your own mileage, fuel price and electricity tariff into our <a href="${L('uk/car/electric-vs-petrol-car-running-costs/')}">electric vs petrol calculator</a> to see what you'd save, and how much depends on where you charge.</p>`,
+  sources: ext('https://www.gov.uk/guidance/vehicle-tax-for-electric-and-low-emissions-vehicles', 'gov.uk: vehicle tax for electric, zero and low emission vehicles') + ext('https://www.gov.uk/vehicle-tax-rate-tables', 'gov.uk: vehicle tax rate tables, 2026/27') + ext('https://www.gov.uk/government/publications/electric-vehicle-excise-duty-eved/electric-vehicle-excise-duty-eved', 'HMRC: Electric Vehicle Excise Duty (eVED), 3p a mile from April 2028') + ext('https://www.gov.uk/zero-emission-vehicle-grants/cars', 'gov.uk: cars eligible for the Electric Car Grant') + ext('https://www.gov.uk/government/news/cutting-electric-vehicle-charging-costs', 'gov.uk: cutting electric vehicle charging costs (Budget 2026)') + ext('https://www.gov.uk/government/news/drivers-to-save-up-to-300-when-installing-ev-chargers-at-home-as-government-slashes-unnecessary-red-tape', 'gov.uk: no planning permission needed for cross-pavement chargers') + ext('https://www.zapmap.com/ev-stats/charging-price-index', 'Zapmap: charging price index') + ext('https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap', 'Ofgem: energy price cap'),
+  related: Object.assign(['ev-vs-petrol', 'car-cost-per-mile'], { heading: 'Work it out for yourself' })
+});
+
+// ---------- Lease, PCP or buy? (27 December 2026) ----------
+const CF = E.carFinance({ months: 36, milesYear: 10000, allowanceYear: 10000,
+  lease: { upfront: 2700, monthly: 300, payments: 35, fees: 0, excessPence: 10 },
+  pcp: { deposit: 3000, monthly: 330, payments: 36, fees: 10, excessPence: 10, balloon: 15000, value: 15500 },
+  buy: { price: 30000, borrow: 0, apr: 7, savingsPct: 4, value: 15500 } });
+const CF2 = E.carFinance({ months: 36, milesYear: 13000, allowanceYear: 10000,
+  lease: { upfront: 2700, monthly: 300, payments: 35, fees: 0, excessPence: 10 },
+  pcp: { deposit: 3000, monthly: 330, payments: 36, fees: 10, excessPence: 10, balloon: 15000, value: 15500 },
+  buy: { price: 30000, borrow: 0, apr: 7, savingsPct: 4, value: 15500 } });
+
+export const financeGuide = guide({
+  path: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', crumb: 'Lease, PCP or buy?',
+  published: '2026-12-27', reviewed: '27 December 2026',
+  meta: '<span>Reviewed 27 December 2026</span><span>UK rules</span><span>Examples, not advice</span>',
+  title: 'Lease, PCP, HP or buy? Car finance explained, and where car finance claims stand | How Much Actually?',
+  description: 'How leasing, PCP, hire purchase and buying outright really compare, the costs hidden in each, your right to hand a car back, and what the end of the FCA compensation scheme means for car finance claims.',
+  h1: 'Lease, PCP or buy? Car finance explained',
+  photo: 'photo-car-finance-1200', photoAlt: 'Car keys and a finance agreement on a kitchen table, with a car parked outside the window',
+  standfirst: `The monthly payment is the least useful number in a car deal. What matters is the total you pay over the time you have the car, minus anything you own at the end. On the same £30,000 car over three years, our example ranges from ${gbp(Math.min(CF.lease.total, CF.pcp.total, CF.buy.total))} to ${gbp(Math.max(CF.lease.total, CF.pcp.total, CF.buy.total))}.`,
+  body: (L) => `
+  <h2>The four ways to pay</h2>
+  <ul>
+    <li><strong>Leasing (personal contract hire, PCH).</strong> You rent the car for a fixed time, usually 2 to 4 years. You pay an upfront payment, often several months' worth, then a fixed monthly payment. You hand it back at the end and never own it. You pay extra if you go over the mileage or return it damaged beyond fair wear and tear.</li>
+    <li><strong>PCP (personal contract purchase).</strong> A loan for the drop in the car's value, not the whole price. You pay a deposit and monthly payments, then choose at the end: hand it back, pay the final "balloon" payment and keep it, or trade it in. Mileage and condition limits apply if you hand it back.</li>
+    <li><strong>Hire purchase (HP).</strong> You pay off the whole car in monthly payments, usually after a deposit. Monthly payments are higher than PCP, but you own the car at the end, and there's no mileage limit.</li>
+    <li><strong>Buying outright.</strong> Cash or a personal loan. You own the car from day one. Your cost is the value it loses, plus any loan interest, plus the interest your savings would have earned.</li>
+  </ul>
+
+  <h2>A worked example</h2>
+  <p>Take a £30,000 car kept for 3 years and driven 10,000 miles a year. Lease: £2,700 upfront, then 35 payments of £300. PCP: £3,000 deposit, 36 payments of £330 and a £15,000 final payment. Buying: cash, with the car worth £15,500 at the end and savings earning 4%.</p>
+  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Total cost over 3 years: lease, PCP and buying</caption>
+    <thead><tr><th scope="col" style="text-align:left">Over 3 years</th><th scope="col">10,000 miles a year</th><th scope="col">13,000 miles a year</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left">Lease</td><td>${gbp(CF.lease.total)}</td><td>${gbp(CF2.lease.total)}</td></tr>
+      <tr><td style="text-align:left">PCP</td><td>${gbp(CF.pcp.total)}</td><td>${gbp(CF2.pcp.total)}</td></tr>
+      <tr><td style="text-align:left">Buying with cash</td><td>${gbp(CF.buy.total)}</td><td>${gbp(CF2.buy.total)}</td></tr>
+    </tbody></table>
+  <p>Buying loses ${gbp(CF.buy.depreciation)} in value plus about ${gbp(CF.buy.lostInterest)} in lost savings interest. With PCP, the car is worth a little more than the final payment, so paying it and keeping the car comes out slightly better than handing it back. Drive 3,000 miles a year more than the allowance and the lease picks up about ${gbp(CF2.lease.excess)} in excess mileage charges. PCP doesn't change here, because keeping the car avoids the mileage charge, and buying doesn't change in our sums (in real life, more miles would also lower what the car is worth).</p>
+  <p class="hint">An example, not a quote. Real deals vary a lot, so put your own quotes for the same car over the same time into the calculator.</p>
+
+  <h2>The costs that catch people out</h2>
+  <ul>
+    <li><strong>Mileage.</strong> Your agreement sets a charge for every mile over the allowance. At 10p a mile, going 3,000 miles a year over on a 3-year deal adds £900. Set the allowance at what you really drive.</li>
+    <li><strong>Damage at hand-back.</strong> Leases and PCP charge for anything beyond fair wear and tear. Check the guidelines in your agreement before you hand it back.</li>
+    <li><strong>Fees.</strong> Look for arrangement, admin and collection fees, and option-to-purchase fees on PCP and HP.</li>
+    <li><strong>The APR.</strong> On PCP and HP the interest is charged on the full amount borrowed, including the final payment, so the rate matters even if the monthly payment looks low. Compare the total amount payable.</li>
+  </ul>
+
+  <h2>If you need to get out early</h2>
+  <p>With PCP and HP, the Consumer Credit Act gives you the right to "voluntary termination": once you've paid half of the total amount payable, including any final payment, you can hand the car back and owe nothing more, as long as it's in reasonable condition. Below halfway, you can pay up to the half to end it. You can also settle early by paying off the rest, with a rebate on interest.</p>
+  <p>Leases don't have this right. Ending one early usually means paying a large share of the remaining payments, so check the early termination terms before you sign.</p>
+
+  <h2>Car finance commission claims: where things stand</h2>
+  <p>The Financial Conduct Authority (FCA) set up a compensation scheme in March 2026 for people treated unfairly over commission on car finance taken out between 2007 and 2024. On 15 December 2026 it said it would no longer defend legal challenges to the scheme, so the scheme won't go ahead. It's very unlikely to set up a new one.</p>
+  <p>Instead, complaints will be handled under the normal rules once the court case is paused, which the FCA has asked for until 16 February 2027. Your lender must reply within 8 weeks, and if you're not happy you can take it to the Financial Ombudsman Service for free. The FCA is also discussing faster redress arrangements with individual lenders, and says it will give a further update by the end of January 2027.</p>
+  <ul>
+    <li><strong>Already complained?</strong> You don't need to complain again. Keep your letters and wait for an update.</li>
+    <li><strong>Not complained yet?</strong> If you think you had finance with commission, the FCA says to complain to your lender now.</li>
+    <li><strong>You don't need a claims firm.</strong> Complaining is free. The FCA warns claims firms and law firms can take up to 36% of any compensation.</li>
+  </ul>
+  <p class="hint">This guide explains how car finance works. It isn't financial advice, and we don't recommend any lender, dealer or claims firm. MoneyHelper has free, impartial guidance on car finance.</p>
+
+  <h2>Check your own numbers</h2>
+  <p>Put your quotes into our <a href="${L('uk/car/lease-pcp-or-buy/')}">lease, PCP or buy calculator</a> to see which really costs least over the same time. Our <a href="${L('uk/car/car-cost-per-mile/')}">car cost per mile calculator</a> adds fuel, insurance and servicing on top.</p>`,
+  sources: ext('https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans', 'FCA: will not defend motor finance scheme legal challenges, 15 December 2026') + ext('https://www.fca.org.uk/publications/policy-statements/ps26-3-motor-finance-consumer-redress-scheme', 'FCA: PS26/3 motor finance consumer redress scheme (March 2026)') + ext('https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/financing-buying-car-personal-contract-purchase-pcp', 'MoneyHelper: buying a car with PCP, including voluntary termination') + ext('https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/if-you-cant-afford-your-car-payments', "MoneyHelper: if you can't afford your car payments") + ext('https://www.financial-ombudsman.org.uk/', 'Financial Ombudsman Service'),
+  related: Object.assign(['lease-pcp-buy', 'car-cost-per-mile'], { heading: 'Work it out for yourself' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'UK money guides: energy bills, tax, savings, pensions and mortgages | How Much Actually?', description: 'Plain-English guides with real figures: tax on the State Pension and savings from April 2027, fixed mortgages ending, the January price cap rise and the £100k tax trap. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
       <a class="card guide-card" href="${L('uk/guides/what-nursery-really-costs/')}"><img src="${L('assets/img/photo-nursery-play-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>What does nursery really cost?</h2><p>How the free hours and Tax-Free Childcare cut the bill in England, who qualifies, the extra charges to ask about, and a worked example.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/is-an-electric-car-cheaper-to-run/')}"><img src="${L('assets/img/photo-ev-charging-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Is an electric car cheaper to run than petrol?</h2><p>Home, street and rapid charging against petrol, vehicle tax, the Electric Car Grant and the 3p-a-mile charge from 2028.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/lease-pcp-or-buy-car-finance-explained/')}"><img src="${L('assets/img/photo-car-finance-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Lease, PCP or buy? Car finance explained</h2><p>What each really costs, your right to hand a car back, and where car finance commission claims stand now.</p><div class="guide-meta">6 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-a-new-job-worth-it/')}"><img src="${L('assets/img/photo-budget-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is the new job worth it? What to compare beyond the salary</h2><p>Take-home pay, the real cost of a longer commute, and what you earn for every hour including travel.</p><div class="guide-meta">5 min read · Reviewed 14 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/gym-membership-cost-per-visit/')}"><img src="${L('assets/img/photo-gym-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is your gym membership worth it?</h2><p>What each visit really costs, how often you need to go, and the new subscription rules from 1 January 2027.</p><div class="guide-meta">4 min read · Reviewed 14 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/state-pension-tax-2027/')}"><img src="${L('assets/img/photo-pension-couple-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Will I pay tax on my State Pension from April 2027?</h2><p>Who pays, how the new Pension Tax Allowance works, and why a little savings interest can mean a tax bill.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>

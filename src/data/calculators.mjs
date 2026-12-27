@@ -154,6 +154,10 @@ export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small 
 export const GUIDE_INDEX = [
   { q: 'What does nursery really cost? Free hours and Tax-Free Childcare', path: 'uk/guides/what-nursery-really-costs/', short: 'How the free hours and Tax-Free Childcare cut a nursery bill in England, who qualifies, and the extra charges to ask about.',
     keys: ['nursery', 'nursery fees', 'childcare', 'free hours', '30 hours', '15 hours', 'free childcare', 'tax-free childcare', 'tax free childcare', 'childminder', 'going back to work', 'maternity', 'toddler', 'baby', '100k', 'universal credit childcare'] },
+  { q: 'Is an electric car cheaper to run than petrol?', path: 'uk/guides/is-an-electric-car-cheaper-to-run/', short: 'Home, street and rapid charging against petrol, vehicle tax, the Electric Car Grant and the pay-per-mile charge from 2028.',
+    keys: ['electric car', 'ev', 'electric vehicle', 'charging', 'home charging', 'public charging', 'rapid charging', 'petrol', 'running costs', 'road tax', 'vehicle tax', 'ved', 'pay per mile', 'evED', 'electric car grant', 'expensive car supplement', 'hybrid'] },
+  { q: 'Lease, PCP or buy? Car finance explained', path: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', short: 'What leasing, PCP, hire purchase and buying really cost, your right to hand a car back, and where car finance claims stand.',
+    keys: ['car finance', 'pcp', 'lease', 'leasing', 'hire purchase', 'hp', 'personal contract hire', 'balloon payment', 'voluntary termination', 'car finance claim', 'commission', 'mis-sold', 'fca', 'compensation', 'buy a car', 'car loan'] },
   { q: 'Is the new job worth it? What to compare beyond the salary', path: 'uk/guides/is-a-new-job-worth-it/', short: 'Take-home pay, the real cost of a longer commute, and your pay per hour including travel.',
     keys: ['new job', 'job offer', 'salary', 'commute', 'commuting', 'take home', 'pension', 'hybrid', 'office', 'travel to work', 'tax relief', 'season ticket'] },
   { q: 'Is your gym membership worth it?', path: 'uk/guides/gym-membership-cost-per-visit/', short: 'Cost per visit, how often you need to go, and the new subscription rules from 1 January 2027.',
@@ -179,7 +183,7 @@ export const GUIDE_INDEX = [
 ].map((g) => ({ ...g, areaName: 'Guide' }));
 
 // Which guides each calculator points to (shown as a "Read the guide" box on the calculator page)
-const G = { nursery: 'uk/guides/what-nursery-really-costs/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
+const G = { nursery: 'uk/guides/what-nursery-really-costs/', ev: 'uk/guides/is-an-electric-car-cheaper-to-run/', finance: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
 export const CALC_GUIDES = {
   'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'fixed-vs-variable-tariff': [G.cap],
   'electric-heater-running-costs': [G.heat], 'gas-vs-electric-heating': [G.heat], 'electric-blanket-vs-heating': [G.heat],
@@ -188,7 +192,7 @@ export const CALC_GUIDES = {
   'nursery': [G.nursery, G.k100], 'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief, G.sav], 'state-pension-tax': [G.sp, G.sav], 'savings-tax': [G.sav, G.sp], 'mortgage-rate-rise': [G.mort], 'mortgage-overpay': [G.mort], 'car-cost-per-mile': [G.k100, G.job], 'gym-membership': [G.gym], 'subscription-audit': [G.gym], 'new-job': [G.job]
 };
 // More guide links where the guide genuinely helps with that calculator (the January guide sets out the new per-kWh rates every appliance calculator uses)
-[['savings-growth', G.compound], ['habit-savings', G.compound], ['new-job', G.nursery], ['mortgage-overpay', G.compound], ['pay-rise', G.job], ['moving-house', G.mort],
+[['savings-growth', G.compound], ['habit-savings', G.compound], ['new-job', G.nursery], ['ev-vs-petrol', G.ev], ['lease-pcp-buy', G.finance], ['car-cost-per-mile', G.ev], ['car-cost-per-mile', G.finance], ['mortgage-overpay', G.compound], ['pay-rise', G.job], ['moving-house', G.mort],
  ['cooking-costs', G.xmas], ['air-fryer-vs-oven', G.xmas],
  ...['appliance-running-costs', 'cooking-costs', 'air-fryer-vs-oven', 'shower-cost', 'washing-machine-and-dishwasher', 'heated-airer-vs-tumble-dryer', 'dehumidifier-running-costs', 'device-charging'].map((id) => [id, G.cap])
 ].forEach(([id, g]) => { const l = (CALC_GUIDES[id] = CALC_GUIDES[id] || []); if (!l.includes(g)) l.push(g); });
