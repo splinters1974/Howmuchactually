@@ -561,6 +561,22 @@
     return { pot: pot / d, nominal: pot, paid, relief: rel, employer: emp, growth: pot / d - paid - rel - emp, series, netPct: net * 100, costYouMonthly: costYou, intoPotMonthly: gross + employer, reliefAtSource: relief };
   }
 
+  // ---------- Junior ISA ----------
+  // UPDATE EACH APRIL: the yearly limit and tax year. Check the cash rate then too. Growth rates are the 2%, 5% and 8% investment firms use in examples (FCA Handbook, COBS 13 Annex 2).
+  const JUNIOR_ISA = { limit: 9000, year: '2026/27', cashRate: 3.9, cashName: 'NS&I', growth: { low: 2, mid: 5, high: 8 }, feePct: 0.5, inflationPct: 2, average: 1570 };
+  function juniorIsa({ age, start = 0, monthly = 0, target = 0, cashPct = JUNIOR_ISA.cashRate, feePct = JUNIOR_ISA.feePct }) {
+    assertInputs({ age, start, monthly, target, cashPct, feePct });
+    const years = 18 - age;
+    if (years <= 0) throw new RangeError('must be under 18');
+    const { low, mid, high } = JUNIOR_ISA.growth, today = Math.pow(1 + JUNIOR_ISA.inflationPct / 100, years);
+    const one = (growthPct, fee) => {
+      const run = (o) => savingsGrowth({ years, growthPct, feePct: fee, ...o }).pot;
+      const pot = run({ start, monthly }), perPound = run({ monthly: 1 });
+      return { pot, today: pot / today, need: Math.max(0, (target - run({ start })) / perPound) };
+    };
+    return { years, paid: start + monthly * 12 * years, yearly: monthly * 12, over: monthly * 12 > JUNIOR_ISA.limit, cash: one(cashPct, 0), low: one(low, feePct), mid: one(mid, feePct), high: one(high, feePct) };
+  }
+
   // Money formatting happens only here, at display time
   const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
   const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
@@ -844,7 +860,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

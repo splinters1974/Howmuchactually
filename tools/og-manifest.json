@@ -336,6 +336,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/junior-isa-calculator/",
+  "slug": "money-junior-isa-calculator",
+  "headline": "What could a Junior ISA be worth at 18?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",
@@ -507,6 +513,12 @@
   "path": "uk/guides/side-income-tax/",
   "slug": "guides-side-income-tax",
   "headline": "Side income and tax: when do you need to tell HMRC?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/junior-isa-explained/",
+  "slug": "guides-junior-isa-explained",
+  "headline": "Junior ISAs explained: is one right for your child?",
   "kicker": "Guide"
  },
  {

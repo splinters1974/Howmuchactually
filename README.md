@@ -301,3 +301,10 @@ Based on Search Console 21 Nov - 20 Dec: 3,523 impressions, 2 clicks, average po
 - **Do I need to tell HMRC about my side income?** (`uk/money/side-income-tax-checker/`, cluster `pay`): yes or no, tax owed and dates to act by, for 2025/26, 2026/27 and 2027/28. Engine: `sideIncome`, figures in `SIDE_INCOME` (limit, register and pay dates, Scottish bands by year). Dates change to "Now" by themselves once a deadline passes. Rental income is left out on purpose.
 - **To recheck:** the £3,000 limit once the Finance Bill 2026-27 is law (remove "still has to be passed by Parliament" from the calculator, its script and the guide). Each April, add a new year to `SIDE_INCOME` and the year list, and drop the oldest once its January deadline has passed.
 - **Guide:** `uk/guides/side-income-tax/`.
+
+## v0.24: Junior ISA
+
+- **What could a Junior ISA be worth at 18?** (`uk/money/junior-isa-calculator/`, cluster `saving`): cash and investments side by side, today's money, and what to pay in to reach a target. Engine: `juniorIsa`, figures in `JUNIOR_ISA`.
+- **UPDATE EACH APRIL:** the yearly limit and tax year (frozen at £9,000 until April 2031, according to Which?). Check the cash rate then too: it's NS&I's Junior ISA, 3.9% in December 2026.
+- **Guide:** `uk/guides/junior-isa-explained/`. HMRC's average payment comes out each September.
+- No provider links that pay us, and no recommending cash or investments: it's information, not advice (FCA).

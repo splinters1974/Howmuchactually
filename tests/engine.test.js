@@ -554,3 +554,18 @@ test('side income: own belongings and connected income', () => {
   const c = E.sideIncome({ income: 500, costs: 100, job: 30000, noAllowance: true });
   assert.equal(c.tell, 'yes'); close(c.total, 80, 1e-6);
 });
+
+test('Junior ISA: pots, target and limit', () => {
+  const r = E.juniorIsa({ age: 0, monthly: 50, target: 20000 });
+  assert.equal(r.years, 18); assert.equal(r.paid, 10800);
+  // Checked against the annuity formula with a monthly rate of 1.039^(1/12) - 1
+  const i = 1.039 ** (1 / 12) - 1; close(r.cash.pot, 50 * ((1 + i) ** 216 - 1) / i, 0.01);
+  assert.ok(r.paid < r.low.pot && r.low.pot < r.cash.pot && r.cash.pot < r.mid.pot && r.mid.pot < r.high.pot);
+  // Paying in what we say you need gets you to the target
+  close(E.juniorIsa({ age: 0, monthly: r.mid.need }).mid.pot, 20000, 0.01);
+  close(E.juniorIsa({ age: 7, start: 3000, monthly: E.juniorIsa({ age: 7, start: 3000, target: 10000 }).cash.need }).cash.pot, 10000, 0.01);
+  close(r.mid.today, r.mid.pot / 1.02 ** 18, 1e-6);
+  assert.equal(E.juniorIsa({ age: 10, start: 50000, target: 10000 }).cash.need, 0);
+  assert.equal(E.juniorIsa({ age: 5, monthly: 750 }).over, false); assert.equal(E.juniorIsa({ age: 5, monthly: 751 }).over, true);
+  assert.throws(() => E.juniorIsa({ age: 18, monthly: 10 }));
+});

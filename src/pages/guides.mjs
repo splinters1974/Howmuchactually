@@ -160,6 +160,8 @@ export const compoundGuide = guide({
   <p>Then suppose they leave it alone and never add another penny. By 65 it could be about ${gbp(jisa65)}. Prices will have gone up a lot over 65 years, so that's more like ${gbp(jisa65Today)} in today's money, but it's still far more than the ${gbp(at18.paid)} you put in.</p>
   <p>You can pay up to £9,000 a year into a child's Junior ISA in 2026/27, and there's no tax on the growth. Only a parent or guardian can open one, but anyone can pay in, so it's a good answer when grandparents ask what to get. Bear in mind that the money belongs to the child. They can't take it out until they're 18, and after that it's theirs to spend as they like.</p>
 
+  <p>Try your own figures in our <a href="${L('uk/money/junior-isa-calculator/')}">Junior ISA calculator</a>, or read <a href="${L('uk/guides/junior-isa-explained/')}">Junior ISAs explained</a>.</p>
+
   <h2>Why it's never too late</h2>
   <p>If you're in your forties or fifties, it's easy to look at that table and feel you've missed it. You haven't. Ten years is still long enough for compounding to do something useful. Starting at 55, £100 a month could turn ${gbp(late[2])} into about ${gbp(late[3])} by 65. That's about ${gbp(late[3] - late[2])} you wouldn't have had.</p>
   <p>A pension can do more over the same ten years. If you pay basic-rate tax, tax relief turns £100 from your pocket into £125 in your pension, so the same £100 a month could reach about ${gbp(latePension.pot)}. You'd usually pay some tax when you take it out, and you can't touch it until you reach the minimum pension age.</p>
@@ -1453,11 +1455,83 @@ export const sideIncomeGuide = guide({
   related: Object.assign(['side-income', 'take-home-pay'], { heading: 'Check your own' })
 });
 
+// ---------- Junior ISAs ----------
+const JI = E.JUNIOR_ISA, near = (n) => gbp(Math.round(n / 100) * 100);
+const JI_ROWS = [0, 5, 10, 15].map((age) => [age, E.juniorIsa({ age, monthly: 50, target: 10000 })]);
+export const juniorIsaGuide = guide({
+  path: 'uk/guides/junior-isa-explained/', crumb: 'Junior ISAs explained',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: `<span>Reviewed 28 December 2026</span><span>Rules for ${JI.year}</span><span>Examples, not advice</span>`,
+  title: 'Junior ISAs explained: is one right for your child? | How Much Actually?',
+  description: 'How Junior ISAs work in 2026/27: the £9,000 limit, cash or stocks and shares, what £50 a month could be worth at 18, who controls the money, Child Trust Funds and when another account is better.',
+  h1: 'Junior ISAs explained: is one right for your child?',
+  standfirst: `A Junior ISA is a tax-free account for a child's savings or investments. It's a good fit if you're happy for the money to be locked away until they're 18, and for them to decide what happens to it then. If either of those bothers you, another account may suit you better.`,
+  photo: 'photo-junior-isa-1200', photoAlt: 'A mum and her young son putting a pound coin into a clay money pot at home',
+  body: (L) => `
+  <h2>The rules in short</h2>
+  <ul>
+    <li><strong>You can pay in up to ${gbp(JI.limit)} a year for each child.</strong> That's the total from everyone, across cash and investments, from 6 April to 5 April. You can't carry over what you don't use, and it doesn't touch your own ISA allowance.</li>
+    <li><strong>A parent or guardian opens it, and anyone can pay in.</strong> That includes grandparents, aunts and friends. At 16 or 17, a child can open their own.</li>
+    <li><strong>It's locked until they're 18.</strong> Nobody can take money out before then, including you, except in very rare cases such as a terminal illness.</li>
+    <li><strong>The money is your child's.</strong> They can take over running the account at 16. At 18 it turns into an adult ISA in their name, and they can spend it or keep it.</li>
+    <li><strong>There's no tax</strong> on the interest or growth.</li>
+  </ul>
+
+  <h2>Cash or investments?</h2>
+  <p>There are two kinds of Junior ISA, and a child can have one of each.</p>
+  <p><strong>Cash</strong> works like a savings account. The balance won't fall, and you'll know roughly what you're getting. At the start of December 2026 you could get around 4%, and a little more from some local building societies. The risk is that prices rise faster than the interest.</p>
+  <p><strong>Stocks and shares</strong> means the money is invested, and it can go down as well as up. Over long periods, investments have usually grown faster than cash, but there's no guarantee, and you'll pay charges.</p>
+  <p>Time makes the biggest difference. With a new baby, there are 18 years to get over any bad ones. With a 15-year-old, a fall just before their birthday could be hard to make up. Some families start with investments and move to cash as 18 gets closer. You can switch between the two types without losing the tax benefits, as long as you ask the new provider to do the transfer.</p>
+
+  <h2>What £50 a month could be worth at 18</h2>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">What £50 a month in a Junior ISA could be worth at 18, by the child's age when you start</caption>
+    <thead><tr><th scope="col" style="text-align:left">Start at</th><th scope="col">You pay in</th><th scope="col">Cash</th><th scope="col">Invested</th></tr></thead>
+    <tbody>${JI_ROWS.map(([a, r]) => `<tr><td style="text-align:left">${a ? 'Age ' + a : 'Birth'}</td><td>${gbp(r.paid)}</td><td>${near(r.cash.pot)}</td><td>${near(r.low.pot)} to ${near(r.high.pot)}</td></tr>`).join('')}</tbody></table>
+  <p class="hint">Cash at ${JI.cashRate}%, the rate on ${JI.cashName.replace('&', '&amp;')}'s Junior ISA, as if it never changed. Investments growing by ${JI.growth.low}% to ${JI.growth.high}% a year, with ${JI.feePct}% in charges. These are examples, and investments could do worse than this.</p>
+  <p>Notice that cash beats the lower investment figure. Investing isn't automatically better. It gives you a chance of more, along with a chance of less.</p>
+  <p>Prices will go up over 18 years too. If they rise by ${JI.inflationPct}% a year, ${near(JI_ROWS[0][1].cash.pot)} at 18 would buy about what ${near(JI_ROWS[0][1].cash.today)} does now.</p>
+
+  <h2>Working back from a target</h2>
+  <p>It can be easier to start with what you'd like them to have. To reach ${gbp(10000)} by 18 in a cash Junior ISA paying ${JI.cashRate}%, you'd need to put in about:</p>
+  <ul>${JI_ROWS.map(([a, r]) => `<li><strong>${gbp(Math.ceil(r.cash.need))} a month</strong> ${a ? `if you start when they're ${a}` : 'from birth'}</li>`).join('')}</ul>
+  <p>The average paid into a Junior ISA was ${gbp(JI.average)} in 2024/25, according to HMRC. Nobody needs to get anywhere near the ${gbp(JI.limit)} limit for it to be worthwhile, and many accounts let you start with ${gbp(1)} or a small monthly amount.</p>
+
+  <h2>When something else might be better</h2>
+  <ul>
+    <li><strong>You might need the money.</strong> You can't get it back, even in an emergency. Build up your own savings first.</li>
+    <li><strong>You want a say in how it's spent.</strong> At 18 it's theirs, whether it goes on uni, a car or a very good summer. If you'd rather decide, save in your own name, perhaps in your own ISA.</li>
+    <li><strong>They'll want it before 18.</strong> A children's savings account lets you get at it for a school trip or a bike.</li>
+    <li><strong>You have expensive debts.</strong> Clearing a credit card will almost always save you more than a Junior ISA earns.</li>
+  </ul>
+
+  <h2>The £100 rule for parents</h2>
+  <p>If you give your child money and it earns more than £100 a year in interest in an ordinary account, all of that interest is taxed as if it were yours. The £100 is for each parent, and it doesn't apply to money from grandparents or friends. Junior ISAs aren't affected at all, which is one of the best reasons for a parent to use one. At ${JI.cashRate}%, you'd reach £100 with about ${near(100 / JI.cashRate * 100)} saved.</p>
+
+  <h2>If they were born before 2011</h2>
+  <p>Children born between 1 September 2002 and 2 January 2011 may have a Child Trust Fund, which the government set up with a payment to start it off. A child can't have both, so if you'd like a Junior ISA, ask the provider to move the trust fund into it. It's worth comparing, as Child Trust Funds sometimes have higher charges or lower rates. If you've lost track of one, you can <a href="https://www.gov.uk/child-trust-funds/find-a-child-trust-fund" rel="noopener">find it for free on gov.uk</a>, so don't pay anyone to look.</p>
+
+  <h2>Before you open one</h2>
+  <ol>
+    <li><strong>Check for a Child Trust Fund</strong> if your child was born before 3 January 2011.</li>
+    <li><strong>Decide on cash, investments or some of each.</strong> Think about how many years are left.</li>
+    <li><strong>Compare rates or charges.</strong> For cash, look at the rate, and whether it includes a bonus that runs out. For investments, add up the platform and fund charges.</li>
+    <li><strong>Set up a monthly payment you won't miss</strong>, and tell grandparents how to pay in. It beats another plastic toy.</li>
+    <li><strong>Talk to your child about it</strong> as they get older, so it doesn't come as a surprise at 18.</li>
+  </ol>
+  <p>This is general information, not advice. If you're not sure about investing, <a href="https://www.moneyhelper.org.uk/" rel="noopener">MoneyHelper</a> is free and independent.</p>
+
+  <h2>Try your own figures</h2>
+  <p>Our <a href="${L('uk/money/junior-isa-calculator/')}">Junior ISA calculator</a> shows what your payments could be worth at 18, in cash and in investments, and what you'd need to put in to reach a target.</p>`,
+  sources: ext('https://www.gov.uk/junior-individual-savings-accounts', 'gov.uk: Junior ISAs, who can have one and how they work') + ext('https://www.gov.uk/child-trust-funds', 'gov.uk: Child Trust Funds') + ext('https://www.which.co.uk/money/savings-and-isas/isas/best-junior-cash-isas-aTblN9u99wlN', 'Which?: cash Junior ISA rates, 1 December 2026') + ext('https://www.which.co.uk/money/savings-and-isas/savings-accounts/childrens-savings-accounts/children-and-income-tax-aK3586V9ocjp', 'Which?: the £100 rule on children\'s savings') + ext('https://www.gov.uk/government/statistics/annual-savings-statistics-2026/commentary-for-annual-savings-statistics-september-2026', 'HMRC: savings statistics, September 2026') + ext('https://handbook.fca.org.uk/handbook/COBS/13/Annex2.html', 'FCA Handbook: growth rates used in examples'),
+  related: Object.assign(['junior-isa', 'savings-growth'], { heading: 'Check your own' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'UK money guides: energy bills, tax, savings, pensions and mortgages | How Much Actually?', description: 'Plain-English guides with real figures: tax on the State Pension and savings from April 2027, fixed mortgages ending, the January price cap rise and the £100k tax trap. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/junior-isa-explained/')}"><img src="${L('assets/img/photo-junior-isa-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Junior ISAs explained: is one right for your child?</h2><p>Cash or investments, what it could be worth at 18, who controls the money, and when an ordinary account is better.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/side-income-tax/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Side income and tax: when do you need to tell HMRC?</h2><p>Which limit applies, what counts if you sell online, the tax you'd pay, and what to do if you missed the deadline.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/season-ticket-or-flexi-season/')}"><img src="${L('assets/img/photo-commute-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Travel</span><h2>Season ticket, Flexi Season or day tickets?</h2><p>How to find the cheapest ticket for the days you really travel, and what we know about fares from March 2027.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/are-premium-bonds-worth-it/')}"><img src="${L('assets/img/photo-premium-bonds-couple-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Are Premium Bonds worth it?</h2><p>What you'd really win in a typical year, how it compares with savings after tax, and who they suit.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>

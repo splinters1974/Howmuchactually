@@ -121,6 +121,9 @@ export const CALCS = [
   { id: 'savings-growth', area: 'money', path: 'uk/money/savings-and-pension-growth-calculator/', q: 'What could my savings or pension grow to?', short: 'See how monthly saving grows with compound interest, tax relief and your employer\'s money, after fees and inflation.', tag: 'Money', cluster: 'saving', impact: 'big', thumb: 'thumb-savings-jar',
     keys: ['compound interest', 'compound', 'interest', 'savings', 'saving', 'invest', 'investing', 'investment', 'pension', 'pensions', 'retirement', 'isa', 'stocks and shares', 'grow', 'growth', 'workplace pension', 'tax relief', 'employer contribution'],
     score: { base: 1 }, why: { base: 'The earlier you start, the harder your money works. See it for yourself.' } },
+  { id: 'junior-isa', area: 'money', path: 'uk/money/junior-isa-calculator/', q: 'What could a Junior ISA be worth at 18?', short: 'What regular payments could grow to in cash or investments, and what you\'d need to put in to reach a target.', tag: 'Money', cluster: 'saving', impact: 'medium', thumb: 'thumb-junior-isa',
+    keys: ['junior isa', 'jisa', 'junior isa calculator', 'children\'s savings', 'child savings', 'kids savings', 'saving for children', 'saving for a child', 'grandchildren', 'grandparents', 'baby', 'child trust fund', 'ctf', 'isa', 'savings', 'invest', 'uni fund', 'first car'],
+    score: { base: 1 }, why: { base: 'A little each month from when they\'re small can add up by 18.' } },
   { id: 'moving-house', area: 'money', path: 'uk/money/cost-of-moving-house/', q: 'How much will it cost to move house?', short: 'Stamp Duty, LBTT or LTT, plus solicitor, survey, estate agent, mortgage fees and removals, all added up.', tag: 'Money', cluster: 'home-buying', impact: 'big', thumb: 'thumb-moving-house',
     keys: ['moving house', 'moving home', 'move house', 'stamp duty', 'sdlt', 'lbtt', 'ltt', 'land transaction tax', 'buying a house', 'buying a home', 'first time buyer', 'first-time buyer', 'conveyancing', 'solicitor', 'estate agent', 'survey', 'removals', 'house', 'property', 'second home', 'buy to let'],
     score: { base: 1 }, why: { base: 'Moving soon? Stamp Duty and fees can add up to more than you think.' } },
@@ -201,6 +204,8 @@ export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small 
 
 // Guides, for the site search (kept apart from CALCS so the calculator finder doesn't recommend them)
 export const GUIDE_INDEX = [
+  { q: 'Junior ISAs explained: is one right for your child?', path: 'uk/guides/junior-isa-explained/', short: 'Cash or investments, what it could be worth at 18, who controls the money, and when an ordinary savings account is better.',
+    keys: ['junior isa', 'jisa', 'cash junior isa', 'stocks and shares junior isa', 'children\'s savings', 'saving for children', 'grandparents', 'grandchildren', 'child trust fund', 'ctf', '£100 rule', '£9,000 allowance'] },
   { q: 'Side income and tax: when do you need to tell HMRC?', path: 'uk/guides/side-income-tax/', short: 'The £1,000 limit, why it goes up to £3,000 in April 2027, selling your own things, and what to do if you missed a deadline.',
     keys: ['side income', 'side hustle', 'trading allowance', 'hmrc', 'vinted', 'ebay', 'etsy', 'selling online', 'self assessment', 'tax return', 'freelance', 'gig work', 'late registration', '31 january', '£3,000 allowance'] },
   { q: "Season ticket, Flexi Season or day tickets: what's cheapest?", path: 'uk/guides/season-ticket-or-flexi-season/', short: 'How to find the cheapest train ticket for the days you really travel, the refund rule to know, and fares from March 2027.',
@@ -252,8 +257,9 @@ export const GUIDE_INDEX = [
 ].map((g) => ({ ...g, areaName: 'Guide' }));
 
 // Which guides each calculator points to (shown as a "Read the guide" box on the calculator page)
-const G = { side: 'uk/guides/side-income-tax/', rail: 'uk/guides/season-ticket-or-flexi-season/', pb: 'uk/guides/are-premium-bonds-worth-it/', pay: 'uk/guides/how-take-home-pay-works/', mat: 'uk/guides/maternity-pay-explained/', red: 'uk/guides/made-redundant-what-youre-owed/', ep: 'uk/guides/100-household-energy-payment/', ct: 'uk/guides/wrong-council-tax-band/', dd: 'uk/guides/energy-direct-debit-gone-up/', budget: 'uk/guides/how-to-make-a-budget/', nursery: 'uk/guides/what-nursery-really-costs/', ev: 'uk/guides/is-an-electric-car-cheaper-to-run/', finance: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
+const G = { jisa: 'uk/guides/junior-isa-explained/', side: 'uk/guides/side-income-tax/', rail: 'uk/guides/season-ticket-or-flexi-season/', pb: 'uk/guides/are-premium-bonds-worth-it/', pay: 'uk/guides/how-take-home-pay-works/', mat: 'uk/guides/maternity-pay-explained/', red: 'uk/guides/made-redundant-what-youre-owed/', ep: 'uk/guides/100-household-energy-payment/', ct: 'uk/guides/wrong-council-tax-band/', dd: 'uk/guides/energy-direct-debit-gone-up/', budget: 'uk/guides/how-to-make-a-budget/', nursery: 'uk/guides/what-nursery-really-costs/', ev: 'uk/guides/is-an-electric-car-cheaper-to-run/', finance: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
 export const CALC_GUIDES = {
+  'junior-isa': [G.jisa, G.compound],
   'side-income': [G.side, G.pay],
   'commute': [G.rail, G.job], 'premium-bonds': [G.pb, G.sav], 'take-home-pay': [G.pay], 'baby-costs': [G.mat, G.nursery], 'redundancy-pay': [G.red, G.budget],
   'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'energy-direct-debit': [G.dd, G.cap], 'budget-planner': [G.budget], 'council-tax-band': [G.ct, G.ep], 'energy-payment': [G.ep, G.ct], 'fixed-vs-variable-tariff': [G.cap],
@@ -263,7 +269,7 @@ export const CALC_GUIDES = {
   'nursery': [G.nursery, G.k100], 'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief, G.sav], 'state-pension-tax': [G.sp, G.sav], 'savings-tax': [G.sav, G.sp], 'mortgage-rate-rise': [G.mort], 'mortgage-overpay': [G.mort], 'car-cost-per-mile': [G.k100, G.job], 'gym-membership': [G.gym], 'subscription-audit': [G.gym], 'new-job': [G.job]
 };
 // More guide links where the guide genuinely helps with that calculator (the January guide sets out the new per-kWh rates every appliance calculator uses)
-[['pay-rise', G.pay], ['new-job', G.rail], ['savings-tax', G.pb], ['nursery', G.mat], ['take-home-pay', G.budget], ['subscription-audit', G.budget], ['energy-bill-increase', G.dd], ['energy-direct-debit', G.ep], ['savings-growth', G.compound], ['habit-savings', G.compound], ['new-job', G.nursery], ['ev-vs-petrol', G.ev], ['lease-pcp-buy', G.finance], ['car-cost-per-mile', G.ev], ['car-cost-per-mile', G.finance], ['mortgage-overpay', G.compound], ['pay-rise', G.job], ['moving-house', G.mort],
+[['pay-rise', G.pay], ['new-job', G.rail], ['savings-tax', G.pb], ['nursery', G.mat], ['take-home-pay', G.budget], ['subscription-audit', G.budget], ['energy-bill-increase', G.dd], ['energy-direct-debit', G.ep], ['savings-growth', G.compound], ['savings-growth', G.jisa], ['baby-costs', G.jisa], ['habit-savings', G.compound], ['new-job', G.nursery], ['ev-vs-petrol', G.ev], ['lease-pcp-buy', G.finance], ['car-cost-per-mile', G.ev], ['car-cost-per-mile', G.finance], ['mortgage-overpay', G.compound], ['pay-rise', G.job], ['moving-house', G.mort],
  ['cooking-costs', G.xmas], ['air-fryer-vs-oven', G.xmas],
  ...['appliance-running-costs', 'cooking-costs', 'air-fryer-vs-oven', 'shower-cost', 'washing-machine-and-dishwasher', 'heated-airer-vs-tumble-dryer', 'dehumidifier-running-costs', 'device-charging'].map((id) => [id, G.cap])
 ].forEach(([id, g]) => { const l = (CALC_GUIDES[id] = CALC_GUIDES[id] || []); if (!l.includes(g)) l.push(g); });
@@ -271,7 +277,7 @@ export const CALC_GUIDES = {
 
 // Short topic names for the A to Z page. Every calculator needs one: the build stops if any is missing.
 export const AZ_NAMES = {
-  'side-income': 'Side income and HMRC',
+  'junior-isa': 'Junior ISA', 'side-income': 'Side income and HMRC',
   'air-fryer-vs-oven': 'Air fryer or oven', 'appliance-running-costs': 'Appliance running costs', 'bill-split': 'Bill split for couples', 'budget-planner': 'Budget planner',
   'car-cost-per-mile': 'Car cost per mile', 'device-charging': 'Charging phones and laptops', 'christmas-dinner': 'Christmas dinner',
   'christmas-lights': 'Christmas lights', 'cooking-costs': 'Cooking costs compared', 'dehumidifier-running-costs': 'Dehumidifier running costs',

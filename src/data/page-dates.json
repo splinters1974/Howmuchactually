@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "2fcddce6f548326b",
+  "hash": "567e2ff3870d5677",
   "date": "2026-12-28"
  },
  "uk/home-energy/": {
@@ -28,11 +28,11 @@
   "date": "2026-12-28"
  },
  "uk/guides/": {
-  "hash": "9c11e7723e991828",
+  "hash": "752bf89a48f8dc12",
   "date": "2026-12-28"
  },
  "uk/money/": {
-  "hash": "5c85aeb40d93a19f",
+  "hash": "a9d6b76d85ca07b5",
   "date": "2026-12-28"
  },
  "uk/car/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-28"
  },
  "uk/all-calculators/": {
-  "hash": "81c6c6b429db8bf9",
+  "hash": "e3148d9ad8e0d803",
   "date": "2026-12-28"
  },
  "uk/my-home/": {
@@ -176,11 +176,11 @@
   "date": "2026-12-28"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
-  "hash": "176039939db7dd1c",
+  "hash": "387bf46b6e41407b",
   "date": "2026-12-28"
  },
  "uk/guides/compound-interest-start-early/": {
-  "hash": "ca47dc00296b704c",
+  "hash": "1a6968808bf068e3",
   "date": "2026-12-28"
  },
  "uk/guides/100k-tax-trap/": {
@@ -204,11 +204,11 @@
   "date": "2026-12-28"
  },
  "uk/money/state-pension-tax-calculator/": {
-  "hash": "39f5275ed8ce2b61",
+  "hash": "4212199675c22d7a",
   "date": "2026-12-28"
  },
  "uk/money/savings-tax-calculator/": {
-  "hash": "9d30f72d9b2dea67",
+  "hash": "6ac9400a08681bf9",
   "date": "2026-12-28"
  },
  "uk/guides/state-pension-tax-2027/": {
@@ -240,7 +240,7 @@
   "date": "2026-12-28"
  },
  "uk/money/what-would-i-save-if-i-quit/": {
-  "hash": "92f26df3918500e9",
+  "hash": "32a0c81b230fa1a1",
   "date": "2026-12-28"
  },
  "uk/money/moving-in-together-bill-split/": {
@@ -268,7 +268,7 @@
   "date": "2026-12-28"
  },
  "uk/money/budget-planner/": {
-  "hash": "d7db9dc6b149cb8a",
+  "hash": "3c0f967a07ef81d9",
   "date": "2026-12-28"
  },
  "uk/money/take-home-pay-calculator/": {
@@ -280,7 +280,7 @@
   "date": "2026-12-28"
  },
  "uk/money/maternity-pay-calculator/": {
-  "hash": "f061eca0c8ab99b0",
+  "hash": "367737eb86df229c",
   "date": "2026-12-28"
  },
  "uk/money/redundancy-pay-calculator/": {
@@ -288,7 +288,7 @@
   "date": "2026-12-28"
  },
  "uk/money/premium-bonds-calculator/": {
-  "hash": "74534f77161b3078",
+  "hash": "5b8e4604fe129870",
   "date": "2026-12-28"
  },
  "uk/car/train-commute-cost-calculator/": {
@@ -341,6 +341,14 @@
  },
  "uk/money/side-income-tax-checker/": {
   "hash": "39ed39eb2e117abb",
+  "date": "2026-12-28"
+ },
+ "uk/guides/junior-isa-explained/": {
+  "hash": "3407e1bb5fbcc405",
+  "date": "2026-12-28"
+ },
+ "uk/money/junior-isa-calculator/": {
+  "hash": "d8bc1cd74a081039",
   "date": "2026-12-28"
  }
 }

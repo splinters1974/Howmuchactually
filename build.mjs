@@ -36,7 +36,8 @@ const { pages11 } = await import('./src/pages/calculators11.mjs');
 const { pages12 } = await import('./src/pages/calculators12.mjs');
 const { pages13 } = await import('./src/pages/calculators13.mjs');
 const { pages14 } = await import('./src/pages/calculators14.mjs');
-const pages = [...p1, ...pages2, ...pages3, ...pages4, ...pages5, ...pages6, ...pages7, ...pages8, ...pages9, ...pages10, ...pages11, ...pages12, ...pages13, ...pages14];
+const { pages15 } = await import('./src/pages/calculators15.mjs');
+const pages = [...p1, ...pages2, ...pages3, ...pages4, ...pages5, ...pages6, ...pages7, ...pages8, ...pages9, ...pages10, ...pages11, ...pages12, ...pages13, ...pages14, ...pages15];
 
 const { about, terms, privacy, accessibility, thanks, money: moneyPage } = await import('./src/pages/legal.mjs');
 const { GUIDE_PAGES, guidesIndex } = await import('./src/pages/guides.mjs');
