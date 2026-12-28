@@ -15,6 +15,9 @@ export const CALCS = [
   { id: 'economy-7', path: 'uk/home-energy/economy-7/', q: 'Is Economy 7 worth it for me?', short: "Find out whether you use enough at night for cheaper night rates to pay.", tag: 'Bills', cluster: 'bills', impact: 'big', thumb: 'photo-smart-meter-720',
     keys: ['economy 7', 'e7', 'night rate', 'off peak', 'time of use', 'storage heater', 'night storage', 'storage heaters', 'off-peak'],
     score: { base: 0, use_e7: 9, heat_electric: 4 }, why: { use_e7: "You're on Economy 7, so how much you use at night decides whether it's worth it.", heat_electric: 'With electric heating, cheap night rates can pay off if you can heat overnight.' } },
+  { id: 'energy-payment', area: 'home-energy', path: 'uk/home-energy/100-energy-payment-checker/', q: 'Will I get the £100 energy payment?', short: 'Check if you get the £100 Household Energy Payment from 4 January 2027, and how it will be paid.', tag: 'Bills', cluster: 'bills', impact: 'medium', thumb: 'thumb-energy-payment',
+    keys: ['£100 energy payment', '100 energy payment', 'household energy payment', 'energy payment', 'council tax energy payment', 'gov energy payment', 'energy bill help', 'cost of living payment', 'bands a to d', 'council tax band', 'winter payment'],
+    score: { base: 3, goal_jan: 6 }, why: { base: 'Most homes in England get £100 from 4 January 2027. Check you will.' } },
   { id: 'energy-direct-debit', path: 'uk/home-energy/energy-direct-debit-checker/', q: 'Is my energy Direct Debit right?', short: 'Check whether you pay too much or too little each month, with your balance and the 2027 price cap.', tag: 'Bills', cluster: 'bills', impact: 'big', thumb: 'thumb-energy-direct-debit',
     keys: ['direct debit', 'energy direct debit', 'monthly payment', 'payment too high', 'direct debit too high', 'direct debit increase', 'credit balance', 'in credit', 'in debit', 'energy debt', 'refund credit', 'energy account balance'],
     score: { base: 2, goal_jan: 6 }, why: { base: 'Suppliers often change Direct Debits after prices change. Check the new figure is fair.', goal_jan: 'Prices rise on 1 January, so many Direct Debits are being reset now.' } },
@@ -195,6 +198,8 @@ export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small 
 
 // Guides, for the site search (kept apart from CALCS so the calculator finder doesn't recommend them)
 export const GUIDE_INDEX = [
+  { q: 'The £100 energy payment: who gets it, and when', path: 'uk/guides/100-household-energy-payment/', short: 'About 20 million homes in England get £100 from 4 January 2027. Who qualifies, how it is paid and what to do if you miss out.',
+    keys: ['£100 energy payment', '100 energy payment', 'household energy payment', 'energy payment', 'gov energy payment', 'council tax energy payment', 'energy bill help', 'bands a to d'] },
   { q: 'Are you in the wrong council tax band?', path: 'uk/guides/wrong-council-tax-band/', short: 'Why bands still use 1991 values, the evidence the Valuation Office accepts, the risk of going up a band and how refunds work.',
     keys: ['council tax', 'council tax band', 'wrong band', 'challenge council tax', 'rebanding', 'council tax refund', 'valuation office', 'band review', '1991'] },
   { q: 'Why has my energy Direct Debit gone up, and is it right?', path: 'uk/guides/energy-direct-debit-gone-up/', short: "How suppliers set your energy Direct Debit, why it rises in January, how to check it's fair and how to get credit back.",
@@ -232,16 +237,16 @@ export const GUIDE_INDEX = [
 ].map((g) => ({ ...g, areaName: 'Guide' }));
 
 // Which guides each calculator points to (shown as a "Read the guide" box on the calculator page)
-const G = { ct: 'uk/guides/wrong-council-tax-band/', dd: 'uk/guides/energy-direct-debit-gone-up/', budget: 'uk/guides/how-to-make-a-budget/', nursery: 'uk/guides/what-nursery-really-costs/', ev: 'uk/guides/is-an-electric-car-cheaper-to-run/', finance: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
+const G = { ep: 'uk/guides/100-household-energy-payment/', ct: 'uk/guides/wrong-council-tax-band/', dd: 'uk/guides/energy-direct-debit-gone-up/', budget: 'uk/guides/how-to-make-a-budget/', nursery: 'uk/guides/what-nursery-really-costs/', ev: 'uk/guides/is-an-electric-car-cheaper-to-run/', finance: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
 export const CALC_GUIDES = {
-  'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'energy-direct-debit': [G.dd, G.cap], 'budget-planner': [G.budget], 'council-tax-band': [G.ct], 'fixed-vs-variable-tariff': [G.cap],
+  'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'energy-direct-debit': [G.dd, G.cap], 'budget-planner': [G.budget], 'council-tax-band': [G.ct, G.ep], 'energy-payment': [G.ep, G.ct], 'fixed-vs-variable-tariff': [G.cap],
   'electric-heater-running-costs': [G.heat], 'gas-vs-electric-heating': [G.heat], 'electric-blanket-vs-heating': [G.heat],
   'economy-7': [G.heat], 'heat-pump-worth-it': [G.heat], 'new-boiler': [G.heat],
   'christmas-dinner': [G.xmas], 'christmas-lights': [G.xmas],
   'nursery': [G.nursery, G.k100], 'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief, G.sav], 'state-pension-tax': [G.sp, G.sav], 'savings-tax': [G.sav, G.sp], 'mortgage-rate-rise': [G.mort], 'mortgage-overpay': [G.mort], 'car-cost-per-mile': [G.k100, G.job], 'gym-membership': [G.gym], 'subscription-audit': [G.gym], 'new-job': [G.job]
 };
 // More guide links where the guide genuinely helps with that calculator (the January guide sets out the new per-kWh rates every appliance calculator uses)
-[['take-home-pay', G.budget], ['subscription-audit', G.budget], ['energy-bill-increase', G.dd], ['savings-growth', G.compound], ['habit-savings', G.compound], ['new-job', G.nursery], ['ev-vs-petrol', G.ev], ['lease-pcp-buy', G.finance], ['car-cost-per-mile', G.ev], ['car-cost-per-mile', G.finance], ['mortgage-overpay', G.compound], ['pay-rise', G.job], ['moving-house', G.mort],
+[['take-home-pay', G.budget], ['subscription-audit', G.budget], ['energy-bill-increase', G.dd], ['energy-direct-debit', G.ep], ['savings-growth', G.compound], ['habit-savings', G.compound], ['new-job', G.nursery], ['ev-vs-petrol', G.ev], ['lease-pcp-buy', G.finance], ['car-cost-per-mile', G.ev], ['car-cost-per-mile', G.finance], ['mortgage-overpay', G.compound], ['pay-rise', G.job], ['moving-house', G.mort],
  ['cooking-costs', G.xmas], ['air-fryer-vs-oven', G.xmas],
  ...['appliance-running-costs', 'cooking-costs', 'air-fryer-vs-oven', 'shower-cost', 'washing-machine-and-dishwasher', 'heated-airer-vs-tumble-dryer', 'dehumidifier-running-costs', 'device-charging'].map((id) => [id, G.cap])
 ].forEach(([id, g]) => { const l = (CALC_GUIDES[id] = CALC_GUIDES[id] || []); if (!l.includes(g)) l.push(g); });
@@ -258,7 +263,7 @@ export const AZ_NAMES = {
   'gym-membership': 'Gym membership', 'heat-pump-worth-it': 'Heat pumps', 'heated-airer-vs-tumble-dryer': 'Heated airer or tumble dryer',
   'home-running-costs': 'Home running costs', 'lease-pcp-buy': 'Lease, PCP or buy a car', 'low-standing-charge': 'Low standing charge tariffs',
   'mortgage-overpay': 'Mortgage overpayments', 'mortgage-rate-rise': 'Mortgage rate rise', 'moving-house': 'Moving house costs',
-  'new-boiler': 'New boiler', 'new-job': 'New job', 'nursery': 'Nursery costs', 'commute': 'Train commute costs', 'premium-bonds': 'Premium Bonds', 'redundancy-pay': 'Redundancy pay', 'baby-costs': 'Maternity pay and baby costs', 'council-tax-band': 'Council tax band check', 'take-home-pay': 'Take-home pay', 'pay-rise': 'Pay rise',
+  'new-boiler': 'New boiler', 'new-job': 'New job', 'nursery': 'Nursery costs', 'energy-payment': '£100 energy payment', 'commute': 'Train commute costs', 'premium-bonds': 'Premium Bonds', 'redundancy-pay': 'Redundancy pay', 'baby-costs': 'Maternity pay and baby costs', 'council-tax-band': 'Council tax band check', 'take-home-pay': 'Take-home pay', 'pay-rise': 'Pay rise',
   'phone-contract': 'Phone contract or SIM-only', 'habit-savings': 'Quitting a habit', 'savings-growth': 'Savings and pension growth',
   'shower-cost': 'Showers and baths', 'solar-panels-worth-it': 'Solar panels', 'state-pension-tax': 'State Pension tax',
   'subscription-audit': 'Subscriptions', 'savings-tax': 'Tax on savings', 'tv-broadband': 'TV and broadband',

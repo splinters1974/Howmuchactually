@@ -1,10 +1,10 @@
 {
  "uk/": {
-  "hash": "a48efc05b5a62ef7",
+  "hash": "a88bbdb1f11a539d",
   "date": "2026-12-28"
  },
  "uk/home-energy/": {
-  "hash": "087d823c10edfd67",
+  "hash": "8ca61d0758f2a116",
   "date": "2026-12-28"
  },
  "uk/how-we-calculate/": {
@@ -28,7 +28,7 @@
   "date": "2026-12-28"
  },
  "uk/guides/": {
-  "hash": "09124124e2a418f5",
+  "hash": "50baf150d20761dd",
   "date": "2026-12-28"
  },
  "uk/money/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-28"
  },
  "uk/all-calculators/": {
-  "hash": "f0f2f0e41df75a8c",
+  "hash": "4ec9e7addded5703",
   "date": "2026-12-28"
  },
  "uk/my-home/": {
@@ -56,19 +56,19 @@
   "date": "2026-12-28"
  },
  "uk/home-energy/home-running-costs/": {
-  "hash": "5963b668bba4a8ae",
+  "hash": "9c696039e6edb6f7",
   "date": "2026-12-28"
  },
  "uk/home-energy/energy-bill-increase/": {
-  "hash": "334a263ca0c0faf9",
+  "hash": "67e9e28f82ffb433",
   "date": "2026-12-28"
  },
  "uk/home-energy/fixed-vs-variable-energy/": {
-  "hash": "d0b9a372bfe66824",
+  "hash": "5f45a0b7c1573957",
   "date": "2026-12-28"
  },
  "uk/home-energy/economy-7/": {
-  "hash": "ece039fa293f87de",
+  "hash": "5b0db324c96abe33",
   "date": "2026-12-28"
  },
  "uk/home-energy/electric-heater-running-costs/": {
@@ -196,7 +196,7 @@
   "date": "2026-12-28"
  },
  "uk/home-energy/low-standing-charge-tariff/": {
-  "hash": "83f8ba3bf4b50e93",
+  "hash": "47c62f9bd37ecf6e",
   "date": "2026-12-28"
  },
  "uk/money/mortgage-rate-rise-calculator/": {
@@ -264,7 +264,7 @@
   "date": "2026-12-28"
  },
  "uk/home-energy/energy-direct-debit-checker/": {
-  "hash": "09495b70fbf9fd28",
+  "hash": "f7f46454f87b7820",
   "date": "2026-12-28"
  },
  "uk/money/budget-planner/": {
@@ -276,7 +276,7 @@
   "date": "2026-12-28"
  },
  "uk/money/council-tax-band-checker/": {
-  "hash": "56269c619b21b09e",
+  "hash": "091b8082e1731fde",
   "date": "2026-12-28"
  },
  "uk/money/maternity-pay-calculator/": {
@@ -305,6 +305,14 @@
  },
  "uk/guides/wrong-council-tax-band/": {
   "hash": "2b5bb19573bd9524",
+  "date": "2026-12-28"
+ },
+ "uk/home-energy/100-energy-payment-checker/": {
+  "hash": "a9d2dc48229bc7ab",
+  "date": "2026-12-28"
+ },
+ "uk/guides/100-household-energy-payment/": {
+  "hash": "5dbfc4aa216383bd",
   "date": "2026-12-28"
  }
 }

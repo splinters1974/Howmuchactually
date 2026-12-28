@@ -954,6 +954,51 @@ export const budgetGuide = guide({
   related: Object.assign(['budget-planner', 'take-home-pay'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- £100 Household Energy Payment ----------
+export const epGuide = guide({
+  path: 'uk/guides/100-household-energy-payment/', crumb: '£100 energy payment',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>England</span><span>From gov.uk</span>',
+  title: '£100 Household Energy Payment 2027: who gets it, when and how | How Much Actually?',
+  description: 'About 20 million homes in England get a one-off £100 from 4 January 2027. Who qualifies, how it is paid, the 1 March bank details deadline, and what to do if you are in band E to H.',
+  h1: 'The £100 energy payment: who gets it, and when',
+  standfirst: "About 20 million homes in England, roughly 4 in every 5, get a one-off £100 towards energy bills from 4 January 2027. Most people won't need to do anything. Here's who qualifies, how it's paid, and what to do if you miss out.",
+  photo: 'photo-energy-payment-1200', photoAlt: 'A woman in her kitchen checking her phone, with a smart meter display and a bill on the worktop',
+  body: (L) => `
+  <h2>Who gets it</h2>
+  <p>Your household gets £100 if your home is in council tax band A, B, C or D, and it's your main home on 4 January 2027. That's it. It doesn't matter how old you are, what you earn, or how you heat your home, so homes on heating oil qualify too.</p>
+  <ul>
+    <li><strong>One payment per home.</strong> If two of you share the council tax bill, one of you gets it.</li>
+    <li><strong>Only your main home.</strong> Second homes and empty homes don't qualify, and owning two homes in bands A to D still means one payment.</li>
+    <li><strong>You don't have to pay council tax.</strong> Homes where everyone is a student, or where council tax support takes the bill to zero, still qualify in bands A to D.</li>
+    <li><strong>Shared houses.</strong> If you rent a room and your landlord pays the council tax, nobody in the house gets the main payment.</li>
+  </ul>
+  <p>Not sure of your band? It's on your council tax bill, or you can look it up on gov.uk. Our <a href="${L('uk/home-energy/100-energy-payment-checker/')}">£100 payment checker</a> takes four quick questions.</p>
+
+  <h2>How you'll be paid</h2>
+  <ul>
+    <li><strong>If you pay council tax by Direct Debit</strong>, your council should pay the £100 straight into that account from 4 January. You don't need to apply.</li>
+    <li><strong>If you pay another way</strong>, your council will write asking for your bank details. Councils must also offer a way to do it if you can't go online.</li>
+    <li><strong>If you don't send your details by 1 March 2027</strong>, the council can put the £100 on your council tax account as a credit instead. You can ask for it back if you'd rather have the money.</li>
+  </ul>
+  <p>Every eligible home should get a letter in January. Most payments are expected by 31 March, and it shows on bank statements as GOV ENERGY PAYMENT. The £100 isn't taxable, you don't need to tell HMRC, and it doesn't count as income for benefits.</p>
+
+  <h2>Watch out for scams</h2>
+  <p>A payment that needs your bank details is an easy target. Only give them through your council's own website or the letter it sends you. If you get a text, email or call asking for them, don't reply: contact your council directly using the details on its website or your bill.</p>
+
+  <h2>If you're in band E to H</h2>
+  <p>You won't get the main payment. Councils have a £100 million fund to help households who struggle with energy bills but don't qualify, for example low-income, disabled or older people in bigger homes, tenants in shared houses, and some households using heating oil. Each council sets its own rules and should publish them by 12 February 2027, so check your council's website then.</p>
+  <p>Challenging your band now won't help with this payment. It's your band on 4 January 2027 that counts, even if a change is later backdated. If you do think your band is wrong, our <a href="${L('uk/guides/wrong-council-tax-band/')}">council tax band guide</a> explains how to check safely.</p>
+
+  <h2>Wales, Scotland and Northern Ireland</h2>
+  <p>The payment is for England. The Welsh and Scottish governments have said they'll provide something similar, with details in their own budgets. Northern Ireland isn't covered by this scheme.</p>
+
+  <h2>Put it in context</h2>
+  <p>The £100 arrives just as prices under the energy price cap go up. A typical home's bill is about 26% higher from 1 January 2027, so £100 covers a bit over two weeks of a typical energy bill at the new prices. It's worth checking your <a href="${L('uk/home-energy/energy-direct-debit-checker/')}">Direct Debit is set right</a> too, and our guide to <a href="${L('uk/guides/january-2027-energy-price-cap/')}">January's price rise</a> explains what's changing.</p>`,
+  sources: ext('https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households', 'gov.uk: Household Energy Payment 2027, factsheet for households') + ext('https://www.gov.uk/government/news/100-household-energy-payment-factsheet', 'gov.uk: £100 Household Energy Payment factsheet and questions') + ext('https://www.gov.uk/council-tax-bands', 'gov.uk: check your council tax band') + ext('https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027', 'Ofgem: price cap, 1 January to 31 March 2027'),
+  related: Object.assign(['energy-payment', 'energy-direct-debit'], { heading: 'Check your own' })
+});
+
 // ---------- Council tax band ----------
 const CTD = 2392; // average Band D in England, 2026-27 (MHCLG)
 const ctBand = (n) => Math.round(CTD * n / 9);
@@ -1030,6 +1075,7 @@ export const guidesIndex = page({
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/100-household-energy-payment/')}"><img src="${L('assets/img/photo-energy-payment-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>The £100 energy payment: who gets it, and when</h2><p>Who qualifies, how it's paid, the 1 March deadline for bank details, and what to do in bands E to H.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/wrong-council-tax-band/')}"><img src="${L('assets/img/photo-council-tax-band-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Are you in the wrong council tax band?</h2><p>Why bands still use 1991 values, the evidence that works, the risk of going up a band, and how refunds work.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/energy-direct-debit-gone-up/')}"><img src="${L('assets/img/photo-energy-direct-debit-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>Why has my energy Direct Debit gone up, and is it right?</h2><p>How suppliers set your payment, why it rises in January, how to check it's fair, and how to get credit back.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/how-to-make-a-budget/')}"><img src="${L('assets/img/photo-budget-planner-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>How to make a budget that actually works</h2><p>Work from take-home pay, plan for the yearly bills, and cut the big three before the small stuff.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>

@@ -708,6 +708,19 @@
     return { trips, options: opts, best: opts[0] || null };
   }
 
+
+  // ---------- Household Energy Payment 2027 (England) ----------
+  // gov.uk factsheets (24 November 2026): one-off 100 for homes in council tax bands A to D that are the household's main home on 4 January 2027.
+  const ENERGY_PAYMENT = { amount: 100, date: '4 January 2027', bankBy: '1 March 2027', closes: '31 May 2027', fundBy: '12 February 2027' };
+  // nation: england|wales|scotland|ni. band: A-I. home: main|second|empty. hmo: landlord pays council tax. dd: pays council tax by Direct Debit.
+  function energyPayment({ nation, band, home = 'main', hmo = false, dd = true }) {
+    if (nation !== 'england') return { result: nation === 'ni' ? 'no' : 'devolved', reason: nation };
+    if (home !== 'main') return { result: 'no', reason: 'not-main' };
+    if (hmo) return { result: 'fund', reason: 'hmo' };
+    if (!'ABCD'.includes(band)) return { result: 'fund', reason: 'band' };
+    return { result: 'yes', how: dd ? 'auto' : 'details' };
+  }
+
   // ---------- Council tax band check ----------
   // Bands: Local Government Finance Act 1992, s.5 (England 1991 values, Wales 2003 values) and s.74 (Scotland 1991 values).
   // Regional average prices: Nationwide House Price Index, UK and regional quarterly series (all properties).
@@ -751,7 +764,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

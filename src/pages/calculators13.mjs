@@ -252,5 +252,41 @@ export const pages13 = [
     ],
     related: ['new-job', 'car-cost-per-mile']
   });
+})(),
+// ---------- Household Energy Payment ----------
+(() => {
+  const P = E.ENERGY_PAYMENT;
+  return calcPage({
+    calc: byId['energy-payment'], crumb: '£100 energy payment checker', script: 'calcs/energy-payment.js', areaBar: false, ofgem: false, explain: false,
+    meta: '<span>England</span><span>From gov.uk</span>',
+    photo: 'thumb-energy-payment', photoAlt: 'A woman in her kitchen checking her phone, with a smart meter display and a bill on the worktop',
+    title: 'Will I get the £100 energy payment? Household Energy Payment checker 2027',
+    description: 'Check whether you get the £100 Household Energy Payment from 4 January 2027, how it will be paid, and what to do if you miss out. Homes in council tax bands A to D in England.',
+    h1: 'Will I get the £100 energy payment?',
+    answer: `<strong>If your main home is in council tax band A, B, C or D in England on ${P.date}, you should get a one-off £100.</strong> Councils start paying from ${P.date}, usually straight into your bank account. If you pay council tax by Direct Debit it should arrive automatically. If not, your council will ask for your bank details, and if you don't send them by ${P.bankBy} it can go on your council tax bill as a credit instead. Answer four quick questions to check.`,
+    inputs: `<fieldset><legend>Your home</legend>
+      <div class="form-row">${sel('nation', 'Where you live', [['england', 'England', 1], ['wales', 'Wales'], ['scotland', 'Scotland'], ['ni', 'Northern Ireland']])}${sel('band', 'Your council tax band', ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((x) => [x, 'Band ' + x, x === 'C']), 'On your council tax bill, or look it up on gov.uk')}</div>
+      <div class="form-row">${sel('home', 'Is it your main home?', [['main', 'Yes, I live there', 1], ['second', "No, it's a second home"], ['empty', "No, it's empty"]])}${sel('pay', 'How you pay council tax', [['dd', 'By Direct Debit', 1], ['other', 'Another way'], ['none', "I don't pay any (for example, all students)"]])}</div>
+      <label class="check"><input type="checkbox" id="hmo"> I rent a room in a shared house and my landlord pays the council tax</label></fieldset>`,
+    result: `${head('Household Energy Payment')}<div class="cost-split num"><div><div class="label">You get</div><div class="val" data-out="amount">–</div></div><div><div class="label">How</div><div class="val" data-out="how">–</div></div></div>
+      <table class="period-table num"><thead><tr><th scope="col">Date</th><th scope="col">What happens</th></tr></thead><tbody data-out="table"></tbody></table><p class="result-note" data-out="note"></p>`,
+    changes: `<ul>
+      <li><strong>It's your band on ${P.date} that counts.</strong> Getting your band lowered after that date won't make you eligible, even if the change is backdated.</li>
+      <li><strong>One payment per home.</strong> If you share the council tax bill, one of you gets it. Owning two homes in bands A to D still means one payment, for the one you live in.</li>
+      <li><strong>Not paying council tax doesn't stop you.</strong> Homes where everyone is a student, or where council tax support brings the bill to zero, still qualify in bands A to D.</li>
+      <li><strong>Missed out?</strong> Councils share a £100 million fund for people who struggle with energy bills but don't qualify, for example low-income or disabled households in bands E to H, and tenants whose landlord pays the council tax. Councils are publishing their rules by ${P.fundBy}.</li>
+      <li><strong>Watch for scams.</strong> Only give your bank details through your council's own website or letter. If a text or call asks for them, contact your council directly instead.</li></ul>`,
+    method: `<p>We follow the government's rules for the Household Energy Payment, published on 24 November 2026. A home qualifies if it's in council tax band A to D and is the household's main home on ${P.date}. Payments start that day. Councils pay automatically where they hold your Direct Debit details, write to everyone else for bank details, and can credit your council tax account if details haven't arrived by ${P.bankBy}. The scheme closes on ${P.closes}.</p>
+      <p>Some cases need your council to decide, such as annexes, homes with a disabled band reduction or new homes not yet banded. If yours is one of these, ask your council.</p>`,
+    sources: ext('https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households', 'gov.uk: Household Energy Payment 2027, factsheet for households') + ext('https://www.gov.uk/government/news/100-household-energy-payment-factsheet', 'gov.uk: £100 Household Energy Payment factsheet and questions') + ext('https://www.gov.uk/council-tax-bands', 'gov.uk: check your council tax band'),
+    faq: [
+      ['When will I get the £100 energy payment?', `Councils start paying from ${P.date}, and most payments are expected by 31 March 2027. It shows on your bank statement as GOV ENERGY PAYMENT.`],
+      ['Do I need to apply?', "No. If you pay council tax by Direct Debit, your council should pay you automatically. If not, it will write to ask for your bank details. If you don't send them, the £100 goes on your council tax account as a credit, which you can reclaim."],
+      ['Is the £100 taxable, or does it affect benefits?', "No. It isn't taxable, you don't need to tell HMRC, and it doesn't count as income for income-related benefits."],
+      ['What about Wales and Scotland?', "The payment is for England. The Welsh and Scottish governments have said they will provide something similar, with details in their own budgets. Northern Ireland isn't covered by this scheme."],
+      ['I pay for heating oil. Do I get it?', "Yes, if your home is in bands A to D. The payment doesn't depend on how you heat your home."]
+    ],
+    related: ['council-tax-band', 'energy-direct-debit']
+  });
 })()
 ];

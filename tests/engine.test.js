@@ -479,3 +479,12 @@ test('commute: flexi tops up with day returns, months capped at 12', () => {
   assert.equal(r.best.key, 'flexi');
   assert.equal(E.commuteCost({ days: 5, weeks: 52, monthly: 400 }).options[0].cost, 4800);
 });
+
+test('Household Energy Payment: bands A to D main homes in England only', () => {
+  assert.equal(E.energyPayment({ nation: 'england', band: 'D' }).result, 'yes');
+  assert.equal(E.energyPayment({ nation: 'england', band: 'C', dd: false }).how, 'details');
+  assert.equal(E.energyPayment({ nation: 'england', band: 'E' }).result, 'fund');
+  assert.equal(E.energyPayment({ nation: 'england', band: 'B', home: 'second' }).result, 'no');
+  assert.equal(E.energyPayment({ nation: 'england', band: 'B', hmo: true }).result, 'fund');
+  assert.equal(E.energyPayment({ nation: 'wales', band: 'B' }).result, 'devolved');
+});
