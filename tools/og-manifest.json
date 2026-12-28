@@ -450,6 +450,12 @@
   "kicker": "Guide"
  },
  {
+  "path": "uk/guides/wrong-council-tax-band/",
+  "slug": "guides-wrong-council-tax-band",
+  "headline": "Are you in the wrong council tax band?",
+  "kicker": "Guide"
+ },
+ {
   "path": "uk/guides/",
   "slug": "guides",
   "headline": "UK money guides: energy bills, tax, pensions and mortgages",

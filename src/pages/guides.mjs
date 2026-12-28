@@ -954,11 +954,83 @@ export const budgetGuide = guide({
   related: Object.assign(['budget-planner', 'take-home-pay'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- Council tax band ----------
+const CTD = 2392; // average Band D in England, 2026-27 (MHCLG)
+const ctBand = (n) => Math.round(CTD * n / 9);
+const CT_EX = E.councilTaxBand({ value: 250000, region: 'nw' });
+export const ctGuide = guide({
+  path: 'uk/guides/wrong-council-tax-band/', crumb: 'Wrong council tax band?',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>England, Wales and Scotland</span>',
+  title: 'Are you in the wrong council tax band? How to check and challenge it | How Much Actually?',
+  description: 'Council tax bands still use 1991 values (2003 in Wales). How to tell if yours is wrong, the evidence the Valuation Office accepts, the risk of going up a band, and how refunds work.',
+  h1: 'Are you in the wrong council tax band?',
+  standfirst: `Council tax bands in England and Scotland are still based on what homes were worth on 1 April 1991, and in Wales on 1 April 2003. Some homes were put in the wrong band at the start and never moved. With the average Band D bill in England at ${gbp(CTD)} this year, being in Band E when you should be in D costs about ${gbp(ctBand(11) - CTD)} a year. Here's how to check, and how to challenge it safely.`,
+  photo: 'photo-council-tax-band-1200', photoAlt: 'A red-brick semi-detached house on a quiet street in autumn',
+  body: (L) => `
+  <h2>How bands work</h2>
+  <p>Every home is in a band, A to H in England and Scotland and A to I in Wales, based on what it would have sold for on the valuation date. Your council sets one Band D charge, and the other bands are a fixed share of it. In England, Band A pays six-ninths of Band D and Band H pays twice Band D.</p>
+  <table class="period-table num" style="max-width:620px"><caption class="sr-only">Council tax bands in England and what each pays</caption>
+    <thead><tr><th scope="col" style="text-align:left">England</th><th scope="col">Value on 1 April 1991</th><th scope="col">Average bill 2026-27</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left">A</td><td>Up to £40,000</td><td>${gbp(ctBand(6))}</td></tr>
+      <tr><td style="text-align:left">B</td><td>£40,001 to £52,000</td><td>${gbp(ctBand(7))}</td></tr>
+      <tr><td style="text-align:left">C</td><td>£52,001 to £68,000</td><td>${gbp(ctBand(8))}</td></tr>
+      <tr><td style="text-align:left">D</td><td>£68,001 to £88,000</td><td>${gbp(CTD)}</td></tr>
+      <tr><td style="text-align:left">E</td><td>£88,001 to £120,000</td><td>${gbp(ctBand(11))}</td></tr>
+      <tr><td style="text-align:left">F</td><td>£120,001 to £160,000</td><td>${gbp(ctBand(13))}</td></tr>
+      <tr><td style="text-align:left">G</td><td>£160,001 to £320,000</td><td>${gbp(ctBand(15))}</td></tr>
+      <tr><td style="text-align:left">H</td><td>Over £320,000</td><td>${gbp(ctBand(18))}</td></tr>
+    </tbody></table>
+  <p class="hint">Bills are the England average Band D of ${gbp(CTD)} for 2026-27, shared out by the legal ratios. Your council's own charge will differ, from about £1,000 to over £2,700 at Band D.</p>
+  <p>Wales has nine bands from 2003 values (up to £44,000 for Band A, over £424,000 for Band I). Scotland has eight from 1991 values, but lower thresholds (up to £27,000 for Band A, over £212,000 for Band H).</p>
+
+  <h2>Signs your band might be wrong</h2>
+  <ul>
+    <li>Homes just like yours on the same street are in a lower band.</li>
+    <li>Your home was built or converted around 1991 to 1993 (2003 to 2005 in Wales), when banding was done quickly.</li>
+    <li>It was a flat or house that's been split up, merged or changed use, and the band was never looked at again.</li>
+    <li>Our <a href="${L('uk/money/council-tax-band-checker/')}">council tax band checker</a> puts it lower than your band, and not just by a whisker.</li>
+  </ul>
+  <p>Extensions and improvements don't count. Your band reflects the home as it was on the valuation date, and isn't changed by work you've done since until the home is sold.</p>
+
+  <h2>Check your neighbours first</h2>
+  <p>This is the single most useful step. Look up your street on <a href="https://www.gov.uk/council-tax-bands" rel="noopener">gov.uk</a> (England and Wales) or the <a href="https://www.saa.gov.uk/" rel="noopener">Scottish Assessors</a> site. If identical homes nearby, the same type, size, age and style, are in a lower band, you may have a case. If they're all in your band, you very probably don't.</p>
+
+  <h2>The risk: a challenge can put you up</h2>
+  <p>When the Valuation Office looks again, it can decide your home is in too low a band. Similar homes nearby can be looked at too. That's why you should only go ahead with good evidence.</p>
+
+  <h2>What evidence counts</h2>
+  <p>The Valuation Office asks for up to five similar homes in a lower band, in the same street or estate (or the same village in the countryside). Sale prices also help, if they're close to the valuation date: sales between April 1989 and March 1993 in England, or April 2001 and March 2005 in Wales. You can look up sale prices from 1995 on gov.uk.</p>
+  <p>Estimates from house price indexes or property websites don't count as strong evidence. That includes our checker, which uses Nationwide's regional averages. It's a good first test, but your challenge needs real homes and real sales.</p>
+
+  <h2>How to challenge</h2>
+  <p>In England and Wales, use the gov.uk online service. There are two routes:</p>
+  <ul>
+    <li><strong>A proposal</strong>, if you've been paying council tax at the home for less than 6 months, the band changed in the last 6 months, or the home or area has physically changed. A decision usually takes up to 4 months, and you can appeal to the Valuation Tribunal if you disagree.</li>
+    <li><strong>A band review</strong>, if you've been there longer and nothing has changed but you think the band is wrong. You'll need the evidence above. It can take up to 12 months, and there's no right of appeal.</li>
+  </ul>
+  <p>In Scotland, contact your local Assessor. Keep paying your current bill while it's looked at.</p>
+  <p>It's free. You don't need to pay a firm to do it for you.</p>
+
+  <h2>If you win</h2>
+  <p>The Valuation Office changes your band and tells your council, which revises your bill and pays back what you've overpaid. If the band was wrong from when you moved in, the refund can cover several years. For example, a D that should have been a C, at the England average, is about ${gbp(CTD - ctBand(8))} a year.</p>
+
+  <h2>What's happening in Wales</h2>
+  <p>A revaluation of Welsh homes had been due to take effect on 1 April 2028. In November 2026 the Welsh Government asked the Senedd to delay it to 1 April 2032. Until then, Welsh bands keep using 2003 values.</p>
+
+  <h2>Check yours</h2>
+  <p>Put what your home would sell for today and your area into our <a href="${L('uk/money/council-tax-band-checker/')}">council tax band checker</a>. For example, a home worth ${gbp(250000)} in the North West would have been worth roughly ${gbp(CT_EX.past)} in 1991, which is band ${CT_EX.band}. If yours is higher, check your neighbours' bands before you do anything else.</p>`,
+  sources: ext('https://www.gov.uk/challenge-council-tax-band', 'gov.uk: challenge your council tax band (routes, evidence, timescales, appeals)') + ext('https://www.gov.uk/council-tax-bands', 'gov.uk: check your council tax band') + ext('https://www.legislation.gov.uk/ukpga/1992/14/section/5', 'Local Government Finance Act 1992, section 5 (bands and ratios in England and Wales)') + ext('https://www.legislation.gov.uk/ukpga/1992/14/section/74', 'Local Government Finance Act 1992, section 74 (bands in Scotland)') + ext('https://www.gov.uk/government/statistics/council-tax-levels-set-by-local-authorities-in-england-2026-to-2027/council-tax-levels-set-by-local-authorities-in-england-2026-to-2027', 'MHCLG: council tax levels in England 2026 to 2027 (average Band D £2,392)') + ext('https://www.gov.wales/written-statement-laying-council-tax-revaluation-year-amendment-wales-order-2026', 'Welsh Government: revaluation date to move from 2028 to 2032, 24 November 2026') + ext('https://www.saa.gov.uk/', 'Scottish Assessors Association'),
+  related: Object.assign(['council-tax-band', 'budget-planner'], { heading: 'Work it out for your home' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'UK money guides: energy bills, tax, savings, pensions and mortgages | How Much Actually?', description: 'Plain-English guides with real figures: tax on the State Pension and savings from April 2027, fixed mortgages ending, the January price cap rise and the £100k tax trap. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/wrong-council-tax-band/')}"><img src="${L('assets/img/photo-council-tax-band-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Are you in the wrong council tax band?</h2><p>Why bands still use 1991 values, the evidence that works, the risk of going up a band, and how refunds work.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/energy-direct-debit-gone-up/')}"><img src="${L('assets/img/photo-energy-direct-debit-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>Why has my energy Direct Debit gone up, and is it right?</h2><p>How suppliers set your payment, why it rises in January, how to check it's fair, and how to get credit back.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/how-to-make-a-budget/')}"><img src="${L('assets/img/photo-budget-planner-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>How to make a budget that actually works</h2><p>Work from take-home pay, plan for the yearly bills, and cut the big three before the small stuff.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/what-nursery-really-costs/')}"><img src="${L('assets/img/photo-nursery-play-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>What does nursery really cost?</h2><p>How the free hours and Tax-Free Childcare cut the bill in England, who qualifies, the extra charges to ask about, and a worked example.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>

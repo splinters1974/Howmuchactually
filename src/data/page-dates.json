@@ -28,7 +28,7 @@
   "date": "2026-12-28"
  },
  "uk/guides/": {
-  "hash": "f5b79a7ea56239f6",
+  "hash": "09124124e2a418f5",
   "date": "2026-12-28"
  },
  "uk/money/": {
@@ -276,7 +276,7 @@
   "date": "2026-12-28"
  },
  "uk/money/council-tax-band-checker/": {
-  "hash": "8d3be178049625ce",
+  "hash": "56269c619b21b09e",
   "date": "2026-12-28"
  },
  "uk/money/maternity-pay-calculator/": {
@@ -301,6 +301,10 @@
  },
  "uk/guides/how-to-make-a-budget/": {
   "hash": "213e2f4ca3fb7c39",
+  "date": "2026-12-28"
+ },
+ "uk/guides/wrong-council-tax-band/": {
+  "hash": "2b5bb19573bd9524",
   "date": "2026-12-28"
  }
 }
