@@ -172,6 +172,25 @@ export const CLUSTERS = [
   ['motoring', 'Buying and running a car']
 ];
 
+// When each calculator first went on the site, from git history (the build runs where the repo is).
+// A calculator counts as new for NEW_DAYS after it's added, but only if added after the launch batch.
+import { execSync } from 'node:child_process';
+export const NEW_SINCE = '2026-12-15', NEW_DAYS = 21;
+const ADDED = (() => {
+  const map = {};
+  try {
+    const log = execSync("git log --diff-filter=A --format=@%as --name-only -- 'uk/*/*/index.html'", { encoding: 'utf8' });
+    let d = '';
+    log.split('\n').forEach((l) => { if (l.startsWith('@')) d = l.slice(1); else if (l.trim()) map[l.trim().replace(/index\.html$/, '')] = d; });
+  } catch { /* no git: nothing is marked new */ }
+  return map;
+})();
+const TODAY = new Date().toISOString().slice(0, 10);
+const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+// A page git knows about but never 'added' was renamed from an older one, so it isn't new. Only untracked pages default to today.
+const TRACKED = (() => { try { return new Set(execSync("git ls-files 'uk/*/*/index.html'", { encoding: 'utf8' }).split('\n').map((l) => l.replace(/index\.html$/, ''))); } catch { return new Set(); } })();
+CALCS.forEach((c) => { c.added = ADDED[c.path] || (TRACKED.has(c.path) ? '2026-12-01' : TODAY); c.newUntil = c.added >= NEW_SINCE ? addDays(c.added, NEW_DAYS) : null; });
+
 export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small but quick' };
 
 // Guides, for the site search (kept apart from CALCS so the calculator finder doesn't recommend them)

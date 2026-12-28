@@ -1,5 +1,5 @@
 import { page, impactBadge, CHECKED, REGION_OPTIONS } from '../lib/layout.mjs';
-import { CALCS, CLUSTERS, AREAS, AZ_NAMES } from '../data/calculators.mjs';
+import { CALCS, CLUSTERS, AREAS, AZ_NAMES, NEW_SINCE } from '../data/calculators.mjs';
 
 const list = (L, calcs) => `<ul>${calcs.map((c) => `<li data-calc-row="${c.path}"><a href="${L(c.path)}">${impactBadge(c)}<strong>${c.q}</strong><span>${c.short}</span></a></li>`).join('')}</ul>`;
 
@@ -51,6 +51,7 @@ export const allCalcs = page({
   body: (L) => `<div class="wrap" style="padding-bottom:48px">
   <h1 class="calc-h1">All calculators, A to Z</h1>
   <p class="hero-lede" style="margin:12px 0 0">All ${CALCS.length} of our calculators in one list. You can change every figure in them, and each one shows where its numbers come from.</p>
+  <section class="hub-group az-recent" aria-labelledby="az-new"><h2 id="az-new">Recently added</h2><ul>${[...CALCS].filter((c) => c.added >= NEW_SINCE).sort((a, b) => b.added.localeCompare(a.added) || AZ_NAMES[a.id].localeCompare(AZ_NAMES[b.id])).slice(0, 8).map((c) => `<li data-calc-row="${c.path}"><a href="${L(c.path)}">${impactBadge(c)}<strong>${AZ_NAMES[c.id]}</strong><span>${c.q}</span></a></li>`).join('')}</ul></section>
   <nav class="az-nav" aria-label="Jump to a letter">${azGroups().map(([l]) => `<a href="#az-${l.toLowerCase()}">${l}</a>`).join('')}</nav>
   <div class="az-list">${azGroups().map(([l, cs]) => `<section class="hub-group" aria-labelledby="az-${l.toLowerCase()}"><h2 id="az-${l.toLowerCase()}">${l}</h2><ul>${cs.map((c) => `<li data-calc-row="${c.path}"><a href="${L(c.path)}">${impactBadge(c)}<strong>${AZ_NAMES[c.id]}</strong><span>${c.q}</span></a></li>`).join('')}</ul></section>`).join('')}</div>
 </div>`

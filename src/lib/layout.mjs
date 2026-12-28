@@ -273,7 +273,9 @@ export function finder({ heading = 'Not sure where to start?', intro = "Answer t
   </div>`;
 }
 
-export const impactBadge = (c) => `<span class="impact impact-${c.impact}">${IMPACT[c.impact]}</span>`;
+const TODAY_ISO = new Date().toISOString().slice(0, 10);
+export const newBadge = (c) => (c.newUntil && c.newUntil >= TODAY_ISO ? `<span class="new-tag" data-until="${c.newUntil}">New</span>` : '');
+export const impactBadge = (c) => { const n = newBadge(c); const i = `<span class="impact impact-${c.impact}">${IMPACT[c.impact]}</span>`; return n ? `<span class="badge-row">${i}${n}</span>` : i; };
 
 // Site-wide "Prices for" bar: region and payment method. Choice is applied to every calculator on the page.
 export const REGION_OPTIONS = '<option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option>';
