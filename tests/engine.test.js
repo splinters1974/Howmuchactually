@@ -448,3 +448,13 @@ test('maternity pay: statutory only, £30,000 salary, 39 weeks', () => {
   const e = E.maternityPay({ salary: 30000, leaveWeeks: 39, fullWeeks: 10 });
   close(e.phases[0].grossWeek, 30000 / 52); assert.equal(e.phases[0].weeks, 10);
 });
+
+test('statutory redundancy pay: age bands, 20-year limit and weekly cap', () => {
+  // 45, 10 years: years aged 44..41 = 4 x 1.5, aged 40..35 = 6 x 1 -> 12 weeks
+  const r = E.redundancyPay({ age: 45, years: 10, weeklyPay: 600 });
+  assert.equal(r.weeks, 12); close(r.statutory, 7200);
+  // the most anyone gets: 20 years all over 41 at the cap = 30 weeks x 751 = 22,530 (gov.uk maximum)
+  close(E.redundancyPay({ age: 64, years: 30, weeklyPay: 2000 }).statutory, 22530);
+  assert.equal(E.redundancyPay({ age: 30, years: 1, weeklyPay: 600 }).statutory, 0);
+  assert.equal(E.redundancyPay({ age: 23, years: 4, weeklyPay: 400 }).weeks, 2.5); // aged 22 (1), 21, 20, 19 (0.5 each)
+});

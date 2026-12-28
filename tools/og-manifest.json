@@ -306,6 +306,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/redundancy-pay-calculator/",
+  "slug": "money-redundancy-pay-calculator",
+  "headline": "How much redundancy pay will I get?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",

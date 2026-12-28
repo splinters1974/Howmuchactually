@@ -646,6 +646,23 @@
     return { phases, normalNetMonth, totalNet, drop: normalNetLeave - totalNet, awe };
   }
 
+
+  // ---------- Redundancy pay ----------
+  // gov.uk: half a week's pay for each full year under 22, one week 22 to 40, one and a half weeks 41 and over;
+  // up to 20 years; weekly pay capped at 751 for redundancies on or after 6 April 2026. First 30,000 of redundancy pay is tax-free.
+  const REDUNDANCY = { weekCap: 751, maxYears: 20, minYears: 2, taxFree: 30000, capFrom: '6 April 2026' };
+  function redundancyPay({ age, years, weeklyPay, extra = 0 }) {
+    assertInputs({ age, years, weeklyPay, extra });
+    const R = REDUNDANCY, yrs = Math.floor(years), a = Math.floor(age);
+    const week = Math.min(weeklyPay, R.weekCap);
+    let weeks = 0;
+    if (yrs >= R.minYears) for (let j = 1; j <= Math.min(yrs, R.maxYears); j++) { const ag = a - j; weeks += ag >= 41 ? 1.5 : ag >= 22 ? 1 : 0.5; }
+    const statutory = weeks * week;
+    const total = statutory + extra;
+    const noticeWeeks = yrs < 2 ? 1 : Math.min(12, yrs);
+    return { eligible: yrs >= R.minYears, weeks, week, capped: weeklyPay > R.weekCap, statutory, total, taxFree: Math.min(total, R.taxFree), taxable: Math.max(0, total - R.taxFree), noticeWeeks, noticePay: noticeWeeks * weeklyPay };
+  }
+
   // ---------- Council tax band check ----------
   // Bands: Local Government Finance Act 1992, s.5 (England 1991 values, Wales 2003 values) and s.74 (Scotland 1991 values).
   // Regional average prices: Nationwide House Price Index, UK and regional quarterly series (all properties).
@@ -689,7 +706,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

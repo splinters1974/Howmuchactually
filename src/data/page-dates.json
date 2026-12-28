@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "b3ac6219b58099e1",
+  "hash": "1b27add3a6d1e77e",
   "date": "2026-12-28"
  },
  "uk/home-energy/": {
@@ -32,7 +32,7 @@
   "date": "2026-12-28"
  },
  "uk/money/": {
-  "hash": "f952f122d11a14f4",
+  "hash": "7746422b39e02e79",
   "date": "2026-12-28"
  },
  "uk/car/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-23"
  },
  "uk/all-calculators/": {
-  "hash": "62551bf76b4ded17",
+  "hash": "c1ee9564df009394",
   "date": "2026-12-28"
  },
  "uk/my-home/": {
@@ -144,7 +144,7 @@
   "date": "2026-12-27"
  },
  "uk/money/pay-rise-take-home-calculator/": {
-  "hash": "adbf0699ab70146a",
+  "hash": "8a2d6abd1ca9e736",
   "date": "2026-12-28"
  },
  "uk/car/electric-vs-petrol-car-running-costs/": {
@@ -228,7 +228,7 @@
   "date": "2026-12-27"
  },
  "uk/money/is-a-new-job-worth-it/": {
-  "hash": "40d57d1ea6ec053c",
+  "hash": "655f633592765117",
   "date": "2026-12-28"
  },
  "uk/guides/gym-membership-cost-per-visit/": {
@@ -260,7 +260,7 @@
   "date": "2026-12-28"
  },
  "uk/money/nursery-costs-calculator/": {
-  "hash": "85cc5c458b5235a9",
+  "hash": "8265933fa11c5873",
   "date": "2026-12-28"
  },
  "uk/home-energy/energy-direct-debit-checker/": {
@@ -272,7 +272,7 @@
   "date": "2026-12-28"
  },
  "uk/money/take-home-pay-calculator/": {
-  "hash": "58ef309020038a12",
+  "hash": "29525014ef23a6a1",
   "date": "2026-12-28"
  },
  "uk/money/council-tax-band-checker/": {
@@ -280,7 +280,11 @@
   "date": "2026-12-28"
  },
  "uk/money/maternity-pay-calculator/": {
-  "hash": "fcb1992d2eebfadb",
+  "hash": "ddae92ce36545d44",
+  "date": "2026-12-28"
+ },
+ "uk/money/redundancy-pay-calculator/": {
+  "hash": "f72df9e5160e0b0f",
   "date": "2026-12-28"
  }
 }

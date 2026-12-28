@@ -143,5 +143,40 @@ export const pages13 = [
     ],
     related: ['nursery', 'budget-planner']
   });
+})(),
+// ---------- Redundancy pay ----------
+(() => {
+  const R = E.REDUNDANCY;
+  const r = E.redundancyPay({ age: 45, years: 10, weeklyPay: 650 });
+  return calcPage({
+    calc: byId['redundancy-pay'], crumb: 'Redundancy pay calculator', script: 'calcs/redundancy.js', areaBar: false, ofgem: false, explain: false,
+    meta: `<span>From ${R.capFrom}</span><span>From gov.uk rules</span>`,
+    photo: 'thumb-redundancy-pay', photoAlt: 'A man at his dining table reading a letter, with a laptop and his glasses beside him',
+    title: 'Redundancy pay calculator UK 2026: statutory pay, notice and tax',
+    description: `Work out your statutory redundancy pay from your age, years of service and weekly pay, with the ${'£'}${R.weekCap} weekly cap, your notice period and how much is tax-free.`,
+    h1: 'How much redundancy pay will I get?',
+    answer: `<strong>If you've worked for your employer for at least 2 years, you're due at least statutory redundancy pay: up to 1.5 weeks' pay for each full year you've worked.</strong> Weekly pay is capped at £${R.weekCap}, and only your last 20 years count, so the most anyone gets by law is ${gbp(R.weekCap * 30)}. For example, someone aged 45 with 10 years' service on ${gbp(650)} a week gets ${r.weeks} weeks' pay, ${gbp(r.statutory)}. Many employers pay more. The first ${gbp(R.taxFree)} is tax-free.`,
+    inputs: `<fieldset><legend>You and your job</legend>
+      <div class="form-row">${field('age', 'Your age when the job ends', 45, 'years', { step: 1 })}${field('years', 'Full years with this employer', 10, 'years', { step: 1 })}</div>
+      <div class="form-row">${field('pay', 'Your weekly pay before tax', 650, '£ a week', { step: 10, hint: 'Your average over the last 12 weeks. A yearly salary divided by 52' })}${field('extra', 'Extra your employer is offering', 0, '£', { step: 100, hint: 'On top of statutory pay, if they\u2019ve said. Leave at 0 if not' })}</div></fieldset>`,
+    result: `${head(`From ${R.capFrom}`)}<div class="cost-split num"><div><div class="label">Statutory redundancy pay</div><div class="val" data-out="stat">–</div></div><div><div class="label">Weeks' pay</div><div class="val" data-out="weeks">–</div></div></div>
+      <table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Amount</th></tr></thead><tbody data-out="table"></tbody></table><p class="result-note" data-out="note"></p>`,
+    changes: `<ul>
+      <li><strong>You need 2 full years with your employer.</strong> Under that, there's no statutory redundancy pay, though you still get notice.</li>
+      <li><strong>Notice pay is separate.</strong> You should be paid through your notice period, or paid in lieu of it, on top of redundancy pay. By law that's at least a week for each full year from 2 to 12 years, and 12 weeks after that. Notice pay is taxed like wages.</li>
+      <li><strong>Holiday you haven't taken</strong> must be paid too, and is taxed like wages.</li>
+      <li><strong>Check your contract.</strong> Many employers pay enhanced redundancy, for example a month's pay per year, or use your full pay without the cap.</li>
+      <li><strong>Northern Ireland</strong> has its own weekly cap, so the figures here are for England, Scotland and Wales.</li></ul>`,
+    method: `<p>We count back from when your job ends, up to ${R.maxYears} full years. For each year you get half a week's pay if you were under 22 during it, a week's pay if you were 22 to 40, and one and a half weeks' pay if you were 41 or over. Weekly pay is capped at £${R.weekCap} for redundancies on or after ${R.capFrom}. Statutory notice is a week if you've worked there under 2 years, then a week for each full year up to 12.</p>
+      <p>Redundancy pay, statutory and enhanced, is tax-free up to ${gbp(R.taxFree)} in total. Anything over that is taxed at your usual rate but has no National Insurance. Notice pay and holiday pay are taxed like normal wages.</p>`,
+    sources: ext('https://www.gov.uk/redundancy-your-rights/redundancy-pay', 'gov.uk: redundancy pay, rates and the weekly cap') + ext('https://www.gov.uk/redundancy-your-rights/notice-periods', 'gov.uk: redundancy notice periods and notice pay') + ext('https://www.gov.uk/calculate-your-redundancy-pay', 'gov.uk: calculate your statutory redundancy pay') + ext('https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim13005', 'HMRC Employment Income Manual: termination payments and the £30,000 threshold') + ext('https://www.acas.org.uk/your-rights-during-redundancy', 'Acas: your rights during redundancy'),
+    faq: [
+      ['Is redundancy pay taxed?', `The first ${gbp(R.taxFree)} of redundancy pay is tax-free, including any enhanced amount from your employer. Notice pay, holiday pay and any bonus are taxed like wages.`],
+      ['What is the maximum statutory redundancy pay?', `${gbp(R.weekCap * 30)} for redundancies on or after ${R.capFrom}: 20 years at one and a half weeks' pay, with weekly pay capped at £${R.weekCap}.`],
+      ['Can I pay my redundancy into my pension?', "Often, yes. Some employers let you sacrifice some of it into your pension, which can save tax if your payment is over the tax-free limit. Ask your employer before your last payslip is run."],
+      ['What should I do first?', `Check your figures, then look at what you'll live on. Our <a href="../budget-planner/">budget planner</a> shows how long your money will last. Free, impartial advice is available from Acas and Citizens Advice.`]
+    ],
+    related: ['budget-planner', 'take-home-pay']
+  });
 })()
 ];
