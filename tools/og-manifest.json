@@ -288,6 +288,12 @@
   "kicker": "Home & energy"
  },
  {
+  "path": "uk/money/take-home-pay-calculator/",
+  "slug": "money-take-home-pay-calculator",
+  "headline": "What will I take home from my salary?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",

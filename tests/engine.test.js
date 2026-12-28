@@ -419,3 +419,9 @@ test('budget planner: everything turned into a monthly figure', () => {
   assert.throws(() => E.budget({ spend: [{ group: 'x', amount: 1, per: 'decade' }] }), RangeError);
   assert.throws(() => E.budget({ spend: [{ group: 'x', amount: -1, per: 'month' }] }), RangeError);
 });
+
+test('take-home pay: hand-checked 2026/27 figures', () => {
+  // £35,000, 5% net-pay pension: pension 1,750; taxable 33,250 - 12,570 = 20,680 at 20% = 4,136; NI (35,000 - 12,570) x 8% = 1,794.40
+  const r = E.takeHome({ gross: 35000, pensionPct: 5 });
+  close(r.pension, 1750); close(r.tax, 4136); close(r.ni, 1794.4); close(r.net, 35000 - 1750 - 4136 - 1794.4);
+});
