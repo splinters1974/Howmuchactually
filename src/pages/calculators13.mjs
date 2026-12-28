@@ -185,7 +185,7 @@ export const pages13 = [
   const small = E.premiumBonds({ amount: 1000 }), big = E.premiumBonds({ amount: 50000 });
   const pct = (x) => (Math.round(x * 1000) / 10).toLocaleString('en-GB') + '%';
   return calcPage({
-    calc: byId['premium-bonds'], crumb: 'Premium Bonds calculator', script: 'calcs/premium-bonds.js', areaBar: false, ofgem: false, explain: false,
+    calc: byId['premium-bonds'], crumb: 'Premium Bonds calculator', script: 'calcs/premium-bonds.js', photo: 'thumb-premium-bonds', photoAlt: 'A couple on the sofa checking their savings on a laptop, with a money jar and coins on the table', areaBar: false, ofgem: false, explain: false,
     meta: `<span>Prize rate ${pct(P.rate)}</span><span>From NS&amp;I</span>`,
     title: 'Premium Bonds calculator: what would I really win?',
     description: `See what you'd typically win from Premium Bonds in a year, not just the average, and compare it with a savings account after tax. Uses NS&I's ${pct(P.rate)} prize fund rate and the real prize mix.`,
