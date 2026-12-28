@@ -438,6 +438,18 @@
   "kicker": "Guide"
  },
  {
+  "path": "uk/guides/energy-direct-debit-gone-up/",
+  "slug": "guides-energy-direct-debit-gone-up",
+  "headline": "Why has my energy Direct Debit gone up, and is it right?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/how-to-make-a-budget/",
+  "slug": "guides-how-to-make-a-budget",
+  "headline": "How to make a budget that actually works",
+  "kicker": "Guide"
+ },
+ {
   "path": "uk/guides/",
   "slug": "guides",
   "headline": "UK money guides: energy bills, tax, pensions and mortgages",

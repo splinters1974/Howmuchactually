@@ -839,11 +839,128 @@ export const financeGuide = guide({
   related: Object.assign(['lease-pcp-buy', 'car-cost-per-mile'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- Energy Direct Debit ----------
+const DD_P = T_.next, DD_PREV = T_.current;
+const DD_TYP = E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices: DD_P, monthly: 0, balance: 0 });
+const DD_OLD = E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices: DD_PREV, monthly: 0, balance: 0 });
+const DD_EXG = E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices: DD_P, monthly: 150, balance: 80 });
+export const ddGuide = guide({
+  path: 'uk/guides/energy-direct-debit-gone-up/', crumb: 'Energy Direct Debit',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>Prices from Ofgem</span>',
+  title: 'Why has my energy Direct Debit gone up, and is it right? | How Much Actually?',
+  description: `How suppliers set your energy Direct Debit, why it rises with the price cap from 1 January 2027, how to check it's fair, how to challenge it and how to get credit back.`,
+  h1: 'Why has my energy Direct Debit gone up, and is it right?',
+  standfirst: `A typical home's bill on the energy price cap is about 26% higher from 1 January 2027, so many suppliers are raising Direct Debits. For a typical home, a fair payment at the new prices is about ${gbp(DD_TYP.fair)} a month, up from about ${gbp(DD_OLD.fair)} at October to December prices. Here's how to check whether yours is right, and what to do if it isn't.`,
+  photo: 'photo-energy-direct-debit-1200', photoAlt: 'A man at his kitchen table checking his energy account on his phone, with a smart meter display and a bill beside him',
+  body: (L) => `
+  <h2>The short answer</h2>
+  <p>A fair Direct Debit is roughly what you'll use over the next year, at today's prices, less any credit you already have (or plus any debt), split into 12. If your payment is well above that, ask your supplier to lower it. If it's below, it's better to pay a bit more now than to build up debt over winter.</p>
+
+  <h2>Why it's going up now</h2>
+  <p>There are usually three reasons, and often more than one applies:</p>
+  <ul>
+    <li><strong>Prices have risen.</strong> On the price cap, electricity goes from ${DD_PREV.electricity.unit}p to ${DD_P.electricity.unit}p per kWh and gas from ${DD_PREV.gas.unit}p to ${DD_P.gas.unit}p from 1 January 2027 (GB average, Direct Debit). Your supplier will often review your payment around a price change. Our guide to <a href="${L('uk/guides/january-2027-energy-price-cap/')}">January's price rise</a> explains it in full.</li>
+    <li><strong>Your account is in debit.</strong> If you owe money, your supplier will usually spread it over the next 12 months, on top of what you're using.</li>
+    <li><strong>Your supplier expects you to use more.</strong> If it's working from estimated readings, it may be guessing high. A meter reading fixes that.</li>
+  </ul>
+
+  <h2>Being in debit in winter is normal</h2>
+  <p>Most homes use far more energy from November to March, but a Direct Debit is the same every month. So a well-set payment builds up credit in summer and uses it in winter. That means a small debit in February, or a credit balance in September, doesn't on its own mean your payment is wrong. What matters is where you'd be after a full year.</p>
+
+  <h2>How to check yours in five minutes</h2>
+  <ol>
+    <li><strong>Find your yearly use</strong> in kWh, on your annual statement or in your supplier's app. Ofgem's typical home uses 2,500 kWh of electricity and 9,500 kWh of gas.</li>
+    <li><strong>Note your balance</strong> today, and whether it's in credit or debit.</li>
+    <li><strong>Note your prices</strong>, the unit rates and daily standing charges, from your bill. On a fixed deal these won't change until it ends.</li>
+    <li><strong>Put them into our <a href="${L('uk/home-energy/energy-direct-debit-checker/')}">Direct Debit checker</a>.</strong> It works out a fair monthly payment and where your account would be after 12 more months at what you pay now.</li>
+  </ol>
+  <p>For example, a typical home paying £150 a month with £80 in credit should be paying about ${gbp(DD_EXG.fair)} at January's prices. At £150 it would end the year about ${gbp(-DD_EXG.yearEnd)} in debt.</p>
+
+  <h2>What the rules say</h2>
+  <p>Ofgem expects suppliers to base Direct Debits on accurate, up-to-date information, including your meter readings, and to set them so that any credit or debit is brought back towards zero over the next 12 months. Your supplier should explain how it worked out your payment if you ask.</p>
+  <p>If you've built up more credit than you need, you can ask for it back, and your supplier must refund it promptly. Keeping a modest buffer going into winter can still make sense.</p>
+
+  <h2>If you think it's too high</h2>
+  <ul>
+    <li><strong>Send a meter reading</strong>, with a photo, so your supplier isn't working from an estimate. A smart meter should do this for you; check it's sending readings.</li>
+    <li><strong>Ask how it was worked out.</strong> Ask for the yearly use and prices it used, and compare them with your own.</li>
+    <li><strong>Ask for a lower amount</strong> in the app or by phone, showing your own sums. Suppliers can refuse if your figure wouldn't cover what you use.</li>
+    <li><strong>Complain if it isn't sorted.</strong> Use your supplier's complaints process. After 8 weeks, or if you get a final answer you're unhappy with, you can go to the Energy Ombudsman for free.</li>
+  </ul>
+  <p>Don't cancel the Direct Debit to get round it. You'll usually lose the Direct Debit price, which is lower than paying on receipt of a bill, and you'll still owe what you use.</p>
+
+  <h2>If you're struggling to pay</h2>
+  <p>Contact your supplier before you fall behind and ask about a payment plan or any hardship support. Suppliers must take your ability to pay into account. Citizens Advice can help for free.</p>`,
+  sources: ext('https://www.ofgem.gov.uk/decision/direct-debit-market-compliance-review-progress-update', 'Ofgem: Direct Debit compliance review (balances returned towards zero over 12 months)') + ext('https://www.ofgem.gov.uk/sites/default/files/2024-03/Customer%20credit%20balance%20explanatory%20note.pdf', 'Ofgem: customer credit balances, Direct Debits based on accurate information') + ext('https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027', 'Ofgem: changes to the price cap, 1 January to 31 March 2027') + ext('https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges', 'Ofgem: price cap unit rates and standing charges') + ext('https://www.energyombudsman.org/', 'Energy Ombudsman') + ext('https://www.citizensadvice.org.uk/consumer/energy/energy-supply/', 'Citizens Advice: energy supply help'),
+  related: Object.assign(['energy-direct-debit', 'energy-bill-increase'], { heading: 'Work it out for your home' })
+});
+
+// ---------- Budget ----------
+const BUD_EX = E.budget({
+  income: [{ amount: 2400, per: 'month' }, { amount: 1650, per: 'month' }],
+  spend: [
+    { group: 'Home', amount: 1150, per: 'month', label: 'Rent or mortgage' }, { group: 'Home', amount: 175, per: 'month', label: 'Council tax' }, { group: 'Home', amount: Math.round(DD_TYP.fair), per: 'month', label: 'Gas and electricity' },
+    { group: 'Food', amount: 110, per: 'week', label: 'Food shopping' }, { group: 'Getting around', amount: 650, per: 'year', label: 'Car insurance' }, { group: 'Getting around', amount: 160, per: 'month', label: 'Fuel' },
+    { group: 'Treats', amount: 1800, per: 'year', label: 'Holidays' }, { group: 'Treats', amount: 600, per: 'year', label: 'Christmas and birthdays' }, { group: 'Treats', amount: 65, per: 'month', label: 'Subscriptions' }
+  ]
+});
+const YEARLY = 650 + 1800 + 600;
+export const budgetGuide = guide({
+  path: 'uk/guides/how-to-make-a-budget/', crumb: 'How to make a budget',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>About 5 minutes to read</span>',
+  title: 'How to make a budget that actually works (UK) | How Much Actually?',
+  description: 'A simple way to budget: work from take-home pay, turn every bill into a monthly figure, plan for the yearly ones, and cut the big three before the small stuff. With a free budget planner.',
+  h1: 'How to make a budget that actually works',
+  standfirst: "Budgets usually go wrong in one of two ways: they miss the bills that only come once a year, or they try to cut lots of small things instead of a few big ones. Here's a way of doing it that avoids both, and takes about half an hour.",
+  photo: 'photo-budget-planner-1200', photoAlt: 'A couple at their dining table working through their budget with a notebook, calculator and laptop',
+  body: (L) => `
+  <h2>1. Start with what actually reaches your account</h2>
+  <p>Use your take-home pay, after tax, National Insurance, pension and any student loan, not your salary. Add Child Benefit, other benefits and anything else that comes in regularly. If your pay varies, use a typical month, not your best one. Not sure of the figure? Our <a href="${L('uk/money/take-home-pay-calculator/')}">take-home pay calculator</a> works it out.</p>
+
+  <h2>2. Get your real spending from your bank statements</h2>
+  <p>Go through the last two or three months of statements and list every regular payment: Direct Debits, standing orders, card subscriptions, and the rough amount you spend on food and fuel. People who guess usually come in low. Most find at least one subscription or payment they'd forgotten about.</p>
+
+  <h2>3. Turn everything into the same period</h2>
+  <p>Bills come weekly, monthly, quarterly and yearly, so put them all on the same footing. A month is easiest, because most pay and bills are monthly. A weekly amount times 52 and divided by 12 gives the monthly figure (it's not times 4, which leaves out about one month a year). A yearly bill divided by 12 is what to set aside each month.</p>
+
+  <h2>4. Don't forget the yearly bills</h2>
+  <p>This is where most budgets go wrong. Car insurance, the TV licence, holidays, Christmas and birthdays don't show up every month, so they're easy to leave out, and then they arrive as a shock. In our example below they add up to ${gbp(YEARLY)} a year, or ${gbp(YEARLY / 12)} a month that needs putting aside. A separate savings pot for them, topped up each payday, takes the sting out.</p>
+
+  <h2>5. Look at the biggest three costs first</h2>
+  <p>For most homes the biggest costs are housing, food and energy or the car. A small saving on one of those usually beats cancelling lots of little things. Ask, for each one: am I on the best deal I can get, and is there a cheaper way to get the same thing? For example, check your <a href="${L('uk/home-energy/energy-direct-debit-checker/')}">energy Direct Debit is right</a>, look at your <a href="${L('uk/money/council-tax-band-checker/')}">council tax band</a>, and see <a href="${L('uk/money/subscription-cost-calculator/')}">which subscriptions you could cancel</a>.</p>
+
+  <h2>A worked example</h2>
+  <p>A couple taking home £2,400 and £1,650 a month, renting for £1,150, with a car and a typical energy bill. Every figure here is an example, not an average.</p>
+  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Example monthly budget</caption>
+    <thead><tr><th scope="col" style="text-align:left">A month</th><th scope="col">Amount</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left">Comes in</td><td>${gbp(BUD_EX.income)}</td></tr>
+      ${Object.entries(BUD_EX.groups).map(([g, v]) => `<tr><td style="text-align:left">${g}</td><td>${gbp(v)}</td></tr>`).join('')}
+      <tr class="total-row"><td style="text-align:left">Left over</td><td>${gbp(BUD_EX.left)}</td></tr>
+    </tbody></table>
+  <p>Food at £110 a week is ${gbp(110 * 52 / 12)} a month, not £440. And the three yearly bills alone need ${gbp(YEARLY / 12)} a month. Leave them out and this couple would think they had ${gbp(BUD_EX.left + YEARLY / 12)} spare, and be caught out in the summer.</p>
+
+  <h2>What about rules like 50/30/20?</h2>
+  <p>The 50/30/20 rule says spend about half your take-home pay on needs, 30% on wants and 20% on saving or paying off debt. It's a useful sense check, but for many people in the UK, housing alone takes more than half their pay. Don't feel you've failed if your numbers don't fit. What matters is that more comes in than goes out, and that you know where it goes.</p>
+
+  <h2>If it doesn't add up</h2>
+  <p>If you're spending more than comes in, start with the biggest costs, and check you're getting all the help you're entitled to: a benefits check takes ten minutes on MoneyHelper. If you're behind on bills or borrowing to get by, free, confidential debt advice from MoneyHelper, StepChange or Citizens Advice can help, and it's worth talking to them early.</p>
+
+  <h2>Do it now</h2>
+  <p>Our <a href="${L('uk/money/budget-planner/')}">budget planner</a> does the sums for you. Put in each amount the way you pay it, weekly, monthly or yearly, and it turns everything into a monthly figure and shows your three biggest costs. Nothing you type is saved or sent anywhere.</p>`,
+  sources: ext('https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner', 'MoneyHelper: budget planner and budgeting help') + ext('https://www.moneyhelper.org.uk/en/benefits/benefits-calculator', 'MoneyHelper: benefits calculator') + ext('https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator', 'MoneyHelper: free debt advice locator') + ext('https://www.stepchange.org/', 'StepChange: free debt advice') + ext('https://www.citizensadvice.org.uk/debt-and-money/', 'Citizens Advice: debt and money'),
+  related: Object.assign(['budget-planner', 'take-home-pay'], { heading: 'Work it out for yourself' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'UK money guides: energy bills, tax, savings, pensions and mortgages | How Much Actually?', description: 'Plain-English guides with real figures: tax on the State Pension and savings from April 2027, fixed mortgages ending, the January price cap rise and the £100k tax trap. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/energy-direct-debit-gone-up/')}"><img src="${L('assets/img/photo-energy-direct-debit-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>Why has my energy Direct Debit gone up, and is it right?</h2><p>How suppliers set your payment, why it rises in January, how to check it's fair, and how to get credit back.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/how-to-make-a-budget/')}"><img src="${L('assets/img/photo-budget-planner-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>How to make a budget that actually works</h2><p>Work from take-home pay, plan for the yearly bills, and cut the big three before the small stuff.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/what-nursery-really-costs/')}"><img src="${L('assets/img/photo-nursery-play-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>What does nursery really cost?</h2><p>How the free hours and Tax-Free Childcare cut the bill in England, who qualifies, the extra charges to ask about, and a worked example.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-an-electric-car-cheaper-to-run/')}"><img src="${L('assets/img/photo-ev-charging-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Is an electric car cheaper to run than petrol?</h2><p>Home, street and rapid charging against petrol, vehicle tax, the Electric Car Grant and the 3p-a-mile charge from 2028.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/lease-pcp-or-buy-car-finance-explained/')}"><img src="${L('assets/img/photo-car-finance-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Lease, PCP or buy? Car finance explained</h2><p>What each really costs, your right to hand a car back, and where car finance commission claims stand now.</p><div class="guide-meta">6 min read · Reviewed 27 December 2026</div></div></a>

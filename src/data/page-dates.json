@@ -28,7 +28,7 @@
   "date": "2026-12-28"
  },
  "uk/guides/": {
-  "hash": "8ff8bc18cff2b457",
+  "hash": "f5b79a7ea56239f6",
   "date": "2026-12-28"
  },
  "uk/money/": {
@@ -60,7 +60,7 @@
   "date": "2026-12-28"
  },
  "uk/home-energy/energy-bill-increase/": {
-  "hash": "291c51c9f8a30bf0",
+  "hash": "334a263ca0c0faf9",
   "date": "2026-12-28"
  },
  "uk/home-energy/fixed-vs-variable-energy/": {
@@ -132,7 +132,7 @@
   "date": "2026-12-28"
  },
  "uk/money/subscription-cost-calculator/": {
-  "hash": "db33362ee7f5309f",
+  "hash": "93e11e757c23c070",
   "date": "2026-12-28"
  },
  "uk/money/tv-and-broadband-cost/": {
@@ -264,15 +264,15 @@
   "date": "2026-12-28"
  },
  "uk/home-energy/energy-direct-debit-checker/": {
-  "hash": "e5e8fedbd8557ddd",
+  "hash": "09495b70fbf9fd28",
   "date": "2026-12-28"
  },
  "uk/money/budget-planner/": {
-  "hash": "4aba2737c0975640",
+  "hash": "d7db9dc6b149cb8a",
   "date": "2026-12-28"
  },
  "uk/money/take-home-pay-calculator/": {
-  "hash": "8771ca035801b4cc",
+  "hash": "eb36126a6245529b",
   "date": "2026-12-28"
  },
  "uk/money/council-tax-band-checker/": {
@@ -293,6 +293,14 @@
  },
  "uk/car/train-commute-cost-calculator/": {
   "hash": "a080dced4bda31d1",
+  "date": "2026-12-28"
+ },
+ "uk/guides/energy-direct-debit-gone-up/": {
+  "hash": "1aabdeebaf782585",
+  "date": "2026-12-28"
+ },
+ "uk/guides/how-to-make-a-budget/": {
+  "hash": "5cfc0064b357066b",
   "date": "2026-12-28"
  }
 }
