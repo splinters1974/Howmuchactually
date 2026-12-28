@@ -900,7 +900,7 @@ export const ddGuide = guide({
 const BUD_EX = E.budget({
   income: [{ amount: 2400, per: 'month' }, { amount: 1650, per: 'month' }],
   spend: [
-    { group: 'Home', amount: 1150, per: 'month', label: 'Rent or mortgage' }, { group: 'Home', amount: 175, per: 'month', label: 'Council tax' }, { group: 'Home', amount: Math.round(DD_TYP.fair), per: 'month', label: 'Gas and electricity' },
+    { group: 'Home', amount: 1800, per: 'month', label: 'Rent or mortgage' }, { group: 'Home', amount: 175, per: 'month', label: 'Council tax' }, { group: 'Home', amount: Math.round(DD_TYP.fair), per: 'month', label: 'Gas and electricity' },
     { group: 'Food', amount: 110, per: 'week', label: 'Food shopping' }, { group: 'Getting around', amount: 650, per: 'year', label: 'Car insurance' }, { group: 'Getting around', amount: 160, per: 'month', label: 'Fuel' },
     { group: 'Treats', amount: 1800, per: 'year', label: 'Holidays' }, { group: 'Treats', amount: 600, per: 'year', label: 'Christmas and birthdays' }, { group: 'Treats', amount: 65, per: 'month', label: 'Subscriptions' }
   ]
@@ -932,7 +932,7 @@ export const budgetGuide = guide({
   <p>For most homes the biggest costs are housing, food and energy or the car. A small saving on one of those usually beats cancelling lots of little things. Ask, for each one: am I on the best deal I can get, and is there a cheaper way to get the same thing? For example, check your <a href="${L('uk/home-energy/energy-direct-debit-checker/')}">energy Direct Debit is right</a>, look at your <a href="${L('uk/money/council-tax-band-checker/')}">council tax band</a>, and see <a href="${L('uk/money/subscription-cost-calculator/')}">which subscriptions you could cancel</a>.</p>
 
   <h2>A worked example</h2>
-  <p>A couple taking home £2,400 and £1,650 a month, renting for £1,150, with a car and a typical energy bill. Every figure here is an example, not an average.</p>
+  <p>A couple taking home £2,400 and £1,650 a month, renting for £1,800, with a car and a typical energy bill. Every figure here is an example, not an average.</p>
   <table class="period-table num" style="max-width:560px"><caption class="sr-only">Example monthly budget</caption>
     <thead><tr><th scope="col" style="text-align:left">A month</th><th scope="col">Amount</th></tr></thead>
     <tbody>
