@@ -197,7 +197,7 @@ calcPage({
     <fieldset><legend>How often</legend><div class="form-row">${field('loads', 'Loads a week', 4, 'loads', { step: 1 })}</div></fieldset>
     <fieldset><legend>Thinking of buying a heated airer?</legend>
       <div class="form-row">${field('aprice', 'Price of the airer', 60, '£', { step: 5, hint: 'An example. Put in the price of the one you\'re looking at' })}<div><label for="anow">Instead of using</label><select id="anow"><option value="vent">A vented dryer</option><option value="cond" selected>A condenser dryer</option><option value="hp">A heat pump dryer</option></select></div></div></fieldset>`,
-  result: `${resultHead()}<ul class="bars num" data-out="bars"></ul>${periodTable(['Cheapest', 'Dearest'])}<div class="result-panel" style="margin-top:14px" data-out="payback"></div>`,
+  result: `${resultHead()}<h2 class="side-h">Cost per load</h2><ul class="bars num" data-out="bars"></ul>${periodTable(['Cheapest', 'Dearest'])}<div class="result-panel" style="margin-top:14px" data-out="payback"></div>`,
   changes: `<ul><li>Drying clothes on an airer puts a lot of water into the air. Opening a window or running a dehumidifier alongside it costs a little more, but it helps keep mould away.</li><li>Dryers use less on a half load, but not half as much, so you get the most for your money from full loads.</li><li>A fast spin (1,400rpm or more) gets more water out before you start, which makes every method cheaper.</li></ul>`,
   method: "<p>For the airer and the dehumidifier, we multiply the power in kilowatts by the hours and by your price per kWh, then add any extra heating you've told us about (gas, allowing for an 85% efficient boiler, or electric). For the dryers, we multiply the kWh per full load by your price. The dryer figures are manufacturer examples for a full load of cottons, and real cycles vary with the load and the programme.</p>",
   sources: ext('https://www.currys.co.uk/techtalk/kitchen-and-home/appliances-advice/run-tumble-dryer-cost.html', 'Currys: example kWh per load for 9kg vented, condenser and heat pump dryers'),
@@ -298,8 +298,8 @@ calcPage({
     <fieldset><legend>Check against your bill (optional)</legend>
       <div class="form-row">${field('billkwh', 'Electricity you use a year', '', 'kWh', { step: 50, hint: "It's on your annual statement or in your supplier's app. We'll show what your list has missed" })}</div></fieldset>`,
   result: `<span class="tag" data-out="rate-label">At 26.32p/kWh</span>
-    <div class="total-box" style="margin-top:12px"><div><small>Estimated this month</small><div class="big num" data-out="month">–</div></div><div style="text-align:right"><small>Per year at this rate</small><div class="num" style="font-size:1.3rem;font-weight:800" data-out="year">–</div></div></div>
-    <ul class="bars num" data-out="bars"></ul>
+    <div class="total-box" style="margin-top:12px"><div><small>Estimated a month</small><div class="big num" data-out="month">–</div></div><div style="text-align:right"><small>Per year at this rate</small><div class="num" style="font-size:1.3rem;font-weight:800" data-out="year">–</div></div></div>
+    <h2 class="side-h">Cost a month</h2><ul class="bars num" data-out="bars"></ul>
     <div class="result-panel" style="margin-top:12px" data-out="recon" hidden></div>
     <p class="hint" style="margin-top:12px">We've worked out each appliance at full power, so these are the most they're likely to cost. Add your yearly use from your bill and we'll show what's missing, like the fridge, lights and things on standby.</p>`,
   changes: `<ul><li>Heating and drying take over in winter, so the same home can easily cost twice as much in January as in July.</li><li>How you pay makes a small difference. Tap "Change" at the top of the calculator to see prepayment, or paying when the bill arrives.</li></ul>`,
