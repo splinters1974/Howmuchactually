@@ -641,7 +641,7 @@ const nTerm = E.nurseryCost({ ...NX, stretched: false });
 
 export const nurseryGuide = guide({
   path: 'uk/guides/what-nursery-really-costs/', crumb: 'What nursery really costs',
-  published: '2027-01-01', reviewed: '27 December 2026',
+  published: '2026-12-28', reviewed: '28 December 2026',
   meta: '<span>Reviewed 27 December 2026</span><span>England, 2026/27</span><span>Examples, not advice</span>',
   title: 'What does nursery really cost? Free hours and Tax-Free Childcare explained (England) | How Much Actually?',
   description: 'How the 15 and 30 free hours and Tax-Free Childcare cut a nursery bill in England, who qualifies, the £100,000 limit, the extra charges to ask about, and a worked example for a working couple.',
