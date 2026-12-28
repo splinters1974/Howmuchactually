@@ -40,7 +40,7 @@ calcPage({
   description: 'Work out the full cost of moving house in England, Scotland, Wales or Northern Ireland: Stamp Duty, LBTT or LTT, solicitor, survey, estate agent, mortgage fees and removals.',
   h1: 'How much will it cost to move house, including Stamp Duty?',
   answer: `<strong>Stamp Duty is usually the biggest bill.</strong> On a £300,000 home in England it's ${gbp(E.propertyTax({ price: 300000 }).tax)}, or nothing if you're a first-time buyer. In Scotland the same home costs ${gbp(E.propertyTax({ nation: 'sco', price: 300000 }).tax)} in tax, and in Wales ${gbp(E.propertyTax({ nation: 'wal', price: 300000 }).tax)}. Then come the solicitor, survey, mortgage fees, removals and, if you're selling, the estate agent. Put in your price and your quotes, and we'll add it all up.`,
-  photo: 'thumb-savings', photoAlt: 'Coins and a savings jar',
+  photo: 'thumb-moving-house', photoAlt: 'Packed boxes and a set of house keys in a hallway',
   inputs: `<fieldset><legend>The home you're buying</legend>
       <div class="form-row">${sel('nation', 'Where is it?', [['eng', 'England'], ['ni', 'Northern Ireland'], ['sco', 'Scotland'], ['wal', 'Wales']])}${field('price', 'Price', 300000, '£', { step: 5000 })}</div>
       <label class="check"><input type="checkbox" id="ftb"> I'm a first-time buyer <span class="hint">(everyone buying with you must be too)</span></label>
@@ -82,7 +82,7 @@ calcPage({
   description: 'Work out your monthly mortgage payment, the total interest, and how much time and money overpaying each month or paying a lump sum would save you.',
   h1: 'What will my mortgage cost, and is it worth overpaying?',
   answer: `<strong>Overpaying even a little makes a big difference.</strong> A £200,000 mortgage at 4.5% over 25 years costs about ${gbp(mDefault.payment)} a month and ${gbp(mDefault.plain.interest)} in interest. Paying an extra £100 a month would clear it ${yrsMonths(mDefault.monthsSaved)} sooner and save about ${gbp(mDefault.interestSaved)}. Before you overpay, check your deal for early repayment charges.`,
-  photo: 'thumb-savings', photoAlt: 'Coins and a savings jar',
+  photo: 'thumb-mortgage', photoAlt: 'Someone reading a mortgage statement at a laptop',
   inputs: `<fieldset><legend>Your mortgage</legend>
       <div class="form-row">${field('loan', 'How much you owe', 200000, '£', { step: 1000 })}${field('rate', 'Interest rate', 4.5, '% a year', { step: 0.05 })}</div>
       <div class="form-row">${field('years', 'Years left to pay', 25, 'years', { step: 1 })}${sel('type', 'Type', [['rep', 'Repayment'], ['io', 'Interest-only']])}</div>
@@ -102,7 +102,7 @@ calcPage({
 
 // LEASE, PCP OR BUY
 calcPage({
-  calc: byId['lease-pcp-buy'], crumb: 'Lease, PCP or buy', script: 'calcs/carfinance.js', areaBar: false, ofgem: false, explain: false,
+  calc: byId['lease-pcp-buy'], photo: 'thumb-car-finance', photoAlt: 'Car keys and a finance agreement on a kitchen table, with a car parked outside the window', crumb: 'Lease, PCP or buy', script: 'calcs/carfinance.js', areaBar: false, ofgem: false, explain: false,
   meta: '<span>Your own quotes</span><span>Compared over the same length of time</span>',
   title: 'Lease vs PCP vs buying a car: which is cheapest? UK calculator | How Much Actually?',
   description: 'Compare a car lease (PCH), a PCP deal and buying outright over the same period, counting deposits, fees, final payments, mileage charges and what the car is worth at the end.',

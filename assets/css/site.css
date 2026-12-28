@@ -448,6 +448,12 @@ details.faq p { margin: 4px 0 12px; color: var(--ink); }
 .topic:hover { border-color: var(--navy-900); color: var(--navy-900); }
 .hub-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; margin: 32px 0 20px; }
 @media (max-width: 860px) { .hub-list { grid-template-columns: 1fr; } }
+.az-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 8px; }
+.az-nav a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); font-weight: 800; color: var(--navy-900); text-decoration: none; }
+.az-nav a:hover { border-color: var(--navy-900); }
+.az-list { margin: 8px 0 20px; }
+.az-list .hub-group ul { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+@media (max-width: 860px) { .az-list .hub-group ul { grid-template-columns: 1fr; } }
 .hub-group h2 { font-size: 1.25rem; margin: 18px 0 10px; scroll-margin-top: 90px; }
 .hub-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .hub-group a { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); text-decoration: none; color: var(--ink); }

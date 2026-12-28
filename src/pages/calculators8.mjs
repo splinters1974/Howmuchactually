@@ -36,7 +36,7 @@ export const pages8 = [
   const ex = E.membershipValue(GYM_EX);
   const twice = E.membershipValue({ ...GYM_EX, visitsMonth: 2 });
   return calcPage({
-    calc: byId['gym-membership'], crumb: 'Gym membership', script: 'calcs/gym.js', areaBar: false, explain: false, ofgem: false,
+    calc: byId['gym-membership'], photo: 'thumb-gym', photoAlt: 'Dumbbells and weights machines in a bright gym', crumb: 'Gym membership', script: 'calcs/gym.js', areaBar: false, explain: false, ofgem: false,
     meta: '<span>Your own figures</span><span>New subscription rules from 1 January 2027</span>',
     title: 'Is my gym membership worth it? Cost per visit calculator UK',
     description: 'Work out what each gym visit really costs you, how often you need to go for a membership to beat paying as you go, and what a minimum term locks you into.',
@@ -62,7 +62,7 @@ export const pages8 = [
   const r = E.jobCompare({ ...JOB_EX.now, pencePerMile: PPM }, { ...JOB_EX.offer, pencePerMile: PPM });
   const extraGross = JOB_EX.offer.gross - JOB_EX.now.gross;
   return calcPage({
-    calc: byId['new-job'], crumb: 'New job: is it worth it?', script: 'calcs/new-job.js', areaBar: false, explain: false, ofgem: false,
+    calc: byId['new-job'], photo: 'thumb-job-offer', photoAlt: 'A woman at a desk at home thinking over a job offer on her laptop', crumb: 'New job: is it worth it?', script: 'calcs/new-job.js', areaBar: false, explain: false, ofgem: false,
     meta: `<span>Tax year ${E.TAX.year}</span><span>Your own figures</span>`,
     title: 'Is the new job worth it? Salary and commute comparison calculator UK',
     description: 'Compare your job now with a job offer: take-home pay after tax, National Insurance, pension and student loan, minus commuting costs, plus what you earn for every hour including travel.',

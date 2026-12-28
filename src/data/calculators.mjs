@@ -15,6 +15,9 @@ export const CALCS = [
   { id: 'economy-7', path: 'uk/home-energy/economy-7/', q: 'Is Economy 7 worth it for me?', short: "Find out whether you use enough at night for cheaper night rates to pay.", tag: 'Bills', cluster: 'bills', impact: 'big', thumb: 'photo-smart-meter-720',
     keys: ['economy 7', 'e7', 'night rate', 'off peak', 'time of use', 'storage heater', 'night storage', 'storage heaters', 'off-peak'],
     score: { base: 0, use_e7: 9, heat_electric: 4 }, why: { use_e7: "You're on Economy 7, so how much you use at night decides whether it's worth it.", heat_electric: 'With electric heating, cheap night rates can pay off if you can heat overnight.' } },
+  { id: 'energy-direct-debit', path: 'uk/home-energy/energy-direct-debit-checker/', q: 'Is my energy Direct Debit right?', short: 'Check whether you pay too much or too little each month, with your balance and the 2027 price cap.', tag: 'Bills', cluster: 'bills', impact: 'big', thumb: 'thumb-energy-bill-couple',
+    keys: ['direct debit', 'energy direct debit', 'monthly payment', 'payment too high', 'direct debit too high', 'direct debit increase', 'credit balance', 'in credit', 'in debit', 'energy debt', 'refund credit', 'energy account balance'],
+    score: { base: 2, goal_jan: 6 }, why: { base: 'Suppliers often change Direct Debits after prices change. Check the new figure is fair.', goal_jan: 'Prices rise on 1 January, so many Direct Debits are being reset now.' } },
   { id: 'low-standing-charge', path: 'uk/home-energy/low-standing-charge-tariff/', q: 'Would a low standing charge tariff save me money?', short: 'See whether a lower daily charge and higher unit rate would cost you more or less.', tag: 'Bills', cluster: 'bills', impact: 'medium', thumb: 'photo-smart-meter-720',
     keys: ['standing charge', 'standing charges', 'daily charge', 'low standing charge', 'no standing charge', 'zero standing charge', 'low user', 'low use', 'small flat'],
     score: { base: 1 }, why: { base: 'Standing charges are the most complained-about part of energy bills.' } },
@@ -27,7 +30,7 @@ export const CALCS = [
   { id: 'electric-blanket-vs-heating', path: 'uk/home-energy/electric-blanket-running-costs/', q: 'Electric blanket or heating the room?', short: 'What each costs for an evening, and over a whole winter.', tag: 'Heating', cluster: 'heating', impact: 'medium', thumb: 'photo-home-heating-720',
     keys: ['blanket', 'heated throw', 'throw', 'bed'],
     score: { base: 0, use_blanket: 4, use_heater: 2 }, why: { use_blanket: 'See how much a blanket saves compared with heating the room.', use_heater: 'A blanket can keep you as cosy as a heater for a fraction of the cost.' } },
-  { id: 'shower-cost', path: 'uk/home-energy/shower-cost/', q: 'How much does a shower cost, and is a bath cheaper?', short: 'The cost of a shower, with the water, and what a shorter one saves.', tag: 'Hot water', cluster: 'water', impact: 'medium', thumb: 'photo-family-kitchen-720',
+  { id: 'shower-cost', path: 'uk/home-energy/shower-cost/', q: 'How much does a shower cost, and is a bath cheaper?', short: 'The cost of a shower, with the water, and what a shorter one saves.', tag: 'Hot water', cluster: 'water', impact: 'medium', thumb: 'thumb-shower-cost',
     keys: ['shower', 'bath', 'hot water', 'water bill', 'water meter', 'water company', 'water rates', 'sewerage', 'metered', 'immersion', 'immersion heater'],
     score: { base: 2, use_eshower: 5, goal_cut: 1 }, why: { use_eshower: 'An electric shower uses more power than almost anything else in your home.', base: 'Hot water is a bigger part of most bills than people expect.' } },
   { id: 'heated-airer-vs-tumble-dryer', path: 'uk/home-energy/heated-airer-vs-tumble-dryer/', q: 'Heated airer or tumble dryer: which is cheaper?', short: 'What it costs to dry a load on an airer, in a tumble dryer or with a dehumidifier.', tag: 'Laundry', cluster: 'water', impact: 'medium', thumb: 'thumb-laundry',
@@ -48,7 +51,7 @@ export const CALCS = [
   { id: 'appliance-running-costs', path: 'uk/home-energy/appliance-running-costs/', q: 'What does any appliance cost to run?', short: "Put in the watts from the label and how long it's on, and we'll do the rest.", tag: 'Any appliance', cluster: 'kitchen', impact: 'small', thumb: 'photo-kitchen-720',
     keys: ['appliance', 'kettle', 'tv', 'telly', 'kwh', 'watts', 'electricity cost', 'fridge', 'computer', 'freezer', 'fridge freezer', 'chest freezer', 'toaster', 'microwave', 'games console', 'console', 'ps5', 'playstation', 'xbox', 'nintendo', 'vacuum', 'vacuum cleaner', 'hoover', 'hair dryer', 'hairdryer', 'straighteners', 'hair straighteners', 'pc', 'gaming pc', 'router', 'wifi router', 'led', 'bulb', 'bulbs', 'light bulb', 'lighting', 'standby', 'fan', 'iron', 'coffee machine', 'bread maker', 'blender'],
     score: { base: 1 }, why: { base: 'For anything else you plug in.' } },
-  { id: 'device-charging', path: 'uk/home-energy/device-charging-cost/', q: 'How much does it cost to charge my devices?', short: 'What it costs to charge your phone, tablet, laptop or e-bike over a year.', tag: 'Gadgets', cluster: 'kitchen', impact: 'small', thumb: 'photo-kitchen-720',
+  { id: 'device-charging', path: 'uk/home-energy/device-charging-cost/', q: 'How much does it cost to charge my devices?', short: 'What it costs to charge your phone, tablet, laptop or e-bike over a year.', tag: 'Gadgets', cluster: 'kitchen', impact: 'small', thumb: 'thumb-device-charging',
     keys: ['charge', 'charging', 'phone', 'iphone', 'ipad', 'tablet', 'laptop', 'macbook', 'devices', 'e-bike', 'ebike', 'scooter', 'watch', 'gadgets'],
     score: { base: 1, use_ebike: 4 }, why: { base: 'Good news: phones and tablets cost very little to charge.', use_ebike: 'An e-bike costs more to charge than a phone, but still far less than petrol.' } },
   { id: 'heat-pump-worth-it', path: 'uk/home-energy/is-a-heat-pump-worth-it/', q: 'Is a heat pump worth it?', short: 'Running costs against your boiler, the £7,500 grant, and how long it takes to pay back.', tag: 'Worth it?', cluster: 'upgrades', impact: 'big', thumb: 'thumb-heat-pump',
@@ -57,13 +60,13 @@ export const CALCS = [
   { id: 'new-boiler', path: 'uk/home-energy/is-a-new-boiler-worth-it/', q: 'Is a new boiler worth it?', short: 'What a more efficient boiler would save on gas, and how long it takes to pay for itself.', tag: 'Worth it?', cluster: 'upgrades', impact: 'big', thumb: 'thumb-new-boiler',
     keys: ['boiler', 'new boiler', 'replace boiler', 'boiler replacement', 'combi', 'condensing', 'old boiler', 'boiler efficiency', 'gas boiler', 'central heating'],
     score: { base: 0, goal_buy: 6, heat_gas: 2, heat_heatpump: -20 }, why: { goal_buy: 'A new boiler costs thousands, so check what it really saves first.', heat_gas: 'An old boiler can waste a third of the gas you pay for.' } },
-  { id: 'solar-panels-worth-it', path: 'uk/home-energy/are-solar-panels-worth-it/', q: 'Are solar panels worth it?', short: 'What panels could save you, what you\'d earn, and how long they take to pay back.', tag: 'Worth it?', cluster: 'upgrades', impact: 'big', thumb: 'thumb-solar-home',
+  { id: 'solar-panels-worth-it', path: 'uk/home-energy/are-solar-panels-worth-it/', q: 'Are solar panels worth it?', short: 'What panels could save you, what you\'d earn, and how long they take to pay back.', tag: 'Worth it?', cluster: 'upgrades', impact: 'big', thumb: 'thumb-solar-roof',
     keys: ['solar', 'panels', 'pv', 'battery', 'export', 'seg'],
     score: { base: 0, goal_buy: 6, use_solar: 4 }, why: { goal_buy: 'A typical system costs £7,000 or more, so it\'s worth knowing when you\'d get it back.', use_solar: 'Already have panels? See whether adding a battery would pay.' } },
   { id: 'christmas-lights', path: 'uk/home-energy/christmas-lights-cost/', q: 'How much do Christmas lights cost to run?', short: 'What your lights cost to run from 1 December to Twelfth Night.', tag: 'Christmas', cluster: 'christmas', impact: 'small', thumb: 'photo-home-heating-720', seasonal: true,
     keys: ['christmas lights', 'fairy lights', 'lights', 'inflatable', 'decorations'],
     score: { base: 1, goal_xmas: 8 }, why: { goal_xmas: 'LEDs cost pennies a day. Old-style bulbs cost a lot more.', base: 'A quick one to check this month.' } },
-  { id: 'christmas-dinner', path: 'uk/home-energy/cost-of-cooking-christmas-dinner/', q: 'What does Christmas dinner cost to cook?', short: 'What the big meal costs to cook, from the turkey to the pudding.', tag: 'Christmas', cluster: 'christmas', impact: 'small', thumb: 'photo-family-kitchen-720', seasonal: true,
+  { id: 'christmas-dinner', path: 'uk/home-energy/cost-of-cooking-christmas-dinner/', q: 'What does Christmas dinner cost to cook?', short: 'What the big meal costs to cook, from the turkey to the pudding.', tag: 'Christmas', cluster: 'christmas', impact: 'small', thumb: 'thumb-family-evening', seasonal: true,
     keys: ['christmas dinner', 'turkey', 'roast', 'christmas'],
     score: { base: 0, goal_xmas: 8 }, why: { goal_xmas: 'See what the big day costs to cook. It\'s less than you might think.', base: 'Seasonal: worth a quick check this month.' } },
   // ---- Money & bills ----
@@ -76,7 +79,7 @@ export const CALCS = [
   { id: 'habit-savings', area: 'money', path: 'uk/money/what-would-i-save-if-i-quit/', q: 'What would I save if I quit?', short: 'Coffees, cigarettes, drinks or takeaways: see what stopping or cutting down saves over a month and a year.', tag: 'Money', cluster: 'saving', impact: 'medium', thumb: 'thumb-savings-jar',
     keys: ['habit', 'give up', 'giving up', 'quit', 'stop', 'cut down', 'resolution', 'new year', 'resolutions', 'lent', 'stoptober', 'coffee', 'costa', 'starbucks', 'latte', 'smoking', 'cigarettes', 'vape', 'alcohol', 'dry january', 'beer', 'wine', 'pub', 'takeaway', 'lunch', 'save money'],
     score: { base: 1, goal_cut: 4 }, why: { base: 'Small things you buy every week add up to more than you might expect.', goal_cut: 'See what one small change is worth over a year.' } },
-  { id: 'bill-split', area: 'money', path: 'uk/money/moving-in-together-bill-split/', q: 'Moving in together: how should we split the bills?', short: 'Split rent and bills by take-home pay, 50/50 or your own way, and see what you each have left.', tag: 'Money', cluster: 'subscriptions', impact: 'big', thumb: 'thumb-planning',
+  { id: 'bill-split', area: 'money', path: 'uk/money/moving-in-together-bill-split/', q: 'Moving in together: how should we split the bills?', short: 'Split rent and bills by take-home pay, 50/50 or your own way, and see what you each have left.', tag: 'Money', cluster: 'subscriptions', impact: 'big', thumb: 'thumb-moving-in-couple',
     keys: ['split bills', 'split', 'splitting', 'share bills', 'couple', 'couples', 'partner', 'moving in', 'moving in together', 'living together', 'rent', 'mortgage', 'household bills', 'council tax', '50/50', 'joint account', 'fair', 'take home', 'housemate', 'girlfriend', 'boyfriend', 'husband', 'wife', 'valentine'],
     score: { base: 1, goal_cut: 2, goal_buy: 3 }, why: { base: 'Settle who pays what before you move in, not after.', goal_buy: 'See what you each have left before you take on a home together.' } },
   { id: 'tv-broadband', area: 'money', path: 'uk/money/tv-and-broadband-cost/', q: 'What am I really paying for TV and broadband?', short: 'See what your package costs over the next year, and whether switching now or later would save you money.', tag: 'Money', cluster: 'contracts', impact: 'big', thumb: 'thumb-broadband',
@@ -88,7 +91,10 @@ export const CALCS = [
   { id: 'pay-rise', area: 'money', path: 'uk/money/pay-rise-take-home-calculator/', q: 'How much of my pay rise will I actually keep?', short: 'See what a pay rise really adds to your take-home pay, after tax, National Insurance, pension and student loan.', tag: 'Money', cluster: 'pay', impact: 'medium', thumb: 'thumb-payslip',
     keys: ['pay rise', 'payrise', 'salary', 'take home', 'take-home', 'tax', 'income tax', 'national insurance', 'ni', 'net pay', 'wage', 'promotion', 'bonus', 'student loan', '100k', 'scotland', 'scottish tax'],
     score: { base: 1 }, why: { base: 'Useful any time a pay rise or a new job is on the table.' } },
-  { id: 'new-job', area: 'money', path: 'uk/money/is-a-new-job-worth-it/', q: 'Is the new job worth it?', short: 'Compare take-home pay after tax, pension and the commute, and what you earn for every hour including travel.', tag: 'Money', cluster: 'pay', impact: 'medium', thumb: 'thumb-new-job',
+  { id: 'nursery', area: 'money', path: 'uk/money/nursery-costs-calculator/', q: 'What will nursery really cost us?', short: 'Your nursery bill after the free hours and Tax-Free Childcare, what is left of your pay, and the £100,000 cliff edge.', tag: 'Money', cluster: 'pay', impact: 'big', cluster: 'pay', impact: 'big', thumb: 'thumb-planning',
+    keys: ['nursery', 'nursery fees', 'childcare', 'child care', 'childminder', 'free hours', '30 hours', '15 hours', 'free childcare', 'tax-free childcare', 'tax free childcare', 'going back to work', 'return to work', 'maternity', 'baby', 'toddler', 'preschool', '100k', '£100,000', 'adjusted net income', 'working parents'],
+    score: { base: 1 }, why: { base: 'For parents weighing up nursery fees against going back to work.' } },
+  { id: 'new-job', area: 'money', path: 'uk/money/is-a-new-job-worth-it/', q: 'Is the new job worth it?', short: 'Compare take-home pay after tax, pension and the commute, and what you earn for every hour including travel.', tag: 'Money', cluster: 'pay', impact: 'medium', thumb: 'thumb-job-offer',
     keys: ['new job', 'job offer', 'job', 'salary', 'commute', 'commuting', 'travel to work', 'office', 'hybrid', 'work from home', 'season ticket', 'train', 'pension', 'employer pension', 'take home', 'take-home', 'pay rise', 'career', 'change jobs'],
     score: { base: 1 }, why: { base: 'A bigger salary can shrink fast once tax and a longer commute are taken off.' } },
   { id: 'savings-growth', area: 'money', path: 'uk/money/savings-and-pension-growth-calculator/', q: 'What could my savings or pension grow to?', short: 'See how monthly saving grows with compound interest, tax relief and your employer\'s money, after fees and inflation.', tag: 'Money', cluster: 'saving', impact: 'big', thumb: 'thumb-savings-jar',
@@ -106,7 +112,7 @@ export const CALCS = [
   { id: 'savings-tax', area: 'money', path: 'uk/money/savings-tax-calculator/', q: 'How much tax will I pay on my savings?', short: 'Tax on your savings interest now and from April 2027, when the rates rise to 24%, 44% and 49%.', tag: 'Money', cluster: 'saving', impact: 'medium', thumb: 'thumb-savings-tax',
     keys: ['savings tax', 'tax on savings', 'savings interest', 'interest tax', 'personal savings allowance', 'psa', 'starting rate for savings', 'isa', 'cash isa', 'savings', 'interest', 'tax', '24%', 'budget'],
     score: { base: 0 }, why: { base: 'Tax on savings interest rises to 24% for basic-rate taxpayers from April 2027.' } },
-  { id: 'state-pension-tax', area: 'money', path: 'uk/money/state-pension-tax-calculator/', q: 'Will I pay tax on my State Pension?', short: 'Your 2027/28 tax, including the new Pension Tax Allowance.', tag: 'Money', cluster: 'saving', impact: 'medium', thumb: 'photo-planning-720',
+  { id: 'state-pension-tax', area: 'money', path: 'uk/money/state-pension-tax-calculator/', q: 'Will I pay tax on my State Pension?', short: 'Your 2027/28 tax, including the new Pension Tax Allowance.', tag: 'Money', cluster: 'saving', impact: 'medium', thumb: 'thumb-retired-couple',
     keys: ['state pension', 'state pension tax', 'pension tax', 'pensioner', 'pensioners', 'retired', 'retirement', 'pension tax allowance', 'simple assessment', 'personal allowance', 'tax on pension'],
     score: { base: 0 }, why: { base: 'From April 2027 the full State Pension is above the tax-free allowance.' } },
   // ---- Car & travel ----
@@ -149,6 +155,12 @@ export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small 
 
 // Guides, for the site search (kept apart from CALCS so the calculator finder doesn't recommend them)
 export const GUIDE_INDEX = [
+  { q: 'What does nursery really cost? Free hours and Tax-Free Childcare', path: 'uk/guides/what-nursery-really-costs/', short: 'How the free hours and Tax-Free Childcare cut a nursery bill in England, who qualifies, and the extra charges to ask about.',
+    keys: ['nursery', 'nursery fees', 'childcare', 'free hours', '30 hours', '15 hours', 'free childcare', 'tax-free childcare', 'tax free childcare', 'childminder', 'going back to work', 'maternity', 'toddler', 'baby', '100k', 'universal credit childcare'] },
+  { q: 'Is an electric car cheaper to run than petrol?', path: 'uk/guides/is-an-electric-car-cheaper-to-run/', short: 'Home, street and rapid charging against petrol, vehicle tax, the Electric Car Grant and the pay-per-mile charge from 2028.',
+    keys: ['electric car', 'ev', 'electric vehicle', 'charging', 'home charging', 'public charging', 'rapid charging', 'petrol', 'running costs', 'road tax', 'vehicle tax', 'ved', 'pay per mile', 'evED', 'electric car grant', 'expensive car supplement', 'hybrid'] },
+  { q: 'Lease, PCP or buy? Car finance explained', path: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', short: 'What leasing, PCP, hire purchase and buying really cost, your right to hand a car back, and where car finance claims stand.',
+    keys: ['car finance', 'pcp', 'lease', 'leasing', 'hire purchase', 'hp', 'personal contract hire', 'balloon payment', 'voluntary termination', 'car finance claim', 'commission', 'mis-sold', 'fca', 'compensation', 'buy a car', 'car loan'] },
   { q: 'Is the new job worth it? What to compare beyond the salary', path: 'uk/guides/is-a-new-job-worth-it/', short: 'Take-home pay, the real cost of a longer commute, and your pay per hour including travel.',
     keys: ['new job', 'job offer', 'salary', 'commute', 'commuting', 'take home', 'pension', 'hybrid', 'office', 'travel to work', 'tax relief', 'season ticket'] },
   { q: 'Is your gym membership worth it?', path: 'uk/guides/gym-membership-cost-per-visit/', short: 'Cost per visit, how often you need to go, and the new subscription rules from 1 January 2027.',
@@ -174,17 +186,35 @@ export const GUIDE_INDEX = [
 ].map((g) => ({ ...g, areaName: 'Guide' }));
 
 // Which guides each calculator points to (shown as a "Read the guide" box on the calculator page)
-const G = { heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
+const G = { nursery: 'uk/guides/what-nursery-really-costs/', ev: 'uk/guides/is-an-electric-car-cheaper-to-run/', finance: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
 export const CALC_GUIDES = {
-  'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'fixed-vs-variable-tariff': [G.cap],
+  'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'energy-direct-debit': [G.cap], 'fixed-vs-variable-tariff': [G.cap],
   'electric-heater-running-costs': [G.heat], 'gas-vs-electric-heating': [G.heat], 'electric-blanket-vs-heating': [G.heat],
   'economy-7': [G.heat], 'heat-pump-worth-it': [G.heat], 'new-boiler': [G.heat],
   'christmas-dinner': [G.xmas], 'christmas-lights': [G.xmas],
-  'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief, G.sav], 'state-pension-tax': [G.sp, G.sav], 'savings-tax': [G.sav, G.sp], 'mortgage-rate-rise': [G.mort], 'mortgage-overpay': [G.mort], 'car-cost-per-mile': [G.k100, G.job], 'gym-membership': [G.gym], 'subscription-audit': [G.gym], 'new-job': [G.job]
+  'nursery': [G.nursery, G.k100], 'pay-rise': [G.k100, G.relief], 'low-standing-charge': [G.cap], 'savings-growth': [G.relief, G.sav], 'state-pension-tax': [G.sp, G.sav], 'savings-tax': [G.sav, G.sp], 'mortgage-rate-rise': [G.mort], 'mortgage-overpay': [G.mort], 'car-cost-per-mile': [G.k100, G.job], 'gym-membership': [G.gym], 'subscription-audit': [G.gym], 'new-job': [G.job]
 };
 // More guide links where the guide genuinely helps with that calculator (the January guide sets out the new per-kWh rates every appliance calculator uses)
-[['savings-growth', G.compound], ['mortgage-overpay', G.compound], ['pay-rise', G.job], ['moving-house', G.mort],
+[['savings-growth', G.compound], ['habit-savings', G.compound], ['new-job', G.nursery], ['ev-vs-petrol', G.ev], ['lease-pcp-buy', G.finance], ['car-cost-per-mile', G.ev], ['car-cost-per-mile', G.finance], ['mortgage-overpay', G.compound], ['pay-rise', G.job], ['moving-house', G.mort],
  ['cooking-costs', G.xmas], ['air-fryer-vs-oven', G.xmas],
  ...['appliance-running-costs', 'cooking-costs', 'air-fryer-vs-oven', 'shower-cost', 'washing-machine-and-dishwasher', 'heated-airer-vs-tumble-dryer', 'dehumidifier-running-costs', 'device-charging'].map((id) => [id, G.cap])
 ].forEach(([id, g]) => { const l = (CALC_GUIDES[id] = CALC_GUIDES[id] || []); if (!l.includes(g)) l.push(g); });
 
+
+// Short topic names for the A to Z page. Every calculator needs one: the build stops if any is missing.
+export const AZ_NAMES = {
+  'air-fryer-vs-oven': 'Air fryer or oven', 'appliance-running-costs': 'Appliance running costs', 'bill-split': 'Bill split for couples',
+  'car-cost-per-mile': 'Car cost per mile', 'device-charging': 'Charging phones and laptops', 'christmas-dinner': 'Christmas dinner',
+  'christmas-lights': 'Christmas lights', 'cooking-costs': 'Cooking costs compared', 'dehumidifier-running-costs': 'Dehumidifier running costs',
+  'economy-7': 'Economy 7', 'energy-direct-debit': 'Energy Direct Debit check', 'electric-blanket-vs-heating': 'Electric blanket or heating', 'ev-vs-petrol': 'Electric car or petrol',
+  'electric-heater-running-costs': 'Electric heater running costs', 'energy-bill-increase': 'Energy bill increase',
+  'fixed-vs-variable-tariff': 'Fixed or variable energy tariff', 'gas-vs-electric-heating': 'Gas or electric heating',
+  'gym-membership': 'Gym membership', 'heat-pump-worth-it': 'Heat pumps', 'heated-airer-vs-tumble-dryer': 'Heated airer or tumble dryer',
+  'home-running-costs': 'Home running costs', 'lease-pcp-buy': 'Lease, PCP or buy a car', 'low-standing-charge': 'Low standing charge tariffs',
+  'mortgage-overpay': 'Mortgage overpayments', 'mortgage-rate-rise': 'Mortgage rate rise', 'moving-house': 'Moving house costs',
+  'new-boiler': 'New boiler', 'new-job': 'New job', 'nursery': 'Nursery costs', 'pay-rise': 'Pay rise',
+  'phone-contract': 'Phone contract or SIM-only', 'habit-savings': 'Quitting a habit', 'savings-growth': 'Savings and pension growth',
+  'shower-cost': 'Showers and baths', 'solar-panels-worth-it': 'Solar panels', 'state-pension-tax': 'State Pension tax',
+  'subscription-audit': 'Subscriptions', 'savings-tax': 'Tax on savings', 'tv-broadband': 'TV and broadband',
+  'washing-machine-and-dishwasher': 'Washing machine and dishwasher'
+};

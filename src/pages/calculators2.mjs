@@ -80,12 +80,11 @@ calcPage({
 
 // DEVICE CHARGING
 calcPage({
-  calc: byId['device-charging'], crumb: 'Device charging costs', script: 'calcs/devices.js',
+  calc: byId['device-charging'], photo: 'thumb-device-charging', photoAlt: 'A laptop, tablet and phone charging on a hallway table in the evening', crumb: 'Device charging costs', script: 'calcs/devices.js',
   title: 'How much does it cost to charge a phone, iPad or laptop? UK',
   description: 'The cost to charge your phone, tablet, laptop, watch, e-bike and other devices per charge and per year, at January to March 2027 UK rates.',
   h1: 'How much does it cost to charge my devices?',
   answer: "<strong>Charging a phone every day costs about £1.70 a year.</strong> Tablets and laptops come to a few pounds a year each. It's only big batteries, like an e-bike or an e-scooter, that add up to more, and even those cost far less per mile than petrol. So if you've been unplugging chargers to save money, there are bigger wins elsewhere.",
-  photo: 'photo-kitchen-720', photoAlt: 'Kitchen worktop with a kettle',
   inputs: `${rateField('rate')}
     <fieldset><legend>Your devices</legend>
       <p class="hint" style="margin-top:0">For each one, tell us roughly how often you charge it and how much of the battery you top up each time. We've filled in typical battery sizes, but the exact figure for yours, in Wh (watt-hours), is in its specs.</p>
@@ -128,7 +127,7 @@ calcPage({
   description: 'The energy cost of cooking Christmas dinner in an electric or gas oven, on the hob, in an air fryer and microwave, at 2026 UK price cap rates.',
   h1: 'What does Christmas dinner cost to cook?',
   answer: "<strong>Cooking Christmas dinner for the family costs about a couple of pounds in energy.</strong> Most of that is the oven, because the turkey's in for hours. It's one of the cheapest parts of the day. If you'd like to trim it, doing the sides in the microwave or air fryer instead of a second oven helps a little.",
-  photo: 'photo-family-kitchen-720', photoAlt: 'A family together at the kitchen table',
+  photo: 'thumb-family-evening', photoAlt: 'A family at the kitchen table in the evening, the children drawing and playing while the parents look at a laptop',
   inputs: `<fieldset class="rate-field" data-rate="period" data-fuel="electricity"><legend>Which prices?</legend><div class="segmented" role="radiogroup">
       <input type="radio" name="period" id="p-now" value="current" checked><label for="p-now">Christmas Day prices</label>
       <input type="radio" name="period" id="p-own" value="own"><label for="p-own">From my bill</label></div>
@@ -146,12 +145,12 @@ calcPage({
 
 // SHOWER
 calcPage({
-  calc: byId['shower-cost'], crumb: 'Shower cost', script: 'calcs/shower.js',
+  calc: byId['shower-cost'], photo: 'thumb-shower-cost', photoAlt: 'A bright bathroom with an electric shower over the bath', crumb: 'Shower cost', script: 'calcs/shower.js',
   title: 'How much does a shower cost, and is a bath cheaper? Shower and bath calculator UK',
   description: 'The cost of a shower in energy and water, for electric showers and gas-heated mixer showers, and what a shorter shower saves a year.',
   h1: 'How much does a shower cost, and is a bath cheaper?',
   answer: "<strong>An eight-minute shower costs roughly 40p to 60p, once you count the water if you're on a meter.</strong> Electric showers use pricier electricity but less water. Showers heated by a gas boiler use cheaper energy but more water, so they often end up close. Whichever you have, cutting a couple of minutes off is one of the easiest savings in the house.",
-  photo: 'photo-family-kitchen-720', photoAlt: 'A family at home',
+  
   inputs: `${rateField('rate', { label: 'Your electricity rate' })}
     <fieldset><legend>Your shower</legend>
       <div class="form-row">${sel('type', 'Type', [['e', 'Electric shower', 1], ['g', 'Mixer shower, gas boiler'], ['i', 'Mixer shower, electric immersion']])}${field('mins', 'Minutes per shower', 8, 'mins', { step: 0.5 })}</div>
@@ -279,12 +278,12 @@ calcPage({
 
 // SOLAR
 calcPage({
-  calc: byId['solar-panels-worth-it'], crumb: 'Are solar panels worth it?', script: 'calcs/solar.js', metaNote: 'Swap in your own quote for the best answer',
+  calc: byId['solar-panels-worth-it'], photo: 'thumb-solar-roof', photoAlt: 'A red-brick semi-detached house with solar panels on the roof', crumb: 'Are solar panels worth it?', script: 'calcs/solar.js', metaNote: 'Swap in your own quote for the best answer',
   title: 'Are solar panels worth it? UK payback calculator with battery',
   description: 'How much will solar panels save you? See your yearly savings, Smart Export Guarantee income and payback in years, with and without a home battery.',
   h1: 'Are solar panels worth it?',
   answer: "<strong>On typical figures, solar panels pay for themselves in around 9 to 12 years.</strong> Three things make the biggest difference: how much of the power you use yourself, what you're paid for the rest, and the price you're quoted. A battery lets you use more of your own power, but it adds to the cost, so it doesn't always pay.",
-  photo: 'thumb-solar-home', photoAlt: 'Brick house with solar panels on the roof',
+  
   inputs: `${rateField('rate', { label: 'Electricity you buy' })}
     <fieldset><legend>Your system</legend><div class="form-row">${field('kwp', 'System size', 4, 'kWp', { step: 0.1 })}${sel('region', 'Where you live', [['950', 'South of England'], ['850', 'Midlands and Wales', 1], ['800', 'North of England'], ['750', 'Scotland']])}</div>
       <div class="form-row">${field('yield', 'Power made per kWp', 850, 'kWh a year', { step: 10, hint: 'Our estimate. Your installer\'s quote will show the figure for your roof' })}${field('cost', 'System cost', 6750, '£', { step: 50, hint: 'Scaled from the Energy Saving Trust\'s £7,600 for 4.5kWp' })}</div></fieldset>

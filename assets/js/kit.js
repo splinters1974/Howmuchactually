@@ -175,6 +175,7 @@
       if (home.gas === false) set('nogas', true);
       if (home.tariff === 'fixed' && home.own) {
         // Energy bill page: a fixed deal doesn't change on 1 January, so the same prices go in both sets of boxes
+        if (id === 'energy-direct-debit') { set('eu', home.own.eUnit); set('es', home.own.eSc); if (home.gas !== false) { set('gu', home.own.gUnit); set('gs', home.own.gSc); } }
         if (id === 'energy-bill-increase') ['now', 'new'].forEach((k) => { set(k + '-eu', home.own.eUnit); set(k + '-es', home.own.eSc); if (home.gas !== false) { set(k + '-gu', home.own.gUnit); set(k + '-gs', home.own.gSc); } });
         form.querySelectorAll('[data-rate]').forEach((fs) => {
           const v = fs.dataset.fuel === 'gas' ? home.own.gUnit : home.own.eUnit;

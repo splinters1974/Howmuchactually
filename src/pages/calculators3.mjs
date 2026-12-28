@@ -18,7 +18,7 @@ calcPage({
   description: 'Compare petrol or diesel with charging an electric car at home, on public chargers and on rapid chargers. Per mile and per year, with your own mileage and prices.',
   h1: 'Is an electric car cheaper to run than petrol?',
   answer: `<strong>Usually, as long as you can charge at home.</strong> Driving 8,000 miles a year, an electric car charged mostly on your driveway costs about £840 in electricity, against about £${(Math.round(8000 / MPG.petrol * 4.54609 * FUEL.petrol / 100 / 10) * 10).toLocaleString('en-GB')} in petrol. But if you had to rely on rapid chargers, it would be about £1,870, which is more than petrol. Where you charge makes more difference than which car you buy.`,
-  photo: 'thumb-solar-home', photoAlt: 'House with solar panels on the roof',
+  photo: 'thumb-ev-charging', photoAlt: 'An electric car charging on the driveway of a brick house',
   inputs: `<fieldset><legend>Your driving</legend><div class="form-row">${field('miles', 'Miles a year', 8000, 'miles', { step: 500, hint: 'Just an example. Your MOT history on gov.uk shows your real mileage.' })}</div></fieldset>
     <fieldset><legend>Petrol or diesel car</legend><div class="form-row">${field('mpg', 'Real-world fuel economy', MPG.petrol, 'mpg', { step: 1, hint: "Your car's trip computer will give you a truer figure than the brochure." })}</div><div class="form-row"><div><label for="ftype">Fuel</label><select id="ftype"><option value="petrol" selected>Petrol</option><option value="diesel">Diesel</option></select></div>${field('ppl', 'Fuel price', FUEL.petrol, 'p/litre', { step: 0.1, hint: 'Our starting figure. Change it to what you pay at the pump.' })}</div></fieldset>
     <fieldset><legend>Electric car</legend><div class="form-row">${field('mpk', 'Efficiency', 3.5, 'miles/kWh', { step: 0.1, hint: "Our estimate. You'll get less in winter and on the motorway." })}${field('loss', 'Home charging losses', 10, '%', { step: 1, hint: 'Our estimate of the energy lost as heat while it charges.' })}</div></fieldset>
@@ -46,7 +46,7 @@ calcPage({
   description: 'List your subscriptions, mark what you actually use, and see the yearly total and how much you would save by cancelling the ones you don\'t.',
   h1: 'Which subscriptions should I cancel?',
   answer: "<strong>Start with anything you haven't used in the last month.</strong> Most of us have at least one subscription we've forgotten about, and a £10 a month one is £120 a year. List what you pay for, mark what you still use, and seeing the yearly total usually makes the decision for you.",
-  photo: 'thumb-savings', photoAlt: 'Coins and a savings jar',
+  photo: 'thumb-subscriptions', photoAlt: 'A hand holding a phone full of app icons in a living room',
   inputs: `<fieldset><legend>Your subscriptions</legend>
       <p class="hint" style="margin-top:0">We've put in a few examples to get you started. Change them to yours or clear the list. The quickest way to find them all is to scroll through the regular payments in your banking app.</p>
       <div class="subs-list" data-subs></div>

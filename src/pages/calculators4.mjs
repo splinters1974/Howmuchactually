@@ -16,7 +16,7 @@ calcPage({
   description: 'Add up what your TV and broadband package will cost over the next two years, including price rises, and see whether switching now or when your contract ends would save you money.',
   h1: 'What am I really paying for TV and broadband?',
   answer: "<strong>Probably more than you think, especially once your contract ends.</strong> Price rises and the jump to full price when a deal finishes add up quietly. Put in the figures from your bill and we'll show what your package costs over the next two years, and what you'd pay with broadband on its own plus the streaming you'd keep. Freeview is free.",
-  photo: 'thumb-savings', photoAlt: 'Coins and a savings jar',
+  photo: 'thumb-broadband', photoAlt: 'A wifi router on a living room shelf',
   inputs: `<fieldset><legend>Your package now</legend>
       <div class="form-row">${field('now', 'What you pay a month now', 75, '£', { step: 0.5, hint: "It's on your bill or in your provider's app" })}${field('left', 'Months left on your contract', 14, 'months', { step: 1, hint: 'Put 0 if your contract has already ended' })}</div>
       <div class="form-row">${field('rise', 'Price rise in your contract', 3, '£ a month', { step: 0.5, hint: 'Contracts taken out since 17 January 2025 must say this in pounds and pence. Put 0 if there isn\'t one' })}${field('torise', 'Months until it goes up', 4, 'months', { step: 1, hint: 'Most rises happen in April' })}</div>
@@ -44,7 +44,7 @@ calcPage({
   description: 'Compare a phone contract with buying the handset and a SIM-only deal, including price rises, over the whole length of the contract.',
   h1: 'Phone contract or SIM-only: which is cheaper?',
   answer: "<strong>Buying the phone and going SIM-only usually works out cheaper over the length of the contract.</strong> A contract spreads the cost of the phone, which helps if you can't pay for it up front, but you tend to pay more in total. Put in the deals you've been offered and we'll add both up properly.",
-  photo: 'thumb-savings', photoAlt: 'Coins and a savings jar',
+  photo: 'thumb-phone-contract', photoAlt: 'A smartphone and a SIM card on a wooden table',
   inputs: `<fieldset><legend>The phone contract</legend>
       <div class="form-row">${field('cm', 'Monthly price', 45, '£', { step: 0.5 })}${field('cup', 'Paid up front', 0, '£', { step: 5 })}</div>
       <div class="form-row">${field('len', 'Length of contract', 24, 'months', { step: 1 })}${field('crise', 'Price rise in the contract', 2, '£ a month', { step: 0.5, hint: 'It should be written in pounds and pence. Put 0 if there isn\'t one' })}</div>
@@ -70,7 +70,7 @@ calcPage({
   description: 'Free UK pay rise and wage increase calculator. See how much a pay rise really adds to your take-home pay after Income Tax, National Insurance, pension and student loan, for England, Wales, Northern Ireland and Scotland.',
   h1: 'How much of my pay rise will I actually keep?',
   answer: "<strong>If you pay the basic rate of tax, you keep about 72p of every extra pound. At the higher rate, it's about 58p.</strong> Income Tax and National Insurance take the rest, and a pension or student loan takes a little more. But at some salaries you keep far less, for example between £100,000 and £125,140, where you lose your tax-free allowance and keep only about 38p in the pound. Put in your salary before and after, and we'll show what really lands in your account.",
-  photo: 'thumb-savings', photoAlt: 'Coins and a savings jar',
+  photo: 'thumb-payslip', photoAlt: 'A payslip, a calculator and a pen on a desk',
   inputs: `<fieldset><legend>Your pay</legend>
       <div class="form-row">${field('now', 'Your salary now', 35000, '£ a year', { step: 500, hint: 'Before tax, for a full year' })}${field('new', 'Your salary after the rise', 38000, '£ a year', { step: 500 })}</div>
       <label class="check"><input type="checkbox" id="scot"> I live in Scotland</label>
