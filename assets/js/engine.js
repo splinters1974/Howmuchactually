@@ -125,9 +125,13 @@
     maxShare: 0.95,      // MCS: never more than 95% of what you generate
     usable: 0.9,         // MCS: usable share of a battery's stated size when the datasheet doesn't say
     roundTrip: 0.9,      // our assumption: 10% lost putting power in and out of a battery
-    shiftable: 0.85,     // our assumption: share of what you still buy that falls outside the cheap overnight hours
+    // A solar and battery tariff (Octopus Flux, November 2026, London: import 16.17p, 26.78p and 37.38p, export 11.11p by day and 30.31p from 4pm to 7pm).
+    // Import prices are 40% either side of the daytime price, so they follow whatever you pay for electricity now.
+    smart: { night: 0.6, peak: 1.4, dayExport: 11.11, peakExport: 30 },
+    peakUse: 0.2,        // our assumption: share of a home's electricity used from 4pm to 7pm
     batteryLife: [10, 12], panelLife: 25, inverterLife: 12, // Energy Saving Trust
-    kwp: 4.5, cost: 7600, batteryKwh: 5, batteryCost: 4600   // Energy Saving Trust typical prices
+    kwp: 4.5, cost: 7600, batteryKwh: 5, batteryCost: 4600,  // Energy Saving Trust typical prices
+    perExtraKwh: [445, 185]                                  // each kWh from 5 to 10, then above 10: gaps between the size bands in DESNZ 2025/26 median prices
   };
   function solarSelfUse({ genKwh, useKwh, home = 'half', batteryKwh = 0 }) {
     assertInputs({ genKwh, useKwh, batteryKwh });
@@ -140,8 +144,14 @@
     const stored = room > 0 && cycles > 0 ? room * (1 - Math.exp(-((cycles / room) ** z))) : 0;
     return Math.min((direct + stored) * useKwh, genKwh * SOLAR.maxShare, useKwh);
   }
-  // Yearly value with and without a battery. night: a cheap overnight price in p/kWh, or null. Everything is per year, before the kit wears.
-  function solarPlan({ kwp, yieldPerKwp, useKwh, home = 'half', importPence, exportPence, batteryKwh = 0, nightPence = null }) {
+  // Typical fitted price of a battery by size
+  function batteryPrice(kwh) {
+    assertInputs({ kwh });
+    const [mid, big] = SOLAR.perExtraKwh, s = SOLAR.batteryKwh;
+    return Math.round((kwh <= s ? SOLAR.batteryCost - (s - kwh) * mid : SOLAR.batteryCost + (Math.min(kwh, 10) - s) * mid + Math.max(0, kwh - 10) * big) / 50) * 50;
+  }
+  // Yearly value with and without a battery, on a flat tariff and on a solar and battery one. Everything is per year, before the kit wears.
+  function solarPlan({ kwp, yieldPerKwp, useKwh, home = 'half', importPence, exportPence, batteryKwh = 0, peakExportPence = SOLAR.smart.peakExport }) {
     assertInputs({ kwp, yieldPerKwp, useKwh, importPence, exportPence, batteryKwh });
     const gen = kwp * yieldPerKwp;
     const value = (self, sold) => ({ self, sold, saving: self * importPence / 100, income: sold * exportPence / 100, total: (self * importPence + sold * exportPence) / 100 });
@@ -151,10 +161,14 @@
     const stored = self - direct;
     const battery = value(self, Math.max(0, gen - direct - stored / SOLAR.roundTrip));
     const extra = battery.total - panels.total;
-    // Overnight charging: fills what the sun leaves empty, up to one full charge a day and the power you still buy in the day
-    const spare = Math.max(0, Math.min(batteryKwh * SOLAR.usable * 365 - stored, (useKwh - self) * SOLAR.shiftable));
-    const nightSaving = nightPence === null ? 0 : Math.max(0, spare * (importPence - nightPence / SOLAR.roundTrip) / 100);
-    return { gen, panels, battery, extra, nightKwh: spare, nightSaving };
+    // Solar and battery tariff: fill up from spare solar, then overnight, and empty from 4pm to 7pm. That covers the home first and sells the rest.
+    // Compared with the same panels, no battery and a flat tariff. Not counted: panels' own sales between 4pm and 7pm at the higher price.
+    const t = SOLAR.smart, need = useKwh - direct, through = need > 0 || gen > 0 ? batteryKwh * SOLAR.usable * 365 : 0;
+    const evening = Math.min(need, useKwh * SOLAR.peakUse), covered = Math.min(evening, through), sun = Math.min(stored, through);
+    const smartBuy = ((need - evening) + (evening - covered) * t.peak + (through - sun) / SOLAR.roundTrip * t.night) * importPence;
+    const smartSell = (gen - direct - sun / SOLAR.roundTrip) * t.dayExport + (through - covered) * peakExportPence;
+    const smartExtra = through ? (need * importPence - smartBuy + smartSell) / 100 - panels.income : 0;
+    return { gen, panels, battery, extra, smartExtra };
   }
 
   // Car running costs: petrol or diesel vs electric, energy only (no tax, insurance, servicing or depreciation)
@@ -830,7 +844,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, SOLAR, solarSelfUse, solarPlan, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

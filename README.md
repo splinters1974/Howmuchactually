@@ -89,8 +89,8 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 | Solar system cost | £7,600 per 4.5kWp | Energy Saving Trust |
 | Solar yield, export price | 850 kWh/kWp, 12p | Estimates, labelled on page |
 | Solar self-use, with and without a battery | Formula in `SOLAR.fit` | Fitted to MCS MGD 003 issue 2.0 tables |
-| Battery cost and life | £4,600 for 5kWh, 10 to 12 years | Energy Saving Trust |
-| Cheap overnight price | 16p | Octopus Flux, Nov 2026, via Ecoaim (varies by region) |
+| Battery cost and life | £4,600 for 5kWh, 10 to 12 years | Energy Saving Trust. Extra kWh priced from the gaps in DESNZ 2025/26 medians (£1,300, £890 and £630 per kWh) |
+| Solar and battery tariff | Import 40% below and above the day price, export 11p by day and 30p from 4pm to 7pm | Octopus Flux, London, Nov 2026, via Geko Energy. Check when the price cap changes |
 | Device battery sizes, charger efficiency | phone 15Wh etc, 85% | Estimates, labelled on page |
 | Christmas lights wattage | 5W to 10W per 100 LEDs | EDF |
 | Washing temperatures | 30°C = 62%, 20°C = 38% of 40°C energy | Which? |

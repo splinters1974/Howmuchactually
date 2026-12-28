@@ -108,11 +108,23 @@ test('solar plan: energy adds up, battery value and overnight charging', () => {
   assert.ok(r.battery.self > r.panels.self && r.battery.self < 2500);
   close(r.battery.self - r.panels.self, (r.panels.sold - r.battery.sold) * 0.9, 1e-6);
   close(r.extra, r.battery.total - r.panels.total, 1e-9);
-  assert.equal(r.nightSaving, 0);
-  const n = E.solarPlan({ ...o, nightPence: 16 });
-  assert.ok(n.nightSaving > 0 && n.nightKwh <= 2500 - n.battery.self);
-  assert.equal(E.solarPlan({ ...o, nightPence: 30 }).nightSaving, 0); // no point charging at a dearer price
+  assert.equal(E.solarPlan({ ...o, batteryKwh: 0 }).smartExtra, 0);
   assert.equal(E.solarPlan({ ...o, batteryKwh: 0 }).extra, 0);
+});
+test('solar plan: smart tariff saving close to a published model, and to a sum done by hand', () => {
+  // Battery Storage Quotes model, Sept 2026: 10 kWh, 4 kWp, 3,000 kWh a year saves £379 to £455 a year on Octopus Flux, £141 to £181 on a flat tariff
+  const r = E.solarPlan({ kwp: 4, yieldPerKwp: 950, useKwh: 3000, home: 'half', importPence: 26.35, exportPence: 12, batteryKwh: 10 });
+  assert.ok(r.smartExtra > 379 && r.smartExtra < 455, String(r.smartExtra));
+  // By hand: no solar stored or used, 2,000 kWh a year at 20p, 5 kWh battery (4.5 usable, 1,642.5 kWh a year). 400 kWh covers the evening, 1,242.5 is sold at 30p.
+  // Buy 1,600 at 20p and 1,825 at 12p = £539. Sell £372.75. Against £400: saves £233.75
+  const h = E.solarPlan({ kwp: 0, yieldPerKwp: 850, useKwh: 2000, importPence: 20, exportPence: 12, batteryKwh: 5, peakExportPence: 30 });
+  close(h.smartExtra, 233.75, 0.01);
+});
+test('battery price by size', () => {
+  assert.equal(E.batteryPrice(5), 4600);
+  assert.equal(E.batteryPrice(10), 6850);
+  assert.equal(E.batteryPrice(15), 7750);
+  assert.ok(E.batteryPrice(2) > 1500);
 });
 
 test('regional data: 14-region Direct Debit average equals Ofgem GB averages, both periods', () => {
