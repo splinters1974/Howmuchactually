@@ -197,3 +197,21 @@ export const CALC_GUIDES = {
  ...['appliance-running-costs', 'cooking-costs', 'air-fryer-vs-oven', 'shower-cost', 'washing-machine-and-dishwasher', 'heated-airer-vs-tumble-dryer', 'dehumidifier-running-costs', 'device-charging'].map((id) => [id, G.cap])
 ].forEach(([id, g]) => { const l = (CALC_GUIDES[id] = CALC_GUIDES[id] || []); if (!l.includes(g)) l.push(g); });
 
+
+// Short topic names for the A to Z page. Every calculator needs one: the build stops if any is missing.
+export const AZ_NAMES = {
+  'air-fryer-vs-oven': 'Air fryer or oven', 'appliance-running-costs': 'Appliance running costs', 'bill-split': 'Bill split for couples',
+  'car-cost-per-mile': 'Car cost per mile', 'device-charging': 'Charging phones and laptops', 'christmas-dinner': 'Christmas dinner',
+  'christmas-lights': 'Christmas lights', 'cooking-costs': 'Cooking costs compared', 'dehumidifier-running-costs': 'Dehumidifier running costs',
+  'economy-7': 'Economy 7', 'electric-blanket-vs-heating': 'Electric blanket or heating', 'ev-vs-petrol': 'Electric car or petrol',
+  'electric-heater-running-costs': 'Electric heater running costs', 'energy-bill-increase': 'Energy bill increase',
+  'fixed-vs-variable-tariff': 'Fixed or variable energy tariff', 'gas-vs-electric-heating': 'Gas or electric heating',
+  'gym-membership': 'Gym membership', 'heat-pump-worth-it': 'Heat pumps', 'heated-airer-vs-tumble-dryer': 'Heated airer or tumble dryer',
+  'home-running-costs': 'Home running costs', 'lease-pcp-buy': 'Lease, PCP or buy a car', 'low-standing-charge': 'Low standing charge tariffs',
+  'mortgage-overpay': 'Mortgage overpayments', 'mortgage-rate-rise': 'Mortgage rate rise', 'moving-house': 'Moving house costs',
+  'new-boiler': 'New boiler', 'new-job': 'New job', 'nursery': 'Nursery costs', 'pay-rise': 'Pay rise',
+  'phone-contract': 'Phone contract or SIM-only', 'habit-savings': 'Quitting a habit', 'savings-growth': 'Savings and pension growth',
+  'shower-cost': 'Showers and baths', 'solar-panels-worth-it': 'Solar panels', 'state-pension-tax': 'State Pension tax',
+  'subscription-audit': 'Subscriptions', 'savings-tax': 'Tax on savings', 'tv-broadband': 'TV and broadband',
+  'washing-machine-and-dishwasher': 'Washing machine and dishwasher'
+};

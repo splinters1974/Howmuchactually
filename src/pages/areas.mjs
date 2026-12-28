@@ -1,5 +1,5 @@
 import { page, impactBadge, CHECKED, REGION_OPTIONS } from '../lib/layout.mjs';
-import { CALCS, CLUSTERS, AREAS } from '../data/calculators.mjs';
+import { CALCS, CLUSTERS, AREAS, AZ_NAMES } from '../data/calculators.mjs';
 
 const list = (L, calcs) => `<ul>${calcs.map((c) => `<li data-calc-row="${c.path}"><a href="${L(c.path)}">${impactBadge(c)}<strong>${c.q}</strong><span>${c.short}</span></a></li>`).join('')}</ul>`;
 
@@ -36,6 +36,14 @@ export const carHub = areaHub('car', {
   next: ''
 });
 
+const azGroups = () => {
+  const missing = CALCS.filter((c) => !AZ_NAMES[c.id]).map((c) => c.id);
+  if (missing.length) throw new Error('A to Z name missing for: ' + missing.join(', '));
+  const groups = {};
+  [...CALCS].sort((a, b) => AZ_NAMES[a.id].localeCompare(AZ_NAMES[b.id], 'en-GB')).forEach((c) => { const l = AZ_NAMES[c.id][0].toUpperCase(); (groups[l] = groups[l] || []).push(c); });
+  return Object.entries(groups);
+};
+
 export const allCalcs = page({
   path: 'uk/all-calculators/', active: '', title: 'All calculators, A to Z | How Much Actually?',
   description: 'Every How Much Actually? calculator in one list, A to Z.',
@@ -43,7 +51,8 @@ export const allCalcs = page({
   body: (L) => `<div class="wrap" style="padding-bottom:48px">
   <h1 class="calc-h1">All calculators, A to Z</h1>
   <p class="hero-lede" style="margin:12px 0 0">All ${CALCS.length} of our calculators in one list. You can change every figure in them, and each one shows where its numbers come from.</p>
-  <div class="hub-list" style="margin-top:28px"><section class="hub-group">${list(L, [...CALCS].sort((a, b) => a.q.replace(/^(how much|what|is|are|should|which) (does |do |will |an |a |it |my |the )*/i, '').localeCompare(b.q.replace(/^(how much|what|is|are|should|which) (does |do |will |an |a |it |my |the )*/i, ''))))}</section></div>
+  <nav class="az-nav" aria-label="Jump to a letter">${azGroups().map(([l]) => `<a href="#az-${l.toLowerCase()}">${l}</a>`).join('')}</nav>
+  <div class="az-list">${azGroups().map(([l, cs]) => `<section class="hub-group" aria-labelledby="az-${l.toLowerCase()}"><h2 id="az-${l.toLowerCase()}">${l}</h2><ul>${cs.map((c) => `<li data-calc-row="${c.path}"><a href="${L(c.path)}">${impactBadge(c)}<strong>${AZ_NAMES[c.id]}</strong><span>${c.q}</span></a></li>`).join('')}</ul></section>`).join('')}</div>
 </div>`
 });
 
