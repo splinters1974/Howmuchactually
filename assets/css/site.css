@@ -791,3 +791,11 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 @media (max-width: 420px) { .signup-row { flex-direction: column; } }
 .prose .signup { margin: 40px 0; grid-template-columns: 1fr; }
 .prose .signup h2 { margin-top: 0; }
+
+/* Budget planner rows */
+.bud-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.bud-row:last-child { border-bottom: 0; }
+.bud-label label { margin: 0; }
+.bud-help { display: inline-block; font-size: .85rem; font-weight: 700; margin-top: 2px; }
+.bud-row select { min-height: 48px; width: 100%; }
+@media (max-width: 600px) { .bud-row { grid-template-columns: 1fr 1fr; } .bud-label { grid-column: 1 / -1; } }

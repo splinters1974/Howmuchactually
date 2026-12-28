@@ -409,3 +409,13 @@ test('energy Direct Debit: fair payment spreads the year and the balance over 12
   close(E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices, monthly: 50, balance: 5000 }).fair, 0);
   assert.throws(() => E.directDebitCheck({ elecKwh: -1, prices, monthly: 0 }), RangeError);
 });
+
+test('budget planner: everything turned into a monthly figure', () => {
+  const r = E.budget({ income: [{ amount: 2000, per: 'month' }, { amount: 100, per: 'week' }],
+    spend: [{ id: 'rent', group: 'home', amount: 900, per: 'month' }, { id: 'ct', group: 'home', amount: 1800, per: 'year' }, { id: 'food', group: 'everyday', amount: 80, per: 'week' }, { id: 'ins', group: 'car', amount: 150, per: 'quarter' }] });
+  close(r.income, 2000 + 100 * 52 / 12); close(r.groups.home, 1050); close(r.groups.everyday, 80 * 52 / 12); close(r.groups.car, 50);
+  close(r.spend, 1050 + 80 * 52 / 12 + 50); close(r.left, r.income - r.spend);
+  assert.deepEqual(r.top.map((x) => x.id), ['rent', 'food', 'ct']);
+  assert.throws(() => E.budget({ spend: [{ group: 'x', amount: 1, per: 'decade' }] }), RangeError);
+  assert.throws(() => E.budget({ spend: [{ group: 'x', amount: -1, per: 'month' }] }), RangeError);
+});
