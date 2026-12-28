@@ -44,7 +44,7 @@ export const home = page({
         <li><a class="choice" href="${L(path)}" data-ga-link="home_choice"><strong>${label}</strong><span>${hint}</span></a></li>`).join('')}
       </ul>
       <p class="choices-more"><a class="link-arrow" href="#popular">Not sure? Answer three quick questions</a></p>
-      <form class="big-search small" role="search" data-search>
+      <form class="big-search small" role="search" aria-label="Find a calculator" data-search>
         <label class="sr-only" for="q">Search all ${CALCS.length} calculators</label>
         <input id="q" type="search" placeholder="Or search all ${CALCS.length} tools" autocomplete="off">
         <button class="btn btn-ghost" type="submit">Search</button>

@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "a88bbdb1f11a539d",
+  "hash": "2fcddce6f548326b",
   "date": "2026-12-28"
  },
  "uk/home-energy/": {
@@ -28,11 +28,11 @@
   "date": "2026-12-28"
  },
  "uk/guides/": {
-  "hash": "03c810db738b4cfc",
+  "hash": "9c11e7723e991828",
   "date": "2026-12-28"
  },
  "uk/money/": {
-  "hash": "005422a08f463e03",
+  "hash": "2dbe215034594ece",
   "date": "2026-12-28"
  },
  "uk/car/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-28"
  },
  "uk/all-calculators/": {
-  "hash": "4ec9e7addded5703",
+  "hash": "22a7ea1c43281d8d",
   "date": "2026-12-28"
  },
  "uk/my-home/": {
@@ -144,7 +144,7 @@
   "date": "2026-12-28"
  },
  "uk/money/pay-rise-take-home-calculator/": {
-  "hash": "054bf83b47fcfc7a",
+  "hash": "a934f9113f847ca0",
   "date": "2026-12-28"
  },
  "uk/car/electric-vs-petrol-car-running-costs/": {
@@ -228,7 +228,7 @@
   "date": "2026-12-28"
  },
  "uk/money/is-a-new-job-worth-it/": {
-  "hash": "f9311184aa9e18cb",
+  "hash": "d1a668f1c3c46470",
   "date": "2026-12-28"
  },
  "uk/guides/gym-membership-cost-per-visit/": {
@@ -260,7 +260,7 @@
   "date": "2026-12-28"
  },
  "uk/money/nursery-costs-calculator/": {
-  "hash": "aaefe122475c7649",
+  "hash": "5316936ba969e825",
   "date": "2026-12-28"
  },
  "uk/home-energy/energy-direct-debit-checker/": {
@@ -272,7 +272,7 @@
   "date": "2026-12-28"
  },
  "uk/money/take-home-pay-calculator/": {
-  "hash": "bc52650de0f99494",
+  "hash": "55e0d22702949695",
   "date": "2026-12-28"
  },
  "uk/money/council-tax-band-checker/": {
@@ -280,11 +280,11 @@
   "date": "2026-12-28"
  },
  "uk/money/maternity-pay-calculator/": {
-  "hash": "ac17ed8dd2b07825",
+  "hash": "f061eca0c8ab99b0",
   "date": "2026-12-28"
  },
  "uk/money/redundancy-pay-calculator/": {
-  "hash": "4e1b8514dc767dc4",
+  "hash": "e02820c74fe02a1d",
   "date": "2026-12-28"
  },
  "uk/money/premium-bonds-calculator/": {
@@ -333,6 +333,14 @@
  },
  "uk/guides/how-take-home-pay-works/": {
   "hash": "73d8033dc8a295f8",
+  "date": "2026-12-28"
+ },
+ "uk/guides/side-income-tax/": {
+  "hash": "6e306ecde51b30a5",
+  "date": "2026-12-28"
+ },
+ "uk/money/side-income-tax-checker/": {
+  "hash": "39ed39eb2e117abb",
   "date": "2026-12-28"
  }
 }

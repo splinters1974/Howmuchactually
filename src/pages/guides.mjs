@@ -1381,11 +1381,84 @@ export const takeHomeGuide = guide({
   related: Object.assign(['take-home-pay', 'pay-rise'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- Side income ----------
+const SI = E.SIDE_INCOME;
+const SI_ROWS = [[800, 100], [2400, 300], [3500, 400], [6000, 1500]].map(([income, costs]) => { const o = { income, costs, job: 30000 }; return { income, costs, a: E.sideIncome({ ...o, year: 2026 }), b: E.sideIncome({ ...o, year: 2027 }) }; });
+export const sideIncomeGuide = guide({
+  path: 'uk/guides/side-income-tax/', crumb: 'Side income and tax',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>From gov.uk</span>',
+  title: 'Side income and tax: when do you need to tell HMRC? | How Much Actually?',
+  description: 'The £1,000 limit on side income, why it is due to rise to £3,000 in April 2027, what counts when you sell on Vinted or eBay, how much tax you would pay, and what to do if you missed the deadline.',
+  h1: 'Side income and tax: when do you need to tell HMRC?',
+  standfirst: `If you take more than ${gbp(SI[2026].limit)} in a tax year from selling things, gigs or freelance work, you need to tell HMRC, even if you made very little after costs. From 6 April 2027 the limit is due to go up to ${gbp(SI[2027].limit)}. Clearing out your own wardrobe on Vinted is different, and usually doesn't count at all.`,
+  photo: 'photo-planning-1200', photoAlt: 'A couple at a table at home with a laptop, calculator and notebook',
+  body: (L) => `
+  <h2>Which limit applies to you</h2>
+  <p>There's been a lot in the news about a ${gbp(SI[2027].limit)} limit, and it's easy to think it's already here. It depends when you were paid.</p>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">Side income limit and deadlines by tax year</caption>
+    <thead><tr><th scope="col" style="text-align:left">Paid between</th><th scope="col">Limit</th><th scope="col">Register by</th><th scope="col">Return and tax due</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left">6 April 2025 and 5 April 2026</td><td>${gbp(SI[2025].limit)}</td><td>5 Oct 2026</td><td>31 Jan 2027</td></tr>
+      <tr><td style="text-align:left">6 April 2026 and 5 April 2027</td><td>${gbp(SI[2026].limit)}</td><td>5 Oct 2027</td><td>31 Jan 2028</td></tr>
+      <tr><td style="text-align:left">6 April 2027 and 5 April 2028</td><td>${gbp(SI[2027].limit)}</td><td>5 Oct 2028</td><td>31 Jan 2029</td></tr>
+    </tbody></table>
+  <p class="hint">The ${gbp(SI[2027].limit)} limit was announced in the October 2026 Budget and still has to be passed by Parliament.</p>
+
+  <h2>What counts, and what doesn't</h2>
+  <p>HMRC is interested in whether you're trading. You probably are if you make things to sell, buy things to sell on for more, or get paid for doing something: dog walking, tutoring, deliveries, cleaning, making videos. Hiring out your tools counts too. If you're given free products for promoting something online, their value counts as income.</p>
+  <p>Selling your own belongings is usually fine. HMRC says it's unlikely you'll need to tell them about clearing out the loft, however many things you sell. The exception is a single item, or a matching set, that goes for more than ${gbp(SI.possession)}, when there may be Capital Gains Tax to pay on any profit.</p>
+  <p>The line gets crossed when a clear-out turns into a small business. If you start picking things up at car boot sales to sell on, that part is trading.</p>
+
+  <h2>The mistake that catches people out</h2>
+  <p>The limit is on everything you're paid, before you take off fees, postage or materials. Say you sell ${gbp(1500)} of cakes and spend ${gbp(1300)} making them. You've only made ${gbp(200)}, but you still need to tell HMRC, because ${gbp(1500)} is over the limit.</p>
+  <p>It's also one limit for all your side work together. ${gbp(700)} from selling candles and ${gbp(700)} from babysitting puts you over.</p>
+
+  <h2>What tax you'd pay</h2>
+  <p>Once you're over the limit, you can take off either the tax-free allowance or your real costs, whichever is bigger, and you pay tax on the rest. You can't use both. Here's what it comes to for someone with a ${gbp(30000)} job in England, Wales or Northern Ireland.</p>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">Tax on side income now and from April 2027 for someone earning £30,000</caption>
+    <thead><tr><th scope="col" style="text-align:left">You take</th><th scope="col">Your costs</th><th scope="col">Tax now</th><th scope="col">From April 2027</th></tr></thead>
+    <tbody>${SI_ROWS.map((r) => `<tr><td style="text-align:left">${gbp(r.income)}</td><td>${gbp(r.costs)}</td><td>${gbp(r.a.total)}</td><td>${gbp(r.b.total)}</td></tr>`).join('')}</tbody></table>
+  <p>A basic rate taxpayer can save up to ${gbp((SI[2027].limit - SI[2026].limit) * 0.2)} a year from the higher allowance, and a higher rate taxpayer up to ${gbp((SI[2027].limit - SI[2026].limit) * 0.4)}. If your real costs are already more than ${gbp(SI[2027].limit)}, it won't change your tax.</p>
+  <p>You only pay National Insurance on side income if your profit is over ${gbp(SI.class4.from)}.</p>
+
+  <h2>If you've missed the date to register</h2>
+  <p>If you went over ${gbp(SI[2025].limit)} between April 2025 and April 2026, the date to register was 5 October 2026. Lots of people miss it. Here's what to do:</p>
+  <ol>
+    <li><strong>Register for Self Assessment on gov.uk now.</strong> You'll be sent a tax reference number, which you need before you can file.</li>
+    <li><strong>Pay what you owe by 31 January 2027</strong>, even if your return isn't finished. HMRC bases the penalty for registering late on the tax still unpaid after that date, so paying on time can mean there's no penalty.</li>
+    <li><strong>Send your return by the date HMRC gives you.</strong> If you register after 5 October, that's 3 months from the date on its letter or email.</li>
+  </ol>
+  <p>If you'd already registered, your return is due by 31 January, and sending it late means a £100 penalty even if you owe nothing. Can't pay it all at once? You may be able to set up a payment plan with HMRC. It's better to ask before the deadline than after.</p>
+
+  <h2>Vinted or eBay says it's told HMRC about me</h2>
+  <p>Selling sites have to send HMRC the details of anyone who sells 30 or more items, or takes more than about £1,700, in a calendar year. It isn't a new tax, and it doesn't mean you owe anything. If you were selling your own things, you usually don't need to do anything. If you were trading, check that what you've told HMRC matches. The site counts from January to December, and the tax year runs from April to April, so the figures won't be the same.</p>
+
+  <h2>When it's worth registering anyway</h2>
+  <p>You can choose to register even if you're under the limit. It might help if you made a loss you'd like to claim, or if you need to show you're self-employed to get Tax-Free Childcare or Maternity Allowance.</p>
+
+  <h2>When the allowance doesn't help</h2>
+  <ul>
+    <li>You can't use it on money from your own employer, your husband, wife or civil partner's employer, or a company or partnership that one of you is connected with.</li>
+    <li>It doesn't count for Universal Credit. Report what you earn as usual.</li>
+    <li>It doesn't cover rent. Letting a room, home or driveway has a separate ${gbp(1000)} allowance, and there's a Rent a Room Scheme if you take in a lodger.</li>
+  </ul>
+
+  <h2>Keep it simple</h2>
+  <p>Write down what you're paid and what you spend as you go, even if you think you'll stay under. A note on your phone or a basic spreadsheet is enough to start with. If you're near ${gbp(SI[2026].limit)} in March, it's useful to know that the date you're paid decides which tax year it falls in.</p>
+
+  <h2>Check yours</h2>
+  <p>Our <a href="${L('uk/money/side-income-tax-checker/')}">side income checker</a> gives you a yes or no, a rough tax bill and the dates to act by, for any of the three tax years. If you're close to the limit, check with <a href="https://www.gov.uk/check-additional-income-tax" rel="noopener">HMRC's own tool</a> too.</p>`,
+  sources: ext('https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income', 'gov.uk: tax-free allowances on property and trading income') + ext('https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms', 'gov.uk: income from online platforms') + ext('https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance', 'gov.uk: increasing the trading allowance to £3,000') + ext('https://www.gov.uk/self-assessment-tax-returns/deadlines', 'gov.uk: Self Assessment deadlines') + ext('https://www.gov.uk/self-assessment-tax-returns/penalties', 'gov.uk: Self Assessment penalties') + ext('https://www.gov.uk/guidance/selling-goods-or-services-on-a-digital-platform', 'gov.uk: what selling sites report to HMRC') + ext('https://www.gov.uk/capital-gains-tax-personal-possessions', 'gov.uk: Capital Gains Tax on personal possessions') + ext('https://www.gov.uk/difficulties-paying-hmrc', "gov.uk: if you can't pay your tax bill"),
+  related: Object.assign(['side-income', 'take-home-pay'], { heading: 'Check your own' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'UK money guides: energy bills, tax, savings, pensions and mortgages | How Much Actually?', description: 'Plain-English guides with real figures: tax on the State Pension and savings from April 2027, fixed mortgages ending, the January price cap rise and the £100k tax trap. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/side-income-tax/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Side income and tax: when do you need to tell HMRC?</h2><p>Which limit applies, what counts if you sell online, the tax you'd pay, and what to do if you missed the deadline.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/season-ticket-or-flexi-season/')}"><img src="${L('assets/img/photo-commute-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Travel</span><h2>Season ticket, Flexi Season or day tickets?</h2><p>How to find the cheapest ticket for the days you really travel, and what we know about fares from March 2027.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/are-premium-bonds-worth-it/')}"><img src="${L('assets/img/photo-premium-bonds-couple-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Are Premium Bonds worth it?</h2><p>What you'd really win in a typical year, how it compares with savings after tax, and who they suit.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/how-take-home-pay-works/')}"><img src="${L('assets/img/photo-take-home-pay-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Where does my pay go? How take-home pay works</h2><p>Tax, National Insurance, pension and student loan explained, with examples and how to check your payslip.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>

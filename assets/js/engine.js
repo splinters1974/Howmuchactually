@@ -764,7 +764,37 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, formatMoney };
+  // ---------- Side income: do I need to tell HMRC, and what tax would I owe ----------
+  // gov.uk, tax-free allowances on property and trading income: 1,000 trading allowance on income before costs, or actual costs, not both.
+  // Budget 2026 (OOTLAR 1.5): allowance and Self Assessment reporting threshold both rise to 3,000 from 6 April 2027 (Finance Bill 2026-27, not yet law).
+  // Scottish bands: gov.uk 2025-26 and 2026-27; gov.scot technical factsheet for 2027-28. Limits are on taxable income.
+  // Class 4 National Insurance on profits: 6% from 12,570 to 50,270, then 2%.
+  const SCOT_TOP = [[31092, 0.21], [62430, 0.42], [125140, 0.45], [Infinity, 0.48]];
+  const SIDE_INCOME = {
+    2025: { label: '2025 to 2026', span: '6 April 2025 to 5 April 2026', limit: 1000, register: '2026-10-05', pay: '2027-01-31', scot: [[2827, 0.19], [14921, 0.20], ...SCOT_TOP] },
+    2026: { label: '2026 to 2027', span: '6 April 2026 to 5 April 2027', limit: 1000, register: '2027-10-05', pay: '2028-01-31', scot: [[3967, 0.19], [16956, 0.20], ...SCOT_TOP] },
+    2027: { label: '2027 to 2028', span: '6 April 2027 to 5 April 2028', limit: 3000, register: '2028-10-05', pay: '2029-01-31', scot: [[4106, 0.19], [17547, 0.20], ...SCOT_TOP] },
+    class4: { from: 12570, to: 50270, main: 0.06, upper: 0.02 }, possession: 6000
+  };
+  // income: all side income before costs. job: yearly pay from employment. noAllowance: income connected to your own employer or company.
+  // tell: 'no' | 'yes' | 'own' (your own old belongings) | 'gains' (one item over 6,000)
+  function sideIncome({ year = 2026, type = 'trade', income, costs = 0, job = 0, scotland = false, noAllowance = false, bigItem = false }) {
+    assertInputs({ income, costs, job });
+    const Y = SIDE_INCOME[year], C = SIDE_INCOME.class4;
+    const none = { limit: Y.limit, deduct: 0, usesAllowance: false, profit: 0, tax: 0, ni: 0, total: 0, loss: 0 };
+    if (type === 'own') return { ...none, tell: bigItem ? 'gains' : 'own', left: income };
+    const limit = noAllowance ? 0 : Y.limit;
+    if (income <= limit) return { ...none, limit, tell: 'no', left: income - costs };
+    const usesAllowance = !noAllowance && limit >= costs;
+    const deduct = usesAllowance ? limit : costs;
+    const profit = Math.max(0, income - deduct);
+    const taxOn = (x) => bandTax(Math.max(0, x - Math.max(0, TAX.personalAllowance - Math.max(0, x - TAX.taperFrom) / 2)), scotland ? Y.scot : TAX.ruk);
+    const tax = taxOn(job + profit) - taxOn(job);
+    const ni = Math.max(0, Math.min(profit, C.to) - C.from) * C.main + Math.max(0, profit - C.to) * C.upper;
+    return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
+  }
+
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

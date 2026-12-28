@@ -292,3 +292,9 @@ Based on Search Console 21 Nov - 20 Dec: 3,523 impressions, 2 clicks, average po
 - **Moving in together: how should we split the bills?** (`uk/money/moving-in-together-bill-split/`): splits rent and bills by take-home pay, 50/50 or a chosen share. Take-home pay comes from `takeHome` (5% pension by default) and can be typed over. Engine: `splitBills`. Starting bills are in `BILLS` in `src/pages/calculators10.mjs`: rent from ONS (one-bedroom, UK), Council Tax from MHCLG (average per home, England), energy from `TARIFFS.next`; the rest are examples. UPDATE EACH APRIL.
 - `BUILD_DATE=YYYY-MM-DD node build.mjs` stamps changed pages with a set date, for updates prepared ahead of time.
 - **Bill alerts sign-up** (`signup()` in `src/lib/layout.mjs`, Netlify form `bill-alerts`): on the home page, the energy bill and fixed tariff calculators and the January guide. Needs form detection switched on in Netlify, then a redeploy, or sign-ups fail. `SIGNUP = false` removes every box. Each sign-up stores the email, page and wording version (`CONSENT`). Nothing is sent automatically: every email needs an unsubscribe link and a sender address.
+
+## v0.23: side income checker
+
+- **Do I need to tell HMRC about my side income?** (`uk/money/side-income-tax-checker/`, cluster `pay`): yes or no, tax owed and dates to act by, for 2025/26, 2026/27 and 2027/28. Engine: `sideIncome`, figures in `SIDE_INCOME` (limit, register and pay dates, Scottish bands by year). Dates change to "Now" by themselves once a deadline passes. Rental income is left out on purpose.
+- **To recheck:** the £3,000 limit once the Finance Bill 2026-27 is law (remove "still has to be passed by Parliament" from the calculator, its script and the guide). Each April, add a new year to `SIDE_INCOME` and the year list, and drop the oldest once its January deadline has passed.
+- **Guide:** `uk/guides/side-income-tax/`.

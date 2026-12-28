@@ -100,6 +100,9 @@ export const CALCS = [
   { id: 'take-home-pay', area: 'money', path: 'uk/money/take-home-pay-calculator/', q: 'What will I take home from my salary?', short: 'Your pay after Income Tax, National Insurance, pension and student loan, a year, month and week.', tag: 'Money', cluster: 'pay', impact: 'big', thumb: 'thumb-take-home-pay',
     keys: ['take home pay', 'take-home pay', 'salary calculator', 'net pay', 'after tax', 'salary after tax', 'income tax calculator', 'tax calculator', 'paye', 'national insurance', 'how much will i get paid', 'monthly pay', 'wage calculator', 'hourly rate', 'payslip'],
     score: { base: 2, goal_jan: 3 }, why: { base: 'Knowing what really lands in your account is the starting point for any budget.' } },
+  { id: 'side-income', area: 'money', path: 'uk/money/side-income-tax-checker/', q: 'Do I need to tell HMRC about my side income?', short: 'A yes or no for online selling, gigs and freelance work, what tax you\'d owe, and what changes in April 2027.', tag: 'Money', cluster: 'pay', impact: 'medium', thumb: 'thumb-planning',
+    keys: ['side income', 'side hustle', 'side hustle tax', 'hmrc', 'trading allowance', 'vinted', 'ebay', 'etsy', 'selling online', 'online selling', 'self employed', 'self-employed', 'self assessment', 'tax return', 'freelance', 'gig work', 'extra income', 'second income', 'delivery driver', 'dog walking', 'tutoring', 'content creator', '£1,000 allowance', '£3,000 allowance'],
+    score: { base: 1, goal_jan: 2 }, why: { base: 'Tax return deadlines are easy to miss if you earn a bit on the side.' } },
   { id: 'pay-rise', area: 'money', path: 'uk/money/pay-rise-take-home-calculator/', q: 'How much of my pay rise will I actually keep?', short: 'See what a pay rise really adds to your take-home pay, after tax, National Insurance, pension and student loan.', tag: 'Money', cluster: 'pay', impact: 'medium', thumb: 'thumb-payslip',
     keys: ['pay rise', 'payrise', 'salary', 'take home', 'take-home', 'tax', 'income tax', 'national insurance', 'ni', 'net pay', 'wage', 'promotion', 'bonus', 'student loan', '100k', 'scotland', 'scottish tax'],
     score: { base: 1 }, why: { base: 'Useful any time a pay rise or a new job is on the table.' } },
@@ -198,6 +201,8 @@ export const IMPACT = { big: 'Big money', medium: 'Worth a look', small: 'Small 
 
 // Guides, for the site search (kept apart from CALCS so the calculator finder doesn't recommend them)
 export const GUIDE_INDEX = [
+  { q: 'Side income and tax: when do you need to tell HMRC?', path: 'uk/guides/side-income-tax/', short: 'The £1,000 limit, why it goes up to £3,000 in April 2027, selling your own things, and what to do if you missed a deadline.',
+    keys: ['side income', 'side hustle', 'trading allowance', 'hmrc', 'vinted', 'ebay', 'etsy', 'selling online', 'self assessment', 'tax return', 'freelance', 'gig work', 'late registration', '31 january', '£3,000 allowance'] },
   { q: "Season ticket, Flexi Season or day tickets: what's cheapest?", path: 'uk/guides/season-ticket-or-flexi-season/', short: 'How to find the cheapest train ticket for the days you really travel, the refund rule to know, and fares from March 2027.',
     keys: ['season ticket', 'flexi season', 'flexi season ticket', 'train ticket', 'commute', 'commuting', 'rail fares', 'rail fares 2027', 'fare rise', 'fare freeze', '60p a mile', 'season ticket refund', 'hybrid working', 'railcard'] },
   { q: 'Are Premium Bonds worth it?', path: 'uk/guides/are-premium-bonds-worth-it/', short: "What you'd really win in a typical year, how it compares with savings after tax, and who Premium Bonds suit.",
@@ -247,8 +252,9 @@ export const GUIDE_INDEX = [
 ].map((g) => ({ ...g, areaName: 'Guide' }));
 
 // Which guides each calculator points to (shown as a "Read the guide" box on the calculator page)
-const G = { rail: 'uk/guides/season-ticket-or-flexi-season/', pb: 'uk/guides/are-premium-bonds-worth-it/', pay: 'uk/guides/how-take-home-pay-works/', mat: 'uk/guides/maternity-pay-explained/', red: 'uk/guides/made-redundant-what-youre-owed/', ep: 'uk/guides/100-household-energy-payment/', ct: 'uk/guides/wrong-council-tax-band/', dd: 'uk/guides/energy-direct-debit-gone-up/', budget: 'uk/guides/how-to-make-a-budget/', nursery: 'uk/guides/what-nursery-really-costs/', ev: 'uk/guides/is-an-electric-car-cheaper-to-run/', finance: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
+const G = { side: 'uk/guides/side-income-tax/', rail: 'uk/guides/season-ticket-or-flexi-season/', pb: 'uk/guides/are-premium-bonds-worth-it/', pay: 'uk/guides/how-take-home-pay-works/', mat: 'uk/guides/maternity-pay-explained/', red: 'uk/guides/made-redundant-what-youre-owed/', ep: 'uk/guides/100-household-energy-payment/', ct: 'uk/guides/wrong-council-tax-band/', dd: 'uk/guides/energy-direct-debit-gone-up/', budget: 'uk/guides/how-to-make-a-budget/', nursery: 'uk/guides/what-nursery-really-costs/', ev: 'uk/guides/is-an-electric-car-cheaper-to-run/', finance: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
 export const CALC_GUIDES = {
+  'side-income': [G.side, G.pay],
   'commute': [G.rail, G.job], 'premium-bonds': [G.pb, G.sav], 'take-home-pay': [G.pay], 'baby-costs': [G.mat, G.nursery], 'redundancy-pay': [G.red, G.budget],
   'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'energy-direct-debit': [G.dd, G.cap], 'budget-planner': [G.budget], 'council-tax-band': [G.ct, G.ep], 'energy-payment': [G.ep, G.ct], 'fixed-vs-variable-tariff': [G.cap],
   'electric-heater-running-costs': [G.heat], 'gas-vs-electric-heating': [G.heat], 'electric-blanket-vs-heating': [G.heat],
@@ -265,6 +271,7 @@ export const CALC_GUIDES = {
 
 // Short topic names for the A to Z page. Every calculator needs one: the build stops if any is missing.
 export const AZ_NAMES = {
+  'side-income': 'Side income and HMRC',
   'air-fryer-vs-oven': 'Air fryer or oven', 'appliance-running-costs': 'Appliance running costs', 'bill-split': 'Bill split for couples', 'budget-planner': 'Budget planner',
   'car-cost-per-mile': 'Car cost per mile', 'device-charging': 'Charging phones and laptops', 'christmas-dinner': 'Christmas dinner',
   'christmas-lights': 'Christmas lights', 'cooking-costs': 'Cooking costs compared', 'dehumidifier-running-costs': 'Dehumidifier running costs',

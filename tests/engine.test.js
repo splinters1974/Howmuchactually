@@ -488,3 +488,36 @@ test('Household Energy Payment: bands A to D main homes in England only', () => 
   assert.equal(E.energyPayment({ nation: 'england', band: 'B', hmo: true }).result, 'fund');
   assert.equal(E.energyPayment({ nation: 'wales', band: 'B' }).result, 'devolved');
 });
+
+test('side income: the limit is on income before costs, and depends on the tax year', () => {
+  assert.equal(E.sideIncome({ year: 2026, income: 1000 }).tell, 'no');
+  assert.equal(E.sideIncome({ year: 2026, income: 1001 }).tell, 'yes');
+  assert.equal(E.sideIncome({ year: 2025, income: 1500, costs: 1300 }).tell, 'yes'); // small profit, still over the limit
+  assert.equal(E.sideIncome({ year: 2027, income: 3000 }).tell, 'no');
+  assert.equal(E.sideIncome({ year: 2027, income: 3001 }).tell, 'yes');
+});
+test('side income: allowance or costs, whichever is bigger, never both', () => {
+  const a = E.sideIncome({ year: 2026, income: 2400, costs: 300, job: 30000 });
+  assert.equal(a.usesAllowance, true); close(a.profit, 1400, 1e-9); close(a.total, 280, 1e-6);
+  const b = E.sideIncome({ year: 2026, income: 5000, costs: 1800, job: 30000 });
+  assert.equal(b.usesAllowance, false); close(b.profit, 3200, 1e-9); close(b.total, 640, 1e-6);
+  assert.equal(E.sideIncome({ year: 2027, income: 2400, costs: 300, job: 30000 }).total, 0);
+  const l = E.sideIncome({ year: 2026, income: 2000, costs: 2600, job: 30000 });
+  assert.equal(l.tell, 'yes'); assert.equal(l.total, 0); close(l.loss, 600, 1e-9);
+});
+test('side income: tax bands, Personal Allowance, Class 4 and Scotland', () => {
+  close(E.sideIncome({ year: 2026, income: 5000, job: 0 }).total, 0, 1e-9); // inside the Personal Allowance
+  close(E.sideIncome({ year: 2026, income: 3000, job: 49270 }).tax, 1000 * 0.2 + 1000 * 0.4, 1e-6); // crosses into 40%
+  close(E.sideIncome({ year: 2026, income: 3000, job: 105000 }).tax, 2000 * 0.6, 1e-6); // loses allowance too
+  const f = E.sideIncome({ year: 2026, income: 21000, job: 0 }); // profit 20,000
+  close(f.tax, (20000 - 12570) * 0.2, 1e-6); close(f.ni, (20000 - 12570) * 0.06, 1e-6);
+  close(E.sideIncome({ year: 2026, income: 2000, job: 35000, scotland: true }).tax, 210, 1e-6);
+  close(E.sideIncome({ year: 2025, income: 2000, job: 28000, scotland: true }).tax, 210, 1e-6); // intermediate from 27,492 in 2025-26
+  close(E.sideIncome({ year: 2026, income: 2000, job: 28000, scotland: true }).tax, 200, 1e-6); // still basic rate in 2026-27
+});
+test('side income: own belongings and connected income', () => {
+  assert.equal(E.sideIncome({ type: 'own', income: 4000 }).tell, 'own');
+  assert.equal(E.sideIncome({ type: 'own', income: 9000, bigItem: true }).tell, 'gains');
+  const c = E.sideIncome({ income: 500, costs: 100, job: 30000, noAllowance: true });
+  assert.equal(c.tell, 'yes'); close(c.total, 80, 1e-6);
+});
