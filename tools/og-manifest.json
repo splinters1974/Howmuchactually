@@ -468,6 +468,36 @@
   "kicker": "Guide"
  },
  {
+  "path": "uk/guides/are-premium-bonds-worth-it/",
+  "slug": "guides-are-premium-bonds-worth-it",
+  "headline": "Are Premium Bonds worth it?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/season-ticket-or-flexi-season/",
+  "slug": "guides-season-ticket-or-flexi-season",
+  "headline": "Season ticket, Flexi Season or day tickets: what's cheapest for your commute?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/maternity-pay-explained/",
+  "slug": "guides-maternity-pay-explained",
+  "headline": "Maternity pay: what you'll get, and how to plan for the drop",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/made-redundant-what-youre-owed/",
+  "slug": "guides-made-redundant-what-youre-owed",
+  "headline": "Made redundant? What you're owed, and what to do first",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/how-take-home-pay-works/",
+  "slug": "guides-how-take-home-pay-works",
+  "headline": "Where does my pay go? How take-home pay works",
+  "kicker": "Guide"
+ },
+ {
   "path": "uk/guides/",
   "slug": "guides",
   "headline": "UK money guides: energy bills, tax, pensions and mortgages",

@@ -28,7 +28,7 @@
   "date": "2026-12-28"
  },
  "uk/guides/": {
-  "hash": "50baf150d20761dd",
+  "hash": "03c810db738b4cfc",
   "date": "2026-12-28"
  },
  "uk/money/": {
@@ -144,7 +144,7 @@
   "date": "2026-12-28"
  },
  "uk/money/pay-rise-take-home-calculator/": {
-  "hash": "3c600fbca5db039c",
+  "hash": "054bf83b47fcfc7a",
   "date": "2026-12-28"
  },
  "uk/car/electric-vs-petrol-car-running-costs/": {
@@ -208,7 +208,7 @@
   "date": "2026-12-28"
  },
  "uk/money/savings-tax-calculator/": {
-  "hash": "e0c1616471b35c30",
+  "hash": "9d30f72d9b2dea67",
   "date": "2026-12-28"
  },
  "uk/guides/state-pension-tax-2027/": {
@@ -228,7 +228,7 @@
   "date": "2026-12-28"
  },
  "uk/money/is-a-new-job-worth-it/": {
-  "hash": "0a20ae0f00615ac6",
+  "hash": "f9311184aa9e18cb",
   "date": "2026-12-28"
  },
  "uk/guides/gym-membership-cost-per-visit/": {
@@ -260,7 +260,7 @@
   "date": "2026-12-28"
  },
  "uk/money/nursery-costs-calculator/": {
-  "hash": "095a9a1011d1bd8e",
+  "hash": "aaefe122475c7649",
   "date": "2026-12-28"
  },
  "uk/home-energy/energy-direct-debit-checker/": {
@@ -272,7 +272,7 @@
   "date": "2026-12-28"
  },
  "uk/money/take-home-pay-calculator/": {
-  "hash": "eb36126a6245529b",
+  "hash": "bc52650de0f99494",
   "date": "2026-12-28"
  },
  "uk/money/council-tax-band-checker/": {
@@ -280,19 +280,19 @@
   "date": "2026-12-28"
  },
  "uk/money/maternity-pay-calculator/": {
-  "hash": "00409301afc8e8dd",
+  "hash": "ac17ed8dd2b07825",
   "date": "2026-12-28"
  },
  "uk/money/redundancy-pay-calculator/": {
-  "hash": "f7a43f56854d420a",
+  "hash": "4e1b8514dc767dc4",
   "date": "2026-12-28"
  },
  "uk/money/premium-bonds-calculator/": {
-  "hash": "c45a76679d102ef0",
+  "hash": "74534f77161b3078",
   "date": "2026-12-28"
  },
  "uk/car/train-commute-cost-calculator/": {
-  "hash": "a080dced4bda31d1",
+  "hash": "bd0b9a4e33008d39",
   "date": "2026-12-28"
  },
  "uk/guides/energy-direct-debit-gone-up/": {
@@ -313,6 +313,26 @@
  },
  "uk/guides/100-household-energy-payment/": {
   "hash": "5dbfc4aa216383bd",
+  "date": "2026-12-28"
+ },
+ "uk/guides/are-premium-bonds-worth-it/": {
+  "hash": "2d9880273aab9aeb",
+  "date": "2026-12-28"
+ },
+ "uk/guides/season-ticket-or-flexi-season/": {
+  "hash": "fe775076f6f32540",
+  "date": "2026-12-28"
+ },
+ "uk/guides/maternity-pay-explained/": {
+  "hash": "4cfac0efcba43e5a",
+  "date": "2026-12-28"
+ },
+ "uk/guides/made-redundant-what-youre-owed/": {
+  "hash": "0aebda80ebb6fa8f",
+  "date": "2026-12-28"
+ },
+ "uk/guides/how-take-home-pay-works/": {
+  "hash": "73d8033dc8a295f8",
   "date": "2026-12-28"
  }
 }
