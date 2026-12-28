@@ -276,6 +276,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/budget-planner/",
+  "slug": "money-budget-planner",
+  "headline": "Budget planner: where does my money go?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/home-energy/energy-direct-debit-checker/",
   "slug": "home-energy-energy-direct-debit-checker",
   "headline": "Is my energy Direct Debit right?",

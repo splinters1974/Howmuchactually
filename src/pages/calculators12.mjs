@@ -14,7 +14,51 @@ const sel = (id, label, opts, hint = '') => `<div><label for="${id}">${label}</l
 const P = T.next; // the price cap from 1 January 2027
 export const DD_EX = { elecKwh: 2500, gasKwh: 9500, monthly: 150, balance: 80 };
 
+// ---------- Budget planner ----------
+// [id, label, calculator id that helps work it out, default amount, default period]
+export const BUDGET = [
+  ['home', 'Home', [['rent', 'Rent or mortgage', 'mortgage-overpay'], ['ctax', 'Council tax', null, 0, 'month'], ['energy', 'Gas and electricity', 'energy-direct-debit'], ['water', 'Water', null], ['hins', 'Home and contents insurance', null], ['bb', 'Broadband and TV', 'tv-broadband'], ['phone', 'Mobile phones', 'phone-contract'], ['tvl', 'TV licence', null, 0, 'year']]],
+  ['travel', 'Getting around', [['carpay', 'Car finance or lease', 'lease-pcp-buy'], ['fuel', 'Fuel or charging', 'car-cost-per-mile'], ['carins', 'Car insurance, tax and servicing', 'car-cost-per-mile', 0, 'year'], ['fares', 'Bus, train and taxi fares', null]]],
+  ['everyday', 'Food and everyday', [['food', 'Food shopping', null, 0, 'week'], ['house', 'Toiletries and household', null], ['clothes', 'Clothes and shoes', null]]],
+  ['family', 'Children', [['childcare', 'Childcare', 'nursery'], ['kids', 'Clubs, activities and pocket money', null]]],
+  ['money', 'Borrowing and saving', [['debt', 'Loans and credit cards', null], ['saving', 'Saving', 'savings-growth'], ['pension', 'Pension (not taken from your pay)', 'savings-growth']]],
+  ['fun', 'Treats and the rest', [['subs', 'Subscriptions and streaming', 'subscription-audit'], ['out', 'Eating out and takeaways', 'habit-savings'], ['gym', 'Gym and sport', 'gym-membership'], ['hols', 'Holidays', null, 0, 'year'], ['gifts', 'Christmas and birthdays', null, 0, 'year'], ['pets', 'Pets', null], ['other', 'Anything else', null]]]
+];
+const PERS = [['week', 'a week'], ['fortnight', 'a fortnight'], ['4weeks', 'every 4 weeks'], ['month', 'a month'], ['quarter', 'a quarter'], ['year', 'a year']];
+const perSel = (id, def, label) => `<select id="${id}-per" aria-label="${label}: how often">${PERS.map(([v, t]) => `<option value="${v}"${v === def ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+const budRow = (id, label, value, per, calc) => `<div class="bud-row" data-bud="${id}"><div class="bud-label"><label for="${id}">${label}</label>${calc ? `<a class="bud-help" href="../../${byId[calc].path.slice(3)}">Work this out</a>` : ''}</div><div class="input-unit"><input id="${id}" type="number" inputmode="decimal" min="0" step="any" value="${value}"><span>£</span></div>${perSel(id, per, label)}</div>`;
+const TYP_ENERGY = Math.round(E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices: T.next, monthly: 0 }).fair);
+
 export const pages12 = [
+calcPage({
+  calc: byId['budget-planner'], photo: 'thumb-pension-paperwork', photoAlt: 'A woman at her dining table going through statements with a laptop and a calculator', crumb: 'Budget planner', script: 'calcs/budget.js', areaBar: false, explain: false, ofgem: false,
+  meta: '<span>Your own figures</span><span>Nothing is saved or sent anywhere</span>',
+  title: 'Budget planner UK: free monthly budget calculator for 2027',
+  description: "A free UK budget planner. Put in what comes in and what goes out, weekly, monthly or yearly, and see what's left each month, where it goes, and which of our calculators could help you cut it.",
+  h1: 'Budget planner: where does my money go?',
+  answer: "<strong>Add up what comes in and what goes out each month, then look at the biggest three costs first.</strong> That's where any saving is worth the effort. Put in each amount the way you pay it, weekly, monthly or yearly, and we'll turn it all into monthly figures. Next to the bills our calculators cover, there's a link to work out whether you're paying too much.",
+  inputs: `<fieldset><legend>What comes in</legend><p class="hint" style="margin-top:0">Take-home pay, after tax, National Insurance and pension. Not sure? Our <a href="../pay-rise-take-home-calculator/">take-home pay calculator</a> works it out.</p>
+      ${budRow('in-a', 'Your take-home pay', 0, 'month')}${budRow('in-b', "Partner's take-home pay", 0, 'month')}${budRow('in-ben', 'Benefits and Child Benefit', 0, '4weeks')}${budRow('in-oth', 'Anything else (rent from a lodger, maintenance)', 0, 'month')}</fieldset>
+    ${BUDGET.map(([g, legend, rows]) => `<fieldset data-group="${g}"><legend>${legend}</legend>${rows.map(([id, label, calc, v, per]) => budRow('bd-' + id, label, id === 'energy' ? TYP_ENERGY : v || 0, per || 'month', calc)).join('')}</fieldset>`).join('')}
+    <p class="hint">We've started gas and electricity at about ${'£' + TYP_ENERGY} a month, a typical home on the price cap from 1 January 2027. Change it to what you pay.</p>`,
+  result: `${head('A month')}<div class="cost-split num"><div><div class="label">In</div><div class="val" data-out="in">–</div></div><div><div class="label">Out</div><div class="val" data-out="out">–</div></div></div>
+    <table class="period-table num"><thead><tr><th scope="col">Where it goes</th><th scope="col">A month</th><th scope="col">Share</th></tr></thead><tbody data-out="table"></tbody></table><p class="result-note" data-out="note"></p>`,
+  changes: `<ul>
+    <li><strong>Start with the big three.</strong> For most homes that's rent or mortgage, food and energy or the car. A small cut there usually beats cancelling lots of little things.</li>
+    <li><strong>Bills that come yearly catch people out.</strong> Car insurance, the TV licence, holidays and Christmas are easy to forget. Put them in as yearly amounts and set aside the monthly figure we show.</li>
+    <li><strong>Check your bank statements.</strong> Go through the last two or three months. Most people find a subscription or direct debit they'd forgotten.</li>
+    <li><strong>Struggling to make it add up?</strong> Free, confidential help is available from <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator" rel="noopener">MoneyHelper's debt advice locator</a>, StepChange and Citizens Advice. It's worth talking to someone early.</li></ul>`,
+  method: '<p>We turn every amount into a monthly figure: weekly amounts are times 52 and divided by 12, fortnightly times 26, every 4 weeks times 13, quarterly divided by 3 and yearly divided by 12. Then we add up what comes in, what goes out and what\'s left. Your figures stay on this page in your browser: nothing is saved or sent to us. Use the share or print buttons if you want to keep a copy.</p>',
+  sources: ext('https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner', 'MoneyHelper: budget planner and budgeting help') + ext('https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator', 'MoneyHelper: free debt advice locator'),
+  faq: [
+    ['How do I make a budget?', "Write down everything that comes in and everything that goes out, using your bank statements for the last couple of months. Turn it all into monthly figures, which this planner does for you, and see what's left. Then look at your biggest costs first."],
+    ['Should I put in my pay before or after tax?', 'After. Use your take-home pay, the amount that actually reaches your bank account, after tax, National Insurance, pension and any student loan.'],
+    ['What about bills I pay once a year?', "Put them in as yearly amounts. We'll show the monthly figure, and setting that aside each month means the bill isn't a shock when it arrives."],
+    ['What if I spend more than I earn?', "Look first at the biggest costs and anything you could switch or cancel. If you're behind on bills or borrowing to get by, free debt advice from MoneyHelper, StepChange or Citizens Advice can help, and it's worth getting early."]
+  ],
+  related: ['subscription-audit', 'energy-direct-debit']
+}),
+
 (() => {
   const r = E.directDebitCheck({ ...DD_EX, prices: P });
   const typ = E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices: P, monthly: 0, balance: 0 });

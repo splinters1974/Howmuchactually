@@ -70,6 +70,9 @@ export const CALCS = [
     keys: ['christmas dinner', 'turkey', 'roast', 'christmas'],
     score: { base: 0, goal_xmas: 8 }, why: { goal_xmas: 'See what the big day costs to cook. It\'s less than you might think.', base: 'Seasonal: worth a quick check this month.' } },
   // ---- Money & bills ----
+  { id: 'budget-planner', area: 'money', path: 'uk/money/budget-planner/', q: 'Budget planner: where does my money go?', short: "Put in what comes in and goes out, weekly, monthly or yearly, and see what's left and where it goes.", tag: 'Money', cluster: 'saving', impact: 'big', thumb: 'thumb-pension-paperwork',
+    keys: ['budget', 'budget planner', 'budgeting', 'monthly budget', 'household budget', 'budget calculator', 'spending', 'outgoings', 'income and expenditure', 'money left', 'where does my money go', 'cost of living', 'bills'],
+    score: { base: 2, goal_jan: 6, goal_cut: 4 }, why: { base: 'Seeing every cost in one place is the quickest way to find where to cut.', goal_jan: 'January is when most people sit down to sort their budget.' } },
   { id: 'subscription-audit', area: 'money', path: 'uk/money/subscription-cost-calculator/', q: 'Which subscriptions should I cancel?', short: 'List what you pay for, mark what you use, and see what to cancel first.', tag: 'Money', cluster: 'subscriptions', impact: 'medium', thumb: 'thumb-subscriptions',
     keys: ['subscription', 'subscriptions', 'cancel', 'streaming', 'gym', 'direct debit', 'standing order', 'monthly payments', 'apps', 'membership', 'netflix', 'spotify', 'disney', 'ai', 'ai assistant', 'chatgpt', 'claude', 'gemini', 'copilot'],
     score: { base: 2, goal_cut: 4 }, why: { base: 'Most of us pay for at least one thing we no longer use.', goal_cut: 'Cancelling one forgotten subscription can save more than months of switching lights off.' } },
@@ -203,7 +206,7 @@ export const CALC_GUIDES = {
 
 // Short topic names for the A to Z page. Every calculator needs one: the build stops if any is missing.
 export const AZ_NAMES = {
-  'air-fryer-vs-oven': 'Air fryer or oven', 'appliance-running-costs': 'Appliance running costs', 'bill-split': 'Bill split for couples',
+  'air-fryer-vs-oven': 'Air fryer or oven', 'appliance-running-costs': 'Appliance running costs', 'bill-split': 'Bill split for couples', 'budget-planner': 'Budget planner',
   'car-cost-per-mile': 'Car cost per mile', 'device-charging': 'Charging phones and laptops', 'christmas-dinner': 'Christmas dinner',
   'christmas-lights': 'Christmas lights', 'cooking-costs': 'Cooking costs compared', 'dehumidifier-running-costs': 'Dehumidifier running costs',
   'economy-7': 'Economy 7', 'energy-direct-debit': 'Energy Direct Debit check', 'electric-blanket-vs-heating': 'Electric blanket or heating', 'ev-vs-petrol': 'Electric car or petrol',
