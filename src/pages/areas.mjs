@@ -45,7 +45,7 @@ const azGroups = () => {
 };
 
 export const allCalcs = page({
-  path: 'uk/all-calculators/', active: '', title: 'All calculators, A to Z | How Much Actually?',
+  path: 'uk/all-calculators/', active: 'all', title: 'All calculators, A to Z | How Much Actually?',
   description: 'Every How Much Actually? calculator in one list, A to Z.',
   crumbs: [['Home', 'uk/'], ['All calculators', 'uk/all-calculators/']], listItems: CALCS.filter((c) => !c.path.includes('#')).map((c) => [c.q, c.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:48px">

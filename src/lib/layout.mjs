@@ -57,7 +57,7 @@ export function field(id, label, value, unit, { step = 'any', hint = '', min = 0
 }
 
 function header(L, active) {
-  const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/money/', 'Money &amp; bills', 'money'], ['uk/car/', 'Car &amp; travel', 'car'], ['uk/guides/', 'Guides', 'guides']];
+  const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/money/', 'Money &amp; bills', 'money'], ['uk/car/', 'Car &amp; travel', 'car'], ['uk/all-calculators/', 'All calculators', 'all'], ['uk/guides/', 'Guides', 'guides']];
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="${L('uk/')}"><img src="${L('assets/img/brand/hma-stacked-light.png')}" alt="How Much Actually?" width="140" height="61"></a>
