@@ -14,7 +14,7 @@ export const pages15 = [
   return calcPage({
     calc: byId['junior-isa'], crumb: 'Junior ISA calculator', script: 'calcs/junior-isa.js', areaBar: false, ofgem: false, explain: false,
     meta: `<span>Reviewed 28 December 2026</span><span>Rules for ${J.year}</span><span>Examples, not advice</span>`,
-    photo: 'thumb-junior-isa', photoAlt: 'A mum and her young son putting a pound coin into a clay money pot at home',
+    photo: 'photo-junior-isa-720', photoOnPhones: true, photoAlt: 'A mum and her young son putting a pound coin into a clay money pot at home',
     title: 'Junior ISA calculator: what could it be worth at 18? UK',
     description: 'See what regular payments into a Junior ISA could be worth when your child turns 18, in cash or investments, and how much to put in each month to reach a target.',
     h1: 'What could a Junior ISA be worth at 18?',

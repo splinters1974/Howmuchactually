@@ -197,7 +197,7 @@ export function calcPage(o) {
       <div class="page-meta">${o.meta || `<span>Prices checked ${CHECKED}</span><span>From Ofgem's price cap</span>`}${o.metaNote ? `<span>${o.metaNote}</span>` : ''}</div>
       ${c.area === 'money' || o.explain === false ? '' : EXPLAIN}
     </div>
-    ${o.photo ? `<img class="calc-photo" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
+    ${o.photo ? `<img class="calc-photo${o.photoOnPhones ? ' on-phones' : ''}" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
   </div>
   <div class="calc-layout" data-calc="${c.id}">
     <form class="card calc-panel" novalidate>${o.areaBar !== false ? priceSetting() : ''}${o.inputs}<p class="field-error" data-err aria-live="polite"></p></form>
