@@ -458,3 +458,15 @@ test('statutory redundancy pay: age bands, 20-year limit and weekly cap', () => 
   assert.equal(E.redundancyPay({ age: 30, years: 1, weeklyPay: 600 }).statutory, 0);
   assert.equal(E.redundancyPay({ age: 23, years: 4, weeklyPay: 400 }).weeks, 2.5); // aged 22 (1), 21, 20, 19 (0.5 each)
 });
+
+test('Premium Bonds: prize table matches the published total, and simulation behaves', () => {
+  const P = E.PREMIUM_BONDS;
+  // NS&I December 2026 draw: 6,613,509 prizes worth £503,453,350
+  assert.equal(P.prizes.reduce((t, [, n]) => t + n, 0), 6613509);
+  assert.equal(P.prizes.reduce((t, [v, n]) => t + v * n, 0), 503453350);
+  const r = E.premiumBonds({ amount: 1000, months: 12 });
+  // 12,000 bond-months at 21,000 to 1: about 0.57 prizes, so most people win nothing
+  assert.ok(r.pNothing > 0.5 && r.pNothing < 0.62); assert.equal(r.median, 0); close(r.mean, 43.5);
+  const big = E.premiumBonds({ amount: 50000, months: 12 });
+  assert.ok(big.median < big.mean); assert.ok(big.median > 1000);
+});

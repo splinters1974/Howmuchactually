@@ -312,6 +312,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/premium-bonds-calculator/",
+  "slug": "money-premium-bonds-calculator",
+  "headline": "What would I really win from Premium Bonds?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",

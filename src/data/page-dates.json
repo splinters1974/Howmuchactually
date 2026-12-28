@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "1b27add3a6d1e77e",
+  "hash": "86fa59f4ae3a8905",
   "date": "2026-12-28"
  },
  "uk/home-energy/": {
@@ -32,7 +32,7 @@
   "date": "2026-12-28"
  },
  "uk/money/": {
-  "hash": "7746422b39e02e79",
+  "hash": "2f6b7202b38cdcc9",
   "date": "2026-12-28"
  },
  "uk/car/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-23"
  },
  "uk/all-calculators/": {
-  "hash": "c1ee9564df009394",
+  "hash": "42a6b7859d3eb294",
   "date": "2026-12-28"
  },
  "uk/my-home/": {
@@ -176,7 +176,7 @@
   "date": "2026-12-28"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
-  "hash": "5e0401e7de1b474e",
+  "hash": "2243cf149e07e9c1",
   "date": "2026-12-28"
  },
  "uk/guides/compound-interest-start-early/": {
@@ -204,11 +204,11 @@
   "date": "2026-12-27"
  },
  "uk/money/state-pension-tax-calculator/": {
-  "hash": "7c0c8e86d20347d9",
+  "hash": "e751b679c1e25418",
   "date": "2026-12-28"
  },
  "uk/money/savings-tax-calculator/": {
-  "hash": "f498ead905983032",
+  "hash": "a522e9c4341c96a7",
   "date": "2026-12-28"
  },
  "uk/guides/state-pension-tax-2027/": {
@@ -240,7 +240,7 @@
   "date": "2026-12-27"
  },
  "uk/money/what-would-i-save-if-i-quit/": {
-  "hash": "c11d64108f2558a5",
+  "hash": "0c4778614cd22472",
   "date": "2026-12-28"
  },
  "uk/money/moving-in-together-bill-split/": {
@@ -268,7 +268,7 @@
   "date": "2026-12-28"
  },
  "uk/money/budget-planner/": {
-  "hash": "fd2d8d94d49e9f48",
+  "hash": "2fef11152d50d515",
   "date": "2026-12-28"
  },
  "uk/money/take-home-pay-calculator/": {
@@ -285,6 +285,10 @@
  },
  "uk/money/redundancy-pay-calculator/": {
   "hash": "f72df9e5160e0b0f",
+  "date": "2026-12-28"
+ },
+ "uk/money/premium-bonds-calculator/": {
+  "hash": "31f0a9805641ca17",
   "date": "2026-12-28"
  }
 }

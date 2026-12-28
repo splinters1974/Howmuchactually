@@ -178,5 +178,41 @@ export const pages13 = [
     ],
     related: ['budget-planner', 'take-home-pay']
   });
+})(),
+// ---------- Premium Bonds ----------
+(() => {
+  const P = E.PREMIUM_BONDS;
+  const small = E.premiumBonds({ amount: 1000 }), big = E.premiumBonds({ amount: 50000 });
+  const pct = (x) => (Math.round(x * 1000) / 10).toLocaleString('en-GB') + '%';
+  return calcPage({
+    calc: byId['premium-bonds'], crumb: 'Premium Bonds calculator', script: 'calcs/premium-bonds.js', areaBar: false, ofgem: false, explain: false,
+    meta: `<span>Prize rate ${pct(P.rate)}</span><span>From NS&amp;I</span>`,
+    title: 'Premium Bonds calculator: what would I really win?',
+    description: `See what you'd typically win from Premium Bonds in a year, not just the average, and compare it with a savings account after tax. Uses NS&I's ${pct(P.rate)} prize fund rate and the real prize mix.`,
+    h1: 'What would I really win from Premium Bonds?',
+    answer: `<strong>Most people win less than the ${pct(P.rate)} prize fund rate, because a few big prizes pull the average up.</strong> With ${gbp(1000)} in Premium Bonds for a year, ${Math.round(small.pNothing * 100)}% of people win nothing at all. With the maximum ${gbp(50000)}, a typical year brings about ${gbp(big.median)}, which is ${pct(big.median / 50000)}, against the ${gbp(big.mean)} average. Prizes are tax-free, so they can still beat a savings account if you pay tax on your interest.`,
+    inputs: `<fieldset><legend>Your Premium Bonds</legend>
+      <div class="form-row">${field('amt', 'How much you have in them', 10000, '£', { step: 100, hint: `From £25 up to ${gbp(P.max)}` })}${sel('months', 'For how long', [['12', 'A year', 1], ['24', '2 years'], ['60', '5 years']])}</div></fieldset>
+    <fieldset><legend>Compare with a savings account</legend>
+      <div class="form-row">${field('rate', 'Savings rate', P.savingsDefault, '% a year', { step: 0.05, hint: `We've started with ${P.savingsName}, an easy access account from NS&I. Use the best rate you can get` })}${sel('tax', 'Tax on savings interest', [['0', "I won't pay any (it's within my allowance, or in an ISA)", 1], ['20', '20% (basic rate)'], ['40', '40% (higher rate)'], ['45', '45% (additional rate)']], 'Our tax on savings calculator can tell you')}</div></fieldset>`,
+    result: `${head()}<div class="cost-split num"><div><div class="label">A typical win</div><div class="val" data-out="median">–</div></div><div><div class="label">Savings account, after tax</div><div class="val" data-out="save">–</div></div></div>
+      <table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">Outcome</span></th><th scope="col">Winnings</th></tr></thead><tbody data-out="table"></tbody></table><p class="result-note" data-out="note"></p>`,
+    changes: `<ul>
+      <li><strong>Luck matters more with less in.</strong> The smaller your holding, the more likely you are to win nothing, and the further a typical year sits below the average.</li>
+      <li><strong>Prizes are tax-free.</strong> That makes Premium Bonds more competitive for higher and additional rate taxpayers whose savings interest is over their Personal Savings Allowance.</li>
+      <li><strong>New Bonds wait a month.</strong> A Bond only enters the draw after it's been held for a full calendar month.</li>
+      <li><strong>Rates change.</strong> NS&amp;I can change the prize fund rate and odds at any time, and savings rates move too.</li>
+      <li><strong>Your money is safe.</strong> Premium Bonds are backed by HM Treasury, so the full amount is protected, unlike the £120,000 limit on bank savings under the FSCS.</li></ul>`,
+    method: `<p>The odds of a £1 Bond winning in any month are ${P.odds.toLocaleString('en-GB')} to 1, from NS&amp;I. We simulate 20,000 people each holding your amount for the time you choose: the number of prizes each wins follows the odds, and each prize is picked at random in line with the real mix of prizes in the ${P.draw} draw (two £1 million jackpots, down to over 1.7 million £25 prizes). The typical win is the middle result: half of people win more and half less. We also show the luckiest and unluckiest 10%. The average is the prize fund rate, ${pct(P.rate)} a year.</p>
+      <p>For the savings account, we take your rate for the same time, with interest added once a year, and take off tax at the rate you pick.</p>`,
+    sources: ext('https://www.nsandi.com/products/premium-bonds', 'NS&amp;I: Premium Bonds, prize fund rate, odds and limits') + ext('https://www.nsandi.com/get-to-know-us/monthly-prize-allocation', 'NS&amp;I: how prizes are shared out, December 2026 draw') + ext('https://www.nsandi.com/products/direct-saver', 'NS&amp;I: Direct Saver rate') + ext('https://www.gov.uk/apply-tax-free-interest-on-savings', 'gov.uk: tax on savings interest and the Personal Savings Allowance'),
+    faq: [
+      ['Are Premium Bonds worth it?', "If you pay tax on your savings interest, they can be. If you don't, a good savings account or cash ISA usually pays more than a typical Premium Bonds win, especially with smaller amounts. The trade-off is the small chance of a big prize."],
+      ['What are the odds of winning on Premium Bonds?', `${P.odds.toLocaleString('en-GB')} to 1 for each £1 Bond in each monthly draw. With ${gbp(1000)} that's roughly one prize every ${Math.round(P.odds / 1000)} months on average.`],
+      ['Are Premium Bonds prizes taxed?', 'No. Prizes are free of UK Income Tax and Capital Gains Tax, and you don\u2019t need to declare them.'],
+      ['How much can I put in Premium Bonds?', `From £25 up to ${gbp(P.max)}. You can cash them in whenever you like without a penalty.`]
+    ],
+    related: ['savings-tax', 'savings-growth']
+  });
 })()
 ];

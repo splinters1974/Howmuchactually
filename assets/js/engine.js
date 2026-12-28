@@ -663,6 +663,32 @@
     return { eligible: yrs >= R.minYears, weeks, week, capped: weeklyPay > R.weekCap, statutory, total, taxFree: Math.min(total, R.taxFree), taxable: Math.max(0, total - R.taxFree), noticeWeeks, noticePay: noticeWeeks * weeklyPay };
   }
 
+
+  // ---------- Premium Bonds ----------
+  // NS&I, products/premium-bonds: prize fund rate 4.35%, odds 21,000 to 1 per 1 Bond each month, max holding 50,000.
+  // Prize mix from NS&I's monthly prize allocation, December 2026 draw.
+  const PREMIUM_BONDS = { rate: 0.0435, odds: 21000, max: 50000, draw: 'December 2026', savingsDefault: 4.00, savingsName: 'NS&I Direct Saver',
+    prizes: [[1000000, 2], [100000, 97], [50000, 193], [25000, 386], [10000, 968], [5000, 1933], [1000, 20138], [500, 60414], [100, 2395289], [50, 2395289], [25, 1738800]] };
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  // Simulates many people each holding `amount` for `months` and returns the spread of what they win.
+  function premiumBonds({ amount, months = 12, runs = 20000, seed = 1 }) {
+    assertInputs({ amount, months });
+    const P = PREMIUM_BONDS, rnd = mulberry32(seed);
+    const total = P.prizes.reduce((t, [, n]) => t + n, 0);
+    const cum = []; let c = 0; P.prizes.forEach(([v, n]) => { c += n / total; cum.push([c, v]); });
+    const lambda = Math.floor(amount) * months / P.odds, L = Math.exp(-lambda);
+    const wins = new Float64Array(runs);
+    for (let r = 0; r < runs; r++) {
+      let k = 0, prod = rnd(); while (prod > L) { k++; prod *= rnd(); }
+      let w = 0; for (let i = 0; i < k; i++) { const u = rnd(); w += (cum.find(([q]) => u <= q) || cum[cum.length - 1])[1]; }
+      wins[r] = w;
+    }
+    wins.sort();
+    const q = (x) => wins[Math.min(runs - 1, Math.floor(x * runs))];
+    const nothing = wins.findIndex((w) => w > 0); 
+    return { mean: amount * P.rate * months / 12, median: q(0.5), p10: q(0.1), p25: q(0.25), p75: q(0.75), p90: q(0.9), pNothing: (nothing === -1 ? runs : nothing) / runs, expectedPrizes: lambda };
+  }
+
   // ---------- Council tax band check ----------
   // Bands: Local Government Finance Act 1992, s.5 (England 1991 values, Wales 2003 values) and s.74 (Scotland 1991 values).
   // Regional average prices: Nationwide House Price Index, UK and regional quarterly series (all properties).
@@ -706,7 +732,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
