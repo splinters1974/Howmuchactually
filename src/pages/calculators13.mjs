@@ -27,7 +27,7 @@ export const pages13 = [
   return calcPage({
     calc: byId['take-home-pay'], crumb: 'Take-home pay calculator', script: 'calcs/take-home.js', areaBar: false, ofgem: false, explain: false,
     meta: `<span>Tax year ${E.TAX.year}</span><span>From gov.uk tax rates</span>`,
-    photo: 'thumb-payslip', photoAlt: 'A payslip, a calculator and a pen on a desk',
+    photo: 'thumb-take-home-pay', photoAlt: 'A woman at a desk at home checking her payslip with a calculator and laptop',
     title: 'Take-home pay calculator UK 2026/27: salary after tax, NI, pension and student loan',
     description: 'Free UK salary calculator. See your take-home pay a year, month and week after Income Tax, National Insurance, pension and student loan, for England, Wales, Northern Ireland and Scotland.',
     h1: 'What will I take home from my salary?',
