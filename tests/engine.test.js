@@ -470,3 +470,12 @@ test('Premium Bonds: prize table matches the published total, and simulation beh
   const big = E.premiumBonds({ amount: 50000, months: 12 });
   assert.ok(big.median < big.mean); assert.ok(big.median > 1000);
 });
+
+test('commute: flexi tops up with day returns, months capped at 12', () => {
+  const r = E.commuteCost({ days: 3, weeks: 44, dayReturn: 20, flexi: 150, monthly: 400, annual: 4200 });
+  // flexi: 11 periods x (150 + 4 extra day returns x 20) = 2,530
+  close(r.options.find((o) => o.key === 'flexi').cost, 11 * 230);
+  close(r.options.find((o) => o.key === 'month').cost, 400 * 11);
+  assert.equal(r.best.key, 'flexi');
+  assert.equal(E.commuteCost({ days: 5, weeks: 52, monthly: 400 }).options[0].cost, 4800);
+});

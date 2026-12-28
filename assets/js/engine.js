@@ -689,6 +689,25 @@
     return { mean: amount * P.rate * months / 12, median: q(0.5), p10: q(0.1), p25: q(0.25), p75: q(0.75), p90: q(0.9), pNothing: (nothing === -1 ? runs : nothing) / runs, expectedPrizes: lambda };
   }
 
+
+  // ---------- Commuting: which rail ticket is cheapest ----------
+  // Flexi Season: any 8 days of travel in 28 days (National Rail). Prices are the user's own; 0 means 'not available'.
+  // days: days a week you travel. weeks: weeks a year you travel. Extra days beyond a flexi's 8 are bought as day returns.
+  function commuteCost({ days, weeks, dayReturn = 0, weekly = 0, monthly = 0, annual = 0, flexi = 0, drive = 0 }) {
+    assertInputs({ days, weeks, dayReturn, weekly, monthly, annual, flexi, drive });
+    const trips = days * weeks, periods = weeks / 4;
+    const opts = [];
+    if (dayReturn) opts.push({ key: 'day', name: 'day returns', cost: dayReturn * trips });
+    if (weekly) opts.push({ key: 'week', name: 'weekly season tickets', cost: weekly * weeks });
+    if (monthly) opts.push({ key: 'month', name: 'monthly season tickets', cost: monthly * Math.min(12, Math.ceil(weeks / (52 / 12) - 1e-9)) });
+    if (annual) opts.push({ key: 'year', name: 'an annual season ticket', cost: annual });
+    if (flexi) { const extra = Math.max(0, days * 4 - 8); if (!extra || dayReturn) opts.push({ key: 'flexi', name: extra ? 'Flexi Season tickets, plus day returns for the extra days' : 'Flexi Season tickets', cost: periods * (flexi + extra * dayReturn) }); }
+    if (drive) opts.push({ key: 'drive', name: 'driving', cost: drive * trips });
+    opts.forEach((o) => { o.perDay = trips ? o.cost / trips : 0; });
+    opts.sort((a, b) => a.cost - b.cost);
+    return { trips, options: opts, best: opts[0] || null };
+  }
+
   // ---------- Council tax band check ----------
   // Bands: Local Government Finance Act 1992, s.5 (England 1991 values, Wales 2003 values) and s.74 (Scotland 1991 values).
   // Regional average prices: Nationwide House Price Index, UK and regional quarterly series (all properties).
@@ -732,7 +751,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

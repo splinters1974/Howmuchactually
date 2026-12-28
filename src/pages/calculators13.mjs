@@ -214,5 +214,43 @@ export const pages13 = [
     ],
     related: ['savings-tax', 'savings-growth']
   });
+})(),
+// ---------- Commute: cheapest rail ticket ----------
+(() => {
+  const EX = { days: 3, weeks: 44, dayReturn: 30, weekly: 120, monthly: 460, annual: 4800, flexi: 190, drive: 0 };
+  const r = E.commuteCost(EX);
+  return calcPage({
+    calc: byId['commute'], crumb: 'Commute cost calculator', script: 'calcs/commute.js', areaBar: false, ofgem: false, explain: false,
+    meta: '<span>Your own fares</span><span>Season, Flexi and day tickets</span>',
+    photo: 'thumb-commute', photoAlt: 'A commuter waiting on a station platform with her ticket as the train pulls in',
+    title: 'Season ticket or Flexi? UK train commute cost calculator',
+    description: 'Compare an annual, monthly or weekly season ticket, a Flexi Season and day returns for the days you actually travel, and see your cheapest way to commute and what each day costs.',
+    h1: 'Which train ticket is cheapest for my commute?',
+    answer: `<strong>If you're in the office 3 days a week or fewer, a full season ticket is often no longer the cheapest option.</strong> A Flexi Season gives you any 8 days of travel in 28 days and costs at least 20% less than a monthly season, so it suits 2 days a week. At 3 days you'd need day returns for the extra days, and the sums get close. Put in your own fares, from National Rail or your train company, and how often you travel. With our example fares, the cheapest is ${r.best.name} at ${gbp(r.best.cost)} a year.`,
+    inputs: `<fieldset><legend>How often you travel</legend>
+      <div class="form-row">${field('days', 'Days a week in the office', EX.days, 'days', { step: 0.5 })}${field('weeks', 'Weeks a year you travel', EX.weeks, 'weeks', { step: 1, hint: 'Take off holidays and bank holidays. 44 to 46 is typical for full-time work' })}</div></fieldset>
+    <fieldset><legend>Your fares</legend><p class="hint" style="margin-top:0">These are example prices. Look up yours on National Rail's season ticket calculator or your train company's site. Put 0 for any you can't get.</p>
+      <div class="form-row">${field('day', 'Day return', EX.dayReturn, '£', { step: 0.1, hint: 'The ticket you\u2019d buy at peak time' })}${field('flexi', 'Flexi Season (8 days in 28)', EX.flexi, '£', { step: 1 })}</div>
+      <div class="form-row">${field('weekly', '7-day season', EX.weekly, '£', { step: 1 })}${field('monthly', 'Monthly season', EX.monthly, '£', { step: 1 })}</div>
+      <div class="form-row">${field('annual', 'Annual season', EX.annual, '£', { step: 10 })}${field('drive', 'Or driving, a return trip', EX.drive, '£', { step: 0.5, hint: 'Fuel and parking for the day. Our car cost per mile calculator can help' })}</div></fieldset>`,
+    result: `${head()}<div class="cost-split num"><div><div class="label">Cheapest, a year</div><div class="val" data-out="best">–</div></div><div><div class="label">A day in the office</div><div class="val" data-out="perday">–</div></div></div>
+      <table class="period-table num"><thead><tr><th scope="col">Ticket</th><th scope="col">A year</th><th scope="col">A day</th></tr></thead><tbody data-out="table"></tbody></table><p class="result-note" data-out="note"></p>`,
+    changes: `<ul>
+      <li><strong>Season tickets cover every day.</strong> If you sometimes go in more often, or travel at weekends on the same route, a season ticket covers that at no extra cost.</li>
+      <li><strong>An annual season can be refunded.</strong> If you stop commuting, you can usually get money back for the unused part, less a fee. Check with your train company.</li>
+      <li><strong>Season ticket loans.</strong> Many employers lend you the cost of an annual season interest-free, repaid from your salary. That spreads the cost without paying more.</li>
+      <li><strong>Railcards don't work on season tickets</strong>, but they can cut day returns, and the Gold Card that comes with an annual season can save on other journeys.</li>
+      <li><strong>In and around London</strong>, pay as you go with contactless has daily and weekly caps that may beat paper tickets.</li></ul>`,
+    method: `<p>We work out a year's cost for each ticket from the days you travel. Day returns: the fare times days a week times weeks. Weekly seasons: one for each week you travel. Monthly seasons: one for each month you travel, up to 12. An annual season: its price. A Flexi Season covers 8 days in each 28, so we count one for every 4 weeks you travel; if you go in more than 2 days a week, we add day returns for the extra days. The cost a day is the yearly cost divided by the days you're in.</p>
+      <p>We don't include fare rises during the year. Regulated rail fares in England usually change once a year, in March.</p>`,
+    sources: ext('https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/flexi-season-tickets/', 'National Rail: Flexi Season tickets, 8 days in 28, at least 20% off a monthly season') + ext('https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/season-tickets/', 'National Rail: Season tickets') + ext('https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/season-ticket-calculator/', 'National Rail: season ticket calculator (look up your fares)') + ext('https://www.transportfocus.org.uk/explainer-flexi-seasons/', 'Transport Focus: flexible season tickets explained'),
+    faq: [
+      ['Is a Flexi Season worth it?', 'Usually if you travel about 2 days a week. It gives you 8 days in any 28 and costs at least 20% less than a monthly season. At 3 or more days a week, a weekly or monthly season is often cheaper, so put your fares in to check.'],
+      ['Is an annual season ticket cheaper than monthly?', 'An annual season usually costs about the same as 10 monthly ones, so it pays off if you travel all year. If you take a lot of holiday or might stop commuting, monthly can work out better.'],
+      ['Can I use a railcard on a season ticket?', "No. Railcard discounts don't apply to season tickets, including Flexi Seasons, but they can cut the price of day returns for the extra days."],
+      ['How much does my commute really cost me?', `Our <a href="../../money/is-a-new-job-worth-it/">new job calculator</a> puts commuting costs and time against your take-home pay, so you can see what you earn for every hour including travel.`]
+    ],
+    related: ['new-job', 'car-cost-per-mile']
+  });
 })()
 ];

@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "86fa59f4ae3a8905",
+  "hash": "c8c741d007e11d01",
   "date": "2026-12-28"
  },
  "uk/home-energy/": {
@@ -36,11 +36,11 @@
   "date": "2026-12-28"
  },
  "uk/car/": {
-  "hash": "47c40c55bae0811a",
-  "date": "2026-12-23"
+  "hash": "c033ca35ebf407f2",
+  "date": "2026-12-28"
  },
  "uk/all-calculators/": {
-  "hash": "42a6b7859d3eb294",
+  "hash": "34d0b79c75cc0ee4",
   "date": "2026-12-28"
  },
  "uk/my-home/": {
@@ -148,8 +148,8 @@
   "date": "2026-12-28"
  },
  "uk/car/electric-vs-petrol-car-running-costs/": {
-  "hash": "f8e7b48c50f19c07",
-  "date": "2026-12-27"
+  "hash": "9c4619352aa944ff",
+  "date": "2026-12-28"
  },
  "uk/how-we-make-money/": {
   "hash": "7abbe8e83fd24464",
@@ -164,15 +164,15 @@
   "date": "2026-12-27"
  },
  "uk/car/lease-pcp-or-buy/": {
-  "hash": "25af5c809452f7cc",
-  "date": "2026-12-27"
+  "hash": "8c82dfaba462f466",
+  "date": "2026-12-28"
  },
  "uk/home-energy/is-a-new-boiler-worth-it/": {
   "hash": "20189ed8a7c4e9a5",
   "date": "2026-12-27"
  },
  "uk/car/car-cost-per-mile/": {
-  "hash": "0a60b4481bb21cc3",
+  "hash": "63bfc8c0b892fd04",
   "date": "2026-12-28"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
@@ -289,6 +289,10 @@
  },
  "uk/money/premium-bonds-calculator/": {
   "hash": "31f0a9805641ca17",
+  "date": "2026-12-28"
+ },
+ "uk/car/train-commute-cost-calculator/": {
+  "hash": "7bf99896e4d8686f",
   "date": "2026-12-28"
  }
 }

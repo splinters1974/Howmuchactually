@@ -134,6 +134,9 @@ export const CALCS = [
     keys: ['state pension', 'state pension tax', 'pension tax', 'pensioner', 'pensioners', 'retired', 'retirement', 'pension tax allowance', 'simple assessment', 'personal allowance', 'tax on pension'],
     score: { base: 0 }, why: { base: 'From April 2027 the full State Pension is above the tax-free allowance.' } },
   // ---- Car & travel ----
+  { id: 'commute', area: 'car', path: 'uk/car/train-commute-cost-calculator/', q: 'Which train ticket is cheapest for my commute?', short: 'Season, Flexi or day returns for the days you actually go in, and what each office day costs.', tag: 'Travel', cluster: 'motoring', impact: 'medium', thumb: 'thumb-commute',
+    keys: ['season ticket', 'flexi season', 'train ticket', 'commute', 'commuting', 'rail fare', 'train fare', 'annual season ticket', 'monthly season ticket', 'hybrid working', 'office days', 'travel to work'],
+    score: { base: 1, goal_jan: 2 }, why: { base: 'With hybrid working, a full season ticket is often no longer the cheapest option.' } },
   { id: 'ev-vs-petrol', area: 'car', path: 'uk/car/electric-vs-petrol-car-running-costs/', q: 'Is an electric car cheaper to run than petrol?', short: 'Petrol against charging at home and on the road, per mile and per year.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-ev-charging',
     keys: ['electric car', 'ev', 'petrol', 'diesel', 'charging', 'charge', 'car', 'mpg', 'miles', 'fuel', 'running costs'],
     score: { base: 1, goal_buy: 3 }, why: { base: 'The running costs can differ by hundreds of pounds a year.', goal_buy: 'Thinking about your next car? Start with what it costs to run.' } },
@@ -230,7 +233,7 @@ export const AZ_NAMES = {
   'gym-membership': 'Gym membership', 'heat-pump-worth-it': 'Heat pumps', 'heated-airer-vs-tumble-dryer': 'Heated airer or tumble dryer',
   'home-running-costs': 'Home running costs', 'lease-pcp-buy': 'Lease, PCP or buy a car', 'low-standing-charge': 'Low standing charge tariffs',
   'mortgage-overpay': 'Mortgage overpayments', 'mortgage-rate-rise': 'Mortgage rate rise', 'moving-house': 'Moving house costs',
-  'new-boiler': 'New boiler', 'new-job': 'New job', 'nursery': 'Nursery costs', 'premium-bonds': 'Premium Bonds', 'redundancy-pay': 'Redundancy pay', 'baby-costs': 'Maternity pay and baby costs', 'council-tax-band': 'Council tax band check', 'take-home-pay': 'Take-home pay', 'pay-rise': 'Pay rise',
+  'new-boiler': 'New boiler', 'new-job': 'New job', 'nursery': 'Nursery costs', 'commute': 'Train commute costs', 'premium-bonds': 'Premium Bonds', 'redundancy-pay': 'Redundancy pay', 'baby-costs': 'Maternity pay and baby costs', 'council-tax-band': 'Council tax band check', 'take-home-pay': 'Take-home pay', 'pay-rise': 'Pay rise',
   'phone-contract': 'Phone contract or SIM-only', 'habit-savings': 'Quitting a habit', 'savings-growth': 'Savings and pension growth',
   'shower-cost': 'Showers and baths', 'solar-panels-worth-it': 'Solar panels', 'state-pension-tax': 'State Pension tax',
   'subscription-audit': 'Subscriptions', 'savings-tax': 'Tax on savings', 'tv-broadband': 'TV and broadband',
