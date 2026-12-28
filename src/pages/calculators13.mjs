@@ -98,5 +98,50 @@ export const pages13 = [
     ],
     related: ['budget-planner', 'moving-house']
   });
+})(),
+// ---------- Maternity pay and baby costs ----------
+(() => {
+  const M = E.MATERNITY;
+  const r = E.maternityPay({ salary: 32000, pensionPct: 5, leaveWeeks: 39 });
+  const cbMonth = M.childBenefit * 52 / 12;
+  return calcPage({
+    calc: byId['baby-costs'], crumb: 'Maternity pay and baby costs', script: 'calcs/baby.js', areaBar: false, ofgem: false, explain: false,
+    meta: `<span>Tax year ${E.TAX.year}</span><span>From gov.uk rates</span>`,
+    photo: 'thumb-baby-costs', photoAlt: 'Parents on the sofa with their newborn, a bottle, nappies and a notebook on the table',
+    title: 'Maternity pay and baby costs calculator UK 2026/27: what will we live on?',
+    description: 'See your take-home pay month by month on maternity leave, with Statutory Maternity Pay, your employer\u2019s scheme and Child Benefit, against what your baby costs.',
+    h1: 'What will we live on during maternity leave?',
+    answer: `<strong>On Statutory Maternity Pay alone, most people's income drops sharply after the first 6 weeks.</strong> You get 90% of your average weekly pay for 6 weeks, then ${gbp(M.flat)} a week (or 90% if that's less) for 33 weeks, and nothing if you take the full year. On a ${gbp(32000)} salary that's about ${gbp(r.phases[0].netMonth)} a month after tax for the first 6 weeks, then about ${gbp(r.phases[1].netMonth)} a month, against ${gbp(r.normalNetMonth)} normally. Child Benefit adds about ${gbp(cbMonth)} a month for a first child. Put in your own pay, your employer's scheme and what your baby will cost.`,
+    inputs: `<fieldset><legend>Your pay</legend>
+      <div class="form-row">${field('sal', 'Your salary before tax', 32000, '£ a year', { step: 500 })}${field('pen', 'Pension you pay in', 5, '% of pay', { step: 0.5 })}</div>
+      <label class="check"><input type="checkbox" id="scot"> I live in Scotland</label></fieldset>
+    <fieldset><legend>Your leave</legend>
+      <div class="form-row">${sel('leave', 'How long you plan to take', [['26', '6 months (26 weeks)'], ['39', '9 months (39 weeks)', 1], ['52', 'A year (52 weeks)']])}</div>
+      <p class="hint" style="margin-top:0">Many employers pay more than the legal minimum. Your contract or staff handbook will say. Leave these at 0 if yours doesn't.</p>
+      <div class="form-row">${field('full', 'Weeks at full pay from your employer', 0, 'weeks', { step: 1 })}${field('half', 'Then weeks at half pay', 0, 'weeks', { step: 1 })}</div>
+      <label class="check"><input type="checkbox" id="plus"> Half pay is paid on top of Statutory Maternity Pay</label></fieldset>
+    <fieldset><legend>The rest of the household</legend>
+      <div class="form-row">${field('partner', "Your partner's take-home pay", 0, '£ a month', { step: 50, hint: 'Leave at 0 if you\u2019re on your own' })}${field('bills', 'Your usual bills and spending', 0, '£ a month', { step: 50, hint: 'Our budget planner can work this out' })}</div>
+      <div class="form-row">${field('baby', 'Extra your baby costs', 0, '£ a month', { step: 10, hint: 'Nappies, formula, clothes, and so on. It varies a lot, so put in your own estimate' })}${field('kids', 'Children you already have', 0, '', { step: 1 })}</div>
+      <label class="check"><input type="checkbox" id="hicbc"> One of us has income over ${gbp(M.hicbcFrom)}</label></fieldset>`,
+    result: `${head(`Tax year ${E.TAX.year}`)}<div class="cost-split num"><div><div class="label">Your pay drops by, over the leave</div><div class="val" data-out="drop">–</div></div><div><div class="label">Lowest month for the household</div><div class="val" data-out="low">–</div></div></div>
+      <table class="period-table num"><thead><tr><th scope="col">Weeks</th><th scope="col">Your take-home a month</th><th scope="col">Household left a month</th></tr></thead><tbody data-out="table"></tbody></table><p class="result-note" data-out="note"></p>`,
+    changes: `<ul>
+      <li><strong>Who gets Statutory Maternity Pay.</strong> You need to have worked for your employer for 26 weeks by the 15th week before the baby is due, and earn at least the lower earnings limit on average. If you don't qualify, you may get Maternity Allowance from the Jobcentre instead, which this calculator doesn't work out.</li>
+      <li><strong>Your pension keeps going.</strong> Your employer must keep paying in as if you were on full pay while you're paid. You pay in only on what you actually get.</li>
+      <li><strong>Holiday builds up while you're off.</strong> Many people use it to stretch their pay at the end of leave, or to go back on fewer days.</li>
+      <li><strong>Shared Parental Leave</strong> lets you split up to 50 weeks of leave and 37 weeks of pay with your partner. It's paid at the same ${gbp(M.flat)} a week (or 90% if less).</li>
+      <li><strong>Child Benefit and higher earners.</strong> If either of you has adjusted net income over ${gbp(M.hicbcFrom)}, you start paying Child Benefit back, and all of it by ${gbp(M.hicbcTo)}. It's still worth claiming, because it protects your State Pension record.</li></ul>`,
+    method: `<p>Your average weekly pay is your salary divided by 52. Statutory Maternity Pay is 90% of that for the first 6 weeks, then ${gbp(M.flat)} a week or 90% (whichever is lower) for the next 33 weeks, at the ${E.TAX.year} rate. If you put in an employer scheme, each week you get whichever is higher, your employer's pay or Statutory Maternity Pay; tick the box if your half pay is paid on top of it (we cap that at your full pay). Weeks after 39 are unpaid.</p>
+      <p>Maternity pay is taxed like wages, so we work out take-home pay with the same Income Tax, National Insurance and pension sums as our <a href="../take-home-pay-calculator/">take-home pay calculator</a>, as if you were paid that amount all year. Your real payslips can differ a little in the month your pay changes. Child Benefit is ${gbp(M.childBenefit)} a week for the eldest child and ${gbp(M.childBenefitExtra)} for each other child, turned into a monthly figure (times 52, divided by 12).</p>`,
+    sources: ext('https://www.gov.uk/maternity-pay-leave/pay', 'gov.uk: Statutory Maternity Pay, what you get') + ext('https://www.gov.uk/maternity-pay-leave/eligibility', 'gov.uk: Statutory Maternity Pay eligibility') + ext('https://www.gov.uk/maternity-allowance', 'gov.uk: Maternity Allowance') + ext('https://www.gov.uk/child-benefit/what-youll-get', 'gov.uk: Child Benefit rates') + ext('https://www.gov.uk/child-benefit-tax-charge', 'gov.uk: High Income Child Benefit Charge') + ext('https://www.gov.uk/shared-parental-leave-and-pay', 'gov.uk: Shared Parental Leave and Pay') + TAX_SOURCES,
+    faq: [
+      ['How much is maternity pay in 2026?', `Statutory Maternity Pay is 90% of your average weekly earnings for the first 6 weeks, then ${gbp(M.flat)} a week or 90% of your earnings (whichever is lower) for 33 weeks. It's taxed like your wages. Many employers pay more, so check your contract.`],
+      ['Is maternity pay taxed?', 'Yes. Statutory Maternity Pay and any employer maternity pay are paid through payroll, with Income Tax and National Insurance taken off like your normal pay. Because your pay is lower, you often pay much less tax, and some people get a tax refund.'],
+      ['When should I claim Child Benefit?', "As soon as you've registered the birth. It can only be backdated 3 months. Claim even if you or your partner earn over £60,000, because it gives the parent at home National Insurance credits towards their State Pension."],
+      ['What about nursery when I go back?', 'Our nursery costs calculator works out the bill after the free hours and Tax-Free Childcare, and what is left of your pay.']
+    ],
+    related: ['nursery', 'budget-planner']
+  });
 })()
 ];

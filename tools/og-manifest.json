@@ -300,6 +300,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/maternity-pay-calculator/",
+  "slug": "money-maternity-pay-calculator",
+  "headline": "What will we live on during maternity leave?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",

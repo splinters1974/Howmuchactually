@@ -434,3 +434,17 @@ test('council tax band estimate: deflates by the regional index and finds the ba
   assert.equal(E.councilTaxBand({ value: 2000000, region: 'wa' }).band, 'I');
   assert.equal(E.councilTaxBand({ value: 100000, region: 'sc', spread: 0 }).low, E.councilTaxBand({ value: 100000, region: 'sc', spread: 0 }).band);
 });
+
+test('maternity pay: statutory only, £30,000 salary, 39 weeks', () => {
+  const r = E.maternityPay({ salary: 30000, leaveWeeks: 39 });
+  // AWE 576.92; 90% = 519.23 for 6 weeks, then the flat 194.32 for 33 weeks
+  assert.equal(r.phases.length, 2);
+  close(r.phases[0].grossWeek, 0.9 * 30000 / 52); assert.equal(r.phases[0].weeks, 6);
+  close(r.phases[1].grossWeek, 194.32); assert.equal(r.phases[1].weeks, 33);
+  // 52 weeks adds 13 unpaid weeks
+  const y = E.maternityPay({ salary: 30000, leaveWeeks: 52 });
+  assert.equal(y.phases[2].grossWeek, 0); assert.equal(y.phases[2].weeks, 13);
+  // employer full pay for 10 weeks beats SMP
+  const e = E.maternityPay({ salary: 30000, leaveWeeks: 39, fullWeeks: 10 });
+  close(e.phases[0].grossWeek, 30000 / 52); assert.equal(e.phases[0].weeks, 10);
+});

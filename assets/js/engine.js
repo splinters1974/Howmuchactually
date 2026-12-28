@@ -618,6 +618,34 @@
   }
 
 
+
+  // ---------- Maternity pay and baby costs ----------
+  // gov.uk, 2026 to 2027: SMP 90% of average weekly earnings for 6 weeks, then the lower of the flat rate or 90% for 33 weeks.
+  // Child Benefit: eldest or only child, a week.
+  const MATERNITY = { smpWeeks: 39, higherWeeks: 6, flat: 194.32, childBenefit: 27.05, childBenefitExtra: 17.90, hicbcFrom: 60000, hicbcTo: 80000 };
+  // salary: yearly before tax. leaveWeeks: how long you're off. fullWeeks/halfWeeks: employer's own pay, assumed to include SMP
+  // unless halfPlusSmp, where half pay is paid on top of SMP (capped at full pay).
+  function maternityPay({ salary, pensionPct = 0, sacrifice = false, scotland = false, leaveWeeks = 39, fullWeeks = 0, halfWeeks = 0, halfPlusSmp = false, loans = [] }) {
+    assertInputs({ salary, pensionPct, leaveWeeks, fullWeeks, halfWeeks });
+    const awe = salary / 52, M = MATERNITY;
+    const weekPay = (i) => {
+      const smp = i <= M.higherWeeks ? 0.9 * awe : i <= M.smpWeeks ? Math.min(M.flat, 0.9 * awe) : 0;
+      const emp = i <= fullWeeks ? awe : i <= fullWeeks + halfWeeks ? (halfPlusSmp ? Math.min(awe, awe / 2 + smp) : awe / 2) : 0;
+      return Math.max(smp, emp);
+    };
+    const netWeek = (g) => g <= 0 ? 0 : takeHome({ gross: g * 52, pensionPct, sacrifice, scotland, loans }).net / 52;
+    const phases = [];
+    for (let i = 1; i <= leaveWeeks; i++) {
+      const g = weekPay(i), last = phases[phases.length - 1];
+      if (last && Math.abs(last.grossWeek - g) < 0.005) last.to = i; else phases.push({ from: i, to: i, grossWeek: g });
+    }
+    phases.forEach((ph) => { ph.weeks = ph.to - ph.from + 1; ph.netWeek = netWeek(ph.grossWeek); ph.netMonth = ph.netWeek * 52 / 12; });
+    const normalNetMonth = takeHome({ gross: salary, pensionPct, sacrifice, scotland, loans }).net / 12;
+    const totalNet = phases.reduce((t, ph) => t + ph.netWeek * ph.weeks, 0);
+    const normalNetLeave = normalNetMonth * 12 / 52 * leaveWeeks;
+    return { phases, normalNetMonth, totalNet, drop: normalNetLeave - totalNet, awe };
+  }
+
   // ---------- Council tax band check ----------
   // Bands: Local Government Finance Act 1992, s.5 (England 1991 values, Wales 2003 values) and s.74 (Scotland 1991 values).
   // Regional average prices: Nationwide House Price Index, UK and regional quarterly series (all properties).
@@ -661,7 +689,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
