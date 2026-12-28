@@ -15,6 +15,9 @@ export const CALCS = [
   { id: 'economy-7', path: 'uk/home-energy/economy-7/', q: 'Is Economy 7 worth it for me?', short: "Find out whether you use enough at night for cheaper night rates to pay.", tag: 'Bills', cluster: 'bills', impact: 'big', thumb: 'photo-smart-meter-720',
     keys: ['economy 7', 'e7', 'night rate', 'off peak', 'time of use', 'storage heater', 'night storage', 'storage heaters', 'off-peak'],
     score: { base: 0, use_e7: 9, heat_electric: 4 }, why: { use_e7: "You're on Economy 7, so how much you use at night decides whether it's worth it.", heat_electric: 'With electric heating, cheap night rates can pay off if you can heat overnight.' } },
+  { id: 'energy-direct-debit', path: 'uk/home-energy/energy-direct-debit-checker/', q: 'Is my energy Direct Debit right?', short: 'Check whether you pay too much or too little each month, with your balance and the 2027 price cap.', tag: 'Bills', cluster: 'bills', impact: 'big', thumb: 'thumb-energy-bill-couple',
+    keys: ['direct debit', 'energy direct debit', 'monthly payment', 'payment too high', 'direct debit too high', 'direct debit increase', 'credit balance', 'in credit', 'in debit', 'energy debt', 'refund credit', 'energy account balance'],
+    score: { base: 2, goal_jan: 6 }, why: { base: 'Suppliers often change Direct Debits after prices change. Check the new figure is fair.', goal_jan: 'Prices rise on 1 January, so many Direct Debits are being reset now.' } },
   { id: 'low-standing-charge', path: 'uk/home-energy/low-standing-charge-tariff/', q: 'Would a low standing charge tariff save me money?', short: 'See whether a lower daily charge and higher unit rate would cost you more or less.', tag: 'Bills', cluster: 'bills', impact: 'medium', thumb: 'photo-smart-meter-720',
     keys: ['standing charge', 'standing charges', 'daily charge', 'low standing charge', 'no standing charge', 'zero standing charge', 'low user', 'low use', 'small flat'],
     score: { base: 1 }, why: { base: 'Standing charges are the most complained-about part of energy bills.' } },
@@ -185,7 +188,7 @@ export const GUIDE_INDEX = [
 // Which guides each calculator points to (shown as a "Read the guide" box on the calculator page)
 const G = { nursery: 'uk/guides/what-nursery-really-costs/', ev: 'uk/guides/is-an-electric-car-cheaper-to-run/', finance: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', heat: 'uk/guides/is-it-cheaper-to-leave-heating-on-all-day/', cap: 'uk/guides/january-2027-energy-price-cap/', k100: 'uk/guides/100k-tax-trap/', relief: 'uk/guides/claim-higher-rate-pension-tax-relief/', compound: 'uk/guides/compound-interest-start-early/', xmas: 'uk/guides/cost-of-cooking-christmas-dinner/', sp: 'uk/guides/state-pension-tax-2027/', sav: 'uk/guides/savings-tax-2027/', mort: 'uk/guides/fixed-mortgage-ending/', gym: 'uk/guides/gym-membership-cost-per-visit/', job: 'uk/guides/is-a-new-job-worth-it/' };
 export const CALC_GUIDES = {
-  'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'fixed-vs-variable-tariff': [G.cap],
+  'home-running-costs': [G.heat, G.cap], 'energy-bill-increase': [G.cap], 'energy-direct-debit': [G.cap], 'fixed-vs-variable-tariff': [G.cap],
   'electric-heater-running-costs': [G.heat], 'gas-vs-electric-heating': [G.heat], 'electric-blanket-vs-heating': [G.heat],
   'economy-7': [G.heat], 'heat-pump-worth-it': [G.heat], 'new-boiler': [G.heat],
   'christmas-dinner': [G.xmas], 'christmas-lights': [G.xmas],
@@ -203,7 +206,7 @@ export const AZ_NAMES = {
   'air-fryer-vs-oven': 'Air fryer or oven', 'appliance-running-costs': 'Appliance running costs', 'bill-split': 'Bill split for couples',
   'car-cost-per-mile': 'Car cost per mile', 'device-charging': 'Charging phones and laptops', 'christmas-dinner': 'Christmas dinner',
   'christmas-lights': 'Christmas lights', 'cooking-costs': 'Cooking costs compared', 'dehumidifier-running-costs': 'Dehumidifier running costs',
-  'economy-7': 'Economy 7', 'electric-blanket-vs-heating': 'Electric blanket or heating', 'ev-vs-petrol': 'Electric car or petrol',
+  'economy-7': 'Economy 7', 'energy-direct-debit': 'Energy Direct Debit check', 'electric-blanket-vs-heating': 'Electric blanket or heating', 'ev-vs-petrol': 'Electric car or petrol',
   'electric-heater-running-costs': 'Electric heater running costs', 'energy-bill-increase': 'Energy bill increase',
   'fixed-vs-variable-tariff': 'Fixed or variable energy tariff', 'gas-vs-electric-heating': 'Gas or electric heating',
   'gym-membership': 'Gym membership', 'heat-pump-worth-it': 'Heat pumps', 'heated-airer-vs-tumble-dryer': 'Heated airer or tumble dryer',

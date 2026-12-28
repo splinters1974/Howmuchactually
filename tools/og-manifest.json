@@ -276,6 +276,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/home-energy/energy-direct-debit-checker/",
+  "slug": "home-energy-energy-direct-debit-checker",
+  "headline": "Is my energy Direct Debit right?",
+  "kicker": "Home & energy"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",

@@ -592,6 +592,19 @@
     return { from, to, month: to - from, year: (to - from) * 12, firstMonthInterest: balance * toPct / 100 / 12 };
   }
 
+  // ---------- Energy Direct Debit check ----------
+  // Ofgem expects suppliers to set a Direct Debit from the next 12 months' expected use, and to bring a credit or debit
+  // balance back towards zero over those 12 months. balance: positive = in credit, negative = owing.
+  function directDebitCheck({ elecKwh, gasKwh = 0, hasGas = true, prices, monthly, balance = 0 }) {
+    assertInputs({ elecKwh, gasKwh, monthly });
+    if (!Number.isFinite(balance)) throw new RangeError('balance must be a number');
+    const e = annualFuelCost({ kwh: elecKwh, unitPence: prices.electricity.unit, standingPencePerDay: prices.electricity.standing });
+    const g = hasGas ? annualFuelCost({ kwh: gasKwh, unitPence: prices.gas.unit, standingPencePerDay: prices.gas.standing }) : { total: 0 };
+    const annual = e.total + g.total;
+    const fair = Math.max(0, (annual - balance) / 12);
+    return { annual, elec: e.total, gas: g.total, fair, monthly, diff: monthly - fair, yearEnd: balance + monthly * 12 - annual, balance };
+  }
+
   function formatMoney(pounds, { whole = false } = {}) {
     if (!Number.isFinite(pounds)) return '–';
     if (!whole && Math.abs(pounds) < 1 && pounds !== 0) return `${(pounds * 100).toFixed(1).replace(/\.0$/, '')}p`;
@@ -599,7 +612,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

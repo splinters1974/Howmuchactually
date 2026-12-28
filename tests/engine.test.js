@@ -396,3 +396,16 @@ test('nursery: free hours, Tax-Free Childcare and the £100,000 limit', () => {
   const ex = E.nurseryCost({ ...base, extrasWeek: 10 }); close(ex.payable, 6750 + 510); close(ex.tfc, (6750 + 510) * 0.2);
   assert.throws(() => E.nurseryCost({ ...base, dayRate: -1 }), RangeError);
 });
+
+test('energy Direct Debit: fair payment spreads the year and the balance over 12 months', () => {
+  const prices = { electricity: { unit: 30, standing: 50 }, gas: { unit: 10, standing: 30 } };
+  // Electricity 2,500 x 30p + 365 x 50p = 750 + 182.50; gas 9,500 x 10p + 365 x 30p = 950 + 109.50 -> 1,992
+  const r = E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices, monthly: 180, balance: 120 });
+  close(r.annual, 1992); close(r.fair, (1992 - 120) / 12); close(r.diff, 180 - 156); close(r.yearEnd, 120 + 2160 - 1992);
+  // Owing money adds to the fair payment; no gas leaves only electricity
+  close(E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices, monthly: 0, balance: -240 }).fair, (1992 + 240) / 12);
+  close(E.directDebitCheck({ elecKwh: 2500, hasGas: false, prices, monthly: 100 }).annual, 932.5);
+  // A big credit never makes the payment negative
+  close(E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices, monthly: 50, balance: 5000 }).fair, 0);
+  assert.throws(() => E.directDebitCheck({ elecKwh: -1, prices, monthly: 0 }), RangeError);
+});

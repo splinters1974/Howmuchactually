@@ -1,11 +1,11 @@
 {
  "uk/": {
-  "hash": "6b397743c83a2f6b",
+  "hash": "cd460e69ef8920a4",
   "date": "2026-12-28"
  },
  "uk/home-energy/": {
-  "hash": "8f9a1bbb63a5d2bb",
-  "date": "2026-12-23"
+  "hash": "7b715ec323c4b218",
+  "date": "2026-12-28"
  },
  "uk/how-we-calculate/": {
   "hash": "a9e8b2b1ce70c830",
@@ -40,7 +40,7 @@
   "date": "2026-12-23"
  },
  "uk/all-calculators/": {
-  "hash": "521a94390054884e",
+  "hash": "b647137a05e3a628",
   "date": "2026-12-28"
  },
  "uk/my-home/": {
@@ -56,20 +56,20 @@
   "date": "2026-12-25"
  },
  "uk/home-energy/home-running-costs/": {
-  "hash": "a55ab885450d2b78",
-  "date": "2026-12-25"
+  "hash": "195a2cc60af6c104",
+  "date": "2026-12-28"
  },
  "uk/home-energy/energy-bill-increase/": {
-  "hash": "3c01b050ceea13ff",
-  "date": "2026-12-25"
+  "hash": "72c636ffe8d245ee",
+  "date": "2026-12-28"
  },
  "uk/home-energy/fixed-vs-variable-energy/": {
-  "hash": "6b5d228f4b0afeb8",
-  "date": "2026-12-25"
+  "hash": "b2def1c5e00b5ed7",
+  "date": "2026-12-28"
  },
  "uk/home-energy/economy-7/": {
-  "hash": "aa671f15dd08176d",
-  "date": "2026-12-25"
+  "hash": "fc9cc04ac56fbd88",
+  "date": "2026-12-28"
  },
  "uk/home-energy/electric-heater-running-costs/": {
   "hash": "02b423582923cc05",
@@ -196,8 +196,8 @@
   "date": "2026-12-28"
  },
  "uk/home-energy/low-standing-charge-tariff/": {
-  "hash": "b44b6554bb9d687b",
-  "date": "2026-12-27"
+  "hash": "de5f13a11cf8b0a0",
+  "date": "2026-12-28"
  },
  "uk/money/mortgage-rate-rise-calculator/": {
   "hash": "9dc98b720b5db793",
@@ -262,5 +262,9 @@
  "uk/money/nursery-costs-calculator/": {
   "hash": "15e23d1e732f2c44",
   "date": "2026-12-27"
+ },
+ "uk/home-energy/energy-direct-debit-checker/": {
+  "hash": "77c093bcc5969c93",
+  "date": "2026-12-28"
  }
 }
