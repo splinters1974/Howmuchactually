@@ -59,5 +59,44 @@ export const pages13 = [
     ],
     related: ['pay-rise', 'budget-planner']
   });
+})(),
+// ---------- Council tax band check ----------
+(() => {
+  const ex = E.councilTaxBand({ value: 250000, region: 'nw' });
+  const R = E.CT_REGIONS;
+  const bandOpts = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'].map((b) => [b, 'Band ' + b, b === 'D']);
+  return calcPage({
+    calc: byId['council-tax-band'], crumb: 'Council tax band check', script: 'calcs/council-tax.js', areaBar: false, ofgem: false, explain: false,
+    meta: `<span>England, Wales and Scotland</span><span>House prices to ${E.CT_NOW}</span>`,
+    photo: 'thumb-council-tax-band', photoAlt: 'A red-brick semi-detached house on a quiet street in autumn',
+    title: 'Am I in the wrong council tax band? UK band checker',
+    description: "Estimate what your home was worth in 1991 (or 2003 in Wales), the date council tax bands are based on, and see whether your band looks right before you challenge it.",
+    h1: 'Am I in the wrong council tax band?',
+    answer: `<strong>Council tax bands are based on what your home was worth on 1 April 1991 in England and Scotland, or 1 April 2003 in Wales, not what it's worth now.</strong> We take what your home would sell for today and use regional house price changes to estimate what it was worth then. For example, a home worth ${gbp(250000)} today in the North West would have been worth roughly ${gbp(ex.past)} in 1991, which is band ${ex.band}. If your band is higher than our estimate, check your neighbours' bands before you do anything: a challenge can put your band up as well as down.`,
+    inputs: `<fieldset><legend>Your home</legend>
+      <div class="form-row">${sel('region', 'Where you live', Object.entries(R).map(([k, r]) => [k, r.name, k === 'nw']))}${field('value', 'What it would sell for today', 250000, '£', { step: 5000, hint: 'A recent valuation, or what similar homes nearby have sold for' })}</div>
+      <div class="form-row">${sel('band', 'Your band now', bandOpts, 'On your council tax bill, or look it up on gov.uk (Scottish Assessors in Scotland)')}</div></fieldset>
+    <fieldset><legend>Has it changed since then?</legend>
+      <label class="check"><input type="checkbox" id="ext"> It's been extended or much improved since ${'1991'} (2003 in Wales)</label>
+      <p class="hint" style="margin-top:6px">Bands go on the home as it was on the valuation date. Extensions don't change your band until the home is sold, so today's price may overstate it.</p></fieldset>`,
+    result: `${head()}<div class="cost-split num"><div><div class="label">Estimated value on the valuation date</div><div class="val" data-out="past">–</div></div><div><div class="label">Likely band</div><div class="val" data-out="likely">–</div></div></div>
+      <table class="period-table num"><thead><tr><th scope="col">Band</th><th scope="col">Value on the valuation date</th></tr></thead><tbody data-out="table"></tbody></table><p class="result-note" data-out="note"></p>`,
+    changes: `<ul>
+      <li><strong>A challenge can put your band up.</strong> The Valuation Office (or the Assessor in Scotland) looks at your home and can move it up a band, and sometimes your neighbours' homes too. Only go ahead if you're confident.</li>
+      <li><strong>Compare with your neighbours.</strong> The best evidence is identical homes on your street in a lower band. You can look up any address on gov.uk in England and Wales, or on the Scottish Assessors' site.</li>
+      <li><strong>Our estimate is rough.</strong> It uses average price changes for your region since the valuation date. Prices in your street may have risen faster or slower than the regional average, so treat anything near a band edge as too close to call.</li>
+      <li><strong>Wales is due to be revalued.</strong> The Senedd has passed a law to revalue homes for council tax, which will bring in new bands based on newer values. Until then, Welsh bands use 2003 values.</li>
+      <li><strong>Northern Ireland</strong> uses domestic rates, not council tax, so it isn't covered here.</li></ul>`,
+    method: `<p>We take your home's value today and multiply it by the average house price in your region on the valuation date, divided by the average now. That's the change in prices since then, from the Nationwide House Price Index regional series (all properties). For the valuation date of 1 April we average the first two quarters of that year (1991, or 2003 for Wales). The latest prices are for ${E.CT_NOW}.</p>
+      <p>We then find the band for that value from the Local Government Finance Act 1992: England's bands A to H, Wales's bands A to I (from 2003 values) and Scotland's bands A to H. Because the regional average won't match every street, we also show the bands you'd get 15% either side of our estimate.</p>`,
+    sources: ext('https://www.legislation.gov.uk/ukpga/1992/14/section/5', 'legislation.gov.uk: Local Government Finance Act 1992, section 5 (bands in England and Wales)') + ext('https://www.legislation.gov.uk/ukpga/1992/14/section/74', 'legislation.gov.uk: Local Government Finance Act 1992, section 74 (bands in Scotland)') + ext('https://www.nationwide.co.uk/media/hpi/resources/f/uk-and-regional-quarterly-data-all-properties-series', 'Nationwide House Price Index: UK and regional quarterly data, all properties') + ext('https://www.gov.uk/council-tax-bands', 'gov.uk: check or challenge your council tax band (England and Wales)') + ext('https://www.saa.gov.uk/', 'Scottish Assessors: council tax bands in Scotland'),
+    faq: [
+      ['How do I challenge my council tax band?', "In England and Wales, use the gov.uk service to look up your band and start a challenge with the Valuation Office Agency. In Scotland, contact your local Assessor. You'll need evidence, usually similar homes nearby in a lower band. Keep paying your current bill while it's looked at."],
+      ['Can my council tax band go up if I challenge it?', "Yes. The Valuation Office or Assessor reviews your home and can decide it's in too low a band. That's why it's worth comparing with identical homes nearby before you start."],
+      ['How much could I get back?', "If your band is lowered, you're usually refunded the overpayment, often back to when you moved in. The difference between two neighbouring bands can be a few hundred pounds a year."],
+      ['Why is my band based on 1991?', "Council tax started in 1993, and homes in England and Scotland were valued as at 1 April 1991. They've never been revalued since. Wales revalued in 2005, using values from 1 April 2003."]
+    ],
+    related: ['budget-planner', 'moving-house']
+  });
 })()
 ];

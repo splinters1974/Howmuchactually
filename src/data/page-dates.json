@@ -1,10 +1,10 @@
 {
  "uk/": {
-  "hash": "194541263b902df1",
+  "hash": "84e988c32eda438d",
   "date": "2026-12-28"
  },
  "uk/home-energy/": {
-  "hash": "7b715ec323c4b218",
+  "hash": "214c2af0b5c63e88",
   "date": "2026-12-28"
  },
  "uk/how-we-calculate/": {
@@ -32,7 +32,7 @@
   "date": "2026-12-28"
  },
  "uk/money/": {
-  "hash": "f143b567783b5c3a",
+  "hash": "65762800c686e6bf",
   "date": "2026-12-28"
  },
  "uk/car/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-23"
  },
  "uk/all-calculators/": {
-  "hash": "36ae84502f6c27f6",
+  "hash": "f98f9c475eb9b473",
   "date": "2026-12-28"
  },
  "uk/my-home/": {
@@ -56,19 +56,19 @@
   "date": "2026-12-25"
  },
  "uk/home-energy/home-running-costs/": {
-  "hash": "195a2cc60af6c104",
+  "hash": "90c66fe90e13f43d",
   "date": "2026-12-28"
  },
  "uk/home-energy/energy-bill-increase/": {
-  "hash": "72c636ffe8d245ee",
+  "hash": "19d639630cb2999c",
   "date": "2026-12-28"
  },
  "uk/home-energy/fixed-vs-variable-energy/": {
-  "hash": "b2def1c5e00b5ed7",
+  "hash": "3700e540137b8619",
   "date": "2026-12-28"
  },
  "uk/home-energy/economy-7/": {
-  "hash": "fc9cc04ac56fbd88",
+  "hash": "908efc1026ece1ec",
   "date": "2026-12-28"
  },
  "uk/home-energy/electric-heater-running-costs/": {
@@ -196,7 +196,7 @@
   "date": "2026-12-28"
  },
  "uk/home-energy/low-standing-charge-tariff/": {
-  "hash": "de5f13a11cf8b0a0",
+  "hash": "8895921a6ec02649",
   "date": "2026-12-28"
  },
  "uk/money/mortgage-rate-rise-calculator/": {
@@ -264,7 +264,7 @@
   "date": "2026-12-28"
  },
  "uk/home-energy/energy-direct-debit-checker/": {
-  "hash": "6c99fe569c7cd742",
+  "hash": "9cb0ac2b412c4641",
   "date": "2026-12-28"
  },
  "uk/money/budget-planner/": {
@@ -273,6 +273,10 @@
  },
  "uk/money/take-home-pay-calculator/": {
   "hash": "43f43630c5324956",
+  "date": "2026-12-28"
+ },
+ "uk/money/council-tax-band-checker/": {
+  "hash": "3adf211caec6f37d",
   "date": "2026-12-28"
  }
 }

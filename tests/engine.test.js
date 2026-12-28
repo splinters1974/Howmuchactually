@@ -425,3 +425,12 @@ test('take-home pay: hand-checked 2026/27 figures', () => {
   const r = E.takeHome({ gross: 35000, pensionPct: 5 });
   close(r.pension, 1750); close(r.tax, 4136); close(r.ni, 1794.4); close(r.net, 35000 - 1750 - 4136 - 1794.4);
 });
+
+test('council tax band estimate: deflates by the regional index and finds the band', () => {
+  // North East: 1991 average (46,776 + 48,794)/2 = 47,785; now 174,731. £150,000 today -> about £41,022 in 1991, band B.
+  const r = E.councilTaxBand({ value: 150000, region: 'ne' });
+  close(r.past, 150000 * 47785 / 174731); assert.equal(r.band, 'B'); assert.equal(r.year, 1991);
+  // Wales uses 2003 values and has a band I
+  assert.equal(E.councilTaxBand({ value: 2000000, region: 'wa' }).band, 'I');
+  assert.equal(E.councilTaxBand({ value: 100000, region: 'sc', spread: 0 }).low, E.councilTaxBand({ value: 100000, region: 'sc', spread: 0 }).band);
+});

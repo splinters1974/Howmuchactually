@@ -294,6 +294,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/money/council-tax-band-checker/",
+  "slug": "money-council-tax-band-checker",
+  "headline": "Am I in the wrong council tax band?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",

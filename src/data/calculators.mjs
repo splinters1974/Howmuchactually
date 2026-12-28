@@ -70,6 +70,9 @@ export const CALCS = [
     keys: ['christmas dinner', 'turkey', 'roast', 'christmas'],
     score: { base: 0, goal_xmas: 8 }, why: { goal_xmas: 'See what the big day costs to cook. It\'s less than you might think.', base: 'Seasonal: worth a quick check this month.' } },
   // ---- Money & bills ----
+  { id: 'council-tax-band', area: 'money', path: 'uk/money/council-tax-band-checker/', q: 'Am I in the wrong council tax band?', short: "Estimate what your home was worth in 1991 (2003 in Wales) and see whether your band looks right.", tag: 'Money', cluster: 'bills', impact: 'big', thumb: 'thumb-council-tax-band',
+    keys: ['council tax', 'council tax band', 'wrong band', 'challenge council tax', 'rebanding', 'council tax refund', 'band a', 'band d', '1991 value', 'valuation office', 'voa'],
+    score: { base: 2, goal_cut: 4 }, why: { base: 'Some homes are in too high a band, and a lower one can mean a refund going back years.' } },
   { id: 'budget-planner', area: 'money', path: 'uk/money/budget-planner/', q: 'Budget planner: where does my money go?', short: "Put in what comes in and goes out, weekly, monthly or yearly, and see what's left and where it goes.", tag: 'Money', cluster: 'saving', impact: 'big', thumb: 'thumb-budget-planner',
     keys: ['budget', 'budget planner', 'budgeting', 'monthly budget', 'household budget', 'budget calculator', 'spending', 'outgoings', 'income and expenditure', 'money left', 'where does my money go', 'cost of living', 'bills'],
     score: { base: 2, goal_jan: 6, goal_cut: 4 }, why: { base: 'Seeing every cost in one place is the quickest way to find where to cut.', goal_jan: 'January is when most people sit down to sort their budget.' } },
@@ -218,7 +221,7 @@ export const AZ_NAMES = {
   'gym-membership': 'Gym membership', 'heat-pump-worth-it': 'Heat pumps', 'heated-airer-vs-tumble-dryer': 'Heated airer or tumble dryer',
   'home-running-costs': 'Home running costs', 'lease-pcp-buy': 'Lease, PCP or buy a car', 'low-standing-charge': 'Low standing charge tariffs',
   'mortgage-overpay': 'Mortgage overpayments', 'mortgage-rate-rise': 'Mortgage rate rise', 'moving-house': 'Moving house costs',
-  'new-boiler': 'New boiler', 'new-job': 'New job', 'nursery': 'Nursery costs', 'take-home-pay': 'Take-home pay', 'pay-rise': 'Pay rise',
+  'new-boiler': 'New boiler', 'new-job': 'New job', 'nursery': 'Nursery costs', 'council-tax-band': 'Council tax band check', 'take-home-pay': 'Take-home pay', 'pay-rise': 'Pay rise',
   'phone-contract': 'Phone contract or SIM-only', 'habit-savings': 'Quitting a habit', 'savings-growth': 'Savings and pension growth',
   'shower-cost': 'Showers and baths', 'solar-panels-worth-it': 'Solar panels', 'state-pension-tax': 'State Pension tax',
   'subscription-audit': 'Subscriptions', 'savings-tax': 'Tax on savings', 'tv-broadband': 'TV and broadband',

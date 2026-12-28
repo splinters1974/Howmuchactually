@@ -617,6 +617,43 @@
     return { income: inc, spend: out, left: inc - out, groups, top: items.filter((x) => x.monthly > 0).sort((a, b) => b.monthly - a.monthly).slice(0, 3) };
   }
 
+
+  // ---------- Council tax band check ----------
+  // Bands: Local Government Finance Act 1992, s.5 (England 1991 values, Wales 2003 values) and s.74 (Scotland 1991 values).
+  // Regional average prices: Nationwide House Price Index, UK and regional quarterly series (all properties).
+  // Valuation date is 1 April, so we average Q1 and Q2 of that year. 'now' is the latest quarter.
+  const CT_BANDS = {
+    england: [[40000, 'A'], [52000, 'B'], [68000, 'C'], [88000, 'D'], [120000, 'E'], [160000, 'F'], [320000, 'G'], [Infinity, 'H']],
+    wales: [[44000, 'A'], [65000, 'B'], [91000, 'C'], [123000, 'D'], [162000, 'E'], [223000, 'F'], [324000, 'G'], [424000, 'H'], [Infinity, 'I']],
+    scotland: [[27000, 'A'], [35000, 'B'], [45000, 'C'], [58000, 'D'], [80000, 'E'], [106000, 'F'], [212000, 'G'], [Infinity, 'H']]
+  };
+  const CT_REGIONS = {
+    ne: { name: 'North East', nation: 'england', then: [46776, 48794], now: 174731 },
+    yh: { name: 'Yorkshire and the Humber', nation: 'england', then: [51577, 52872], now: 217029 },
+    nw: { name: 'North West', nation: 'england', then: [54837, 55772], now: 231360 },
+    em: { name: 'East Midlands', nation: 'england', then: [51787, 52798], now: 237449 },
+    wm: { name: 'West Midlands', nation: 'england', then: [56275, 58755], now: 252355 },
+    ea: { name: 'East of England (East Anglia)', nation: 'england', then: [59305, 59108], now: 272119 },
+    om: { name: 'Commuter belt around London', nation: 'england', then: [77775, 79811], now: 427430 },
+    se: { name: 'Rest of the South East', nation: 'england', then: [62950, 64255], now: 337137 },
+    ld: { name: 'London', nation: 'england', then: [77146, 77901], now: 529720 },
+    sw: { name: 'South West', nation: 'england', then: [59768, 60084], now: 305180 },
+    wa: { name: 'Wales', nation: 'wales', then: [87741, 96455], now: 214816 },
+    sc: { name: 'Scotland', nation: 'scotland', then: [47415, 48784], now: 196215 }
+  };
+  const CT_NOW = 'July to September 2026';
+  // value: what the home would sell for today. spread: uncertainty either side (0.15 = 15%).
+  function councilTaxBand({ value, region, spread = 0.15 }) {
+    assertInputs({ value, spread });
+    const r = CT_REGIONS[region]; if (!r) throw new RangeError('unknown region ' + region);
+    const bands = CT_BANDS[r.nation];
+    const ratio = ((r.then[0] + r.then[1]) / 2) / r.now;
+    const past = value * ratio;
+    const bandOf = (v) => bands.find(([lim]) => v <= lim)[1];
+    const low = bandOf(past * (1 - spread)), high = bandOf(past * (1 + spread));
+    return { past, band: bandOf(past), low, high, nation: r.nation, year: r.nation === 'wales' ? 2003 : 1991, ratio, bands };
+  }
+
   function formatMoney(pounds, { whole = false } = {}) {
     if (!Number.isFinite(pounds)) return '–';
     if (!whole && Math.abs(pounds) < 1 && pounds !== 0) return `${(pounds * 100).toFixed(1).replace(/\.0$/, '')}p`;
@@ -624,7 +661,7 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
