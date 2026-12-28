@@ -86,8 +86,11 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 | Heat pump install | £12,000 | Government estimate (via Rightmove) |
 | Boiler Upgrade Scheme | £7,500; £9,000 off-gas to Mar 2027 | GOV.UK |
 | New gas boiler | £3,700 | Energy Saving Trust (via Which?) |
-| Solar system cost | £7,600 per 4.5kWp | Energy Saving Trust (via Which?) |
-| Solar yield, self-use, export, battery cost | 850 kWh/kWp, 40%/75%, 12p, £3,000 | Estimates, labelled on page |
+| Solar system cost | £7,600 per 4.5kWp | Energy Saving Trust |
+| Solar yield, export price | 850 kWh/kWp, 12p | Estimates, labelled on page |
+| Solar self-use, with and without a battery | Formula in `SOLAR.fit` | Fitted to MCS MGD 003 issue 2.0 tables |
+| Battery cost and life | £4,600 for 5kWh, 10 to 12 years | Energy Saving Trust |
+| Cheap overnight price | 16p | Octopus Flux, Nov 2026, via Ecoaim (varies by region) |
 | Device battery sizes, charger efficiency | phone 15Wh etc, 85% | Estimates, labelled on page |
 | Christmas lights wattage | 5W to 10W per 100 LEDs | EDF |
 | Washing temperatures | 30°C = 62%, 20°C = 38% of 40°C energy | Which? |

@@ -164,7 +164,7 @@
       const id = calcRoot.dataset.calc;
       if (id === 'home-running-costs' && gUse) set('gas', Math.round(gUse / 12 / 10) * 10);
       if (id === 'heat-pump-worth-it') set('use', gUse);
-      if (id === 'solar-panels-worth-it') set('use', eUse);
+      if (id === 'solar-panels-worth-it' && eUse) { set('level', 'own'); set('use', eUse); }
       if (id === 'car-cost-per-mile' && home.tariff === 'fixed' && home.own && home.own.eUnit) set('ppk', home.own.eUnit);
       if (id === 'economy-7') set('kwh', kw.e || (est && est.e7));
       if (id === 'gas-vs-electric-heating' && gUse) set('house', Math.max(3, Math.round(gUse / 1600 * 2) / 2));

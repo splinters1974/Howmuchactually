@@ -112,13 +112,49 @@
     return { single: s, e7: e, breakEven };
   }
 
-  // Solar: annual value from self-use (avoided import) and export
-  function solarValue({ kwp, yieldPerKwp, useKwh, selfShare, importPence, exportPence }) {
-    assertInputs({ kwp, yieldPerKwp, useKwh, selfShare, importPence, exportPence });
+  // ---------- Solar panels and batteries ----------
+  // Share of the power you use yourself: our own formula, fitted to the tables in MCS guidance MGD 003 issue 2.0 (2022), by who is home on weekdays,
+  // yearly use, yearly generation and usable battery size. Typically within 1 percentage point of the tables, within 4 for ordinary homes
+  // (1,500-5,000 kWh used, 2,000-6,000 kWh generated, battery up to 10 kWh usable). The tables stop at 6,000 kWh of each, so beyond that it is an extrapolation.
+  const SOLAR = {
+    fit: { // [direct ceiling, direct rate, direct power, use power, battery ceiling, battery rate, battery power, days used, sharpness]
+      home: [0.5473, 0.754, 0.8069, 0.4248, 0.8743, 1.9121, 1.3097, 1.2871, 1.2883],
+      half: [0.3989, 0.9207, 0.8703, 0.3043, 0.8788, 1.8505, 1.2969, 1.2703, 1.3411],
+      out: [0.3062, 0.8636, 0.8846, -0.089, 0.8874, 1.7821, 1.295, 1.1857, 1.3895]
+    },
+    maxShare: 0.95,      // MCS: never more than 95% of what you generate
+    usable: 0.9,         // MCS: usable share of a battery's stated size when the datasheet doesn't say
+    roundTrip: 0.9,      // our assumption: 10% lost putting power in and out of a battery
+    shiftable: 0.85,     // our assumption: share of what you still buy that falls outside the cheap overnight hours
+    batteryLife: [10, 12], panelLife: 25, inverterLife: 12, // Energy Saving Trust
+    kwp: 4.5, cost: 7600, batteryKwh: 5, batteryCost: 4600   // Energy Saving Trust typical prices
+  };
+  function solarSelfUse({ genKwh, useKwh, home = 'half', batteryKwh = 0 }) {
+    assertInputs({ genKwh, useKwh, batteryKwh });
+    if (!genKwh || !useKwh) return 0;
+    const [a, b, q, e, c, d, h, w, z] = SOLAR.fit[home];
+    const r = genKwh / useKwh;
+    const direct = a * (1 - Math.exp(-b * r ** q)) * (useKwh / 3000) ** e;
+    const room = Math.max(0, c * (1 - Math.exp(-d * r ** h)) - direct);
+    const cycles = batteryKwh * SOLAR.usable * w * 365 / useKwh;
+    const stored = room > 0 && cycles > 0 ? room * (1 - Math.exp(-((cycles / room) ** z))) : 0;
+    return Math.min((direct + stored) * useKwh, genKwh * SOLAR.maxShare, useKwh);
+  }
+  // Yearly value with and without a battery. night: a cheap overnight price in p/kWh, or null. Everything is per year, before the kit wears.
+  function solarPlan({ kwp, yieldPerKwp, useKwh, home = 'half', importPence, exportPence, batteryKwh = 0, nightPence = null }) {
+    assertInputs({ kwp, yieldPerKwp, useKwh, importPence, exportPence, batteryKwh });
     const gen = kwp * yieldPerKwp;
-    const self = Math.min(gen * selfShare, useKwh);
-    const exp = gen - self;
-    return { gen, self, exp, saving: self * importPence / 100, exportIncome: exp * exportPence / 100, total: (self * importPence + exp * exportPence) / 100 };
+    const value = (self, sold) => ({ self, sold, saving: self * importPence / 100, income: sold * exportPence / 100, total: (self * importPence + sold * exportPence) / 100 });
+    const direct = solarSelfUse({ genKwh: gen, useKwh, home });
+    const panels = value(direct, gen - direct);
+    const self = solarSelfUse({ genKwh: gen, useKwh, home, batteryKwh });
+    const stored = self - direct;
+    const battery = value(self, Math.max(0, gen - direct - stored / SOLAR.roundTrip));
+    const extra = battery.total - panels.total;
+    // Overnight charging: fills what the sun leaves empty, up to one full charge a day and the power you still buy in the day
+    const spare = Math.max(0, Math.min(batteryKwh * SOLAR.usable * 365 - stored, (useKwh - self) * SOLAR.shiftable));
+    const nightSaving = nightPence === null ? 0 : Math.max(0, spare * (importPence - nightPence / SOLAR.roundTrip) / 100);
+    return { gen, panels, battery, extra, nightKwh: spare, nightSaving };
   }
 
   // Car running costs: petrol or diesel vs electric, energy only (no tax, insurance, servicing or depreciation)
@@ -794,7 +830,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, SOLAR, solarSelfUse, solarPlan, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

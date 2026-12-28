@@ -88,10 +88,31 @@ test('economy 7: equal standing charges break even where blended rate equals sin
   close(r.breakEven, 0.5); close(r.single, r.e7, 1e-9);
 });
 
-test('solar: self-use capped at household use; rest exported', () => {
-  const r = E.solarValue({ kwp: 4, yieldPerKwp: 850, useKwh: 1000, selfShare: 0.4, importPence: 30, exportPence: 10 });
-  assert.equal(r.gen, 3400); assert.equal(r.self, 1000); assert.equal(r.exp, 2400);
-  close(r.total, 300 + 240);
+test('solar: share used yourself matches the MCS MGD 003 tables', () => {
+  // [home, yearly use, yearly generation, usable battery kWh, MCS share] at the middle of each table band
+  [['home', 2750, 3750, 0, 0.23], ['home', 2750, 3750, 1.6, 0.37], ['home', 2750, 3750, 2.6, 0.45], ['home', 2750, 3750, 3.6, 0.50], ['home', 2250, 3150, 4.6, 0.55], ['home', 1750, 2550, 4.6, 0.56]].forEach(([home, useKwh, genKwh, kwh, want]) => {
+    close(E.solarSelfUse({ home, useKwh, genKwh, batteryKwh: kwh / E.SOLAR.usable }) / genKwh, want, 0.04);
+  });
+  // MCS table 4-2: kWh used at 3,500 kWh a year
+  [['home', 1140], ['half', 905], ['out', 611]].forEach(([home, want]) => close(E.solarSelfUse({ home, useKwh: 3500, genKwh: 3750 }), want, 75));
+});
+test('solar: self-use never beats what you use or 95% of what you make', () => {
+  assert.ok(E.solarSelfUse({ home: 'home', useKwh: 1000, genKwh: 6000, batteryKwh: 20 }) <= 1000);
+  assert.ok(E.solarSelfUse({ home: 'home', useKwh: 6000, genKwh: 500, batteryKwh: 20 }) <= 475);
+  assert.equal(E.solarSelfUse({ useKwh: 0, genKwh: 3000 }), 0);
+});
+test('solar plan: energy adds up, battery value and overnight charging', () => {
+  const o = { kwp: 4.5, yieldPerKwp: 850, useKwh: 2500, home: 'half', importPence: 26.32, exportPence: 12, batteryKwh: 5 };
+  const r = E.solarPlan(o);
+  close(r.panels.self + r.panels.sold, r.gen, 1e-9);
+  assert.ok(r.battery.self > r.panels.self && r.battery.self < 2500);
+  close(r.battery.self - r.panels.self, (r.panels.sold - r.battery.sold) * 0.9, 1e-6);
+  close(r.extra, r.battery.total - r.panels.total, 1e-9);
+  assert.equal(r.nightSaving, 0);
+  const n = E.solarPlan({ ...o, nightPence: 16 });
+  assert.ok(n.nightSaving > 0 && n.nightKwh <= 2500 - n.battery.self);
+  assert.equal(E.solarPlan({ ...o, nightPence: 30 }).nightSaving, 0); // no point charging at a dearer price
+  assert.equal(E.solarPlan({ ...o, batteryKwh: 0 }).extra, 0);
 });
 
 test('regional data: 14-region Direct Debit average equals Ofgem GB averages, both periods', () => {
