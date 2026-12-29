@@ -101,7 +101,7 @@ Each calculator has a base score plus weights for answers (heating type, what yo
 
 ## Going live: search engines
 
-One switch. Set `INDEXING = true` in `src/lib/layout.mjs`, run `node build.mjs`, commit and deploy. That removes the noindex tag from every page, opens robots.txt and points it at the sitemap, and lets the IndexNow plugin (`netlify-plugins/indexnow/`) tell Bing about changed pages after each production deploy. The key file is `ab40052de14eebbec93e9ff588347af8.txt` at the site root; don't delete it.
+One switch. Set `INDEXING = true` in `src/lib/layout.mjs`, run `node build.mjs`, commit and deploy. That removes the noindex tag from every page, opens robots.txt and points it at the sitemap, and lets the IndexNow plugin (`netlify-plugins/indexnow/`) tell Bing about changed pages after each production deploy. The key file is `a01a01d4ed00701d62cd6ccc28184264.txt` at the site root; don't delete it.
 
 On launch day: add the site to Google Search Console and Bing Webmaster Tools (verify with a DNS record at the domain registrar), submit `https://howmuchactually.com/sitemap.xml` to both, and check the first Netlify deploy log shows "IndexNow: HTTP 200 accepted".
 
@@ -311,4 +311,4 @@ Based on Search Console 21 Nov - 20 Dec: 3,523 impressions, 2 clicks, average po
 
 ## IndexNow
 
-`netlify-plugins/indexnow/` runs after every successful production deploy and tells Bing and the other IndexNow search engines (not Google, which doesn't take part) which public pages are new, materially changed or removed. It reads the sitemap, skips noindex pages and pages whose canonical points elsewhere, and never re-sends unchanged pages. Failed sends retry on the next deploy. The result shows in the Netlify deploy log as "IndexNow: ...". Tests: `node --test netlify-plugins/indexnow/selftest.cjs`. The key file is `ab40052de14eebbec93e9ff588347af8.txt` at the site root; don't delete it.
+`netlify-plugins/indexnow/` runs after every successful production deploy and tells Bing and the other IndexNow search engines (not Google, which doesn't take part) which public pages are new, materially changed or removed. It reads the sitemap, skips noindex pages and pages whose canonical points elsewhere, and never re-sends unchanged pages. Failed sends retry on the next deploy. The result shows in the Netlify deploy log as "IndexNow: ...". Tests: `node --test netlify-plugins/indexnow/selftest.cjs`. The key file is `a01a01d4ed00701d62cd6ccc28184264.txt` at the site root; don't delete it.

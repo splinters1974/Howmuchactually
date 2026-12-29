@@ -42,9 +42,9 @@
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 
 # IndexNow: after each successful production deploy, tells Bing and other participating search engines about new,
-# changed and removed pages. Previews never send anything. The key file is ab40052de14eebbec93e9ff588347af8.txt; don't delete it.
+# changed and removed pages. Previews never send anything. The key file is a01a01d4ed00701d62cd6ccc28184264.txt; don't delete it.
 [[plugins]]
   package = "./netlify-plugins/indexnow"
   [plugins.inputs]
     host = "howmuchactually.com"
-    key = "ab40052de14eebbec93e9ff588347af8"
+    key = "a01a01d4ed00701d62cd6ccc28184264"
