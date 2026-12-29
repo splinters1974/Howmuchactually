@@ -41,6 +41,10 @@
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 
-# Pings Bing via IndexNow after each production deploy, only once robots.txt allows crawling
+# IndexNow: after each successful production deploy, tells Bing and other participating search engines about new,
+# changed and removed pages. Previews never send anything. The key file is ab40052de14eebbec93e9ff588347af8.txt; don't delete it.
 [[plugins]]
   package = "./netlify-plugins/indexnow"
+  [plugins.inputs]
+    host = "howmuchactually.com"
+    key = "ab40052de14eebbec93e9ff588347af8"

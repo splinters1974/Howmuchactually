@@ -103,7 +103,7 @@ Each calculator has a base score plus weights for answers (heating type, what yo
 
 One switch. Set `INDEXING = true` in `src/lib/layout.mjs`, run `node build.mjs`, commit and deploy. That removes the noindex tag from every page, opens robots.txt and points it at the sitemap, and lets the IndexNow plugin (`netlify-plugins/indexnow/`) tell Bing about changed pages after each production deploy. The key file is `ab40052de14eebbec93e9ff588347af8.txt` at the site root; don't delete it.
 
-On launch day: add the site to Google Search Console and Bing Webmaster Tools (verify with a DNS record at the domain registrar), submit `https://howmuchactually.com/sitemap.xml` to both, and check the first Netlify deploy log shows "IndexNow: sent".
+On launch day: add the site to Google Search Console and Bing Webmaster Tools (verify with a DNS record at the domain registrar), submit `https://howmuchactually.com/sitemap.xml` to both, and check the first Netlify deploy log shows "IndexNow: HTTP 200 accepted".
 
 - Page dates: the build stores a fingerprint of every page in `src/data/page-dates.json`. When a page's content changes, its date moves to that day. That date goes into the sitemap and the page's structured data. Commit the file with each build.
 - Share images: `python3 tools/og-images.py` makes the 1200x630 preview images in `assets/og/` from `tools/og-manifest.json` (written by the build). Run it after changing a page title or calculator question. It only redraws images whose headline changed. Needs Pillow.
@@ -182,7 +182,7 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - Share preview images for every page, Open Graph and X (Twitter) tags.
 - FAQs on all 24 calculators (14 new). Fixed the pay-rise FAQ, which wrongly said a rise always leaves you better off: Child Benefit from £60,000 and childcare support at £100,000 can make it worse.
 - Region-by-region table of January's rise on the bill page, in plain HTML.
-- IndexNow build plugin for Bing.
+- IndexNow build plugin for Bing (see "IndexNow" below).
 
 ## v0.11: brand v1.0 applied
 - Built from the "How Much Actually?" design system (How Much Actually? Brand Guidelines v1.0 and Logo Assets v1.0, Dec 2026). Name is "How Much Actually?" with no comma, always with the question mark.
@@ -308,3 +308,7 @@ Based on Search Console 21 Nov - 20 Dec: 3,523 impressions, 2 clicks, average po
 - **UPDATE EACH APRIL:** the yearly limit and tax year (frozen at £9,000 until April 2031, according to Which?). Check the cash rate then too: it's NS&I's Junior ISA, 3.9% in December 2026.
 - **Guide:** `uk/guides/junior-isa-explained/`. HMRC's average payment comes out each September.
 - No provider links that pay us, and no recommending cash or investments: it's information, not advice (FCA).
+
+## IndexNow
+
+`netlify-plugins/indexnow/` runs after every successful production deploy and tells Bing and the other IndexNow search engines (not Google, which doesn't take part) which public pages are new, materially changed or removed. It reads the sitemap, skips noindex pages and pages whose canonical points elsewhere, and never re-sends unchanged pages. Failed sends retry on the next deploy. The result shows in the Netlify deploy log as "IndexNow: ...". Tests: `node --test netlify-plugins/indexnow/selftest.cjs`. The key file is `ab40052de14eebbec93e9ff588347af8.txt` at the site root; don't delete it.
