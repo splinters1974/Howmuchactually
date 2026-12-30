@@ -1,5 +1,27 @@
 import { calcPage, field } from '../lib/layout.mjs';
 import { byId } from '../data/calculators.mjs';
+import { exTable } from '../lib/tables.mjs';
+import { createRequire } from 'node:module';
+const E = createRequire(import.meta.url)('../../assets/js/engine.js');
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+
+// Pay rise examples, worked out by the same sums as the calculator: 5% pension paid before tax, no student loan
+const rise = (now, by, o = {}) => E.payRise(now, now + by, { pensionPct: 5, ...o });
+function riseTables() {
+  const row = (label, now, by) => { const r = rise(now, by); return [label, gbp(by), gbp(by / 12), gbp(r.extraNet), gbp(r.extraNet / 12)]; };
+  const heads = (h) => [h, 'Before tax, a year', 'Before tax, a month', 'You take home, a year', 'You take home, a month'];
+  const uk = rise(48000, 4000), sc = rise(48000, 4000, { scotland: true }), loan = rise(35000, 2000, { loans: ['plan2'] }), none = rise(35000, 2000);
+  return `<h2 id="examples">Percentage pay rises: what 2%, 3%, 5% and 10% are worth</h2>
+    <p>These start from a ${gbp(35000)} salary in England, Wales or Northern Ireland, with 5% going into a pension and no student loan.</p>
+    ${exTable('What a percentage pay rise on £35,000 adds to take-home pay', heads('Rise on £35,000'), [2, 3, 5, 10].map((p) => row(p + '%', 35000, 35000 * p / 100)))}
+    <h2>A £2,000 pay rise at different salaries</h2>
+    <p>The same rise is worth less to you once your pay goes over £50,270, where the higher rate of tax starts, and much less over £100,000.</p>
+    ${exTable('What a £2,000 pay rise adds to take-home pay at different salaries', heads('Salary now'), [25000, 35000, 45000, 60000, 105000].map((x) => row(gbp(x), x, 2000)))}
+    <h2>Which tax year and which part of the UK?</h2>
+    <p>The calculator uses the ${E.TAX.year} tax year, which runs from 6 April 2026 to 5 April 2027. England, Wales and Northern Ireland share the same Income Tax rates. Scotland has its own rates and bands, so tick the box if you live there. For example, going from £48,000 to £52,000 adds about ${gbp(uk.extraNet)} a year in England and ${gbp(sc.extraNet)} in Scotland. National Insurance is the same across the UK.</p>
+    <p>If you're repaying a student loan, 9% of anything over your plan's threshold goes too. On Plan 2, a £2,000 rise from £35,000 leaves you ${gbp(loan.extraNet)} a year instead of ${gbp(none.extraNet)}. If your rise starts on or after 6 April 2027, the new tax year's rates will apply, so treat the answer as a guide until then.</p>
+    <p>Want the whole picture? See <a href="../take-home-pay-calculator/">what you'd take home from any salary</a>. If the rise comes with a new job, <a href="../is-a-new-job-worth-it/">check whether the move is worth it</a> after commuting costs.</p>`;
+}
 
 const ext = (href, text) => `<li><a href="${href}" rel="noopener">${text}</a></li>`;
 const head = (tag) => `<span class="tag" data-out="rate-label">${tag}</span><p class="verdict" data-out="verdict">–</p>`;
@@ -68,11 +90,12 @@ calcPage({
   meta: '<span>Tax year 2026 to 2027</span><span>From gov.uk tax rates</span>',
   title: 'Pay rise calculator UK 2026/27: how much will you actually keep?',
   description: 'Free UK pay rise and wage increase calculator. See how much a pay rise really adds to your take-home pay after Income Tax, National Insurance, pension and student loan, for England, Wales, Northern Ireland and Scotland.',
-  h1: 'How much of my pay rise will I actually keep?',
-  answer: "<strong>If you pay the basic rate of tax, you keep about 72p of every extra pound. At the higher rate, it's about 58p.</strong> Income Tax and National Insurance take the rest, and a pension or student loan takes a little more. But at some salaries you keep far less, for example between £100,000 and £125,140, where you lose your tax-free allowance and keep only about 38p in the pound. Put in your salary before and after, and we'll show what really lands in your account.",
+  h1: 'Pay rise calculator: how much extra will you take home?',
+  answer: "<strong>This calculator shows how much a pay rise adds to your take-home pay. At the basic rate of tax you keep about 72p of every extra pound, and at the higher rate about 58p.</strong> Income Tax and National Insurance take the rest, and a pension or student loan takes a little more. But at some salaries you keep far less, for example between £100,000 and £125,140, where you lose your tax-free allowance and keep only about 38p in the pound. Put in your salary and the rise, as a percentage or a new salary, and we'll show what really lands in your account.",
   photo: 'thumb-payslip', photoAlt: 'A payslip, a calculator and a pen on a desk',
   inputs: `<fieldset><legend>Your pay</legend>
-      <div class="form-row">${field('now', 'Your salary now', 35000, '£ a year', { step: 500, hint: 'Before tax, for a full year' })}${field('new', 'Your salary after the rise', 38000, '£ a year', { step: 500 })}</div>
+      <div class="form-row">${field('now', 'Your salary now', 35000, '£ a year', { step: 500, hint: 'Before tax, for a full year' })}${field('pct', 'Your pay rise', 8.6, '%', { step: 0.1, hint: "Know the percentage? Put it here and we'll fill in the new salary" })}</div>
+      <div class="form-row">${field('new', 'Your salary after the rise', 38000, '£ a year', { step: 500, hint: 'Or put your new salary here' })}</div>
       <label class="check"><input type="checkbox" id="scot"> I live in Scotland</label>
     </fieldset>
     <fieldset><legend>Your pension</legend>
@@ -90,12 +113,13 @@ calcPage({
       </div>
     </fieldset>`,
   result: `${head('Tax year 2026 to 2027')}<div class="cost-split num"><div><div class="label">Extra in your pocket a month</div><div class="val" data-out="month">–</div></div><div><div class="label">You keep, from each extra £1</div><div class="val" data-out="keep">–</div></div></div>
-    <table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">A year</span></th><th scope="col">Now</th><th scope="col">After</th></tr></thead><tbody data-out="table"></tbody></table>
+    <table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">A year</span></th><th scope="col">Now</th><th scope="col">After</th><th scope="col">Extra</th></tr></thead><tbody data-out="table"></tbody></table>
     <p class="result-note" data-out="note"></p>`,
+  extra: riseTables(),
   changes: `<ul><li>Between £100,000 and £125,140, you lose £1 of your tax-free allowance for every £2 you earn. That means about 62p of each extra pound goes on tax and National Insurance. Paying more into your pension can bring your income back below £100,000 and win the allowance back.</li><li>If you or your partner claim Child Benefit and one of you earns over £60,000, you may have to pay some or all of it back. We haven't included that here, so check gov.uk if it applies to you.</li><li>Your tax code might not be the standard one, for example if you have a company car or pay tax on something else through your salary. Your payslip is the final word.</li><li>The extra you pay into your pension isn't lost. It's still your money, just for later.</li></ul>`,
   method: "<p>We use the 2026 to 2027 rates from gov.uk. First we take your pension off your salary. Your tax-free Personal Allowance is £12,570, reduced by £1 for every £2 you earn over £100,000. We then work out Income Tax using the UK rates, or the Scottish rates if you've ticked Scotland. National Insurance is 8% on earnings between £12,570 and £50,270, and 2% above that. With salary sacrifice, your pension comes off before National Insurance and student loan too. Student loans are 9% of what you earn over your plan's threshold, or 6% for a postgraduate loan. Monthly figures are the yearly amount divided by 12.</p>",
   sources: ext('https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past', 'gov.uk: Income Tax rates and allowances') + ext('https://www.gov.uk/scottish-rate-income-tax', 'gov.uk: Income Tax in Scotland, 2026 to 2027') + ext('https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027', 'gov.uk: rates and thresholds for employers 2026 to 2027 (National Insurance and student loans)') + ext('https://www.gov.uk/child-benefit-tax-charge', 'gov.uk: High Income Child Benefit Charge') + ext('https://www.gov.uk/tax-free-childcare', 'gov.uk: Tax-Free Childcare'),
-  faq: [['Will a pay rise put me in a higher tax band and leave me worse off?', "Not on tax alone. You only pay the higher rate on the part of your pay above the threshold, never on all of it, so tax and National Insurance never take more than the rise. The exceptions are things that stop at a set income. If you claim Child Benefit, you start paying it back once your adjusted net income goes over £60,000, and it's all gone by £80,000. Go over £100,000 and your family loses Tax-Free Childcare and the free childcare hours for working parents, which can be worth far more than the rise. Paying more into your pension lowers your adjusted net income, so it's worth checking before you accept."], ['What does this calculator leave out?', "Child Benefit, childcare support and Universal Credit, because they depend on your whole household, not just your pay. If any of those apply to you, use GOV.UK's Child Benefit tax calculator or a benefits calculator alongside this one."], ['Does this work for a bonus?', "Roughly, yes. A bonus is taxed in the same way, though it's all taken in the month it's paid, so that month's payslip can look odd. Over the year it evens out."]],
-  related: ['subscription-audit', 'tv-broadband']
+  faq: [['How do I work out a percentage pay rise?', "Multiply your salary by the percentage and divide by 100. A 3% rise on £35,000 is £1,050 a year before tax. To see what's left after tax, put the percentage into the calculator above."], ['Will a pay rise put me in a higher tax band and leave me worse off?', "Not on tax alone. You only pay the higher rate on the part of your pay above the threshold, never on all of it, so tax and National Insurance never take more than the rise. The exceptions are things that stop at a set income. If you claim Child Benefit, you start paying it back once your adjusted net income goes over £60,000, and it's all gone by £80,000. Go over £100,000 and your family loses Tax-Free Childcare and the free childcare hours for working parents, which can be worth far more than the rise. Paying more into your pension lowers your adjusted net income, so it's worth checking before you accept."], ['What does this calculator leave out?', "Child Benefit, childcare support and Universal Credit, because they depend on your whole household, not just your pay. If any of those apply to you, use GOV.UK's Child Benefit tax calculator or a benefits calculator alongside this one."], ['Does this work for a bonus?', "Roughly, yes. A bonus is taxed in the same way, though it's all taken in the month it's paid, so that month's payslip can look odd. Over the year it evens out."]],
+  related: ['take-home-pay', 'new-job']
 })
 ];

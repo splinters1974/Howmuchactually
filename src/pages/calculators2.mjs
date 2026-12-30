@@ -1,6 +1,7 @@
 import { calcPage, rateField, field, periodTable } from '../lib/layout.mjs';
 import { HEAT, HEATER, CHARGE, BILL } from '../data/figures.mjs';
 import { byId } from '../data/calculators.mjs';
+import { exTable } from '../lib/tables.mjs';
 import { createRequire } from 'node:module';
 const TARIFFS = createRequire(import.meta.url)('../../assets/js/tariffs.js');
 const E7 = TARIFFS.e7For('current', 'gb');
@@ -15,6 +16,53 @@ const SOL = (() => {
   const yr = (f, a) => Math.round(f(...a));
   return { fLo: yr(Math.min, fl), fHi: yr(Math.max, fl), sLo: yr(Math.min, sm), sHi: yr(Math.max, sm), lo: Math.round(Math.min(...pay)), hi: Math.round(Math.max(...pay)), bLo: ten(Math.min(...ex)), bHi: ten(Math.max(...ex)) };
 })();
+
+// ---------- Phone charging: worked examples at January's price ----------
+// Battery sizes in Wh from Macworld (18 September 2026), SIM-tray versions, which are the ones sold in the UK
+const IPHONES = [['iPhone 18 Pro Max', 21.06], ['iPhone 18 Pro', 15.86], ['iPhone 17e', 15.6], ['iPhone 17 Pro Max', 18.75], ['iPhone 17 Pro', 15.53], ['iPhone 17', 14.5], ['iPhone Air', 12.4], ['iPhone 16 Pro Max', 18], ['iPhone 16 Pro', 13.8], ['iPhone 16 Plus', 18], ['iPhone 16', 13.7], ['iPhone 16e', 15.55], ['iPhone 15 Pro Max', 17.11], ['iPhone 15 Pro', 12.7], ['iPhone 15', 12.98], ['iPhone 14', 12.68], ['iPhone 13', 12.41], ['iPhone 12', 10.78], ['iPhone SE (3rd generation)', 7.82]];
+const NP = TARIFFS.next.electricity.unit;
+const pp = (x) => (Math.round(x * 100) / 100).toFixed(2) + 'p';
+const chargeRow = (wh, eff = 0.85) => { const c = wh / eff / 1000 * NP; return { c, each: pp(c), month: c * 365 / 12 < 100 ? Math.round(c * 365 / 12) + 'p' : '£' + (c * 365 / 1200).toFixed(2), year: '£' + (c * 365 / 100).toFixed(2) }; };
+const PH = (() => { const r = chargeRow(14.5); return { ...r, year: '£' + Math.round(r.c * 3.65), kwh: (14.5 / 0.85 / 1000).toFixed(3), kwhYear: Math.round(14.5 / 0.85 / 1000 * 365) }; })();
+function phoneTables() {
+  const wh = Object.fromEntries(IPHONES);
+  const row = (label, w) => { const r = chargeRow(w); return [label, `${w}Wh`, r.each, r.month, r.year]; };
+  const w = chargeRow(14.5, 0.6), c = chargeRow(14.5);
+  return `<h2 id="iphone-costs">What it costs to charge each iPhone</h2>
+    <p>These are full charges from empty, once a day, at the price cap rate from 1 January 2027 (${NP}p a kWh), with a cable.</p>
+    ${exTable('Cost to charge an iPhone per charge, month and year', ['Phone', 'Battery', 'Per charge', 'A month', 'A year'], ['iPhone 18 Pro Max', 'iPhone 17 Pro Max', 'iPhone 18 Pro', 'iPhone 17', 'iPhone 16', 'iPhone 15', 'iPhone 13', 'iPhone SE (3rd generation)'].map((n) => row(n, wh[n])))}
+    <h2>Got a different phone? Go by the battery size</h2>
+    <p>Phone batteries are usually quoted in milliamp hours (mAh). To turn that into watt-hours (Wh), multiply by about 3.85 and divide by 1,000. So a 5,000mAh battery, common on Android phones, holds about 19Wh.</p>
+    ${exTable('Cost to charge a phone by battery size', ['Battery', 'In Wh', 'Per charge', 'A month', 'A year'], [3000, 4000, 5000, 6000].map((m) => { const x = Math.round(m * 3.85 / 100) / 10; return row(m.toLocaleString('en-GB') + 'mAh', x); }))}
+    <h2>Cable or wireless, and where the electricity goes</h2>
+    <p>Your meter counts what the charger draws, which is a bit more than what reaches the battery. We assume 85% gets there through a cable. Wireless charging wastes more. If only 60% got through, an iPhone 17 would cost ${w.each} a charge instead of ${c.each}, or ${w.year} a year instead of ${c.year}.</p>
+    <p>So there's very little to save here. If you want to bring your bill down, look at <a href="../home-running-costs/">what costs most in your home</a>, check any plug-in gadget with the <a href="../appliance-running-costs/">appliance calculator</a>, or see <a href="../electric-heater-running-costs/">what an electric heater costs to run</a>.</p>`;
+}
+
+// ---------- Showers: worked examples at January's price, with the calculator's own starting figures ----------
+const SHP = { elecPence: TARIFFS.next.electricity.unit, gasPence: TARIFFS.next.gas.unit };
+const WATER_M3 = 4.21; // Thames Water 2026/27, clean and waste, the calculator's default
+const pence0 = (x) => (x < 1 ? Math.round(x * 100) + 'p' : '£' + x.toFixed(2));
+const shw = (type, mins, o = {}) => E.showerCost({ type, mins, ...SHP, water: WATER_M3, ...o });
+const SH = (() => { const o = {}; for (const t of ['e', 'g']) for (const n of [5, 10, 15]) { o[t + n] = pence0(shw(t, n).total); o[t + n + 'n'] = pence0(shw(t, n).energy); } o.eYear = '£' + Math.round(shw('e', 10).total * 14 * 52 / 10) * 10; return o; })();
+function showerTables() {
+  const pounds = (x) => '£' + Math.round(x).toLocaleString('en-GB');
+  const mins = [5, 10, 15];
+  const house = (t, label) => mins.map((n) => { const c = shw(t, n).total; return [`${label}, ${n} minutes`, '£' + (c * 2).toFixed(2), pounds(c * 14 * 52 / 12), pounds(c * 14 * 52)]; });
+  const kw = (k) => pence0(shw('e', 10, { kw: k }).energy), fl = (x) => pence0(shw('g', 10, { flow: x }).total);
+  return `<h2 id="examples">What a 5, 10 or 15-minute shower costs</h2>
+    <p>These use the price cap from 1 January 2027 (electricity ${SHP.elecPence}p a kWh, gas ${SHP.gasPence}p), a 9.5kW electric shower, and a mixer shower running at 9 litres a minute from a gas boiler that's 85% efficient. The water is warmed by 30°C and costs £${WATER_M3} a cubic metre.</p>
+    ${exTable('Cost of one shower, electric and gas-heated', ['One shower', 'Electric, no water meter', 'Electric, on a meter', 'Gas boiler, no water meter', 'Gas boiler, on a meter'], mins.map((n) => [`${n} minutes`, pence0(shw('e', n).energy), pence0(shw('e', n).total), pence0(shw('g', n).energy), pence0(shw('g', n).total)]))}
+    <h2>What that adds up to for a household</h2>
+    <p>This is for two showers a day (14 a week) in a home with a water meter.</p>
+    ${exTable('Household shower costs a day, month and year', ['Two showers a day', 'A day', 'A month', 'A year'], [...house('e', 'Electric'), ...house('g', 'Gas boiler')])}
+    <h2>What makes a shower cost more</h2>
+    <ul><li><strong>The power of an electric shower.</strong> Ten minutes costs ${kw(7.5)} in electricity at 7.5kW and ${kw(10.5)} at 10.5kW. The stronger one also uses more water.</li>
+    <li><strong>The flow of a mixer shower.</strong> On a gas boiler and a water meter, ten minutes costs ${fl(6)} with a 6-litre-a-minute shower head, ${fl(9)} at 9 litres and ${fl(15)} at 15 litres, which is power shower territory.</li>
+    <li><strong>Your energy prices.</strong> If you're <a href="../fixed-vs-variable-energy/">on a fixed deal</a>, your prices may differ from the cap, so use the ones on your bill.</li>
+    <li><strong>Your water company.</strong> Prices per cubic metre vary a lot around the country, and you only pay by the litre if you have a meter.</li></ul>
+    <p>To see where showers sit in your whole bill, try <a href="../home-running-costs/">what your home costs to run</a>. It's also worth checking <a href="../gas-vs-electric-heating/">whether gas or electric heat is cheaper</a>.</p>`;
+}
 
 // January's rise by region, typical home, Direct Debit. Plain HTML so search engines and AI answers can read it without running the calculator.
 function regionTable() {
@@ -92,24 +140,29 @@ calcPage({
 // DEVICE CHARGING
 calcPage({
   calc: byId['device-charging'], photo: 'thumb-device-charging', photoAlt: 'A laptop, tablet and phone charging on a hallway table in the evening', crumb: 'Device charging costs', script: 'calcs/devices.js',
-  title: 'How much does it cost to charge a phone, iPad or laptop? UK',
+  title: 'How much does it cost to charge an iPhone? UK calculator',
   description: 'The cost to charge your phone, tablet, laptop, watch, e-bike and other devices per charge and per year, at current and January 2027 UK rates.',
-  h1: 'How much does it cost to charge my devices?',
-  answer: "<strong>Charging a phone every day costs about £1.70 a year.</strong> Tablets and laptops come to a few pounds a year each. It's only big batteries, like an e-bike or an e-scooter, that add up to more, and even those cost far less per mile than petrol. So if you've been unplugging chargers to save money, there are bigger wins elsewhere.",
+  h1: 'How much does it cost to charge an iPhone, iPad or laptop?',
+  answer: `<strong>Charging an iPhone from empty costs about half a penny, or around ${PH.year} a year if you do it every day.</strong> That's an iPhone 17 at the price cap rate from 1 January 2027, ${TARIFFS.next.electricity.unit}p a kWh. Even the biggest iPhone costs less than a penny a charge. Tablets and laptops come to a few pounds a year, and it's only big batteries, like an e-bike's, that add up to more. Pick your phone below, or put in any device.`,
   inputs: `${rateField('rate')}
     <fieldset><legend>Your devices</legend>
       <p class="hint" style="margin-top:0">For each one, tell us roughly how often you charge it and how much of the battery you top up each time. We've filled in typical battery sizes, but the exact figure for yours, in Wh (watt-hours), is in its specs.</p>
+      <div class="form-row"><div><label for="phone-model">Which phone have you got?</label><select id="phone-model" data-no-share><option value="">A typical phone (15Wh)</option>${IPHONES.map(([n, wh]) => `<option value="${wh}">${n} (${wh}Wh)</option>`).join('')}</select><p class="hint field-hint">This fills in the battery size for you. For an Android phone, use the box below</p></div></div>
       ${rowsBox('data-rows')}
       <button type="button" class="btn btn-ghost" data-add style="min-height:42px">Add another device</button>
     </fieldset>
-    <fieldset><legend>Charging losses</legend><div class="form-row">${field('eff', 'Charger efficiency', 85, '%', { step: 1, hint: "Our estimate. A little energy is lost as heat, which is why chargers feel warm" })}</div></fieldset>`,
+    <fieldset><legend>Charging losses</legend><div class="form-row">${field('eff', 'Charger efficiency', 85, '%', { step: 1, hint: "Our estimate for a cable. A little energy is lost as heat, which is why chargers feel warm. For wireless charging, try 60%" })}</div></fieldset>`,
   result: `${head()}<div class="total-box" style="margin-top:4px"><div><small>All devices, per year</small><div class="big num" data-out="year">–</div></div><div style="text-align:right"><small>Per month</small><div class="num" style="font-size:1.3rem;font-weight:800" data-out="month">–</div></div></div><ul class="bars num" data-out="bars"></ul>`,
+  extra: phoneTables(),
   changes: `<ul><li>A modern charger left in the wall with nothing plugged in uses well under a watt. If an older one feels warm when nothing's attached, it's wasting a little power.</li><li>Fast chargers put the energy in more quickly, but it's about the same amount of energy, so it costs about the same.</li><li>Gaming laptops and consoles use much more while you're playing than while they charge. For those, try the <a href="../appliance-running-costs/">appliance calculator</a>.</li></ul>`,
-  method: "<p>We take the battery size in watt-hours, multiply it by how much of it you top up, and allow for the energy the charger loses as heat. Then we multiply by your price per kWh. Charging from empty to full counts as 100%. Topping up from half counts as 50%.</p>",
-  faq: [['How much does it cost to charge a phone?', `About ${CHARGE.phone.now} for a full charge at December's prices and ${CHARGE.phone.jan} from 1 January, for a typical ${CHARGE.phone.wh}Wh phone battery. Charging every day for a year comes to about ${CHARGE.phone.yearJan} from January. For your exact phone, iPhone or Android, put its battery size into the calculator above.`],
-    ['How much does it cost to charge an iPad?', `About ${CHARGE.tablet.now} a charge at December's prices and ${CHARGE.tablet.jan} from 1 January, for a typical ${CHARGE.tablet.wh}Wh tablet battery. Larger iPads hold more, so put your model's battery size into the calculator above for an exact figure.`],
-    ['Does leaving my phone charging overnight cost more?', "No. Once the battery's full, the phone takes almost nothing more. What you pay depends on how much energy goes into the battery, not how long it's plugged in."], ['Is it cheaper to charge at night?', "Only if you're on a tariff with a cheaper night rate, like Economy 7. On a normal tariff, every hour costs the same."]],
-  related: ['appliance-running-costs', 'economy-7']
+  method: "<p>We take the battery size in watt-hours, multiply it by how much of it you top up, and allow for the energy the charger loses as heat. Then we multiply by your price per kWh. Charging from empty to full counts as 100%. Topping up from half counts as 50%.</p><p>Apple doesn't publish battery sizes on its UK product pages, so the iPhone sizes come from Macworld's list, and we've used the versions with a SIM tray, which are the ones sold in the UK. The 85% for a cable and 60% for wireless charging are our estimates. Published figures vary a lot with the phone, the charger and how well they line up.</p>",
+  sources: ext('https://www.macworld.com/article/678413/iphone-battery-capacities-compared-all-iphones-battery-life-in-mah-and-wh.html', 'Macworld: iPhone battery capacities compared, in mAh and Wh (updated September 2026)') + ext('https://www.macrumors.com/2026/09/10/iphone-18-pro-max-battery-capacities-ram/', 'MacRumors: iPhone 18 Pro battery sizes, and which countries have the SIM tray version'),
+  faq: [['How much does it cost to charge an iPhone?', `About ${PH.each} for a full charge of an iPhone 17 at the price cap rate from 1 January 2027, or around ${PH.year} a year if you charge it from empty every day. Most people top up before the battery is flat, so the real figure is usually lower.`],
+    ['How much does it cost to charge a phone overnight?', `No more than charging it during the day. Once the battery is full the phone takes very little. Even if the phone and charger went on drawing a full watt for six hours after that, it would add about ${pp(6 / 1000 * NP)} a night. Overnight charging only costs less if you're on a tariff with a cheaper night rate, like <a href="../economy-7/">Economy 7</a>.`],
+    ['How much electricity does charging a phone use?', `About ${PH.kwh} kWh for a full charge of an iPhone 17, allowing for the energy the charger loses as heat. Over a year of daily charges that's roughly ${PH.kwhYear} kWh, which is about what a 2kW heater uses in ${Math.round(PH.kwhYear / 2)} hours.`],
+    ['How much does it cost to charge an iPad?', `About ${CHARGE.tablet.jan} a charge from 1 January 2027, for a typical ${CHARGE.tablet.wh}Wh tablet battery. Larger iPads hold more, so put your model's battery size into the calculator above for an exact figure.`],
+    ['Does fast charging cost more?', "Hardly. A fast charger puts the energy in more quickly, but the battery needs about the same amount, so the cost is about the same."]],
+  related: ['home-running-costs', 'appliance-running-costs']
 }),
 
 // CHRISTMAS LIGHTS
@@ -159,9 +212,8 @@ calcPage({
   calc: byId['shower-cost'], photo: 'thumb-shower-cost', photoAlt: 'A bright bathroom with an electric shower over the bath', crumb: 'Shower cost', script: 'calcs/shower.js',
   title: 'How much does a shower cost, and is a bath cheaper? Shower and bath calculator UK',
   description: 'The cost of a shower in energy and water, for electric showers and gas-heated mixer showers, and what a shorter shower saves a year.',
-  h1: 'How much does a shower cost, and is a bath cheaper?',
-  answer: "<strong>An eight-minute shower costs roughly 40p to 60p, once you count the water if you're on a meter.</strong> Electric showers use pricier electricity but less water. Showers heated by a gas boiler use cheaper energy but more water, so they often end up close. Whichever you have, cutting a couple of minutes off is one of the easiest savings in the house.",
-  
+  h1: 'How much does a shower cost?',
+  answer: `<strong>A ten-minute shower costs about ${SH.e10} with an electric shower, or ${SH.g10} with a mixer shower on a gas boiler, if you're on a water meter.</strong> Without a meter it's about ${SH.e10n} and ${SH.g10n}, because only the energy counts. Those are at the price cap from 1 January 2027. Two ten-minute electric showers a day come to roughly ${SH.eYear} a year on a meter, so cutting a few minutes off is one of the easier savings in the house.`,
   inputs: `${rateField('rate', { label: 'Your electricity rate' })}
     <fieldset><legend>Your shower</legend>
       <div class="form-row">${sel('type', 'Type', [['e', 'Electric shower', 1], ['g', 'Mixer shower, gas boiler'], ['i', 'Mixer shower, electric immersion']])}${field('mins', 'Minutes per shower', 8, 'mins', { step: 0.5 })}</div>
@@ -175,12 +227,14 @@ calcPage({
     <fieldset><legend>Water</legend>
       <label class="check"><input type="checkbox" id="metered" checked> I have a water meter</label>
       <div class="form-row">${field('water', 'Water and sewerage', 4.21, '£ per m³', { step: 0.01, hint: "Thames Water's 2026/27 price as an example. Choose your company above, or put in the price from your bill" })}</div></fieldset>`,
-  result: `${head()}<div class="cost-split num"><div><div class="label">Per shower</div><div class="val" data-out="each">–</div></div><div><div class="label">Per year</div><div class="val" data-out="year">–</div></div></div>
+  result: `${head()}<div class="cost-split num"><div><div class="label">Per shower</div><div class="val" data-out="each">–</div></div><div><div class="label">Your household, per year</div><div class="val" data-out="year">–</div></div></div>
+    <table class="period-table num"><caption class="sr-only">What your household's showers cost</caption><tbody><tr><td>A day, on average</td><td data-out="day">–</td></tr><tr><td>A month</td><td data-out="month">–</td></tr></tbody></table>
     <h2 class="side-h">What each shower is made up of</h2><ul class="bars num" data-out="bars" style="margin-top:14px"></ul><div class="result-panel" style="margin-top:14px" data-out="bath"></div><div class="result-panel" style="margin-top:10px" data-out="save"></div>`,
+  extra: showerTables(),
   changes: `<ul><li>Without a water meter, your water bill stays the same however long you shower, so only the energy counts.</li><li>A bath usually takes a lot more hot water than a short shower.</li><li>On a boiler-fed shower, a water-saving shower head cuts both your water and your gas. Electric showers already run at a low flow.</li></ul>`,
   method: "<p>Warming a litre of water by one degree takes a fixed amount of energy, so we multiply the litres by how much they're warmed to get the kWh. For an electric shower, we use its power and the minutes, and work out the water from that. For a boiler-fed shower, we use the flow and the minutes, and price the heat at the gas rate allowing for the boiler's efficiency, or at the electricity rate for an immersion heater. Water costs your price per cubic metre (1,000 litres).</p>",
-  sources: ext('https://www.thameswater.co.uk/my-account/water-meters/more-information/your-metered-bill', 'Thames Water: metered charges from 1 April 2026 (£2.7346 clean, £1.4721 waste per m³)') + ext('https://tarifftracker.io/water/charges/', 'TariffTracker: every water company\'s 2026/27 metered charges, read from their charges schemes') + ext('https://www.ccw.org.uk/save-money-and-water/averagewateruse/', 'Consumer Council for Water: how much water do you use? (a full bath is 80 litres)'),
-  faq: [["Is a bath cheaper than a shower?", "Usually not. A bath typically uses more hot water than a short shower. A long shower with a powerful flow can use as much as a bath, though, so it depends on how long you're in."], ["Is an electric shower cheaper than one from the boiler?", "Not by much either way. Electric showers use dearer electricity but less water. Boiler-fed showers use cheaper gas but more water. Put in your own times and prices to see which comes out ahead for you."], ["Does a water meter make showers more expensive?", "On a meter, you pay for the water as well as the energy to heat it, so longer showers cost more. Without one, your water bill is the same however long you shower."]],
+  sources: ext('https://database.waterwise.org.uk/wp-content/uploads/2019/09/United-Utilities_Water-and-Energy-Efficient-Showers_Project-Report.pdf', 'Waterwise and United Utilities: water and energy use of UK showers') + ext('https://www.thameswater.co.uk/my-account/water-meters/more-information/your-metered-bill', 'Thames Water: metered charges from 1 April 2026 (£2.7346 clean, £1.4721 waste per m³)') + ext('https://tarifftracker.io/water/charges/', 'TariffTracker: every water company\'s 2026/27 metered charges, read from their charges schemes') + ext('https://www.ccw.org.uk/save-money-and-water/averagewateruse/', 'Consumer Council for Water: how much water do you use? (a full bath is 80 litres)'),
+  faq: [['How much is a shower?', `At the price cap from 1 January 2027, with a water meter, a five-minute electric shower costs about ${SH.e5}, ten minutes about ${SH.e10} and fifteen minutes about ${SH.e15}. On a gas boiler it's about ${SH.g5}, ${SH.g10} and ${SH.g15}. Without a meter you only pay for the energy.`], ["Is a bath cheaper than a shower?", "Usually not. A bath typically uses more hot water than a short shower. A long shower with a powerful flow can use as much as a bath, though, so it depends on how long you're in."], ["Is an electric shower cheaper than one from the boiler?", "Not by much either way. Electric showers use dearer electricity but less water. Boiler-fed showers use cheaper gas but more water. Put in your own times and prices to see which comes out ahead for you."], ["Does a water meter make showers more expensive?", "On a meter, you pay for the water as well as the energy to heat it, so longer showers cost more. Without one, your water bill is the same however long you shower."]],
   related: ['washing-machine-and-dishwasher', 'gas-vs-electric-heating']
 }),
 

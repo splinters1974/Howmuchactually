@@ -654,6 +654,10 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .estimate-note { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--bg-alt); font-size: .95rem; line-height: 1.5; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .region-table tbody th { text-align: left; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--ink); }
+.ex-table tbody th { font-size: .95rem; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 600; }
+.ex-table { margin-bottom: 14px; }
+.ex-table th, .ex-table td { vertical-align: top; }
+@media (max-width: 480px) { .ex-table, .ex-table tbody th { font-size: .86rem; } .ex-table thead th { font-size: .7rem; letter-spacing: 0; } .ex-table th, .ex-table td { padding: 9px 4px; } }
 .period-table tr.total-row th { font-weight: 800; border-top: 2px solid var(--line-strong); }
 
 /* ---- Brand v1.0: the cost result is a navy panel (Brand Guidelines, ResultCard) ----
@@ -675,6 +679,8 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .result-card .btn-ghost:hover { background: #fff; color: var(--brand-navy); }
 .result-card .cost-split .val, .result-card .verdict { font-variation-settings: 'opsz' 32; }
 .cost-split .val { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+[data-calc="pay-rise"] .period-table td:not(:first-child) { white-space: nowrap; }
+.bars li em.per-charge { color: inherit; font-weight: 500; opacity: .85; }
 .result-card .bars .track { background: rgba(255,255,255,.14); }
 .result-card .reset-btn { color: rgba(255,255,255,.85); }
 .result-card .reset-btn:hover { color: #fff; }
@@ -767,6 +773,10 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .choice strong { font-size: 1.05rem; line-height: 1.25; }
 .choice span { font-size: .88rem; line-height: 1.35; color: var(--muted); }
 .choice:hover, .choice:hover span { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+.choices li[hidden] { display: none; }
+.choices-wide { max-width: none; margin-bottom: 28px; }
+@media (min-width: 900px) { .choices-wide { grid-template-columns: repeat(4, 1fr); } }
+.topic-links { list-style: none; padding: 0; margin: 0 0 26px; display: flex; flex-wrap: wrap; gap: 8px; }
 .choices-more { margin: 14px 0 18px; }
 .big-search.small { box-shadow: none; }
 .big-search.small input { min-height: 44px; font-size: 1rem; min-width: 0; }

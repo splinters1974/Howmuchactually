@@ -17,17 +17,22 @@
   render();
   root.querySelector('[data-add]').addEventListener('click', () => { sync(); items.push(['My device', 20, 3, 100, 1, 1]); render(); const nm = list.lastElementChild.querySelector('[data-name]'); nm.focus(); nm.select(); root.dispatchEvent(new Event('input')); });
   function sync() { list.querySelectorAll('.row-item').forEach((r) => { const i = +r.dataset.i; const nm = r.querySelector('[data-name]'); items[i] = [nm ? nm.value || 'My device' : items[i][0], +r.querySelector('[data-wh]').value, +r.querySelector('[data-per]').value, +r.querySelector('[data-pct]').value, r.querySelector('[data-on]').checked ? 1 : 0, nm ? 1 : 0]; r.classList.toggle('off', !items[i][4]); }); }
+  // Picking a phone fills in its battery size. Typing a different size puts the menu back to the start.
+  const model = root.querySelector('#phone-model');
+  model.addEventListener('change', () => { const el = root.querySelector('#wh0'); el.value = model.value || 15; });
+  list.addEventListener('input', (e) => { if (e.target.id === 'wh0' && e.target.value !== model.value) model.value = ''; });
+  const each = (x) => (x > 0 && x < 0.1 ? (x * 100).toFixed(2) + 'p' : m(x));
   bind(root, () => {
     sync();
     const p = rate(root, 'rate'), eff = num(root, 'eff');
     if (p === null || eff === null || eff === 0) return false;
-    const rows = items.filter((r) => r[4]).map(([n, wh, per, pct]) => { const kwh = wh * (pct / 100) / (eff / 100) / 1000; return [n, kwh * p / 100, kwh * p / 100 * per * 52]; }).sort((a, b) => b[2] - a[2]);
+    const rows = items.filter((r) => r[4]).map(([n, wh, per, pct]) => { const kwh = wh * (pct / 100) / (eff / 100) / 1000; return [n, kwh * p / 100, kwh * p / 100 * per * 52, kwh]; }).sort((a, b) => b[2] - a[2]);
     const yr = rows.reduce((s, r) => s + r[2], 0);
     out(root, 'rate-label', `At ${p}p/kWh`);
     out(root, 'year', m(yr)); out(root, 'month', m(yr / 12));
     const phone = rows.find((r) => r[0] === 'Phone');
-    out(root, 'verdict', phone ? `Your phone costs ${m(phone[1])} to charge, or ${m(phone[2])} over a whole year.` : `Everything you've ticked comes to about ${m(yr / 52)} a week.`);
+    out(root, 'verdict', phone ? `Your phone costs ${each(phone[1])} to charge, which is ${m(phone[2] / 12)} a month or ${m(phone[2])} over a whole year.` : `Everything you've ticked comes to about ${m(yr / 52)} a week.`);
     const max = rows[0] ? rows[0][2] : 1;
-    out(root, 'bars', rows.map(([n, c, y]) => `<li><span>${esc(n)}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${max ? y / max * 100 : 0}%"></span></span><span class="v">${m(y)}/yr</span></li>`).join(''));
+    out(root, 'bars', rows.map(([n, c, y]) => `<li><span>${esc(n)}<em class="per-charge">${each(c)} a charge</em></span><span class="track" aria-hidden="true"><span class="fill" style="width:${max ? y / max * 100 : 0}%"></span></span><span class="v">${m(y)}/yr</span></li>`).join(''));
   });
 })();

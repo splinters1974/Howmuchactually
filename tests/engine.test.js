@@ -262,6 +262,38 @@ test('car finance: totals add up', () => {
 });
 test('loan interest: £10,000 at 0% costs nothing', () => assert.equal(E.loanInterest(10000, 0, 36), 0));
 
+test('car finance: a 7.4% APR PCP quote really charges interest', () => {
+  // £30,000 car, £3,000 deposit, £15,000 final payment, 36 months at 7.4% APR: annuity formula gives £460.91 a month
+  const r = Math.pow(1.074, 1 / 12) - 1, v36 = Math.pow(1 + r, -36);
+  const pay = (27000 - 15000 * v36) * r / (1 - v36);
+  close(pay, 460.91, 0.01);
+  const q = E.pcpInterest({ price: 30000, deposit: 3000, monthly: pay, payments: 36, fees: 0, balloon: 15000 });
+  close(q.apr, 7.4, 1e-6); close(q.interest, 3000 + 36 * pay + 15000 - 30000, 1e-9);
+  assert.equal(E.pcpInterest({ price: 30000, deposit: 3000, monthly: 330, payments: 36, balloon: 15000 }).apr, 0);
+});
+test('car finance: savings interest is counted the same way for every option', () => {
+  close(E.savingsForgone({ upfront: 30000, pct: 4, months: 36 }), 30000 * (Math.pow(1.04, 3) - 1), 1e-6);
+  close(E.savingsForgone({ monthly: 100, payments: 12, pct: 0, months: 12 }), 0);
+  const g = Math.pow(1.04, 1 / 12); close(E.savingsForgone({ monthly: 100, payments: 2, pct: 4, months: 2 }), 100 * (g - 1), 1e-9);
+  // Borrowing above the savings rate can never beat paying cash
+  const base = { months: 36, milesYear: 0, allowanceYear: 0, savingsPct: 4, lease: { upfront: 0, monthly: 0, payments: 0, fees: 0, excessPence: 0 }, pcp: { deposit: 0, monthly: 0, payments: 0, fees: 0, balloon: 0, value: 0, excessPence: 0 } };
+  const cash = E.carFinance({ ...base, buy: { price: 30000, borrow: 0, apr: 7.4, value: 15500 } }).buy.total;
+  const hp = E.carFinance({ ...base, buy: { price: 30000, borrow: 27000, apr: 7.4, value: 15500 } }).buy.total;
+  const even = E.carFinance({ ...base, buy: { price: 30000, borrow: 27000, apr: 4, value: 15500 } }).buy.total;
+  assert.ok(hp > cash); close(even, cash, 1e-6);
+});
+
+test('shower: ten minutes electric and gas, worked by hand', () => {
+  const e = E.showerCost({ type: 'e', mins: 10, kw: 9.5, riseC: 30, elecPence: 30, water: 4 });
+  close(e.kwh, 9.5 / 6, 1e-9); close(e.energy, 0.475, 1e-9); close(e.litres, 9.5 * 600 / (4.186 * 30), 1e-9); close(e.water, e.litres * 0.004, 1e-12);
+  const g = E.showerCost({ type: 'g', mins: 10, flow: 9, riseC: 30, effPct: 85, gasPence: 10 });
+  close(g.kwh, 90 * 4.186 * 30 / 3600 / 0.85, 1e-9); close(g.total, g.kwh * 0.1, 1e-12);
+});
+test('new job: childcare comes off what is left', () => {
+  const a = { gross: 35000, hoursWeek: 37.5 }, r = E.jobCompare(a, { ...a, careMonth: 100 });
+  close(r.net, -1200, 1e-9); close(r.b.care, 1200);
+});
+
 // ---- New boiler ----
 test('boiler: 12,000 kWh at 70% to 92% saves 2,870 kWh', () => {
   const r = E.boilerSaving({ gasKwh: 12000, oldEffPct: 70, newEffPct: 92, gasPence: 10 });

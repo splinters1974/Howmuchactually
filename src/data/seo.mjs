@@ -11,7 +11,7 @@ const BOILER = 0.85, SCOP = 2.8; // the same efficiencies the gas vs electric ca
 const rise = Math.round((N.typicalAnnual / T.current.typicalAnnual - 1) * 100);
 
 export const SEO = {
-  // 'uk/' keeps the title set on 16 December (in home.mjs): too soon to judge it
+  // The title and description for 'uk/' are in home.mjs
   'uk/how-we-calculate/': {
     description: 'The sums, data sources and assumptions behind every How Much Actually? calculator, where we have had to guess, and how to check our working yourself.'
   },
@@ -92,8 +92,8 @@ export const SEO = {
     description: `A 2kW electric heater costs about ${p(2 * N.electricity.unit)} an hour from 1 January. See the cost per hour, day and month for 1kW, 2kW and 3kW heaters, at your rates.`
   },
   'uk/home-energy/device-charging-cost/': {
-    title: 'Cost to charge a phone, iPad or laptop: UK calculator',
-    description: "What it costs to charge a phone, iPad, laptop, watch or e-bike, per charge and per year, at today's UK electricity prices and January's."
+    title: 'How much does it cost to charge an iPhone? UK calculator',
+    description: 'Charging an iPhone costs about half a penny, or around £2 a year. See the cost per charge, month and year for any phone, iPad or laptop at UK prices.'
   },
   'uk/home-energy/energy-bill-increase/': {
     title: 'How much will my energy bill go up? Free UK calculator',
@@ -113,7 +113,8 @@ export const SEO = {
     description: 'What an electric blanket or heated throw costs to run per hour, per night and over a winter, compared with heating the room, at UK electricity prices.'
   },
   'uk/home-energy/shower-cost/': {
-    title: 'How much does a shower cost? Shower vs bath calculator UK',
+    title: 'How much does a shower cost? UK shower cost calculator',
+    description: "What 5, 10 and 15-minute showers cost with an electric shower or gas boiler, with or without a water meter, and your household's cost a month and year."
   },
   'uk/home-energy/washing-machine-and-dishwasher/': {
     title: 'Washing machine and dishwasher cost per load: UK calculator',
@@ -150,12 +151,12 @@ export const SEO = {
     title: 'Phone contract or SIM-only: which is cheaper? UK calculator',
   },
   'uk/money/pay-rise-take-home-calculator/': {
-    title: 'Pay rise calculator UK 2026/27: how much will you keep?',
-    description: 'See how much a pay rise adds to your take-home pay after Income Tax, National Insurance, pension and student loan, for all of the UK including Scotland.'
+    title: 'Pay rise calculator UK: how much extra will you take home?',
+    description: 'Put in a percentage or new salary to see the real increase in your take-home pay, a month and a year, after tax, NI, pension and student loan.'
   },
   'uk/money/is-a-new-job-worth-it/': {
-    title: 'Is the new job worth it? Salary and commute calculator UK',
-    description: 'Compare your job with an offer: take-home pay after tax and pension, minus commuting costs, plus what you really earn for every hour including travel.'
+    title: 'Is a new job worth it? Salary and commuting cost calculator',
+    description: 'Compare a job offer with your job now: take-home pay less fuel, fares, parking and childcare, and what you gain for each extra hour of work and travel.'
   },
   'uk/money/savings-and-pension-growth-calculator/': {
     title: 'Compound interest calculator UK: savings and pension growth',
@@ -186,8 +187,8 @@ export const SEO = {
     description: 'Compare petrol or diesel with charging an electric car at home, on public chargers and rapid chargers, per mile and per year, with your own figures.'
   },
   'uk/car/lease-pcp-or-buy/': {
-    title: 'Lease vs PCP vs buy: which is cheapest? UK car calculator',
-    description: 'Is PCP worth it, or is leasing cheaper? Put in real quotes and compare the total cost of a lease, PCP and buying, with deposits, fees and final payment.'
+    title: 'Is PCP worth it? Compare PCP, leasing and buying a car',
+    description: 'Is PCP worth it? See when it is and when it is not, with a worked example, then compare your own quotes for PCP, a lease, hire purchase and cash.'
   },
   'uk/car/car-cost-per-mile/': {
     title: 'What does my car cost per mile? UK running cost calculator',

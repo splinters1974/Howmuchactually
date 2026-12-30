@@ -96,6 +96,15 @@
     return riseC > 0 ? kw * 60 / (4.186 * riseC) : 0;
   }
 
+  // One shower. type: 'e' electric shower, 'g' mixer on a gas boiler, 'i' mixer on an immersion heater. water is £ per m³ (0 without a meter).
+  function showerCost({ type = 'e', mins, kw = 9.5, flow = 9, riseC = 30, effPct = 85, elecPence, gasPence, water = 0 }) {
+    assertInputs({ mins, riseC, water });
+    const litres = (type === 'e' ? electricShowerFlow({ kw, riseC }) : flow) * mins;
+    const kwh = type === 'e' ? kw * mins / 60 : hotWaterKwh({ litres, riseC }) / (type === 'g' ? effPct / 100 : 1);
+    const energy = kwh * (type === 'g' ? gasPence : elecPence) / 100, waterCost = litres / 1000 * water;
+    return { litres, kwh, energy, water: waterCost, total: energy + waterCost };
+  }
+
   // Simple payback in years; null if it never pays back
   function paybackYears({ upfront, annualSaving }) {
     if (!isValidNumber(upfront) || !Number.isFinite(annualSaving)) throw new RangeError('bad payback inputs');
@@ -254,19 +263,19 @@
   // Working weeks: 52 less the 5.6 weeks' statutory holiday = 46.4 (gov.uk holiday pay guidance).
   const WORK_WEEKS = 46.4;
   // job: gross, pensionPct (yours), employerPct, sacrifice, hoursWeek, officeDays (days a week travelling in),
-  // milesEachWay, pencePerMile (driving), travelMonth (tickets, parking and other travel a month), minsEachWay
+  // careMonth (childcare the job needs, a month), milesEachWay, pencePerMile (driving), travelMonth (tickets, parking and other travel a month), minsEachWay
   function jobCosts(job, { scotland = false, loans = [], weeks = WORK_WEEKS } = {}) {
-    const { gross, pensionPct = 0, employerPct = 0, sacrifice = false, hoursWeek = 0, officeDays = 0, milesEachWay = 0, pencePerMile = 0, travelMonth = 0, minsEachWay = 0 } = job;
-    assertInputs({ gross, pensionPct, employerPct, hoursWeek, officeDays, milesEachWay, pencePerMile, travelMonth, minsEachWay });
+    const { gross, pensionPct = 0, employerPct = 0, sacrifice = false, hoursWeek = 0, officeDays = 0, milesEachWay = 0, pencePerMile = 0, travelMonth = 0, minsEachWay = 0, careMonth = 0 } = job;
+    assertInputs({ gross, pensionPct, employerPct, hoursWeek, officeDays, milesEachWay, pencePerMile, travelMonth, minsEachWay, careMonth });
     const th = takeHome({ gross, scotland, pensionPct, sacrifice, loans });
     const days = Math.min(officeDays, 7) * weeks;
     const driving = days * 2 * milesEachWay * pencePerMile / 100;
     const commute = driving + travelMonth * 12;
     const commuteHours = days * 2 * minsEachWay / 60;
     const workHours = hoursWeek * weeks;
-    const net = th.net - commute;
+    const care = careMonth * 12, net = th.net - commute - care;
     const hours = workHours + commuteHours;
-    return { th, days, driving, commute, net, employer: gross * employerPct / 100, commuteHours, workHours, hours, hourly: hours > 0 ? net / hours : 0 };
+    return { th, days, driving, commute, care, net, employer: gross * employerPct / 100, commuteHours, workHours, hours, hourly: hours > 0 ? net / hours : 0 };
   }
   function jobCompare(current, offer, opts = {}) {
     const a = jobCosts(current, opts), b = jobCosts(offer, opts);
@@ -484,25 +493,45 @@
     const pay = r === 0 ? amount / months : amount * r / (1 - Math.pow(1 + r, -months));
     return pay * months - amount;
   }
-  function carFinance({ months, milesYear, allowanceYear, lease, pcp, buy }) {
+  // Interest your money would have earned in savings: on what you pay upfront, and on each monthly payment from the day you make it
+  function savingsForgone({ upfront = 0, monthly = 0, payments = 0, pct = 0, months }) {
+    const g = Math.pow(1 + pct / 100, 1 / 12);
+    let lost = upfront * (Math.pow(g, months) - 1);
+    for (let k = 1; k <= Math.min(payments, months); k++) lost += monthly * (Math.pow(g, months - k) - 1);
+    return lost;
+  }
+  // What a PCP quote really charges: everything you'd pay to own the car, less its cash price, and the APR that implies
+  function pcpInterest({ price, deposit, monthly, payments, fees = 0, balloon }) {
+    assertInputs({ price, deposit, monthly, payments, fees, balloon });
+    const interest = deposit + monthly * payments + fees + balloon - price, loan = price - deposit;
+    if (loan <= 0 || interest <= 0) return { interest, apr: 0 };
+    const pv = (apr) => { const v = Math.pow(1 + apr, -1 / 12); let s = 0; for (let k = 1; k <= payments; k++) s += monthly * Math.pow(v, k); return s + (balloon + fees) * Math.pow(v, payments); };
+    let lo = 0, hi = 5;
+    for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (pv(mid) > loan) lo = mid; else hi = mid; }
+    return { interest, apr: lo * 100 };
+  }
+  function carFinance({ months, milesYear, allowanceYear, lease, pcp, buy, savingsPct = 0 }) {
     assertInputs({ months, milesYear, allowanceYear });
     const years = months / 12;
     const excessMiles = Math.max(0, (milesYear - allowanceYear) * years);
-    const L = lease.upfront + lease.monthly * lease.payments + lease.fees;
+    const saved = (upfront, monthly, payments) => savingsForgone({ upfront, monthly, payments, pct: savingsPct, months });
+    const lLost = saved(lease.upfront, lease.monthly, lease.payments), pLost = saved(pcp.deposit, pcp.monthly, pcp.payments);
+    const L = lease.upfront + lease.monthly * lease.payments + lease.fees + lLost;
     const leaseExcess = excessMiles * lease.excessPence / 100;
-    const pcpBase = pcp.deposit + pcp.monthly * pcp.payments + pcp.fees;
+    const pcpBase = pcp.deposit + pcp.monthly * pcp.payments + pcp.fees + pLost;
     const handBack = pcpBase + excessMiles * pcp.excessPence / 100;
     const keep = pcpBase + pcp.balloon - pcp.value; // pay the final payment, then own a car worth `value`
     const pcpTotal = Math.min(handBack, keep);
     const borrowed = Math.min(buy.borrow, buy.price);
     const cash = buy.price - borrowed;
     const loanCost = loanInterest(borrowed, buy.apr, months);
-    const lostInterest = cash * (Math.pow(1 + buy.savingsPct / 100, years) - 1);
+    const pct = buy.savingsPct ?? savingsPct;
+    const lostInterest = savingsForgone({ upfront: cash, monthly: borrowed > 0 ? (borrowed + loanCost) / months : 0, payments: months, pct, months });
     const buyTotal = buy.price - buy.value + loanCost + lostInterest;
     return {
       excessMiles,
-      lease: { total: L + leaseExcess, excess: leaseExcess, perMonth: (L + leaseExcess) / months },
-      pcp: { total: pcpTotal, handBack, keep, kept: keep < handBack, equity: Math.max(0, pcp.value - pcp.balloon), perMonth: pcpTotal / months },
+      lease: { total: L + leaseExcess, excess: leaseExcess, lostInterest: lLost, perMonth: (L + leaseExcess) / months },
+      pcp: { total: pcpTotal, lostInterest: pLost, handBack, keep, kept: keep < handBack, equity: Math.max(0, pcp.value - pcp.balloon), perMonth: pcpTotal / months },
       buy: { total: buyTotal, loanCost, lostInterest, depreciation: buy.price - buy.value, perMonth: buyTotal / months }
     };
   }
@@ -860,7 +889,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

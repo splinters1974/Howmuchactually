@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { calcPage, field } from '../lib/layout.mjs';
 import { byId } from '../data/calculators.mjs';
+import { exTable } from '../lib/tables.mjs';
 
 const require = createRequire(import.meta.url);
 const E = require('../../assets/js/engine.js');
@@ -11,6 +12,57 @@ const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
 const pct = (r) => (Math.round(r * 1000) / 10) + '%';
 const sel = (id, label, opts, hint = '') => `<div><label for="${id}">${label}</label><select id="${id}">${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>${hint ? `<p class="hint field-hint">${hint}</p>` : ''}</div>`;
 const CHECKED_TAX = '6 December 2026';
+
+// ---------- One car, paid for four ways. The calculator, its worked example and the car finance guide all start from these ----------
+// APR: the average rate people with new cars reported to the FCA (7.4%, Yonder research published September 2025).
+// The PCP payment is the one that rate gives. The lease is set at about what the car loses in value: our assumption, not a market price.
+export const CAR_EX = {
+  months: 36, milesYear: 10000, allowanceYear: 10000, savingsPct: 4,
+  lease: { upfront: 2970, monthly: 330, payments: 35, fees: 0, excessPence: 10 },
+  pcp: { deposit: 3000, monthly: 461, payments: 36, fees: 10, excessPence: 10, balloon: 15000, value: 15500 },
+  buy: { price: 30000, borrow: 27000, apr: 7.4, value: 15500 }
+};
+export const carEx = (o = {}, value = CAR_EX.buy.value) => {
+  const base = { ...CAR_EX, ...o, pcp: { ...CAR_EX.pcp, value } };
+  const hp = E.carFinance({ ...base, buy: { ...CAR_EX.buy, value } }), cash = E.carFinance({ ...base, buy: { ...CAR_EX.buy, borrow: 0, value } });
+  return { lease: hp.lease, pcp: hp.pcp, hp: hp.buy, cash: cash.buy, excessMiles: hp.excessMiles };
+};
+function carTable() {
+  const r = carEx(), low = carEx({}, 12500), over = carEx({ milesYear: 12000 });
+  const x = CAR_EX, hpMonthly = (x.buy.borrow + r.hp.loanCost) / x.months, q = E.pcpInterest({ price: x.buy.price, ...x.pcp });
+  const leasePaid = x.lease.upfront + x.lease.monthly * x.lease.payments, pcpPaid = x.pcp.deposit + x.pcp.monthly * x.pcp.payments + x.pcp.fees + x.pcp.balloon;
+  const dep = x.buy.price - x.buy.borrow;
+  return `<h2 id="is-pcp-worth-it">When is PCP worth it, and when isn't it?</h2>
+    <p>PCP can make sense if:</p>
+    <ul><li>the interest rate is low, or the maker is paying part of your deposit. At 0% there's no interest to lose</li>
+    <li>you want a newer car for a set time and a lower monthly payment than hire purchase</li>
+    <li>you'd like protection if the car loses more value than expected, because you can hand it back and the finance company takes the loss</li>
+    <li>you know your mileage and look after your cars, so there's little to pay at the end.</li></ul>
+    <p>It's usually poor value if:</p>
+    <ul><li>you plan to keep the car for years. Hire purchase or a cheaper loan normally costs less, because with PCP you pay interest on the final payment all the way through</li>
+    <li>the rate is high. Average reported rates were 7.4% on new cars and 9.1% on used ones, in research for the FCA published in 2025</li>
+    <li>you drive a lot, or your mileage is hard to predict</li>
+    <li>you couldn't find the final payment, and would have to start another deal to stay on the road.</li></ul>
+    <h2 id="example">The same £30,000 car, paid for four ways</h2>
+    <p>This example is a new car kept for three years and driven 10,000 miles a year. PCP and hire purchase both charge 7.4% APR, and the car is worth ${gbp(x.buy.value)} at the end. For the lease, we've assumed you pay about what the car loses in value. Real lease quotes can be well above or below that, so don't read this as proof that leasing always wins.</p>
+    ${exTable('PCP, lease, hire purchase and cash compared for the same car over three years', ['Over 3 years', 'PCP, then keep it', 'Lease', 'Hire purchase', 'Cash'], [
+      ['Deposit or upfront', gbp(x.pcp.deposit), gbp(x.lease.upfront), gbp(dep), gbp(x.buy.price)],
+      ['Monthly payment', gbp(x.pcp.monthly), gbp(x.lease.monthly), gbp(hpMonthly), 'None'],
+      ['Final payment', gbp(x.pcp.balloon), 'None', 'None', 'None'],
+      ['Interest and fees', gbp(q.interest), 'Built into the price', gbp(r.hp.loanCost), 'None'],
+      ['Total you pay', gbp(pcpPaid), gbp(leasePaid), gbp(dep + x.buy.borrow + r.hp.loanCost), gbp(x.buy.price)],
+      ['Do you own the car?', 'Yes, after the final payment', 'No', 'Yes, at the end', 'Yes, from day one'],
+      ["Less what the car's worth", '−' + gbp(x.buy.value), 'Nothing', '−' + gbp(x.buy.value), '−' + gbp(x.buy.value)],
+      ['Savings interest you miss', gbp(r.pcp.lostInterest), gbp(r.lease.lostInterest), gbp(r.hp.lostInterest), gbp(r.cash.lostInterest)],
+      ['What it really costs', gbp(r.pcp.total), gbp(r.lease.total), gbp(r.hp.total), gbp(r.cash.total)]
+    ], { total: 'What it really costs', width: 820 })}
+    <p>PCP costs about ${gbp(r.pcp.total - r.hp.total)} more than hire purchase here if you keep the car, even though the monthly payment is ${gbp(hpMonthly - x.pcp.monthly)} lower. If you handed it back instead, you'd have paid ${gbp(pcpPaid - x.pcp.balloon)} and own nothing.</p>
+    <h2>Depreciation, mileage and the other charges</h2>
+    <p><strong>Depreciation</strong> is the value a car loses, and it's the biggest cost of a newish car however you pay. With PCP the final payment is set at the start, so if the car turns out to be worth less, you can walk away. If this one were worth £12,500 after three years, cash would cost ${gbp(low.cash.total)} and hire purchase ${gbp(low.hp.total)}, while PCP would stop at ${gbp(low.pcp.total)} because you'd hand it back.</p>
+    <p><strong>Mileage.</strong> Allowances are often around 10,000 miles a year. Go 2,000 a year over for three years at 10p a mile and you'd owe ${gbp(over.lease.excess)} when a lease or PCP car goes back. If you pay the PCP final payment and keep the car, there's no mileage charge.</p>
+    <p><strong>Other charges to look for:</strong> damage beyond fair wear and tear, an option to purchase fee, arrangement or delivery fees on a lease, and a charge for ending a lease early.</p>
+    <p>Fuel, insurance and servicing come on top. Our <a href="../car-cost-per-mile/">car cost per mile calculator</a> adds those up, and you can also <a href="../electric-vs-petrol-car-running-costs/">compare an electric car with a petrol one</a>. This page is a guide to the sums and isn't financial advice.</p>`;
+}
 
 // Rates table for the moving house page, built from the same figures the calculator uses
 function taxTable() {
@@ -104,33 +156,34 @@ calcPage({
 calcPage({
   calc: byId['lease-pcp-buy'], photo: 'thumb-car-finance', photoAlt: 'Car keys and a finance agreement on a kitchen table, with a car parked outside the window', crumb: 'Lease, PCP or buy', script: 'calcs/carfinance.js', areaBar: false, ofgem: false, explain: false,
   meta: '<span>Your own quotes</span><span>Compared over the same length of time</span>',
-  title: 'Lease vs PCP vs buying a car: which is cheapest? UK calculator | How Much Actually?',
+  title: 'Is PCP worth it? Compare PCP, leasing and buying a car',
   description: 'Compare a car lease (PCH), a PCP deal and buying outright over the same period, counting deposits, fees, final payments, mileage charges and what the car is worth at the end.',
-  h1: 'Should I lease, take PCP or buy my next car?',
-  answer: "<strong>It comes down to what the car is worth when you're done with it.</strong> A lease fixes your cost at the start, so it can come out cheapest on cars that lose value quickly. Buying tends to win if you keep the car longer or it holds its value well. PCP sits in between, and pays off if the car ends up worth more than the final payment. Put in your quotes for the same car over the same time, and we'll show which really costs less.",
+  h1: 'Is PCP worth it, or should I lease or buy?',
+  answer: (() => { const r = carEx(); return `<strong>PCP is worth it if the interest rate is low and you want a newer car for a few years, but it's rarely the cheapest way to own one.</strong> You pay interest on the whole amount you borrow, including the final payment. On a £30,000 car at 7.4% APR, our example costs about ${gbp(r.pcp.total)} over three years with PCP, ${gbp(r.hp.total)} with hire purchase and ${gbp(r.cash.total)} with cash, after taking off what the car's worth. Put in your own quotes for the same car over the same time, and we'll show which really costs less.`; })(),
   inputs: `<fieldset><legend>How you'll use it</legend>
-      <div class="form-row three">${field('months', 'How long', 36, 'months', { step: 6 })}${field('miles', 'Miles a year', 10000, 'miles', { step: 500 })}${field('allow', 'Mileage allowance', 10000, 'miles a year', { step: 1000, hint: 'In your lease and PCP quotes' })}</div>
+      <div class="form-row three">${field('months', 'How long', 36, 'months', { step: 6 })}${field('miles', 'Miles a year', 10000, 'miles', { step: 500 })}${field('allow', 'Mileage allowance', 10000, 'miles', { step: 1000, hint: 'A year, in your lease and PCP quotes' })}</div>
     </fieldset>
     <fieldset><legend>Lease (personal contract hire)</legend>
-      <div class="form-row">${field('l-up', 'Upfront payment', 2700, '£', { step: 100, hint: 'Often called the initial rental' })}${field('l-mon', 'Monthly payment', 300, '£', { step: 5 })}</div>
+      <div class="form-row">${field('l-up', 'Upfront payment', CAR_EX.lease.upfront, '£', { step: 100, hint: 'Often called the initial rental' })}${field('l-mon', 'Monthly payment', CAR_EX.lease.monthly, '£', { step: 5 })}</div>
       <div class="form-row three">${field('l-n', 'Payments after that', 35, 'payments', { step: 1, hint: 'Check your quote' })}${field('l-fee', 'Fees', 0, '£', { step: 10 })}${field('l-ex', 'Charge for extra miles', 10, 'p/mile', { step: 1 })}</div>
     </fieldset>
     <fieldset><legend>PCP (personal contract purchase)</legend>
-      <div class="form-row">${field('p-dep', 'Deposit', 3000, '£', { step: 100, hint: 'Including any dealer contribution you pay' })}${field('p-mon', 'Monthly payment', 330, '£', { step: 5 })}</div>
+      <div class="form-row">${field('p-dep', 'Deposit', 3000, '£', { step: 100, hint: 'Including any dealer contribution you pay' })}${field('p-mon', 'Monthly payment', CAR_EX.pcp.monthly, '£', { step: 1 })}</div>
       <div class="form-row three">${field('p-n', 'Monthly payments', 36, 'payments', { step: 1 })}${field('p-fee', 'Fees', 10, '£', { step: 10, hint: 'Such as the option to purchase fee' })}${field('p-ex', 'Charge for extra miles', 10, 'p/mile', { step: 1 })}</div>
       <div class="form-row">${field('p-bal', 'Optional final payment', 15000, '£', { step: 250, hint: 'Also called the balloon or GMFV' })}${field('p-val', 'What the car will be worth then', 15500, '£', { step: 250, hint: 'Your best guess. This is the big unknown' })}</div>
     </fieldset>
-    <fieldset><legend>Buying</legend>
+    <fieldset><legend>Buying: cash, hire purchase or a loan</legend>
       <div class="form-row">${field('b-price', 'Price', 30000, '£', { step: 250 })}${field('b-val', 'What it will be worth then', 15500, '£', { step: 250, hint: 'Use the same guess as for PCP' })}</div>
-      <div class="form-row three">${field('b-loan', 'Amount borrowed', 0, '£', { step: 500, hint: 'On a personal loan or hire purchase' })}${field('b-apr', 'Loan APR', 7, '%', { step: 0.1 })}${field('b-sav', 'Interest your cash earns now', 4, '% a year', { step: 0.1, hint: 'The interest you give up by spending it' })}</div>
+      <div class="form-row three">${field('b-loan', "Amount you'd borrow", CAR_EX.buy.borrow, '£', { step: 500, hint: 'On hire purchase or a loan. We compare it with paying cash. Put 0 to leave it out' })}${field('b-apr', 'APR', CAR_EX.buy.apr, '%', { step: 0.1 })}${field('b-sav', 'Interest your savings earn', 4, '% a year', { step: 0.1, hint: 'What you give up as you spend the money. Put 0 to ignore it' })}</div>
     </fieldset>`,
   result: `${head('Over 3 years')}<div class="cost-split num"><div><div class="label" data-out="best-label">Cheapest</div><div class="val" data-out="best">–</div></div><div><div class="label">Cost a month</div><div class="val" data-out="month">–</div></div></div>
     <table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">Option</span></th><th scope="col">Total cost</th><th scope="col">A month</th></tr></thead><tbody data-out="table"></tbody></table>
     <p class="result-note" data-out="note"></p>`,
+  extra: carTable(),
   changes: `<ul><li>What the car is worth at the end makes the biggest difference to buying and PCP, and nobody knows it for sure. Try a lower figure to see how much it matters.</li><li>Insurance, fuel, servicing and road tax are left out because they're broadly the same whichever way you pay. Some leases include servicing, which would be worth adding to the others.</li><li>Lease and PCP cars have to go back in good condition. Damage beyond fair wear and tear is charged on top.</li><li>Leasing and PCP are credit. The lender will check your credit file, and missing payments can mean losing the car.</li><li>With PCP, once you've paid half the total amount payable you have the legal right to hand the car back and owe nothing more, as long as it's in good condition.</li></ul>`,
-  method: "<p>We add up everything you'd pay over the same number of months, then take off anything you'd have left. Lease: the upfront payment, the monthly payments, any fees and the charge for miles over your allowance. PCP: we work out two endings and use the cheaper one. Either you hand the car back and pay any extra mileage charge, or you pay the final payment and own a car worth what you've told us. Buying: the price minus what the car will be worth, plus interest on anything you borrow, plus the interest your cash would have earned in savings.</p>",
-  sources: ext('https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/financing-buying-car-personal-contract-purchase-pcp', 'MoneyHelper: buying a car with personal contract purchase (PCP)') + ext('https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/leasing-a-car-with-personal-contract-hire-pch', 'MoneyHelper: leasing a car with personal contract hire') + ext('https://www.which.co.uk/reviews/new-and-used-cars/article/car-finance-options-explained-how-to-get-the-best-deal-aOFAj9L8DMQv', 'Which?: car finance options explained'),
-  faq: [['What is the difference between leasing and PCP?', "Both have lower monthly payments than buying, and both come with a mileage limit. The difference is the end. With a lease you always hand the car back. With PCP you can hand it back, pay the final payment and keep it, or use any value above the final payment towards your next car."], ['Is PCP worth it, or a waste of money?', "It can be worth it. You're paying for the car's drop in value plus interest. If the car ends up worth more than the final payment, that extra is yours. It costs more than buying with cash, but it can cost less than buying with a dear loan."], ['Is PCP better than buying a car outright?', "Usually not on total cost, because PCP adds interest. Buying outright avoids that, though you give up what the money would have earned in savings. PCP can come out ahead if the deal has a low interest rate or a deposit contribution from the maker, or if the car ends up worth more than the final payment. Put both into the calculator above to see which costs less for your car."], ['Why does buying with cash have a cost?', "Because the money could have been earning interest instead. If you take £30,000 out of savings paying 4%, you give up about £3,700 of interest over three years. It's real money, so we count it."], ['What if I drive more than my allowance?', "You'll pay the excess mileage charge for every mile over, usually a few pence to 20p or more. It's often cheaper to agree a higher allowance at the start than to pay the charge at the end."]],
-  related: ['ev-vs-petrol', 'pay-rise']
+  method: "<p>We add up everything you'd pay over the same number of months, then take off anything you'd have left. Lease: the upfront payment, the monthly payments, any fees and the charge for miles over your allowance. PCP: we work out two endings and use the cheaper one. Either you hand the car back and pay any extra mileage charge, or you pay the final payment and own a car worth what you've told us. Buying: the price minus what the car will be worth, plus interest on anything you borrow. For every option we also add the interest your money would have earned in savings, counted from the day you make each payment, so paying cash and paying monthly are compared fairly. We work out the interest in your PCP quote as everything you'd pay to own the car, less its cash price.</p><p>The starting figures are an example. The 7.4% APR is the average rate people with new cars reported in research for the FCA, and the PCP payment is worked out from it. The lease payments, the car's value at the end and the 4% savings rate are our assumptions.</p>",
+  sources: ext('https://www.fca.org.uk/publication/external-research/motor-vehicle-finance-consumer-research.pdf', 'FCA: motor vehicle finance consumer research by Yonder (average reported rates of 7.4% for new, 8.5% for nearly new and 9.1% for used cars)') + ext('https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/financing-buying-car-personal-contract-purchase-pcp', 'MoneyHelper: buying a car with personal contract purchase (PCP)') + ext('https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/leasing-a-car-with-personal-contract-hire-pch', 'MoneyHelper: leasing a car with personal contract hire') + ext('https://www.which.co.uk/reviews/new-and-used-cars/article/car-finance-options-explained-how-to-get-the-best-deal-aOFAj9L8DMQv', 'Which?: car finance options explained'),
+  faq: [['What is the difference between leasing and PCP?', "Both have lower monthly payments than buying, and both come with a mileage limit. The difference is the end. With a lease you always hand the car back. With PCP you can hand it back, pay the final payment and keep it, or use any value above the final payment towards your next car."], ['Is PCP worth it, or a waste of money?', "It can be worth it if the interest rate is low and you want to change cars every few years. You're paying for the car's drop in value plus interest, and if it ends up worth more than the final payment, that extra is yours. If you want to own the car, hire purchase or cash usually costs less."], ['Is hire purchase cheaper than PCP?', "In total, usually yes at the same interest rate, because you pay the loan off faster and so pay less interest. The monthly payments are higher, though. With PCP you put off a big part of the cost until the final payment."], ['Is PCP better than buying a car outright?', "Usually not on total cost, because PCP adds interest. Buying outright avoids that, though you give up what the money would have earned in savings. PCP can come out ahead if the deal has a low interest rate or a deposit contribution from the maker, or if the car ends up worth more than the final payment. Put both into the calculator above to see which costs less for your car."], ['Why does buying with cash have a cost?', "Because the money could have been earning interest instead. If you take £30,000 out of savings paying 4%, you give up about £3,700 of interest over three years. It's real money, so we count it."], ['What if I drive more than my allowance?', "You'll pay the excess mileage charge for every mile over, usually a few pence to 20p or more. It's often cheaper to agree a higher allowance at the start than to pay the charge at the end."]],
+  related: ['car-cost-per-mile', 'ev-vs-petrol']
 })
 ];

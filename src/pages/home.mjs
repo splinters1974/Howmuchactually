@@ -1,5 +1,5 @@
 import { page, toolCard, finder, priceSetting, signup, CHECKED } from '../lib/layout.mjs';
-import { CALCS, AREAS, byId } from '../data/calculators.mjs';
+import { CALCS, AREAS, CLUSTERS, byId } from '../data/calculators.mjs';
 
 const AREA_ICONS = {"home-energy": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg>", "money": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 5.5a4 4 0 0 0-7 2.6V12\"/><path d=\"M6 12h8\"/><path d=\"M8 12v3c0 2-1 3-2.5 4H17\"/></svg>", "car": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 17h14v-5l-2-5H7l-2 5z\"/><path d=\"M3 12h18\"/><circle cx=\"7.5\" cy=\"17\" r=\"1.8\"/><circle cx=\"16.5\" cy=\"17\" r=\"1.8\"/></svg>"};
 
@@ -27,10 +27,22 @@ const CHOICES = [
   ['My car', 'Fuel, finance and cost per mile', AREAS.car.path]
 ];
 
+// Timely calculators, with the dates they're worth showing: [id, label, what you get, show from, show until]
+const TIMELY = [
+  ['energy-payment', '£100 energy payment', 'Check if your home gets it in January', null, '2027-02-28'],
+  ['side-income', 'Side income and tax', 'Do you need to file by 31 January?', null, '2027-01-31'],
+  ['savings-tax', 'Tax on your savings', 'What changes in April 2027', '2027-02-01', null],
+  ['fixed-vs-variable-tariff', 'Should I fix my energy?', 'Compare a deal with the price cap', null, null],
+  ['pay-rise', 'Pay rise calculator', 'What you keep after tax', null, null]
+];
+// Descriptive links to each topic's own list on its section page
+const TOPIC_NAMES = { bills: 'Energy bills and tariffs', upgrades: 'Heat pumps, boilers and solar', pay: 'Pay, tax and childcare', kitchen: 'Cooking and appliances' };
+const TOPICS = CLUSTERS.filter(([k]) => k !== 'christmas').map(([k, t]) => { const c = CALCS.find((x) => x.cluster === k); return c && [TOPIC_NAMES[k] || t, AREAS[c.area].path + (c.area === 'home-energy' ? '#' : '#g-') + k]; }).filter(Boolean);
+
 export const home = page({
   path: 'uk/', active: '',
-  title: 'Free UK Cost Calculators: Energy, Money, Cars & Everyday Bills',
-  description: 'Free UK calculators for energy bills, take-home pay, tax, savings, mortgages, car costs and subscriptions. Put in your own numbers and see what things really cost.',
+  title: 'How Much Actually? Free UK cost of living & money calculators',
+  description: 'Work out the real cost of everyday life with free UK calculators for energy bills, pay, tax, savings, childcare, moving home and cars, using your own figures.',
   ogHeadline: 'Find out what things really cost.', ogKicker: 'Free UK calculators',
   scripts: ['home.js'],
   body: (L) => `
@@ -38,7 +50,7 @@ export const home = page({
   <div class="wrap hero-grid">
     <div>
       <h1>Find out what things <span class="swoosh">really cost.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 90 4, 210 3, 296 9" stroke="#F59A23" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
-      <p class="hero-lede"><strong>What your home really costs you, and what to do about it.</strong> Pick a topic, put in your own numbers and get a straight answer. It's free, and you don't need an account.</p>
+      <p class="hero-lede"><strong>Free UK calculators for the real cost of everyday life.</strong> Work out your energy bills, take-home pay, tax, childcare, car and moving costs with your own numbers. You don't need an account.</p>
       <h2 class="choices-h" id="choices-h">What do you want to sort out?</h2>
       <ul class="choices" aria-labelledby="choices-h">${CHOICES.map(([label, hint, path]) => `
         <li><a class="choice" href="${L(path)}" data-ga-link="home_choice"><strong>${label}</strong><span>${hint}</span></a></li>`).join('')}
@@ -67,7 +79,13 @@ export const home = page({
 
 <section class="section" style="padding-top:0" aria-labelledby="areas-h">
   <div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">Every calculator, by topic</h2></div></div>
+    <div class="section-head"><div><div class="eyebrow">Browse</div><h2 id="areas-h">Every calculator, by topic</h2></div><p>We have ${CALCS.length} calculators for UK households, covering what it costs to run a home, what you keep of your pay and savings, and what a car or a move really costs. Each one shows its sums and where the prices come from.</p></div>
+    <h3 class="choices-h" id="topics-h">Go straight to a topic</h3>
+    <ul class="topic-links" aria-labelledby="topics-h">${TOPICS.map(([t, path]) => `<li><a class="chip" href="${L(path)}" data-ga-link="home_topic">${t}</a></li>`).join('')}</ul>
+    <h3 class="choices-h" id="timely-h">Useful right now</h3>
+    <ul class="choices choices-wide" aria-labelledby="timely-h">${TIMELY.map(([id, label, hint, from, until]) => `
+      <li${from ? ` data-from="${from}" hidden` : ''}${until ? ` data-until="${until}"` : ''}><a class="choice" href="${L(byId[id].path)}" data-ga-link="home_timely"><strong>${label}</strong><span>${hint}</span></a></li>`).join('')}
+    </ul>
     <div class="grid grid-3 area-cards">${Object.entries(AREAS).map(([k, a]) => { const cs = CALCS.filter((c) => c.area === k); const top = [...cs.filter((c) => (FEATURED[k] || []).includes(c.id)).sort((x, y) => FEATURED[k].indexOf(x.id) - FEATURED[k].indexOf(y.id)), ...cs.filter((c) => !(FEATURED[k] || []).includes(c.id) && c.impact === 'big'), ...cs.filter((c) => !(FEATURED[k] || []).includes(c.id) && c.impact !== 'big')].slice(0, 3); return `<div class="card area-card area-${k}">
       <div class="area-head"><div><h3><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></h3><p class="area-count">${cs.length} calculator${cs.length === 1 ? '' : 's'}</p></div></div>
       <ul>${top.map((c) => `<li><a href="${L(c.path)}">${c.q}</a></li>`).join('')}${(a.soon || []).slice(0, 3 - top.length).map((t) => `<li class="soon-item">${t} <span>Coming soon</span></li>`).join('')}</ul>

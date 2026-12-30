@@ -1,6 +1,7 @@
 import { page, relatedCard, CHECKED, SITE, ogSlug, signup } from '../lib/layout.mjs';
 import { GUIDE_INDEX } from '../data/calculators.mjs';
 import { createRequire } from 'node:module';
+import { CAR_EX, carEx } from './calculators5.mjs';
 import { PPM, GYM_EX, JOB_EX } from './calculators8.mjs';
 import { NURSERY_EX } from './calculators11.mjs';
 
@@ -774,24 +775,18 @@ export const evGuide = guide({
 });
 
 // ---------- Lease, PCP or buy? (27 December 2026) ----------
-const CF = E.carFinance({ months: 36, milesYear: 10000, allowanceYear: 10000,
-  lease: { upfront: 2700, monthly: 300, payments: 35, fees: 0, excessPence: 10 },
-  pcp: { deposit: 3000, monthly: 330, payments: 36, fees: 10, excessPence: 10, balloon: 15000, value: 15500 },
-  buy: { price: 30000, borrow: 0, apr: 7, savingsPct: 4, value: 15500 } });
-const CF2 = E.carFinance({ months: 36, milesYear: 13000, allowanceYear: 10000,
-  lease: { upfront: 2700, monthly: 300, payments: 35, fees: 0, excessPence: 10 },
-  pcp: { deposit: 3000, monthly: 330, payments: 36, fees: 10, excessPence: 10, balloon: 15000, value: 15500 },
-  buy: { price: 30000, borrow: 0, apr: 7, savingsPct: 4, value: 15500 } });
+// Same example as the calculator page, from calculators5.mjs
+const CF = carEx(), CF2 = carEx({ milesYear: 13000 });
 
 export const financeGuide = guide({
   path: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', crumb: 'Lease, PCP or buy?',
-  published: '2026-12-27', reviewed: '27 December 2026',
-  meta: '<span>Reviewed 27 December 2026</span><span>UK rules</span><span>Examples, not advice</span>',
+  published: '2026-12-27', reviewed: '30 December 2026',
+  meta: '<span>Reviewed 30 December 2026</span><span>UK rules</span><span>Examples, not advice</span>',
   title: 'Lease, PCP, HP or buy? Car finance explained, and where car finance claims stand | How Much Actually?',
   description: 'How leasing, PCP, hire purchase and buying outright really compare, the costs hidden in each, your right to hand a car back, and what the end of the FCA compensation scheme means for car finance claims.',
   h1: 'Lease, PCP or buy? Car finance explained',
   photo: 'photo-car-finance-1200', photoAlt: 'Car keys and a finance agreement on a kitchen table, with a car parked outside the window',
-  standfirst: `The monthly payment is the least useful number in a car deal. What matters is the total you pay over the time you have the car, minus anything you own at the end. On the same £30,000 car over three years, our example ranges from ${gbp(Math.min(CF.lease.total, CF.pcp.total, CF.buy.total))} to ${gbp(Math.max(CF.lease.total, CF.pcp.total, CF.buy.total))}.`,
+  standfirst: `The monthly payment is the least useful number in a car deal. What matters is the total you pay over the time you have the car, minus anything you own at the end. On the same £30,000 car over three years, our example ranges from ${gbp(Math.min(CF.lease.total, CF.pcp.total, CF.hp.total, CF.cash.total))} to ${gbp(Math.max(CF.lease.total, CF.pcp.total, CF.hp.total, CF.cash.total))}.`,
   body: (L) => `
   <h2>The four ways to pay</h2>
   <ul>
@@ -802,15 +797,16 @@ export const financeGuide = guide({
   </ul>
 
   <h2>A worked example</h2>
-  <p>Take a £30,000 car kept for 3 years and driven 10,000 miles a year. Lease: £2,700 upfront, then 35 payments of £300. PCP: £3,000 deposit, 36 payments of £330 and a £15,000 final payment. Buying: cash, with the car worth £15,500 at the end and savings earning 4%.</p>
-  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Total cost over 3 years: lease, PCP and buying</caption>
+  <p>Take a £30,000 car kept for 3 years and driven 10,000 miles a year. Lease: ${gbp(CAR_EX.lease.upfront)} upfront, then 35 payments of ${gbp(CAR_EX.lease.monthly)}. PCP: £3,000 deposit, 36 payments of ${gbp(CAR_EX.pcp.monthly)} and a £15,000 final payment, which is 7.4% APR, the average rate people with new cars reported in <a href="https://www.fca.org.uk/publication/external-research/motor-vehicle-finance-consumer-research.pdf" rel="noopener">research for the FCA</a>. Hire purchase: the same deposit and the same rate. The car is worth £15,500 at the end, and savings earn 4%. The lease price is our assumption, set at about what the car loses in value.</p>
+  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Total cost over 3 years: lease, PCP, hire purchase and cash</caption>
     <thead><tr><th scope="col" style="text-align:left">Over 3 years</th><th scope="col">10,000 miles a year</th><th scope="col">13,000 miles a year</th></tr></thead>
     <tbody>
       <tr><td style="text-align:left">Lease</td><td>${gbp(CF.lease.total)}</td><td>${gbp(CF2.lease.total)}</td></tr>
       <tr><td style="text-align:left">PCP</td><td>${gbp(CF.pcp.total)}</td><td>${gbp(CF2.pcp.total)}</td></tr>
-      <tr><td style="text-align:left">Buying with cash</td><td>${gbp(CF.buy.total)}</td><td>${gbp(CF2.buy.total)}</td></tr>
+      <tr><td style="text-align:left">Hire purchase</td><td>${gbp(CF.hp.total)}</td><td>${gbp(CF2.hp.total)}</td></tr>
+      <tr><td style="text-align:left">Buying with cash</td><td>${gbp(CF.cash.total)}</td><td>${gbp(CF2.cash.total)}</td></tr>
     </tbody></table>
-  <p>Buying loses ${gbp(CF.buy.depreciation)} in value plus about ${gbp(CF.buy.lostInterest)} in lost savings interest. With PCP, the car is worth a little more than the final payment, so paying it and keeping the car comes out slightly better than handing it back. Drive 3,000 miles a year more than the allowance and the lease picks up about ${gbp(CF2.lease.excess)} in excess mileage charges. PCP doesn't change here, because keeping the car avoids the mileage charge, and buying doesn't change in our sums (in real life, more miles would also lower what the car is worth).</p>
+  <p>Buying with cash loses ${gbp(CF.cash.depreciation)} in value plus about ${gbp(CF.cash.lostInterest)} in lost savings interest. Every total here counts that lost interest from the day each payment is made. With PCP, the car is worth a little more than the final payment, so paying it and keeping the car comes out slightly better than handing it back. Drive 3,000 miles a year more than the allowance and the lease picks up about ${gbp(CF2.lease.excess)} in excess mileage charges. PCP doesn't change here, because keeping the car avoids the mileage charge, and buying doesn't change in our sums (in real life, more miles would also lower what the car is worth).</p>
   <p class="hint">An example, not a quote. Real deals vary a lot, so put your own quotes for the same car over the same time into the calculator.</p>
 
   <h2>The costs that catch people out</h2>
