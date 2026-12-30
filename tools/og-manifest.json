@@ -288,6 +288,60 @@
   "kicker": "Home & energy"
  },
  {
+  "path": "uk/money/take-home-pay-calculator/",
+  "slug": "money-take-home-pay-calculator",
+  "headline": "What will I take home from my salary?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/council-tax-band-checker/",
+  "slug": "money-council-tax-band-checker",
+  "headline": "Am I in the wrong council tax band?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/maternity-pay-calculator/",
+  "slug": "money-maternity-pay-calculator",
+  "headline": "What will we live on during maternity leave?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/redundancy-pay-calculator/",
+  "slug": "money-redundancy-pay-calculator",
+  "headline": "How much redundancy pay will I get?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/premium-bonds-calculator/",
+  "slug": "money-premium-bonds-calculator",
+  "headline": "What would I really win from Premium Bonds?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/car/train-commute-cost-calculator/",
+  "slug": "car-train-commute-cost-calculator",
+  "headline": "Which train ticket is cheapest for my commute?",
+  "kicker": "Car & travel"
+ },
+ {
+  "path": "uk/home-energy/100-energy-payment-checker/",
+  "slug": "home-energy-100-energy-payment-checker",
+  "headline": "Will I get the £100 energy payment?",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/money/side-income-tax-checker/",
+  "slug": "money-side-income-tax-checker",
+  "headline": "Do I need to tell HMRC about my side income?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/junior-isa-calculator/",
+  "slug": "money-junior-isa-calculator",
+  "headline": "What could a Junior ISA be worth at 18?",
+  "kicker": "Money & bills"
+ },
+ {
   "path": "uk/about/",
   "slug": "about",
   "headline": "About us",
@@ -399,6 +453,72 @@
   "path": "uk/guides/lease-pcp-or-buy-car-finance-explained/",
   "slug": "guides-lease-pcp-or-buy-car-finance-explained",
   "headline": "Lease, PCP or buy? Car finance explained",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/energy-direct-debit-gone-up/",
+  "slug": "guides-energy-direct-debit-gone-up",
+  "headline": "Why has my energy Direct Debit gone up, and is it right?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/how-to-make-a-budget/",
+  "slug": "guides-how-to-make-a-budget",
+  "headline": "How to make a budget that actually works",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/100-household-energy-payment/",
+  "slug": "guides-100-household-energy-payment",
+  "headline": "The £100 energy payment: who gets it, and when",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/wrong-council-tax-band/",
+  "slug": "guides-wrong-council-tax-band",
+  "headline": "Are you in the wrong council tax band?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/are-premium-bonds-worth-it/",
+  "slug": "guides-are-premium-bonds-worth-it",
+  "headline": "Are Premium Bonds worth it?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/season-ticket-or-flexi-season/",
+  "slug": "guides-season-ticket-or-flexi-season",
+  "headline": "Season ticket, Flexi Season or day tickets: what's cheapest for your commute?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/maternity-pay-explained/",
+  "slug": "guides-maternity-pay-explained",
+  "headline": "Maternity pay: what you'll get, and how to plan for the drop",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/made-redundant-what-youre-owed/",
+  "slug": "guides-made-redundant-what-youre-owed",
+  "headline": "Made redundant? What you're owed, and what to do first",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/how-take-home-pay-works/",
+  "slug": "guides-how-take-home-pay-works",
+  "headline": "Where does my pay go? How take-home pay works",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/side-income-tax/",
+  "slug": "guides-side-income-tax",
+  "headline": "Side income and tax: when do you need to tell HMRC?",
+  "kicker": "Guide"
+ },
+ {
+  "path": "uk/guides/junior-isa-explained/",
+  "slug": "guides-junior-isa-explained",
+  "headline": "Junior ISAs explained: is one right for your child?",
   "kicker": "Guide"
  },
  {

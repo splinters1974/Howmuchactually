@@ -96,6 +96,15 @@
     return riseC > 0 ? kw * 60 / (4.186 * riseC) : 0;
   }
 
+  // One shower. type: 'e' electric shower, 'g' mixer on a gas boiler, 'i' mixer on an immersion heater. water is £ per m³ (0 without a meter).
+  function showerCost({ type = 'e', mins, kw = 9.5, flow = 9, riseC = 30, effPct = 85, elecPence, gasPence, water = 0 }) {
+    assertInputs({ mins, riseC, water });
+    const litres = (type === 'e' ? electricShowerFlow({ kw, riseC }) : flow) * mins;
+    const kwh = type === 'e' ? kw * mins / 60 : hotWaterKwh({ litres, riseC }) / (type === 'g' ? effPct / 100 : 1);
+    const energy = kwh * (type === 'g' ? gasPence : elecPence) / 100, waterCost = litres / 1000 * water;
+    return { litres, kwh, energy, water: waterCost, total: energy + waterCost };
+  }
+
   // Simple payback in years; null if it never pays back
   function paybackYears({ upfront, annualSaving }) {
     if (!isValidNumber(upfront) || !Number.isFinite(annualSaving)) throw new RangeError('bad payback inputs');
@@ -112,13 +121,63 @@
     return { single: s, e7: e, breakEven };
   }
 
-  // Solar: annual value from self-use (avoided import) and export
-  function solarValue({ kwp, yieldPerKwp, useKwh, selfShare, importPence, exportPence }) {
-    assertInputs({ kwp, yieldPerKwp, useKwh, selfShare, importPence, exportPence });
+  // ---------- Solar panels and batteries ----------
+  // Share of the power you use yourself: our own formula, fitted to the tables in MCS guidance MGD 003 issue 2.0 (2022), by who is home on weekdays,
+  // yearly use, yearly generation and usable battery size. Typically within 1 percentage point of the tables, within 4 for ordinary homes
+  // (1,500-5,000 kWh used, 2,000-6,000 kWh generated, battery up to 10 kWh usable). The tables stop at 6,000 kWh of each, so beyond that it is an extrapolation.
+  const SOLAR = {
+    fit: { // [direct ceiling, direct rate, direct power, use power, battery ceiling, battery rate, battery power, days used, sharpness]
+      home: [0.5473, 0.754, 0.8069, 0.4248, 0.8743, 1.9121, 1.3097, 1.2871, 1.2883],
+      half: [0.3989, 0.9207, 0.8703, 0.3043, 0.8788, 1.8505, 1.2969, 1.2703, 1.3411],
+      out: [0.3062, 0.8636, 0.8846, -0.089, 0.8874, 1.7821, 1.295, 1.1857, 1.3895]
+    },
+    maxShare: 0.95,      // MCS: never more than 95% of what you generate
+    usable: 0.9,         // MCS: usable share of a battery's stated size when the datasheet doesn't say
+    roundTrip: 0.9,      // our assumption: 10% lost putting power in and out of a battery
+    // A solar and battery tariff (Octopus Flux, November 2026, London: import 16.17p, 26.78p and 37.38p, export 11.11p by day and 30.31p from 4pm to 7pm).
+    // Import prices are 40% either side of the daytime price, so they follow whatever you pay for electricity now.
+    smart: { night: 0.6, peak: 1.4, dayExport: 11.11, peakExport: 30 },
+    peakUse: 0.2,        // our assumption: share of a home's electricity used from 4pm to 7pm
+    batteryLife: [10, 12], panelLife: 25, inverterLife: 12, // Energy Saving Trust
+    kwp: 4.5, cost: 7600, batteryKwh: 5, batteryCost: 4600,  // Energy Saving Trust typical prices
+    perExtraKwh: [445, 185]                                  // each kWh from 5 to 10, then above 10: gaps between the size bands in DESNZ 2025/26 median prices
+  };
+  function solarSelfUse({ genKwh, useKwh, home = 'half', batteryKwh = 0 }) {
+    assertInputs({ genKwh, useKwh, batteryKwh });
+    if (!genKwh || !useKwh) return 0;
+    const [a, b, q, e, c, d, h, w, z] = SOLAR.fit[home];
+    const r = genKwh / useKwh;
+    const direct = a * (1 - Math.exp(-b * r ** q)) * (useKwh / 3000) ** e;
+    const room = Math.max(0, c * (1 - Math.exp(-d * r ** h)) - direct);
+    const cycles = batteryKwh * SOLAR.usable * w * 365 / useKwh;
+    const stored = room > 0 && cycles > 0 ? room * (1 - Math.exp(-((cycles / room) ** z))) : 0;
+    return Math.min((direct + stored) * useKwh, genKwh * SOLAR.maxShare, useKwh);
+  }
+  // Typical fitted price of a battery by size
+  function batteryPrice(kwh) {
+    assertInputs({ kwh });
+    const [mid, big] = SOLAR.perExtraKwh, s = SOLAR.batteryKwh;
+    return Math.round((kwh <= s ? SOLAR.batteryCost - (s - kwh) * mid : SOLAR.batteryCost + (Math.min(kwh, 10) - s) * mid + Math.max(0, kwh - 10) * big) / 50) * 50;
+  }
+  // Yearly value with and without a battery, on a flat tariff and on a solar and battery one. Everything is per year, before the kit wears.
+  function solarPlan({ kwp, yieldPerKwp, useKwh, home = 'half', importPence, exportPence, batteryKwh = 0, peakExportPence = SOLAR.smart.peakExport }) {
+    assertInputs({ kwp, yieldPerKwp, useKwh, importPence, exportPence, batteryKwh });
     const gen = kwp * yieldPerKwp;
-    const self = Math.min(gen * selfShare, useKwh);
-    const exp = gen - self;
-    return { gen, self, exp, saving: self * importPence / 100, exportIncome: exp * exportPence / 100, total: (self * importPence + exp * exportPence) / 100 };
+    const value = (self, sold) => ({ self, sold, saving: self * importPence / 100, income: sold * exportPence / 100, total: (self * importPence + sold * exportPence) / 100 });
+    const direct = solarSelfUse({ genKwh: gen, useKwh, home });
+    const panels = value(direct, gen - direct);
+    const self = solarSelfUse({ genKwh: gen, useKwh, home, batteryKwh });
+    const stored = self - direct;
+    const battery = value(self, Math.max(0, gen - direct - stored / SOLAR.roundTrip));
+    const extra = battery.total - panels.total;
+    // Solar and battery tariff: fill up from spare solar, then overnight, and empty from 4pm to 7pm. That covers the home first and sells the rest.
+    // Compared with the same panels, no battery and a flat tariff. Not counted: panels' own sales between 4pm and 7pm at the higher price.
+    const t = SOLAR.smart, need = useKwh - direct, through = need > 0 || gen > 0 ? batteryKwh * SOLAR.usable * 365 : 0;
+    const evening = Math.min(need, useKwh * SOLAR.peakUse), covered = Math.min(evening, through), sun = Math.min(stored, through);
+    const smartBuy = ((need - evening) + (evening - covered) * t.peak + (through - sun) / SOLAR.roundTrip * t.night) * importPence;
+    const smartSell = (gen - direct - sun / SOLAR.roundTrip) * t.dayExport + (through - covered) * peakExportPence;
+    const smartExtra = through ? (need * importPence - smartBuy + smartSell) / 100 - panels.income : 0;
+    return { gen, panels, battery, extra, smartExtra };
   }
 
   // Car running costs: petrol or diesel vs electric, energy only (no tax, insurance, servicing or depreciation)
@@ -204,19 +263,19 @@
   // Working weeks: 52 less the 5.6 weeks' statutory holiday = 46.4 (gov.uk holiday pay guidance).
   const WORK_WEEKS = 46.4;
   // job: gross, pensionPct (yours), employerPct, sacrifice, hoursWeek, officeDays (days a week travelling in),
-  // milesEachWay, pencePerMile (driving), travelMonth (tickets, parking and other travel a month), minsEachWay
+  // careMonth (childcare the job needs, a month), milesEachWay, pencePerMile (driving), travelMonth (tickets, parking and other travel a month), minsEachWay
   function jobCosts(job, { scotland = false, loans = [], weeks = WORK_WEEKS } = {}) {
-    const { gross, pensionPct = 0, employerPct = 0, sacrifice = false, hoursWeek = 0, officeDays = 0, milesEachWay = 0, pencePerMile = 0, travelMonth = 0, minsEachWay = 0 } = job;
-    assertInputs({ gross, pensionPct, employerPct, hoursWeek, officeDays, milesEachWay, pencePerMile, travelMonth, minsEachWay });
+    const { gross, pensionPct = 0, employerPct = 0, sacrifice = false, hoursWeek = 0, officeDays = 0, milesEachWay = 0, pencePerMile = 0, travelMonth = 0, minsEachWay = 0, careMonth = 0 } = job;
+    assertInputs({ gross, pensionPct, employerPct, hoursWeek, officeDays, milesEachWay, pencePerMile, travelMonth, minsEachWay, careMonth });
     const th = takeHome({ gross, scotland, pensionPct, sacrifice, loans });
     const days = Math.min(officeDays, 7) * weeks;
     const driving = days * 2 * milesEachWay * pencePerMile / 100;
     const commute = driving + travelMonth * 12;
     const commuteHours = days * 2 * minsEachWay / 60;
     const workHours = hoursWeek * weeks;
-    const net = th.net - commute;
+    const care = careMonth * 12, net = th.net - commute - care;
     const hours = workHours + commuteHours;
-    return { th, days, driving, commute, net, employer: gross * employerPct / 100, commuteHours, workHours, hours, hourly: hours > 0 ? net / hours : 0 };
+    return { th, days, driving, commute, care, net, employer: gross * employerPct / 100, commuteHours, workHours, hours, hourly: hours > 0 ? net / hours : 0 };
   }
   function jobCompare(current, offer, opts = {}) {
     const a = jobCosts(current, opts), b = jobCosts(offer, opts);
@@ -434,25 +493,45 @@
     const pay = r === 0 ? amount / months : amount * r / (1 - Math.pow(1 + r, -months));
     return pay * months - amount;
   }
-  function carFinance({ months, milesYear, allowanceYear, lease, pcp, buy }) {
+  // Interest your money would have earned in savings: on what you pay upfront, and on each monthly payment from the day you make it
+  function savingsForgone({ upfront = 0, monthly = 0, payments = 0, pct = 0, months }) {
+    const g = Math.pow(1 + pct / 100, 1 / 12);
+    let lost = upfront * (Math.pow(g, months) - 1);
+    for (let k = 1; k <= Math.min(payments, months); k++) lost += monthly * (Math.pow(g, months - k) - 1);
+    return lost;
+  }
+  // What a PCP quote really charges: everything you'd pay to own the car, less its cash price, and the APR that implies
+  function pcpInterest({ price, deposit, monthly, payments, fees = 0, balloon }) {
+    assertInputs({ price, deposit, monthly, payments, fees, balloon });
+    const interest = deposit + monthly * payments + fees + balloon - price, loan = price - deposit;
+    if (loan <= 0 || interest <= 0) return { interest, apr: 0 };
+    const pv = (apr) => { const v = Math.pow(1 + apr, -1 / 12); let s = 0; for (let k = 1; k <= payments; k++) s += monthly * Math.pow(v, k); return s + (balloon + fees) * Math.pow(v, payments); };
+    let lo = 0, hi = 5;
+    for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (pv(mid) > loan) lo = mid; else hi = mid; }
+    return { interest, apr: lo * 100 };
+  }
+  function carFinance({ months, milesYear, allowanceYear, lease, pcp, buy, savingsPct = 0 }) {
     assertInputs({ months, milesYear, allowanceYear });
     const years = months / 12;
     const excessMiles = Math.max(0, (milesYear - allowanceYear) * years);
-    const L = lease.upfront + lease.monthly * lease.payments + lease.fees;
+    const saved = (upfront, monthly, payments) => savingsForgone({ upfront, monthly, payments, pct: savingsPct, months });
+    const lLost = saved(lease.upfront, lease.monthly, lease.payments), pLost = saved(pcp.deposit, pcp.monthly, pcp.payments);
+    const L = lease.upfront + lease.monthly * lease.payments + lease.fees + lLost;
     const leaseExcess = excessMiles * lease.excessPence / 100;
-    const pcpBase = pcp.deposit + pcp.monthly * pcp.payments + pcp.fees;
+    const pcpBase = pcp.deposit + pcp.monthly * pcp.payments + pcp.fees + pLost;
     const handBack = pcpBase + excessMiles * pcp.excessPence / 100;
     const keep = pcpBase + pcp.balloon - pcp.value; // pay the final payment, then own a car worth `value`
     const pcpTotal = Math.min(handBack, keep);
     const borrowed = Math.min(buy.borrow, buy.price);
     const cash = buy.price - borrowed;
     const loanCost = loanInterest(borrowed, buy.apr, months);
-    const lostInterest = cash * (Math.pow(1 + buy.savingsPct / 100, years) - 1);
+    const pct = buy.savingsPct ?? savingsPct;
+    const lostInterest = savingsForgone({ upfront: cash, monthly: borrowed > 0 ? (borrowed + loanCost) / months : 0, payments: months, pct, months });
     const buyTotal = buy.price - buy.value + loanCost + lostInterest;
     return {
       excessMiles,
-      lease: { total: L + leaseExcess, excess: leaseExcess, perMonth: (L + leaseExcess) / months },
-      pcp: { total: pcpTotal, handBack, keep, kept: keep < handBack, equity: Math.max(0, pcp.value - pcp.balloon), perMonth: pcpTotal / months },
+      lease: { total: L + leaseExcess, excess: leaseExcess, lostInterest: lLost, perMonth: (L + leaseExcess) / months },
+      pcp: { total: pcpTotal, lostInterest: pLost, handBack, keep, kept: keep < handBack, equity: Math.max(0, pcp.value - pcp.balloon), perMonth: pcpTotal / months },
       buy: { total: buyTotal, loanCost, lostInterest, depreciation: buy.price - buy.value, perMonth: buyTotal / months }
     };
   }
@@ -509,6 +588,22 @@
     }
     const d = real ? Math.pow(infl, months) : 1;
     return { pot: pot / d, nominal: pot, paid, relief: rel, employer: emp, growth: pot / d - paid - rel - emp, series, netPct: net * 100, costYouMonthly: costYou, intoPotMonthly: gross + employer, reliefAtSource: relief };
+  }
+
+  // ---------- Junior ISA ----------
+  // UPDATE EACH APRIL: the yearly limit and tax year. Check the cash rate then too. Growth rates are the 2%, 5% and 8% investment firms use in examples (FCA Handbook, COBS 13 Annex 2).
+  const JUNIOR_ISA = { limit: 9000, year: '2026/27', cashRate: 3.9, cashName: 'NS&I', growth: { low: 2, mid: 5, high: 8 }, feePct: 0.5, inflationPct: 2, average: 1570 };
+  function juniorIsa({ age, start = 0, monthly = 0, target = 0, cashPct = JUNIOR_ISA.cashRate, feePct = JUNIOR_ISA.feePct }) {
+    assertInputs({ age, start, monthly, target, cashPct, feePct });
+    const years = 18 - age;
+    if (years <= 0) throw new RangeError('must be under 18');
+    const { low, mid, high } = JUNIOR_ISA.growth, today = Math.pow(1 + JUNIOR_ISA.inflationPct / 100, years);
+    const one = (growthPct, fee) => {
+      const run = (o) => savingsGrowth({ years, growthPct, feePct: fee, ...o }).pot;
+      const pot = run({ start, monthly }), perPound = run({ monthly: 1 });
+      return { pot, today: pot / today, need: Math.max(0, (target - run({ start })) / perPound) };
+    };
+    return { years, paid: start + monthly * 12 * years, yearly: monthly * 12, over: monthly * 12 > JUNIOR_ISA.limit, cash: one(cashPct, 0), low: one(low, feePct), mid: one(mid, feePct), high: one(high, feePct) };
   }
 
   // Money formatting happens only here, at display time
@@ -617,6 +712,146 @@
     return { income: inc, spend: out, left: inc - out, groups, top: items.filter((x) => x.monthly > 0).sort((a, b) => b.monthly - a.monthly).slice(0, 3) };
   }
 
+
+
+  // ---------- Maternity pay and baby costs ----------
+  // gov.uk, 2026 to 2027: SMP 90% of average weekly earnings for 6 weeks, then the lower of the flat rate or 90% for 33 weeks.
+  // Child Benefit: eldest or only child, a week.
+  const MATERNITY = { smpWeeks: 39, higherWeeks: 6, flat: 194.32, childBenefit: 27.05, childBenefitExtra: 17.90, hicbcFrom: 60000, hicbcTo: 80000 };
+  // salary: yearly before tax. leaveWeeks: how long you're off. fullWeeks/halfWeeks: employer's own pay, assumed to include SMP
+  // unless halfPlusSmp, where half pay is paid on top of SMP (capped at full pay).
+  function maternityPay({ salary, pensionPct = 0, sacrifice = false, scotland = false, leaveWeeks = 39, fullWeeks = 0, halfWeeks = 0, halfPlusSmp = false, loans = [] }) {
+    assertInputs({ salary, pensionPct, leaveWeeks, fullWeeks, halfWeeks });
+    const awe = salary / 52, M = MATERNITY;
+    const weekPay = (i) => {
+      const smp = i <= M.higherWeeks ? 0.9 * awe : i <= M.smpWeeks ? Math.min(M.flat, 0.9 * awe) : 0;
+      const emp = i <= fullWeeks ? awe : i <= fullWeeks + halfWeeks ? (halfPlusSmp ? Math.min(awe, awe / 2 + smp) : awe / 2) : 0;
+      return Math.max(smp, emp);
+    };
+    const netWeek = (g) => g <= 0 ? 0 : takeHome({ gross: g * 52, pensionPct, sacrifice, scotland, loans }).net / 52;
+    const phases = [];
+    for (let i = 1; i <= leaveWeeks; i++) {
+      const g = weekPay(i), last = phases[phases.length - 1];
+      if (last && Math.abs(last.grossWeek - g) < 0.005) last.to = i; else phases.push({ from: i, to: i, grossWeek: g });
+    }
+    phases.forEach((ph) => { ph.weeks = ph.to - ph.from + 1; ph.netWeek = netWeek(ph.grossWeek); ph.netMonth = ph.netWeek * 52 / 12; });
+    const normalNetMonth = takeHome({ gross: salary, pensionPct, sacrifice, scotland, loans }).net / 12;
+    const totalNet = phases.reduce((t, ph) => t + ph.netWeek * ph.weeks, 0);
+    const normalNetLeave = normalNetMonth * 12 / 52 * leaveWeeks;
+    return { phases, normalNetMonth, totalNet, drop: normalNetLeave - totalNet, awe };
+  }
+
+
+  // ---------- Redundancy pay ----------
+  // gov.uk: half a week's pay for each full year under 22, one week 22 to 40, one and a half weeks 41 and over;
+  // up to 20 years; weekly pay capped at 751 for redundancies on or after 6 April 2026. First 30,000 of redundancy pay is tax-free.
+  const REDUNDANCY = { weekCap: 751, maxYears: 20, minYears: 2, taxFree: 30000, capFrom: '6 April 2026' };
+  function redundancyPay({ age, years, weeklyPay, extra = 0 }) {
+    assertInputs({ age, years, weeklyPay, extra });
+    const R = REDUNDANCY, yrs = Math.floor(years), a = Math.floor(age);
+    const week = Math.min(weeklyPay, R.weekCap);
+    let weeks = 0;
+    if (yrs >= R.minYears) for (let j = 1; j <= Math.min(yrs, R.maxYears); j++) { const ag = a - j; weeks += ag >= 41 ? 1.5 : ag >= 22 ? 1 : 0.5; }
+    const statutory = weeks * week;
+    const total = statutory + extra;
+    const noticeWeeks = yrs < 2 ? 1 : Math.min(12, yrs);
+    return { eligible: yrs >= R.minYears, weeks, week, capped: weeklyPay > R.weekCap, statutory, total, taxFree: Math.min(total, R.taxFree), taxable: Math.max(0, total - R.taxFree), noticeWeeks, noticePay: noticeWeeks * weeklyPay };
+  }
+
+
+  // ---------- Premium Bonds ----------
+  // NS&I, products/premium-bonds: prize fund rate 4.35%, odds 21,000 to 1 per 1 Bond each month, max holding 50,000.
+  // Prize mix from NS&I's monthly prize allocation, December 2026 draw.
+  const PREMIUM_BONDS = { rate: 0.0435, odds: 21000, max: 50000, draw: 'December 2026', savingsDefault: 4.00, savingsName: 'NS&I Direct Saver',
+    prizes: [[1000000, 2], [100000, 97], [50000, 193], [25000, 386], [10000, 968], [5000, 1933], [1000, 20138], [500, 60414], [100, 2395289], [50, 2395289], [25, 1738800]] };
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  // Simulates many people each holding `amount` for `months` and returns the spread of what they win.
+  function premiumBonds({ amount, months = 12, runs = 20000, seed = 1 }) {
+    assertInputs({ amount, months });
+    const P = PREMIUM_BONDS, rnd = mulberry32(seed);
+    const total = P.prizes.reduce((t, [, n]) => t + n, 0);
+    const cum = []; let c = 0; P.prizes.forEach(([v, n]) => { c += n / total; cum.push([c, v]); });
+    const lambda = Math.floor(amount) * months / P.odds, L = Math.exp(-lambda);
+    const wins = new Float64Array(runs);
+    for (let r = 0; r < runs; r++) {
+      let k = 0, prod = rnd(); while (prod > L) { k++; prod *= rnd(); }
+      let w = 0; for (let i = 0; i < k; i++) { const u = rnd(); w += (cum.find(([q]) => u <= q) || cum[cum.length - 1])[1]; }
+      wins[r] = w;
+    }
+    wins.sort();
+    const q = (x) => wins[Math.min(runs - 1, Math.floor(x * runs))];
+    const nothing = wins.findIndex((w) => w > 0); 
+    return { mean: amount * P.rate * months / 12, median: q(0.5), p10: q(0.1), p25: q(0.25), p75: q(0.75), p90: q(0.9), pNothing: (nothing === -1 ? runs : nothing) / runs, expectedPrizes: lambda };
+  }
+
+
+  // ---------- Commuting: which rail ticket is cheapest ----------
+  // Flexi Season: any 8 days of travel in 28 days (National Rail). Prices are the user's own; 0 means 'not available'.
+  // days: days a week you travel. weeks: weeks a year you travel. Extra days beyond a flexi's 8 are bought as day returns.
+  function commuteCost({ days, weeks, dayReturn = 0, weekly = 0, monthly = 0, annual = 0, flexi = 0, drive = 0 }) {
+    assertInputs({ days, weeks, dayReturn, weekly, monthly, annual, flexi, drive });
+    const trips = days * weeks, periods = weeks / 4;
+    const opts = [];
+    if (dayReturn) opts.push({ key: 'day', name: 'day returns', cost: dayReturn * trips });
+    if (weekly) opts.push({ key: 'week', name: 'weekly season tickets', cost: weekly * weeks });
+    if (monthly) opts.push({ key: 'month', name: 'monthly season tickets', cost: monthly * Math.min(12, Math.ceil(weeks / (52 / 12) - 1e-9)) });
+    if (annual) opts.push({ key: 'year', name: 'an annual season ticket', cost: annual });
+    if (flexi) { const extra = Math.max(0, days * 4 - 8); if (!extra || dayReturn) opts.push({ key: 'flexi', name: extra ? 'Flexi Season tickets, plus day returns for the extra days' : 'Flexi Season tickets', cost: periods * (flexi + extra * dayReturn) }); }
+    if (drive) opts.push({ key: 'drive', name: 'driving', cost: drive * trips });
+    opts.forEach((o) => { o.perDay = trips ? o.cost / trips : 0; });
+    opts.sort((a, b) => a.cost - b.cost);
+    return { trips, options: opts, best: opts[0] || null };
+  }
+
+
+  // ---------- Household Energy Payment 2027 (England) ----------
+  // gov.uk factsheets (24 November 2026): one-off 100 for homes in council tax bands A to D that are the household's main home on 4 January 2027.
+  const ENERGY_PAYMENT = { amount: 100, date: '4 January 2027', bankBy: '1 March 2027', closes: '31 May 2027', fundBy: '12 February 2027' };
+  // nation: england|wales|scotland|ni. band: A-I. home: main|second|empty. hmo: landlord pays council tax. dd: pays council tax by Direct Debit.
+  function energyPayment({ nation, band, home = 'main', hmo = false, dd = true }) {
+    if (nation !== 'england') return { result: nation === 'ni' ? 'no' : 'devolved', reason: nation };
+    if (home !== 'main') return { result: 'no', reason: 'not-main' };
+    if (hmo) return { result: 'fund', reason: 'hmo' };
+    if (!'ABCD'.includes(band)) return { result: 'fund', reason: 'band' };
+    return { result: 'yes', how: dd ? 'auto' : 'details' };
+  }
+
+  // ---------- Council tax band check ----------
+  // Bands: Local Government Finance Act 1992, s.5 (England 1991 values, Wales 2003 values) and s.74 (Scotland 1991 values).
+  // Regional average prices: Nationwide House Price Index, UK and regional quarterly series (all properties).
+  // Valuation date is 1 April, so we average Q1 and Q2 of that year. 'now' is the latest quarter.
+  const CT_BANDS = {
+    england: [[40000, 'A'], [52000, 'B'], [68000, 'C'], [88000, 'D'], [120000, 'E'], [160000, 'F'], [320000, 'G'], [Infinity, 'H']],
+    wales: [[44000, 'A'], [65000, 'B'], [91000, 'C'], [123000, 'D'], [162000, 'E'], [223000, 'F'], [324000, 'G'], [424000, 'H'], [Infinity, 'I']],
+    scotland: [[27000, 'A'], [35000, 'B'], [45000, 'C'], [58000, 'D'], [80000, 'E'], [106000, 'F'], [212000, 'G'], [Infinity, 'H']]
+  };
+  const CT_REGIONS = {
+    ne: { name: 'North East', nation: 'england', then: [46776, 48794], now: 174731 },
+    yh: { name: 'Yorkshire and the Humber', nation: 'england', then: [51577, 52872], now: 217029 },
+    nw: { name: 'North West', nation: 'england', then: [54837, 55772], now: 231360 },
+    em: { name: 'East Midlands', nation: 'england', then: [51787, 52798], now: 237449 },
+    wm: { name: 'West Midlands', nation: 'england', then: [56275, 58755], now: 252355 },
+    ea: { name: 'East of England (East Anglia)', nation: 'england', then: [59305, 59108], now: 272119 },
+    om: { name: 'Commuter belt around London', nation: 'england', then: [77775, 79811], now: 427430 },
+    se: { name: 'Rest of the South East', nation: 'england', then: [62950, 64255], now: 337137 },
+    ld: { name: 'London', nation: 'england', then: [77146, 77901], now: 529720 },
+    sw: { name: 'South West', nation: 'england', then: [59768, 60084], now: 305180 },
+    wa: { name: 'Wales', nation: 'wales', then: [87741, 96455], now: 214816 },
+    sc: { name: 'Scotland', nation: 'scotland', then: [47415, 48784], now: 196215 }
+  };
+  const CT_NOW = 'July to September 2026';
+  // value: what the home would sell for today. spread: uncertainty either side (0.15 = 15%).
+  function councilTaxBand({ value, region, spread = 0.15 }) {
+    assertInputs({ value, spread });
+    const r = CT_REGIONS[region]; if (!r) throw new RangeError('unknown region ' + region);
+    const bands = CT_BANDS[r.nation];
+    const ratio = ((r.then[0] + r.then[1]) / 2) / r.now;
+    const past = value * ratio;
+    const bandOf = (v) => bands.find(([lim]) => v <= lim)[1];
+    const low = bandOf(past * (1 - spread)), high = bandOf(past * (1 + spread));
+    return { past, band: bandOf(past), low, high, nation: r.nation, year: r.nation === 'wales' ? 2003 : 1991, ratio, bands };
+  }
+
   function formatMoney(pounds, { whole = false } = {}) {
     if (!Number.isFinite(pounds)) return '–';
     if (!whole && Math.abs(pounds) < 1 && pounds !== 0) return `${(pounds * 100).toFixed(1).replace(/\.0$/, '')}p`;
@@ -624,7 +859,37 @@
     return whole ? gbp0.format(pounds) : gbp.format(Math.round(Number((pounds * 100).toPrecision(12))) / 100);
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, solarValue, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, boilerSaving, carCostPerMile, savingsGrowth, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, formatMoney };
+  // ---------- Side income: do I need to tell HMRC, and what tax would I owe ----------
+  // gov.uk, tax-free allowances on property and trading income: 1,000 trading allowance on income before costs, or actual costs, not both.
+  // Budget 2026 (OOTLAR 1.5): allowance and Self Assessment reporting threshold both rise to 3,000 from 6 April 2027 (Finance Bill 2026-27, not yet law).
+  // Scottish bands: gov.uk 2025-26 and 2026-27; gov.scot technical factsheet for 2027-28. Limits are on taxable income.
+  // Class 4 National Insurance on profits: 6% from 12,570 to 50,270, then 2%.
+  const SCOT_TOP = [[31092, 0.21], [62430, 0.42], [125140, 0.45], [Infinity, 0.48]];
+  const SIDE_INCOME = {
+    2025: { label: '2025 to 2026', span: '6 April 2025 to 5 April 2026', limit: 1000, register: '2026-10-05', pay: '2027-01-31', scot: [[2827, 0.19], [14921, 0.20], ...SCOT_TOP] },
+    2026: { label: '2026 to 2027', span: '6 April 2026 to 5 April 2027', limit: 1000, register: '2027-10-05', pay: '2028-01-31', scot: [[3967, 0.19], [16956, 0.20], ...SCOT_TOP] },
+    2027: { label: '2027 to 2028', span: '6 April 2027 to 5 April 2028', limit: 3000, register: '2028-10-05', pay: '2029-01-31', scot: [[4106, 0.19], [17547, 0.20], ...SCOT_TOP] },
+    class4: { from: 12570, to: 50270, main: 0.06, upper: 0.02 }, possession: 6000
+  };
+  // income: all side income before costs. job: yearly pay from employment. noAllowance: income connected to your own employer or company.
+  // tell: 'no' | 'yes' | 'own' (your own old belongings) | 'gains' (one item over 6,000)
+  function sideIncome({ year = 2026, type = 'trade', income, costs = 0, job = 0, scotland = false, noAllowance = false, bigItem = false }) {
+    assertInputs({ income, costs, job });
+    const Y = SIDE_INCOME[year], C = SIDE_INCOME.class4;
+    const none = { limit: Y.limit, deduct: 0, usesAllowance: false, profit: 0, tax: 0, ni: 0, total: 0, loss: 0 };
+    if (type === 'own') return { ...none, tell: bigItem ? 'gains' : 'own', left: income };
+    const limit = noAllowance ? 0 : Y.limit;
+    if (income <= limit) return { ...none, limit, tell: 'no', left: income - costs };
+    const usesAllowance = !noAllowance && limit >= costs;
+    const deduct = usesAllowance ? limit : costs;
+    const profit = Math.max(0, income - deduct);
+    const taxOn = (x) => bandTax(Math.max(0, x - Math.max(0, TAX.personalAllowance - Math.max(0, x - TAX.taperFrom) / 2)), scotland ? Y.scot : TAX.ruk);
+    const tax = taxOn(job + profit) - taxOn(job);
+    const ni = Math.max(0, Math.min(profit, C.to) - C.from) * C.main + Math.max(0, profit - C.to) * C.upper;
+    return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
+  }
+
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

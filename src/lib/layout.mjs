@@ -57,7 +57,7 @@ export function field(id, label, value, unit, { step = 'any', hint = '', min = 0
 }
 
 function header(L, active) {
-  const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/money/', 'Money &amp; bills', 'money'], ['uk/car/', 'Car &amp; travel', 'car'], ['uk/guides/', 'Guides', 'guides']];
+  const nav = [['uk/home-energy/', 'Home &amp; energy', 'hub'], ['uk/money/', 'Money &amp; bills', 'money'], ['uk/car/', 'Car &amp; travel', 'car'], ['uk/all-calculators/', 'All calculators', 'all'], ['uk/guides/', 'Guides', 'guides']];
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="${L('uk/')}"><img src="${L('assets/img/brand/hma-stacked-light.png')}" alt="How Much Actually?" width="140" height="61"></a>
@@ -197,7 +197,7 @@ export function calcPage(o) {
       <div class="page-meta">${o.meta || `<span>Prices checked ${CHECKED}</span><span>From Ofgem's price cap</span>`}${o.metaNote ? `<span>${o.metaNote}</span>` : ''}</div>
       ${c.area === 'money' || o.explain === false ? '' : EXPLAIN}
     </div>
-    ${o.photo ? `<img class="calc-photo" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
+    ${o.photo ? `<img class="calc-photo${o.photoOnPhones ? ' on-phones' : ''}" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
   </div>
   <div class="calc-layout" data-calc="${c.id}">
     <form class="card calc-panel" novalidate>${o.areaBar !== false ? priceSetting() : ''}${o.inputs}<p class="field-error" data-err aria-live="polite"></p></form>
@@ -273,7 +273,9 @@ export function finder({ heading = 'Not sure where to start?', intro = "Answer t
   </div>`;
 }
 
-export const impactBadge = (c) => `<span class="impact impact-${c.impact}">${IMPACT[c.impact]}</span>`;
+const TODAY_ISO = new Date().toISOString().slice(0, 10);
+export const newBadge = (c) => (c.newUntil && c.newUntil >= TODAY_ISO ? `<span class="new-tag" data-until="${c.newUntil}">New</span>` : '');
+export const impactBadge = (c) => { const n = newBadge(c); const i = `<span class="impact impact-${c.impact}">${IMPACT[c.impact]}</span>`; return n ? `<span class="badge-row">${i}${n}</span>` : i; };
 
 // Site-wide "Prices for" bar: region and payment method. Choice is applied to every calculator on the page.
 export const REGION_OPTIONS = '<option value="gb">GB average</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option>';

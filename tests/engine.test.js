@@ -88,10 +88,43 @@ test('economy 7: equal standing charges break even where blended rate equals sin
   close(r.breakEven, 0.5); close(r.single, r.e7, 1e-9);
 });
 
-test('solar: self-use capped at household use; rest exported', () => {
-  const r = E.solarValue({ kwp: 4, yieldPerKwp: 850, useKwh: 1000, selfShare: 0.4, importPence: 30, exportPence: 10 });
-  assert.equal(r.gen, 3400); assert.equal(r.self, 1000); assert.equal(r.exp, 2400);
-  close(r.total, 300 + 240);
+test('solar: share used yourself matches the MCS MGD 003 tables', () => {
+  // [home, yearly use, yearly generation, usable battery kWh, MCS share] at the middle of each table band
+  [['home', 2750, 3750, 0, 0.23], ['home', 2750, 3750, 1.6, 0.37], ['home', 2750, 3750, 2.6, 0.45], ['home', 2750, 3750, 3.6, 0.50], ['home', 2250, 3150, 4.6, 0.55], ['home', 1750, 2550, 4.6, 0.56]].forEach(([home, useKwh, genKwh, kwh, want]) => {
+    close(E.solarSelfUse({ home, useKwh, genKwh, batteryKwh: kwh / E.SOLAR.usable }) / genKwh, want, 0.04);
+  });
+  // MCS table 4-2: kWh used at 3,500 kWh a year
+  [['home', 1140], ['half', 905], ['out', 611]].forEach(([home, want]) => close(E.solarSelfUse({ home, useKwh: 3500, genKwh: 3750 }), want, 75));
+});
+test('solar: self-use never beats what you use or 95% of what you make', () => {
+  assert.ok(E.solarSelfUse({ home: 'home', useKwh: 1000, genKwh: 6000, batteryKwh: 20 }) <= 1000);
+  assert.ok(E.solarSelfUse({ home: 'home', useKwh: 6000, genKwh: 500, batteryKwh: 20 }) <= 475);
+  assert.equal(E.solarSelfUse({ useKwh: 0, genKwh: 3000 }), 0);
+});
+test('solar plan: energy adds up, battery value and overnight charging', () => {
+  const o = { kwp: 4.5, yieldPerKwp: 850, useKwh: 2500, home: 'half', importPence: 26.32, exportPence: 12, batteryKwh: 5 };
+  const r = E.solarPlan(o);
+  close(r.panels.self + r.panels.sold, r.gen, 1e-9);
+  assert.ok(r.battery.self > r.panels.self && r.battery.self < 2500);
+  close(r.battery.self - r.panels.self, (r.panels.sold - r.battery.sold) * 0.9, 1e-6);
+  close(r.extra, r.battery.total - r.panels.total, 1e-9);
+  assert.equal(E.solarPlan({ ...o, batteryKwh: 0 }).smartExtra, 0);
+  assert.equal(E.solarPlan({ ...o, batteryKwh: 0 }).extra, 0);
+});
+test('solar plan: smart tariff saving close to a published model, and to a sum done by hand', () => {
+  // Battery Storage Quotes model, Sept 2026: 10 kWh, 4 kWp, 3,000 kWh a year saves £379 to £455 a year on Octopus Flux, £141 to £181 on a flat tariff
+  const r = E.solarPlan({ kwp: 4, yieldPerKwp: 950, useKwh: 3000, home: 'half', importPence: 26.35, exportPence: 12, batteryKwh: 10 });
+  assert.ok(r.smartExtra > 379 && r.smartExtra < 455, String(r.smartExtra));
+  // By hand: no solar stored or used, 2,000 kWh a year at 20p, 5 kWh battery (4.5 usable, 1,642.5 kWh a year). 400 kWh covers the evening, 1,242.5 is sold at 30p.
+  // Buy 1,600 at 20p and 1,825 at 12p = £539. Sell £372.75. Against £400: saves £233.75
+  const h = E.solarPlan({ kwp: 0, yieldPerKwp: 850, useKwh: 2000, importPence: 20, exportPence: 12, batteryKwh: 5, peakExportPence: 30 });
+  close(h.smartExtra, 233.75, 0.01);
+});
+test('battery price by size', () => {
+  assert.equal(E.batteryPrice(5), 4600);
+  assert.equal(E.batteryPrice(10), 6850);
+  assert.equal(E.batteryPrice(15), 7750);
+  assert.ok(E.batteryPrice(2) > 1500);
 });
 
 test('regional data: 14-region Direct Debit average equals Ofgem GB averages, both periods', () => {
@@ -228,6 +261,38 @@ test('car finance: totals add up', () => {
   assert.equal(r.pcp.kept, true); close(r.buy.total, 12000);
 });
 test('loan interest: £10,000 at 0% costs nothing', () => assert.equal(E.loanInterest(10000, 0, 36), 0));
+
+test('car finance: a 7.4% APR PCP quote really charges interest', () => {
+  // £30,000 car, £3,000 deposit, £15,000 final payment, 36 months at 7.4% APR: annuity formula gives £460.91 a month
+  const r = Math.pow(1.074, 1 / 12) - 1, v36 = Math.pow(1 + r, -36);
+  const pay = (27000 - 15000 * v36) * r / (1 - v36);
+  close(pay, 460.91, 0.01);
+  const q = E.pcpInterest({ price: 30000, deposit: 3000, monthly: pay, payments: 36, fees: 0, balloon: 15000 });
+  close(q.apr, 7.4, 1e-6); close(q.interest, 3000 + 36 * pay + 15000 - 30000, 1e-9);
+  assert.equal(E.pcpInterest({ price: 30000, deposit: 3000, monthly: 330, payments: 36, balloon: 15000 }).apr, 0);
+});
+test('car finance: savings interest is counted the same way for every option', () => {
+  close(E.savingsForgone({ upfront: 30000, pct: 4, months: 36 }), 30000 * (Math.pow(1.04, 3) - 1), 1e-6);
+  close(E.savingsForgone({ monthly: 100, payments: 12, pct: 0, months: 12 }), 0);
+  const g = Math.pow(1.04, 1 / 12); close(E.savingsForgone({ monthly: 100, payments: 2, pct: 4, months: 2 }), 100 * (g - 1), 1e-9);
+  // Borrowing above the savings rate can never beat paying cash
+  const base = { months: 36, milesYear: 0, allowanceYear: 0, savingsPct: 4, lease: { upfront: 0, monthly: 0, payments: 0, fees: 0, excessPence: 0 }, pcp: { deposit: 0, monthly: 0, payments: 0, fees: 0, balloon: 0, value: 0, excessPence: 0 } };
+  const cash = E.carFinance({ ...base, buy: { price: 30000, borrow: 0, apr: 7.4, value: 15500 } }).buy.total;
+  const hp = E.carFinance({ ...base, buy: { price: 30000, borrow: 27000, apr: 7.4, value: 15500 } }).buy.total;
+  const even = E.carFinance({ ...base, buy: { price: 30000, borrow: 27000, apr: 4, value: 15500 } }).buy.total;
+  assert.ok(hp > cash); close(even, cash, 1e-6);
+});
+
+test('shower: ten minutes electric and gas, worked by hand', () => {
+  const e = E.showerCost({ type: 'e', mins: 10, kw: 9.5, riseC: 30, elecPence: 30, water: 4 });
+  close(e.kwh, 9.5 / 6, 1e-9); close(e.energy, 0.475, 1e-9); close(e.litres, 9.5 * 600 / (4.186 * 30), 1e-9); close(e.water, e.litres * 0.004, 1e-12);
+  const g = E.showerCost({ type: 'g', mins: 10, flow: 9, riseC: 30, effPct: 85, gasPence: 10 });
+  close(g.kwh, 90 * 4.186 * 30 / 3600 / 0.85, 1e-9); close(g.total, g.kwh * 0.1, 1e-12);
+});
+test('new job: childcare comes off what is left', () => {
+  const a = { gross: 35000, hoursWeek: 37.5 }, r = E.jobCompare(a, { ...a, careMonth: 100 });
+  close(r.net, -1200, 1e-9); close(r.b.care, 1200);
+});
 
 // ---- New boiler ----
 test('boiler: 12,000 kWh at 70% to 92% saves 2,870 kWh', () => {
@@ -418,4 +483,121 @@ test('budget planner: everything turned into a monthly figure', () => {
   assert.deepEqual(r.top.map((x) => x.id), ['rent', 'food', 'ct']);
   assert.throws(() => E.budget({ spend: [{ group: 'x', amount: 1, per: 'decade' }] }), RangeError);
   assert.throws(() => E.budget({ spend: [{ group: 'x', amount: -1, per: 'month' }] }), RangeError);
+});
+
+test('take-home pay: hand-checked 2026/27 figures', () => {
+  // £35,000, 5% net-pay pension: pension 1,750; taxable 33,250 - 12,570 = 20,680 at 20% = 4,136; NI (35,000 - 12,570) x 8% = 1,794.40
+  const r = E.takeHome({ gross: 35000, pensionPct: 5 });
+  close(r.pension, 1750); close(r.tax, 4136); close(r.ni, 1794.4); close(r.net, 35000 - 1750 - 4136 - 1794.4);
+});
+
+test('council tax band estimate: deflates by the regional index and finds the band', () => {
+  // North East: 1991 average (46,776 + 48,794)/2 = 47,785; now 174,731. £150,000 today -> about £41,022 in 1991, band B.
+  const r = E.councilTaxBand({ value: 150000, region: 'ne' });
+  close(r.past, 150000 * 47785 / 174731); assert.equal(r.band, 'B'); assert.equal(r.year, 1991);
+  // Wales uses 2003 values and has a band I
+  assert.equal(E.councilTaxBand({ value: 2000000, region: 'wa' }).band, 'I');
+  assert.equal(E.councilTaxBand({ value: 100000, region: 'sc', spread: 0 }).low, E.councilTaxBand({ value: 100000, region: 'sc', spread: 0 }).band);
+});
+
+test('maternity pay: statutory only, £30,000 salary, 39 weeks', () => {
+  const r = E.maternityPay({ salary: 30000, leaveWeeks: 39 });
+  // AWE 576.92; 90% = 519.23 for 6 weeks, then the flat 194.32 for 33 weeks
+  assert.equal(r.phases.length, 2);
+  close(r.phases[0].grossWeek, 0.9 * 30000 / 52); assert.equal(r.phases[0].weeks, 6);
+  close(r.phases[1].grossWeek, 194.32); assert.equal(r.phases[1].weeks, 33);
+  // 52 weeks adds 13 unpaid weeks
+  const y = E.maternityPay({ salary: 30000, leaveWeeks: 52 });
+  assert.equal(y.phases[2].grossWeek, 0); assert.equal(y.phases[2].weeks, 13);
+  // employer full pay for 10 weeks beats SMP
+  const e = E.maternityPay({ salary: 30000, leaveWeeks: 39, fullWeeks: 10 });
+  close(e.phases[0].grossWeek, 30000 / 52); assert.equal(e.phases[0].weeks, 10);
+});
+
+test('statutory redundancy pay: age bands, 20-year limit and weekly cap', () => {
+  // 45, 10 years: years aged 44..41 = 4 x 1.5, aged 40..35 = 6 x 1 -> 12 weeks
+  const r = E.redundancyPay({ age: 45, years: 10, weeklyPay: 600 });
+  assert.equal(r.weeks, 12); close(r.statutory, 7200);
+  // the most anyone gets: 20 years all over 41 at the cap = 30 weeks x 751 = 22,530 (gov.uk maximum)
+  close(E.redundancyPay({ age: 64, years: 30, weeklyPay: 2000 }).statutory, 22530);
+  assert.equal(E.redundancyPay({ age: 30, years: 1, weeklyPay: 600 }).statutory, 0);
+  assert.equal(E.redundancyPay({ age: 23, years: 4, weeklyPay: 400 }).weeks, 2.5); // aged 22 (1), 21, 20, 19 (0.5 each)
+});
+
+test('Premium Bonds: prize table matches the published total, and simulation behaves', () => {
+  const P = E.PREMIUM_BONDS;
+  // NS&I December 2026 draw: 6,613,509 prizes worth £503,453,350
+  assert.equal(P.prizes.reduce((t, [, n]) => t + n, 0), 6613509);
+  assert.equal(P.prizes.reduce((t, [v, n]) => t + v * n, 0), 503453350);
+  const r = E.premiumBonds({ amount: 1000, months: 12 });
+  // 12,000 bond-months at 21,000 to 1: about 0.57 prizes, so most people win nothing
+  assert.ok(r.pNothing > 0.5 && r.pNothing < 0.62); assert.equal(r.median, 0); close(r.mean, 43.5);
+  const big = E.premiumBonds({ amount: 50000, months: 12 });
+  assert.ok(big.median < big.mean); assert.ok(big.median > 1000);
+});
+
+test('commute: flexi tops up with day returns, months capped at 12', () => {
+  const r = E.commuteCost({ days: 3, weeks: 44, dayReturn: 20, flexi: 150, monthly: 400, annual: 4200 });
+  // flexi: 11 periods x (150 + 4 extra day returns x 20) = 2,530
+  close(r.options.find((o) => o.key === 'flexi').cost, 11 * 230);
+  close(r.options.find((o) => o.key === 'month').cost, 400 * 11);
+  assert.equal(r.best.key, 'flexi');
+  assert.equal(E.commuteCost({ days: 5, weeks: 52, monthly: 400 }).options[0].cost, 4800);
+});
+
+test('Household Energy Payment: bands A to D main homes in England only', () => {
+  assert.equal(E.energyPayment({ nation: 'england', band: 'D' }).result, 'yes');
+  assert.equal(E.energyPayment({ nation: 'england', band: 'C', dd: false }).how, 'details');
+  assert.equal(E.energyPayment({ nation: 'england', band: 'E' }).result, 'fund');
+  assert.equal(E.energyPayment({ nation: 'england', band: 'B', home: 'second' }).result, 'no');
+  assert.equal(E.energyPayment({ nation: 'england', band: 'B', hmo: true }).result, 'fund');
+  assert.equal(E.energyPayment({ nation: 'wales', band: 'B' }).result, 'devolved');
+});
+
+test('side income: the limit is on income before costs, and depends on the tax year', () => {
+  assert.equal(E.sideIncome({ year: 2026, income: 1000 }).tell, 'no');
+  assert.equal(E.sideIncome({ year: 2026, income: 1001 }).tell, 'yes');
+  assert.equal(E.sideIncome({ year: 2025, income: 1500, costs: 1300 }).tell, 'yes'); // small profit, still over the limit
+  assert.equal(E.sideIncome({ year: 2027, income: 3000 }).tell, 'no');
+  assert.equal(E.sideIncome({ year: 2027, income: 3001 }).tell, 'yes');
+});
+test('side income: allowance or costs, whichever is bigger, never both', () => {
+  const a = E.sideIncome({ year: 2026, income: 2400, costs: 300, job: 30000 });
+  assert.equal(a.usesAllowance, true); close(a.profit, 1400, 1e-9); close(a.total, 280, 1e-6);
+  const b = E.sideIncome({ year: 2026, income: 5000, costs: 1800, job: 30000 });
+  assert.equal(b.usesAllowance, false); close(b.profit, 3200, 1e-9); close(b.total, 640, 1e-6);
+  assert.equal(E.sideIncome({ year: 2027, income: 2400, costs: 300, job: 30000 }).total, 0);
+  const l = E.sideIncome({ year: 2026, income: 2000, costs: 2600, job: 30000 });
+  assert.equal(l.tell, 'yes'); assert.equal(l.total, 0); close(l.loss, 600, 1e-9);
+});
+test('side income: tax bands, Personal Allowance, Class 4 and Scotland', () => {
+  close(E.sideIncome({ year: 2026, income: 5000, job: 0 }).total, 0, 1e-9); // inside the Personal Allowance
+  close(E.sideIncome({ year: 2026, income: 3000, job: 49270 }).tax, 1000 * 0.2 + 1000 * 0.4, 1e-6); // crosses into 40%
+  close(E.sideIncome({ year: 2026, income: 3000, job: 105000 }).tax, 2000 * 0.6, 1e-6); // loses allowance too
+  const f = E.sideIncome({ year: 2026, income: 21000, job: 0 }); // profit 20,000
+  close(f.tax, (20000 - 12570) * 0.2, 1e-6); close(f.ni, (20000 - 12570) * 0.06, 1e-6);
+  close(E.sideIncome({ year: 2026, income: 2000, job: 35000, scotland: true }).tax, 210, 1e-6);
+  close(E.sideIncome({ year: 2025, income: 2000, job: 28000, scotland: true }).tax, 210, 1e-6); // intermediate from 27,492 in 2025-26
+  close(E.sideIncome({ year: 2026, income: 2000, job: 28000, scotland: true }).tax, 200, 1e-6); // still basic rate in 2026-27
+});
+test('side income: own belongings and connected income', () => {
+  assert.equal(E.sideIncome({ type: 'own', income: 4000 }).tell, 'own');
+  assert.equal(E.sideIncome({ type: 'own', income: 9000, bigItem: true }).tell, 'gains');
+  const c = E.sideIncome({ income: 500, costs: 100, job: 30000, noAllowance: true });
+  assert.equal(c.tell, 'yes'); close(c.total, 80, 1e-6);
+});
+
+test('Junior ISA: pots, target and limit', () => {
+  const r = E.juniorIsa({ age: 0, monthly: 50, target: 20000 });
+  assert.equal(r.years, 18); assert.equal(r.paid, 10800);
+  // Checked against the annuity formula with a monthly rate of 1.039^(1/12) - 1
+  const i = 1.039 ** (1 / 12) - 1; close(r.cash.pot, 50 * ((1 + i) ** 216 - 1) / i, 0.01);
+  assert.ok(r.paid < r.low.pot && r.low.pot < r.cash.pot && r.cash.pot < r.mid.pot && r.mid.pot < r.high.pot);
+  // Paying in what we say you need gets you to the target
+  close(E.juniorIsa({ age: 0, monthly: r.mid.need }).mid.pot, 20000, 0.01);
+  close(E.juniorIsa({ age: 7, start: 3000, monthly: E.juniorIsa({ age: 7, start: 3000, target: 10000 }).cash.need }).cash.pot, 10000, 0.01);
+  close(r.mid.today, r.mid.pot / 1.02 ** 18, 1e-6);
+  assert.equal(E.juniorIsa({ age: 10, start: 50000, target: 10000 }).cash.need, 0);
+  assert.equal(E.juniorIsa({ age: 5, monthly: 750 }).over, false); assert.equal(E.juniorIsa({ age: 5, monthly: 751 }).over, true);
+  assert.throws(() => E.juniorIsa({ age: 18, monthly: 10 }));
 });

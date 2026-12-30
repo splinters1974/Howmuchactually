@@ -31,13 +31,13 @@ const TYP_ENERGY = Math.round(E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, 
 
 export const pages12 = [
 calcPage({
-  calc: byId['budget-planner'], photo: 'thumb-pension-paperwork', photoAlt: 'A woman at her dining table going through statements with a laptop and a calculator', crumb: 'Budget planner', script: 'calcs/budget.js', areaBar: false, explain: false, ofgem: false,
+  calc: byId['budget-planner'], photo: 'thumb-budget-planner', photoAlt: 'A couple at their dining table working through their budget with a notebook, calculator and laptop', crumb: 'Budget planner', script: 'calcs/budget.js', areaBar: false, explain: false, ofgem: false,
   meta: '<span>Your own figures</span><span>Nothing is saved or sent anywhere</span>',
   title: 'Budget planner UK: free monthly budget calculator for 2027',
   description: "A free UK budget planner. Put in what comes in and what goes out, weekly, monthly or yearly, and see what's left each month, where it goes, and which of our calculators could help you cut it.",
   h1: 'Budget planner: where does my money go?',
   answer: "<strong>Add up what comes in and what goes out each month, then look at the biggest three costs first.</strong> That's where any saving is worth the effort. Put in each amount the way you pay it, weekly, monthly or yearly, and we'll turn it all into monthly figures. Next to the bills our calculators cover, there's a link to work out whether you're paying too much.",
-  inputs: `<fieldset><legend>What comes in</legend><p class="hint" style="margin-top:0">Take-home pay, after tax, National Insurance and pension. Not sure? Our <a href="../pay-rise-take-home-calculator/">take-home pay calculator</a> works it out.</p>
+  inputs: `<fieldset><legend>What comes in</legend><p class="hint" style="margin-top:0">Take-home pay, after tax, National Insurance and pension. Not sure? Our <a href="../take-home-pay-calculator/">take-home pay calculator</a> works it out.</p>
       ${budRow('in-a', 'Your take-home pay', 0, 'month')}${budRow('in-b', "Partner's take-home pay", 0, 'month')}${budRow('in-ben', 'Benefits and Child Benefit', 0, '4weeks')}${budRow('in-oth', 'Anything else (rent from a lodger, maintenance)', 0, 'month')}</fieldset>
     ${BUDGET.map(([g, legend, rows]) => `<fieldset data-group="${g}"><legend>${legend}</legend>${rows.map(([id, label, calc, v, per]) => budRow('bd-' + id, label, id === 'energy' ? TYP_ENERGY : v || 0, per || 'month', calc)).join('')}</fieldset>`).join('')}
     <p class="hint">We've started gas and electricity at about ${'£' + TYP_ENERGY} a month, a typical home on the price cap from 1 January 2027. Change it to what you pay.</p>`,
@@ -63,7 +63,7 @@ calcPage({
   const r = E.directDebitCheck({ ...DD_EX, prices: P });
   const typ = E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices: P, monthly: 0, balance: 0 });
   return calcPage({
-    calc: byId['energy-direct-debit'], crumb: 'Energy Direct Debit check', script: 'calcs/direct-debit.js', photo: 'thumb-energy-bill-couple', photoAlt: 'An older couple reading their energy bill at the kitchen table, with a smart meter display behind them',
+    calc: byId['energy-direct-debit'], crumb: 'Energy Direct Debit check', script: 'calcs/direct-debit.js', photo: 'thumb-energy-direct-debit', photoAlt: 'A man at his kitchen table checking his energy account on his phone, with a smart meter display and a bill beside him',
     title: 'Is my energy Direct Debit right? UK checker for the 2027 price cap',
     description: 'Check whether your energy Direct Debit is too high or too low. Put in your yearly use, what you pay each month and your balance to see a fair monthly payment at the price cap from 1 January 2027.',
     h1: 'Is my energy Direct Debit right?',

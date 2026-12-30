@@ -3,6 +3,18 @@
   const { kit, payRise, TAX } = window.HMA; const { num, bind, out, m, anyNull } = kit;
   const root = document.querySelector('[data-calc]');
   const chk = (id) => root.querySelector('#' + id).checked;
+  // The percentage and the new salary say the same thing, so changing one fills in the other.
+  // If the percentage was typed last, changing the salary keeps the percentage and moves the new salary.
+  const box = (id) => root.querySelector('#' + id), val = (id) => parseFloat(box(id).value);
+  let byPct = false;
+  const toNew = () => { if (val('now') >= 0 && val('pct') >= 0) box('new').value = Math.round(val('now') * (1 + val('pct') / 100)); };
+  const toPct = () => { const p = (val('new') / val('now') - 1) * 100; box('pct').value = p >= 0 && Number.isFinite(p) ? Math.round(p * 10) / 10 : ''; };
+  root.addEventListener('input', (e) => {
+    if (e.target.id === 'pct') { byPct = true; toNew(); }
+    else if (e.target.id === 'new') { byPct = false; toPct(); }
+    else if (e.target.id === 'now') { if (byPct) toNew(); else toPct(); }
+  });
+  if (box('new').value !== box('new').defaultValue || box('now').value !== box('now').defaultValue) toPct(); // opened from a shared link
   bind(root, () => {
     const v = { now: num(root, 'now'), nw: num(root, 'new'), pen: num(root, 'pen') };
     if (anyNull(v)) return false;
@@ -19,10 +31,10 @@
       out(root, 'month', m(r.extraNet / 12, { whole: true }));
       out(root, 'keep', Math.round(r.keep * 100) + 'p');
     }
-    const rows = [['Salary', r.a.gross, r.b.gross], ['Pension', -r.a.pension, -r.b.pension], ['Income Tax', -r.a.tax, -r.b.tax], ['National Insurance', -r.a.ni, -r.b.ni]];
+    const rows = [['Salary a year', r.a.gross, r.b.gross], ['Salary a month', r.a.gross / 12, r.b.gross / 12], ['Pension', -r.a.pension, -r.b.pension], ['Income Tax', -r.a.tax, -r.b.tax], ['National Insurance', -r.a.ni, -r.b.ni]];
     if (loans.length) rows.push(['Student loan', -r.a.loan, -r.b.loan]);
     rows.push(['Take-home a year', r.a.net, r.b.net], ['Take-home a month', r.a.net / 12, r.b.net / 12]);
-    out(root, 'table', rows.map(([l, a, b]) => `<tr${l.startsWith('Take-home') ? ' class="total-row"' : ''}><td>${l}</td><td>${a < 0 ? '−' : ''}${yr(Math.abs(a))}</td><td>${b < 0 ? '−' : ''}${yr(Math.abs(b))}</td></tr>`).join(''));
+    out(root, 'table', rows.map(([l, a, b]) => `<tr${l.startsWith('Take-home') ? ' class="total-row"' : ''}><td>${l}</td><td>${a < 0 ? '−' : ''}${yr(Math.abs(a))}</td><td>${b < 0 ? '−' : ''}${yr(Math.abs(b))}</td><td>${b - a < -0.5 ? '−' : ''}${yr(Math.abs(b - a))}</td></tr>`).join(''));
     // Plain-English note on why the figure is what it is
     const lo = Math.min(v.now, v.nw), hi = Math.max(v.now, v.nw);
     const notes = [];

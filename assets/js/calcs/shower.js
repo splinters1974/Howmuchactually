@@ -14,6 +14,7 @@
     const waterCost = litres / 1000 * v.water, each = energyCost + waterCost;
     out(root, 'rate-label', type === 'g' ? `Gas ${gasFor(root, 'rate')}p/kWh` : `At ${v.p}p/kWh`);
     out(root, 'each', m(each)); out(root, 'year', m(each * v.wk * 52, { whole: true }));
+    out(root, 'day', m(each * v.wk / 7)); out(root, 'month', m(each * v.wk * 52 / 12));
     out(root, 'verdict', `Each shower costs about ${m(each)}, or ${m(each * v.wk * 52, { whole: true })} a year. That's ${Math.round(litres)} litres of water and ${kwh.toFixed(1)} kWh of energy.`);
     const rows = [['Energy', energyCost], ['Water', waterCost]]; const max = Math.max(energyCost, waterCost) || 1;
     out(root, 'bars', rows.map(([n, c]) => `<li><span>${n}</span><span class="track" aria-hidden="true"><span class="fill" style="width:${c / max * 100}%"></span></span><span class="v">${m(c)}</span></li>`).join(''));

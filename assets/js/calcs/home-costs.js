@@ -38,7 +38,16 @@
         <div class="input-unit"><label class="sr-only" for="w${i}">${esc(n)} watts</label><input id="w${i}" type="number" inputmode="decimal" min="0" step="10" value="${w}" data-w><span>W</span></div>
         <div class="input-unit with-select"><label class="sr-only" for="h${i}">How long ${esc(n)} is on</label><input id="h${i}" type="number" inputmode="decimal" min="0" step="0.5" value="${h}" data-h>
           <label class="sr-only" for="u${i}">Per</label><select id="u${i}" data-u>${Object.entries(UNITS).map(([k, [t]]) => `<option value="${k}"${k === u ? ' selected' : ''}>${SHORT[k]}</option>`).join('')}</select></div>
+        <p class="app-cost num" data-cost></p>
       </div>`;
+  // What each one costs, right under the boxes, so nobody has to work out whether a figure is for an hour or a month
+  function showCosts(p) {
+    list.querySelectorAll('.appliance').forEach((el) => {
+      const [, w, h, , , u] = items[+el.dataset.i], ok = w > 0 && h > 0;
+      const cost = (hours) => m(applianceCost({ watts: w, hours, pencePerKwh: p }).pounds);
+      el.querySelector('[data-cost]').textContent = !ok ? '' : `${u === 'md' ? `${cost(h / 60)} a day` : `${cost(1)} an hour`}, ${cost(hoursMonth(h, u))} a month`;
+    });
+  }
   function render() {
     const main = [], more = [];
     items.forEach((it, i) => (i < SHOWN || it[4] ? main : more).push(row(it, i)));
@@ -81,6 +90,7 @@
     root.querySelector('#gas').disabled = noGas;
     const gas = noGas ? 0 : num(root, 'gas');
     if (p === null || gas === null) return false;
+    showCosts(p);
     const rows = items.filter((r) => r[3] && r[1] >= 0 && r[2] >= 0).map(([n, w, h, , , u]) => [n, applianceCost({ watts: w, hours: hoursMonth(h, u), pencePerKwh: p }).pounds]);
     // Reconcile listed appliances with the bill, if given (avoids double counting)
     const recon = root.querySelector('[data-out="recon"]');

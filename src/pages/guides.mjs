@@ -1,6 +1,7 @@
 import { page, relatedCard, CHECKED, SITE, ogSlug, signup } from '../lib/layout.mjs';
 import { GUIDE_INDEX } from '../data/calculators.mjs';
 import { createRequire } from 'node:module';
+import { CAR_EX, carEx } from './calculators5.mjs';
 import { PPM, GYM_EX, JOB_EX } from './calculators8.mjs';
 import { NURSERY_EX } from './calculators11.mjs';
 
@@ -159,6 +160,8 @@ export const compoundGuide = guide({
   <p>Nobody has more time than a baby. Say you put ${gbp(JISA)} a month into a Junior ISA from the day your child is born until they turn 18. You'd pay in ${gbp(at18.paid)}, and with the same 5% growth and 0.5% charges it could be worth about ${gbp(at18.pot)} on their 18th birthday, or about ${gbp(at18Today)} in today's money.</p>
   <p>Then suppose they leave it alone and never add another penny. By 65 it could be about ${gbp(jisa65)}. Prices will have gone up a lot over 65 years, so that's more like ${gbp(jisa65Today)} in today's money, but it's still far more than the ${gbp(at18.paid)} you put in.</p>
   <p>You can pay up to £9,000 a year into a child's Junior ISA in 2026/27, and there's no tax on the growth. Only a parent or guardian can open one, but anyone can pay in, so it's a good answer when grandparents ask what to get. Bear in mind that the money belongs to the child. They can't take it out until they're 18, and after that it's theirs to spend as they like.</p>
+
+  <p>Try your own figures in our <a href="${L('uk/money/junior-isa-calculator/')}">Junior ISA calculator</a>, or read <a href="${L('uk/guides/junior-isa-explained/')}">Junior ISAs explained</a>.</p>
 
   <h2>Why it's never too late</h2>
   <p>If you're in your forties or fifties, it's easy to look at that table and feel you've missed it. You haven't. Ten years is still long enough for compounding to do something useful. Starting at 55, £100 a month could turn ${gbp(late[2])} into about ${gbp(late[3])} by 65. That's about ${gbp(late[3] - late[2])} you wouldn't have had.</p>
@@ -772,24 +775,18 @@ export const evGuide = guide({
 });
 
 // ---------- Lease, PCP or buy? (27 December 2026) ----------
-const CF = E.carFinance({ months: 36, milesYear: 10000, allowanceYear: 10000,
-  lease: { upfront: 2700, monthly: 300, payments: 35, fees: 0, excessPence: 10 },
-  pcp: { deposit: 3000, monthly: 330, payments: 36, fees: 10, excessPence: 10, balloon: 15000, value: 15500 },
-  buy: { price: 30000, borrow: 0, apr: 7, savingsPct: 4, value: 15500 } });
-const CF2 = E.carFinance({ months: 36, milesYear: 13000, allowanceYear: 10000,
-  lease: { upfront: 2700, monthly: 300, payments: 35, fees: 0, excessPence: 10 },
-  pcp: { deposit: 3000, monthly: 330, payments: 36, fees: 10, excessPence: 10, balloon: 15000, value: 15500 },
-  buy: { price: 30000, borrow: 0, apr: 7, savingsPct: 4, value: 15500 } });
+// Same example as the calculator page, from calculators5.mjs
+const CF = carEx(), CF2 = carEx({ milesYear: 13000 });
 
 export const financeGuide = guide({
   path: 'uk/guides/lease-pcp-or-buy-car-finance-explained/', crumb: 'Lease, PCP or buy?',
-  published: '2026-12-27', reviewed: '27 December 2026',
-  meta: '<span>Reviewed 27 December 2026</span><span>UK rules</span><span>Examples, not advice</span>',
+  published: '2026-12-27', reviewed: '30 December 2026',
+  meta: '<span>Reviewed 30 December 2026</span><span>UK rules</span><span>Examples, not advice</span>',
   title: 'Lease, PCP, HP or buy? Car finance explained, and where car finance claims stand | How Much Actually?',
   description: 'How leasing, PCP, hire purchase and buying outright really compare, the costs hidden in each, your right to hand a car back, and what the end of the FCA compensation scheme means for car finance claims.',
   h1: 'Lease, PCP or buy? Car finance explained',
   photo: 'photo-car-finance-1200', photoAlt: 'Car keys and a finance agreement on a kitchen table, with a car parked outside the window',
-  standfirst: `The monthly payment is the least useful number in a car deal. What matters is the total you pay over the time you have the car, minus anything you own at the end. On the same £30,000 car over three years, our example ranges from ${gbp(Math.min(CF.lease.total, CF.pcp.total, CF.buy.total))} to ${gbp(Math.max(CF.lease.total, CF.pcp.total, CF.buy.total))}.`,
+  standfirst: `The monthly payment is the least useful number in a car deal. What matters is the total you pay over the time you have the car, minus anything you own at the end. On the same £30,000 car over three years, our example ranges from ${gbp(Math.min(CF.lease.total, CF.pcp.total, CF.hp.total, CF.cash.total))} to ${gbp(Math.max(CF.lease.total, CF.pcp.total, CF.hp.total, CF.cash.total))}.`,
   body: (L) => `
   <h2>The four ways to pay</h2>
   <ul>
@@ -800,15 +797,16 @@ export const financeGuide = guide({
   </ul>
 
   <h2>A worked example</h2>
-  <p>Take a £30,000 car kept for 3 years and driven 10,000 miles a year. Lease: £2,700 upfront, then 35 payments of £300. PCP: £3,000 deposit, 36 payments of £330 and a £15,000 final payment. Buying: cash, with the car worth £15,500 at the end and savings earning 4%.</p>
-  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Total cost over 3 years: lease, PCP and buying</caption>
+  <p>Take a £30,000 car kept for 3 years and driven 10,000 miles a year. Lease: ${gbp(CAR_EX.lease.upfront)} upfront, then 35 payments of ${gbp(CAR_EX.lease.monthly)}. PCP: £3,000 deposit, 36 payments of ${gbp(CAR_EX.pcp.monthly)} and a £15,000 final payment, which is 7.4% APR, the average rate people with new cars reported in <a href="https://www.fca.org.uk/publication/external-research/motor-vehicle-finance-consumer-research.pdf" rel="noopener">research for the FCA</a>. Hire purchase: the same deposit and the same rate. The car is worth £15,500 at the end, and savings earn 4%. The lease price is our assumption, set at about what the car loses in value.</p>
+  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Total cost over 3 years: lease, PCP, hire purchase and cash</caption>
     <thead><tr><th scope="col" style="text-align:left">Over 3 years</th><th scope="col">10,000 miles a year</th><th scope="col">13,000 miles a year</th></tr></thead>
     <tbody>
       <tr><td style="text-align:left">Lease</td><td>${gbp(CF.lease.total)}</td><td>${gbp(CF2.lease.total)}</td></tr>
       <tr><td style="text-align:left">PCP</td><td>${gbp(CF.pcp.total)}</td><td>${gbp(CF2.pcp.total)}</td></tr>
-      <tr><td style="text-align:left">Buying with cash</td><td>${gbp(CF.buy.total)}</td><td>${gbp(CF2.buy.total)}</td></tr>
+      <tr><td style="text-align:left">Hire purchase</td><td>${gbp(CF.hp.total)}</td><td>${gbp(CF2.hp.total)}</td></tr>
+      <tr><td style="text-align:left">Buying with cash</td><td>${gbp(CF.cash.total)}</td><td>${gbp(CF2.cash.total)}</td></tr>
     </tbody></table>
-  <p>Buying loses ${gbp(CF.buy.depreciation)} in value plus about ${gbp(CF.buy.lostInterest)} in lost savings interest. With PCP, the car is worth a little more than the final payment, so paying it and keeping the car comes out slightly better than handing it back. Drive 3,000 miles a year more than the allowance and the lease picks up about ${gbp(CF2.lease.excess)} in excess mileage charges. PCP doesn't change here, because keeping the car avoids the mileage charge, and buying doesn't change in our sums (in real life, more miles would also lower what the car is worth).</p>
+  <p>Buying with cash loses ${gbp(CF.cash.depreciation)} in value plus about ${gbp(CF.cash.lostInterest)} in lost savings interest. Every total here counts that lost interest from the day each payment is made. With PCP, the car is worth a little more than the final payment, so paying it and keeping the car comes out slightly better than handing it back. Drive 3,000 miles a year more than the allowance and the lease picks up about ${gbp(CF2.lease.excess)} in excess mileage charges. PCP doesn't change here, because keeping the car avoids the mileage charge, and buying doesn't change in our sums (in real life, more miles would also lower what the car is worth).</p>
   <p class="hint">An example, not a quote. Real deals vary a lot, so put your own quotes for the same car over the same time into the calculator.</p>
 
   <h2>The costs that catch people out</h2>
@@ -839,11 +837,707 @@ export const financeGuide = guide({
   related: Object.assign(['lease-pcp-buy', 'car-cost-per-mile'], { heading: 'Work it out for yourself' })
 });
 
+// ---------- Energy Direct Debit ----------
+const DD_P = T_.next, DD_PREV = T_.current;
+const DD_TYP = E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices: DD_P, monthly: 0, balance: 0 });
+const DD_OLD = E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices: DD_PREV, monthly: 0, balance: 0 });
+const DD_EXG = E.directDebitCheck({ elecKwh: 2500, gasKwh: 9500, prices: DD_P, monthly: 150, balance: 80 });
+export const ddGuide = guide({
+  path: 'uk/guides/energy-direct-debit-gone-up/', crumb: 'Energy Direct Debit',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>Prices from Ofgem</span>',
+  title: 'Why has my energy Direct Debit gone up, and is it right? | How Much Actually?',
+  description: `How suppliers set your energy Direct Debit, why it rises with the price cap from 1 January 2027, how to check it's fair, how to challenge it and how to get credit back.`,
+  h1: 'Why has my energy Direct Debit gone up, and is it right?',
+  standfirst: `A typical home's bill on the energy price cap is about 26% higher from 1 January 2027, so many suppliers are raising Direct Debits. For a typical home, a fair payment at the new prices is about ${gbp(DD_TYP.fair)} a month, up from about ${gbp(DD_OLD.fair)} at October to December prices. Here's how to check whether yours is right, and what to do if it isn't.`,
+  photo: 'photo-energy-direct-debit-1200', photoAlt: 'A man at his kitchen table checking his energy account on his phone, with a smart meter display and a bill beside him',
+  body: (L) => `
+  <h2>The short answer</h2>
+  <p>A fair Direct Debit is roughly what you'll use over the next year, at today's prices, less any credit you already have (or plus any debt), split into 12. If your payment is well above that, ask your supplier to lower it. If it's below, it's better to pay a bit more now than to build up debt over winter.</p>
+
+  <h2>Why it's going up now</h2>
+  <p>There are usually three reasons, and often more than one applies:</p>
+  <ul>
+    <li><strong>Prices have risen.</strong> On the price cap, electricity goes from ${DD_PREV.electricity.unit}p to ${DD_P.electricity.unit}p per kWh and gas from ${DD_PREV.gas.unit}p to ${DD_P.gas.unit}p from 1 January 2027 (GB average, Direct Debit). Your supplier will often review your payment around a price change. Our guide to <a href="${L('uk/guides/january-2027-energy-price-cap/')}">January's price rise</a> explains it in full.</li>
+    <li><strong>Your account is in debit.</strong> If you owe money, your supplier will usually spread it over the next 12 months, on top of what you're using.</li>
+    <li><strong>Your supplier expects you to use more.</strong> If it's working from estimated readings, it may be guessing high. A meter reading fixes that.</li>
+  </ul>
+
+  <h2>Being in debit in winter is normal</h2>
+  <p>Most homes use far more energy from November to March, but a Direct Debit is the same every month. So a well-set payment builds up credit in summer and uses it in winter. That means a small debit in February, or a credit balance in September, doesn't on its own mean your payment is wrong. What matters is where you'd be after a full year.</p>
+
+  <h2>How to check yours in five minutes</h2>
+  <ol>
+    <li><strong>Find your yearly use</strong> in kWh, on your annual statement or in your supplier's app. Ofgem's typical home uses 2,500 kWh of electricity and 9,500 kWh of gas.</li>
+    <li><strong>Note your balance</strong> today, and whether it's in credit or debit.</li>
+    <li><strong>Note your prices</strong>, the unit rates and daily standing charges, from your bill. On a fixed deal these won't change until it ends.</li>
+    <li><strong>Put them into our <a href="${L('uk/home-energy/energy-direct-debit-checker/')}">Direct Debit checker</a>.</strong> It works out a fair monthly payment and where your account would be after 12 more months at what you pay now.</li>
+  </ol>
+  <p>For example, a typical home paying £150 a month with £80 in credit should be paying about ${gbp(DD_EXG.fair)} at January's prices. At £150 it would end the year about ${gbp(-DD_EXG.yearEnd)} in debt.</p>
+
+  <h2>What the rules say</h2>
+  <p>Ofgem expects suppliers to base Direct Debits on accurate, up-to-date information, including your meter readings, and to set them so that any credit or debit is brought back towards zero over the next 12 months. Your supplier should explain how it worked out your payment if you ask.</p>
+  <p>If you've built up more credit than you need, you can ask for it back, and your supplier must refund it promptly. Keeping a modest buffer going into winter can still make sense.</p>
+
+  <h2>If you think it's too high</h2>
+  <ul>
+    <li><strong>Send a meter reading</strong>, with a photo, so your supplier isn't working from an estimate. A smart meter should do this for you; check it's sending readings.</li>
+    <li><strong>Ask how it was worked out.</strong> Ask for the yearly use and prices it used, and compare them with your own.</li>
+    <li><strong>Ask for a lower amount</strong> in the app or by phone, showing your own sums. Suppliers can refuse if your figure wouldn't cover what you use.</li>
+    <li><strong>Complain if it isn't sorted.</strong> Use your supplier's complaints process. After 8 weeks, or if you get a final answer you're unhappy with, you can go to the Energy Ombudsman for free.</li>
+  </ul>
+  <p>Don't cancel the Direct Debit to get round it. You'll usually lose the Direct Debit price, which is lower than paying on receipt of a bill, and you'll still owe what you use.</p>
+
+  <h2>If you're struggling to pay</h2>
+  <p>Contact your supplier before you fall behind and ask about a payment plan or any hardship support. Suppliers must take your ability to pay into account. Citizens Advice can help for free.</p>`,
+  sources: ext('https://www.ofgem.gov.uk/decision/direct-debit-market-compliance-review-progress-update', 'Ofgem: Direct Debit compliance review (balances returned towards zero over 12 months)') + ext('https://www.ofgem.gov.uk/sites/default/files/2024-03/Customer%20credit%20balance%20explanatory%20note.pdf', 'Ofgem: customer credit balances, Direct Debits based on accurate information') + ext('https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027', 'Ofgem: changes to the price cap, 1 January to 31 March 2027') + ext('https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges', 'Ofgem: price cap unit rates and standing charges') + ext('https://www.energyombudsman.org/', 'Energy Ombudsman') + ext('https://www.citizensadvice.org.uk/consumer/energy/energy-supply/', 'Citizens Advice: energy supply help'),
+  related: Object.assign(['energy-direct-debit', 'energy-bill-increase'], { heading: 'Work it out for your home' })
+});
+
+// ---------- Budget ----------
+const BUD_EX = E.budget({
+  income: [{ amount: 2400, per: 'month' }, { amount: 1650, per: 'month' }],
+  spend: [
+    { group: 'Home', amount: 1800, per: 'month', label: 'Rent or mortgage' }, { group: 'Home', amount: 175, per: 'month', label: 'Council tax' }, { group: 'Home', amount: Math.round(DD_TYP.fair), per: 'month', label: 'Gas and electricity' },
+    { group: 'Food', amount: 110, per: 'week', label: 'Food shopping' }, { group: 'Getting around', amount: 650, per: 'year', label: 'Car insurance' }, { group: 'Getting around', amount: 160, per: 'month', label: 'Fuel' },
+    { group: 'Treats', amount: 1800, per: 'year', label: 'Holidays' }, { group: 'Treats', amount: 600, per: 'year', label: 'Christmas and birthdays' }, { group: 'Treats', amount: 65, per: 'month', label: 'Subscriptions' }
+  ]
+});
+const YEARLY = 650 + 1800 + 600;
+export const budgetGuide = guide({
+  path: 'uk/guides/how-to-make-a-budget/', crumb: 'How to make a budget',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>About 5 minutes to read</span>',
+  title: 'How to make a budget that actually works (UK) | How Much Actually?',
+  description: 'A simple way to budget: work from take-home pay, turn every bill into a monthly figure, plan for the yearly ones, and cut the big three before the small stuff. With a free budget planner.',
+  h1: 'How to make a budget that actually works',
+  standfirst: "Budgets usually go wrong in one of two ways: they miss the bills that only come once a year, or they try to cut lots of small things instead of a few big ones. Here's a way of doing it that avoids both, and takes about half an hour.",
+  photo: 'photo-budget-planner-1200', photoAlt: 'A couple at their dining table working through their budget with a notebook, calculator and laptop',
+  body: (L) => `
+  <h2>1. Start with what actually reaches your account</h2>
+  <p>Use your take-home pay, after tax, National Insurance, pension and any student loan, not your salary. Add Child Benefit, other benefits and anything else that comes in regularly. If your pay varies, use a typical month, not your best one. Not sure of the figure? Our <a href="${L('uk/money/take-home-pay-calculator/')}">take-home pay calculator</a> works it out.</p>
+
+  <h2>2. Get your real spending from your bank statements</h2>
+  <p>Go through the last two or three months of statements and list every regular payment: Direct Debits, standing orders, card subscriptions, and the rough amount you spend on food and fuel. People who guess usually come in low. Most find at least one subscription or payment they'd forgotten about.</p>
+
+  <h2>3. Turn everything into the same period</h2>
+  <p>Bills come weekly, monthly, quarterly and yearly, so put them all on the same footing. A month is easiest, because most pay and bills are monthly. A weekly amount times 52 and divided by 12 gives the monthly figure (it's not times 4, which leaves out about one month a year). A yearly bill divided by 12 is what to set aside each month.</p>
+
+  <h2>4. Don't forget the yearly bills</h2>
+  <p>This is where most budgets go wrong. Car insurance, the TV licence, holidays, Christmas and birthdays don't show up every month, so they're easy to leave out, and then they arrive as a shock. In our example below they add up to ${gbp(YEARLY)} a year, or ${gbp(YEARLY / 12)} a month that needs putting aside. A separate savings pot for them, topped up each payday, takes the sting out.</p>
+
+  <h2>5. Look at the biggest three costs first</h2>
+  <p>For most homes the biggest costs are housing, food and energy or the car. A small saving on one of those usually beats cancelling lots of little things. Ask, for each one: am I on the best deal I can get, and is there a cheaper way to get the same thing? For example, check your <a href="${L('uk/home-energy/energy-direct-debit-checker/')}">energy Direct Debit is right</a>, look at your <a href="${L('uk/money/council-tax-band-checker/')}">council tax band</a>, and see <a href="${L('uk/money/subscription-cost-calculator/')}">which subscriptions you could cancel</a>.</p>
+
+  <h2>A worked example</h2>
+  <p>A couple taking home £2,400 and £1,650 a month, renting for £1,800, with a car and a typical energy bill. Every figure here is an example, not an average.</p>
+  <table class="period-table num" style="max-width:560px"><caption class="sr-only">Example monthly budget</caption>
+    <thead><tr><th scope="col" style="text-align:left">A month</th><th scope="col">Amount</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left">Comes in</td><td>${gbp(BUD_EX.income)}</td></tr>
+      ${Object.entries(BUD_EX.groups).map(([g, v]) => `<tr><td style="text-align:left">${g}</td><td>${gbp(v)}</td></tr>`).join('')}
+      <tr class="total-row"><td style="text-align:left">Left over</td><td>${gbp(BUD_EX.left)}</td></tr>
+    </tbody></table>
+  <p>Food at £110 a week is ${gbp(110 * 52 / 12)} a month, not £440. And the three yearly bills alone need ${gbp(YEARLY / 12)} a month. Leave them out and this couple would think they had ${gbp(BUD_EX.left + YEARLY / 12)} spare, and be caught out in the summer.</p>
+
+  <h2>What about rules like 50/30/20?</h2>
+  <p>The 50/30/20 rule says spend about half your take-home pay on needs, 30% on wants and 20% on saving or paying off debt. It's a useful sense check, but for many people in the UK, housing alone takes more than half their pay. Don't feel you've failed if your numbers don't fit. What matters is that more comes in than goes out, and that you know where it goes.</p>
+
+  <h2>If it doesn't add up</h2>
+  <p>If you're spending more than comes in, start with the biggest costs, and check you're getting all the help you're entitled to: a benefits check takes ten minutes on MoneyHelper. If you're behind on bills or borrowing to get by, free, confidential debt advice from MoneyHelper, StepChange or Citizens Advice can help, and it's worth talking to them early.</p>
+
+  <h2>Do it now</h2>
+  <p>Our <a href="${L('uk/money/budget-planner/')}">budget planner</a> does the sums for you. Put in each amount the way you pay it, weekly, monthly or yearly, and it turns everything into a monthly figure and shows your three biggest costs. Nothing you type is saved or sent anywhere.</p>`,
+  sources: ext('https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner', 'MoneyHelper: budget planner and budgeting help') + ext('https://www.moneyhelper.org.uk/en/benefits/benefits-calculator', 'MoneyHelper: benefits calculator') + ext('https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator', 'MoneyHelper: free debt advice locator') + ext('https://www.stepchange.org/', 'StepChange: free debt advice') + ext('https://www.citizensadvice.org.uk/debt-and-money/', 'Citizens Advice: debt and money'),
+  related: Object.assign(['budget-planner', 'take-home-pay'], { heading: 'Work it out for yourself' })
+});
+
+// ---------- £100 Household Energy Payment ----------
+export const epGuide = guide({
+  path: 'uk/guides/100-household-energy-payment/', crumb: '£100 energy payment',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>England</span><span>From gov.uk</span>',
+  title: '£100 Household Energy Payment 2027: who gets it, when and how | How Much Actually?',
+  description: 'About 20 million homes in England get a one-off £100 from 4 January 2027. Who qualifies, how it is paid, the 1 March bank details deadline, and what to do if you are in band E to H.',
+  h1: 'The £100 energy payment: who gets it, and when',
+  standfirst: "About 20 million homes in England, roughly 4 in every 5, get a one-off £100 towards energy bills from 4 January 2027. Most people won't need to do anything. Here's who qualifies, how it's paid, and what to do if you miss out.",
+  photo: 'photo-energy-payment-1200', photoAlt: 'A woman in her kitchen checking her phone, with a smart meter display and a bill on the worktop',
+  body: (L) => `
+  <h2>Who gets it</h2>
+  <p>Your household gets £100 if your home is in council tax band A, B, C or D, and it's your main home on 4 January 2027. That's it. It doesn't matter how old you are, what you earn, or how you heat your home, so homes on heating oil qualify too.</p>
+  <ul>
+    <li><strong>One payment per home.</strong> If two of you share the council tax bill, one of you gets it.</li>
+    <li><strong>Only your main home.</strong> Second homes and empty homes don't qualify, and owning two homes in bands A to D still means one payment.</li>
+    <li><strong>You don't have to pay council tax.</strong> Homes where everyone is a student, or where council tax support takes the bill to zero, still qualify in bands A to D.</li>
+    <li><strong>Shared houses.</strong> If you rent a room and your landlord pays the council tax, nobody in the house gets the main payment.</li>
+  </ul>
+  <p>Not sure of your band? It's on your council tax bill, or you can look it up on gov.uk. Our <a href="${L('uk/home-energy/100-energy-payment-checker/')}">£100 payment checker</a> takes four quick questions.</p>
+
+  <h2>How you'll be paid</h2>
+  <ul>
+    <li><strong>If you pay council tax by Direct Debit</strong>, your council should pay the £100 straight into that account from 4 January. You don't need to apply.</li>
+    <li><strong>If you pay another way</strong>, your council will write asking for your bank details. Councils must also offer a way to do it if you can't go online.</li>
+    <li><strong>If you don't send your details by 1 March 2027</strong>, the council can put the £100 on your council tax account as a credit instead. You can ask for it back if you'd rather have the money.</li>
+  </ul>
+  <p>Every eligible home should get a letter in January. Most payments are expected by 31 March, and it shows on bank statements as GOV ENERGY PAYMENT. The £100 isn't taxable, you don't need to tell HMRC, and it doesn't count as income for benefits.</p>
+
+  <h2>Watch out for scams</h2>
+  <p>A payment that needs your bank details is an easy target. Only give them through your council's own website or the letter it sends you. If you get a text, email or call asking for them, don't reply: contact your council directly using the details on its website or your bill.</p>
+
+  <h2>If you're in band E to H</h2>
+  <p>You won't get the main payment. Councils have a £100 million fund to help households who struggle with energy bills but don't qualify, for example low-income, disabled or older people in bigger homes, tenants in shared houses, and some households using heating oil. Each council sets its own rules and should publish them by 12 February 2027, so check your council's website then.</p>
+  <p>Challenging your band now won't help with this payment. It's your band on 4 January 2027 that counts, even if a change is later backdated. If you do think your band is wrong, our <a href="${L('uk/guides/wrong-council-tax-band/')}">council tax band guide</a> explains how to check safely.</p>
+
+  <h2>Wales, Scotland and Northern Ireland</h2>
+  <p>The payment is for England. The Welsh and Scottish governments have said they'll provide something similar, with details in their own budgets. Northern Ireland isn't covered by this scheme.</p>
+
+  <h2>Put it in context</h2>
+  <p>The £100 arrives just as prices under the energy price cap go up. A typical home's bill is about 26% higher from 1 January 2027, so £100 covers a bit over two weeks of a typical energy bill at the new prices. It's worth checking your <a href="${L('uk/home-energy/energy-direct-debit-checker/')}">Direct Debit is set right</a> too, and our guide to <a href="${L('uk/guides/january-2027-energy-price-cap/')}">January's price rise</a> explains what's changing.</p>`,
+  sources: ext('https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households', 'gov.uk: Household Energy Payment 2027, factsheet for households') + ext('https://www.gov.uk/government/news/100-household-energy-payment-factsheet', 'gov.uk: £100 Household Energy Payment factsheet and questions') + ext('https://www.gov.uk/council-tax-bands', 'gov.uk: check your council tax band') + ext('https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027', 'Ofgem: price cap, 1 January to 31 March 2027'),
+  related: Object.assign(['energy-payment', 'energy-direct-debit'], { heading: 'Check your own' })
+});
+
+// ---------- Council tax band ----------
+const CTD = 2392; // average Band D in England, 2026-27 (MHCLG)
+const ctBand = (n) => Math.round(CTD * n / 9);
+const CT_EX = E.councilTaxBand({ value: 250000, region: 'nw' });
+export const ctGuide = guide({
+  path: 'uk/guides/wrong-council-tax-band/', crumb: 'Wrong council tax band?',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>England, Wales and Scotland</span>',
+  title: 'Are you in the wrong council tax band? How to check and challenge it | How Much Actually?',
+  description: 'Council tax bands still use 1991 values (2003 in Wales). How to tell if yours is wrong, the evidence the Valuation Office accepts, the risk of going up a band, and how refunds work.',
+  h1: 'Are you in the wrong council tax band?',
+  standfirst: `Council tax bands in England and Scotland are still based on what homes were worth on 1 April 1991, and in Wales on 1 April 2003. Some homes were put in the wrong band at the start and never moved. With the average Band D bill in England at ${gbp(CTD)} this year, being in Band E when you should be in D costs about ${gbp(ctBand(11) - CTD)} a year. Here's how to check, and how to challenge it safely.`,
+  photo: 'photo-council-tax-band-1200', photoAlt: 'A red-brick semi-detached house on a quiet street in autumn',
+  body: (L) => `
+  <h2>How bands work</h2>
+  <p>Every home is in a band, A to H in England and Scotland and A to I in Wales, based on what it would have sold for on the valuation date. Your council sets one Band D charge, and the other bands are a fixed share of it. In England, Band A pays six-ninths of Band D and Band H pays twice Band D.</p>
+  <table class="period-table num" style="max-width:620px"><caption class="sr-only">Council tax bands in England and what each pays</caption>
+    <thead><tr><th scope="col" style="text-align:left">England</th><th scope="col">Value on 1 April 1991</th><th scope="col">Average bill 2026-27</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left">A</td><td>Up to £40,000</td><td>${gbp(ctBand(6))}</td></tr>
+      <tr><td style="text-align:left">B</td><td>£40,001 to £52,000</td><td>${gbp(ctBand(7))}</td></tr>
+      <tr><td style="text-align:left">C</td><td>£52,001 to £68,000</td><td>${gbp(ctBand(8))}</td></tr>
+      <tr><td style="text-align:left">D</td><td>£68,001 to £88,000</td><td>${gbp(CTD)}</td></tr>
+      <tr><td style="text-align:left">E</td><td>£88,001 to £120,000</td><td>${gbp(ctBand(11))}</td></tr>
+      <tr><td style="text-align:left">F</td><td>£120,001 to £160,000</td><td>${gbp(ctBand(13))}</td></tr>
+      <tr><td style="text-align:left">G</td><td>£160,001 to £320,000</td><td>${gbp(ctBand(15))}</td></tr>
+      <tr><td style="text-align:left">H</td><td>Over £320,000</td><td>${gbp(ctBand(18))}</td></tr>
+    </tbody></table>
+  <p class="hint">Bills are the England average Band D of ${gbp(CTD)} for 2026-27, shared out by the legal ratios. Your council's own charge will differ, from about £1,000 to over £2,700 at Band D.</p>
+  <p>Wales has nine bands from 2003 values (up to £44,000 for Band A, over £424,000 for Band I). Scotland has eight from 1991 values, but lower thresholds (up to £27,000 for Band A, over £212,000 for Band H).</p>
+
+  <h2>Signs your band might be wrong</h2>
+  <ul>
+    <li>Homes just like yours on the same street are in a lower band.</li>
+    <li>Your home was built or converted around 1991 to 1993 (2003 to 2005 in Wales), when banding was done quickly.</li>
+    <li>It was a flat or house that's been split up, merged or changed use, and the band was never looked at again.</li>
+    <li>Our <a href="${L('uk/money/council-tax-band-checker/')}">council tax band checker</a> puts it lower than your band, and not just by a whisker.</li>
+  </ul>
+  <p>Extensions and improvements don't count. Your band reflects the home as it was on the valuation date, and isn't changed by work you've done since until the home is sold.</p>
+
+  <h2>Check your neighbours first</h2>
+  <p>This is the single most useful step. Look up your street on <a href="https://www.gov.uk/council-tax-bands" rel="noopener">gov.uk</a> (England and Wales) or the <a href="https://www.saa.gov.uk/" rel="noopener">Scottish Assessors</a> site. If identical homes nearby, the same type, size, age and style, are in a lower band, you may have a case. If they're all in your band, you very probably don't.</p>
+
+  <h2>The risk: a challenge can put you up</h2>
+  <p>When the Valuation Office looks again, it can decide your home is in too low a band. Similar homes nearby can be looked at too. That's why you should only go ahead with good evidence.</p>
+
+  <h2>What evidence counts</h2>
+  <p>The Valuation Office asks for up to five similar homes in a lower band, in the same street or estate (or the same village in the countryside). Sale prices also help, if they're close to the valuation date: sales between April 1989 and March 1993 in England, or April 2001 and March 2005 in Wales. You can look up sale prices from 1995 on gov.uk.</p>
+  <p>Estimates from house price indexes or property websites don't count as strong evidence. That includes our checker, which uses Nationwide's regional averages. It's a good first test, but your challenge needs real homes and real sales.</p>
+
+  <h2>How to challenge</h2>
+  <p>In England and Wales, use the gov.uk online service. There are two routes:</p>
+  <ul>
+    <li><strong>A proposal</strong>, if you've been paying council tax at the home for less than 6 months, the band changed in the last 6 months, or the home or area has physically changed. A decision usually takes up to 4 months, and you can appeal to the Valuation Tribunal if you disagree.</li>
+    <li><strong>A band review</strong>, if you've been there longer and nothing has changed but you think the band is wrong. You'll need the evidence above. It can take up to 12 months, and there's no right of appeal.</li>
+  </ul>
+  <p>In Scotland, contact your local Assessor. Keep paying your current bill while it's looked at.</p>
+  <p>It's free. You don't need to pay a firm to do it for you.</p>
+
+  <h2>If you win</h2>
+  <p>The Valuation Office changes your band and tells your council, which revises your bill and pays back what you've overpaid. If the band was wrong from when you moved in, the refund can cover several years. For example, a D that should have been a C, at the England average, is about ${gbp(CTD - ctBand(8))} a year.</p>
+
+  <h2>What's happening in Wales</h2>
+  <p>A revaluation of Welsh homes had been due to take effect on 1 April 2028. In November 2026 the Welsh Government asked the Senedd to delay it to 1 April 2032. Until then, Welsh bands keep using 2003 values.</p>
+
+  <h2>Check yours</h2>
+  <p>Put what your home would sell for today and your area into our <a href="${L('uk/money/council-tax-band-checker/')}">council tax band checker</a>. For example, a home worth ${gbp(250000)} in the North West would have been worth roughly ${gbp(CT_EX.past)} in 1991, which is band ${CT_EX.band}. If yours is higher, check your neighbours' bands before you do anything else.</p>`,
+  sources: ext('https://www.gov.uk/challenge-council-tax-band', 'gov.uk: challenge your council tax band (routes, evidence, timescales, appeals)') + ext('https://www.gov.uk/council-tax-bands', 'gov.uk: check your council tax band') + ext('https://www.legislation.gov.uk/ukpga/1992/14/section/5', 'Local Government Finance Act 1992, section 5 (bands and ratios in England and Wales)') + ext('https://www.legislation.gov.uk/ukpga/1992/14/section/74', 'Local Government Finance Act 1992, section 74 (bands in Scotland)') + ext('https://www.gov.uk/government/statistics/council-tax-levels-set-by-local-authorities-in-england-2026-to-2027/council-tax-levels-set-by-local-authorities-in-england-2026-to-2027', 'MHCLG: council tax levels in England 2026 to 2027 (average Band D £2,392)') + ext('https://www.gov.wales/written-statement-laying-council-tax-revaluation-year-amendment-wales-order-2026', 'Welsh Government: revaluation date to move from 2028 to 2032, 24 November 2026') + ext('https://www.saa.gov.uk/', 'Scottish Assessors Association'),
+  related: Object.assign(['council-tax-band', 'budget-planner'], { heading: 'Work it out for your home' })
+});
+
+// ---------- Premium Bonds ----------
+const PB = E.PREMIUM_BONDS;
+const pct1 = (x) => (Math.round(x * 1000) / 10).toLocaleString('en-GB') + '%';
+const pct2 = (x) => (Math.round(x * 10000) / 100).toLocaleString('en-GB') + '%';
+const PB_ROWS = [1000, 5000, 10000, 20000, 50000].map((amount) => ({ amount, ...E.premiumBonds({ amount }) }));
+const PB_TOTAL = PB.prizes.reduce((t, [, n]) => t + n, 0);
+const jackpotOdds = (amount) => Math.round(1 / (amount * 12 / PB.odds * PB.prizes[0][1] / PB_TOTAL) / 1000) * 1000;
+const PB_1K = PB_ROWS[0], PB_10K = PB_ROWS[2], PB_50K = PB_ROWS[4];
+export const premiumBondsGuide = guide({
+  path: 'uk/guides/are-premium-bonds-worth-it/', crumb: 'Are Premium Bonds worth it?',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: `<span>Reviewed 28 December 2026</span><span>Prize rate ${pct2(PB.rate)}</span><span>From NS&amp;I</span>`,
+  title: "Are Premium Bonds worth it? What you'd really win | How Much Actually?",
+  description: `The Premium Bonds prize rate is ${pct2(PB.rate)}, but most people win less. See what a typical year brings with £1,000 to £50,000, how that compares with savings after tax, and who they suit.`,
+  h1: 'Are Premium Bonds worth it?',
+  standfirst: `They can be if you pay tax on your savings interest and have a fairly large amount to put in. If your interest is tax-free anyway, a good savings account or cash ISA will usually beat a typical year of prizes. The prize rate is ${pct2(PB.rate)}, but most people win less than that, and with ${gbp(1000)} the most likely result in a year is nothing at all.`,
+  photo: 'photo-premium-bonds-couple-1200', photoAlt: 'A couple on their sofa looking at their savings on a laptop, with a money jar and a notebook on the table',
+  body: (L) => `
+  <h2>Why most people win less than ${pct2(PB.rate)}</h2>
+  <p>Premium Bonds don't pay interest. Each £1 you put in is a Bond, and every month each Bond has a ${PB.odds.toLocaleString('en-GB')} to 1 chance of winning a prize, from £25 up to £1 million. The ${pct2(PB.rate)} is the size of the whole prize pot compared with all the money in Premium Bonds.</p>
+  <p>A slice of that pot goes on big prizes that hardly anyone wins. They push the average up without helping the typical person, in the same way that one millionaire walking into a pub raises the average wealth in the room. So it's better to look at a typical year.</p>
+
+  <h2>What a typical year looks like</h2>
+  <p>We ran 20,000 pretend people through a year of draws, using NS&amp;I's odds and the real mix of prizes from ${PB.draw}. "Typical" is the middle result: half of people win more, and half win less.</p>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">Typical Premium Bonds winnings in a year by amount held, against a savings account</caption>
+    <thead><tr><th scope="col" style="text-align:left">You have</th><th scope="col">Win nothing</th><th scope="col">Typical year</th><th scope="col">Savings at ${pct2(PB.savingsDefault / 100)}</th></tr></thead>
+    <tbody>${PB_ROWS.map((r) => `<tr><td style="text-align:left">${gbp(r.amount)}</td><td>${r.pNothing < 0.01 ? 'Under 1%' : Math.round(r.pNothing * 100) + '%'}</td><td>${gbp(r.median)}</td><td>${gbp(r.amount * PB.savingsDefault / 100)}</td></tr>`).join('')}</tbody></table>
+  <p class="hint">The savings column is before any tax, at ${pct2(PB.savingsDefault / 100)}, the rate on ${PB.savingsName} when we checked. Other banks may pay more.</p>
+  <p>With ${gbp(1000)}, more than half of people win nothing in a year. With ${gbp(10000)} you'd almost certainly win something, and a typical year brings about ${gbp(PB_10K.median)}. Even with the maximum ${gbp(PB.max)}, the typical year is about ${gbp(PB_50K.median)}, or ${pct1(PB_50K.median / PB.max)}.</p>
+
+  <h2>When they can beat a savings account</h2>
+  <p>Premium Bond prizes are free of tax. Savings interest might not be. Most basic rate taxpayers can earn £1,000 of interest a year before paying tax on it, higher rate taxpayers £500, and additional rate taxpayers nothing. At ${pct2(PB.savingsDefault / 100)}, you'd reach £1,000 of interest with about ${gbp(1000 / PB.savingsDefault * 100)} in savings.</p>
+  <p>Once you're over your allowance, the sums change. Take someone with ${gbp(PB.max)} in Premium Bonds and a typical year of ${gbp(PB_50K.median)}. To match that from a savings account where all the interest is taxed, a basic rate taxpayer would need a rate of about ${pct2(PB_50K.median / PB.max / 0.8)}, and a higher rate taxpayer about ${pct2(PB_50K.median / PB.max / 0.6)}.</p>
+  <p>The gap widens from 6 April 2027, when tax on savings interest goes up to 24%, 44% and 49%. Premium Bond prizes stay tax-free. Our <a href="${L('uk/guides/savings-tax-2027/')}">guide to the savings tax rise</a> explains who's affected.</p>
+
+  <h2>Try a cash ISA first</h2>
+  <p>If tax is your reason for looking at Premium Bonds, check whether you've used your ISA allowance. You can put up to £20,000 into ISAs this tax year, the interest is tax-free, and you know what you'll get. NS&amp;I's own Direct ISA was paying 4.05% when we checked, which is more than a typical year of Premium Bonds at any amount in our table.</p>
+
+  <h2>What are the chances of winning a million?</h2>
+  <p>Two people win £1 million every month. With ${gbp(1000)} in Premium Bonds for a whole year, the odds of being one of them are about 1 in ${jackpotOdds(1000).toLocaleString('en-GB')}. With the maximum ${gbp(PB.max)}, they're about 1 in ${jackpotOdds(PB.max).toLocaleString('en-GB')}. It does happen, but it isn't a reason to pick them on its own.</p>
+  <p>Every eligible Bond has the same chance in each draw, however old it is or wherever you live. People with more money in simply have more Bonds.</p>
+
+  <h2>Who they suit</h2>
+  <ul>
+    <li>You've used your ISA allowance and pay tax on your savings interest.</li>
+    <li>You have several thousand pounds or more to put in, so your winnings are less of a lottery from year to year.</li>
+    <li>You want your money backed by the Treasury in full. Bank and building society savings are protected up to £120,000 per person, per banking group.</li>
+    <li>You'd enjoy the monthly draw and wouldn't mind a year when you win less than you'd have earned in interest.</li>
+  </ul>
+  <p>They're a poor fit if you need a regular income from your savings, or you only have a small amount to put away and would rather see it grow steadily. And if you have debts on a credit card or overdraft, paying those off will nearly always save you more than any savings can earn.</p>
+
+  <h2>Check your own figures</h2>
+  <p>Our <a href="${L('uk/money/premium-bonds-calculator/')}">Premium Bonds calculator</a> shows a typical win, an unlucky year and a lucky one for the amount you have, against a savings account at any rate and after tax. We're not financial advisers, so treat it as a way of checking the sums.</p>`,
+  sources: ext('https://www.nsandi.com/products/premium-bonds', 'NS&amp;I: Premium Bonds, prize fund rate, odds and limits') + ext('https://www.nsandi.com/get-to-know-us/monthly-prize-allocation', 'NS&amp;I: how prizes are shared out, December 2026 draw') + ext('https://www.nsandi.com/products/direct-saver', 'NS&amp;I: Direct Saver rate') + ext('https://www.nsandi.com/products/direct-isa', 'NS&amp;I: Direct ISA rate') + ext('https://www.gov.uk/apply-tax-free-interest-on-savings', 'gov.uk: tax on savings interest and your allowance') + ext('https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances', 'gov.uk: Budget 2026 tax rates, including savings rates from April 2027'),
+  related: Object.assign(['premium-bonds', 'savings-tax'], { heading: 'Work it out for yourself' })
+});
+
+// ---------- Commuting by train ----------
+const CM = { weeks: 44, dayReturn: 30, weekly: 120, monthly: 460, annual: 4800, flexi: 190 };
+const CM_ROWS = [1, 2, 3, 4, 5].map((days) => { const o = E.commuteCost({ ...CM, days }).options, c = (k) => (o.find((x) => x.key === k) || {}).cost; return { days, day: c('day'), flexi: c('flexi'), annual: c('year'), best: o[0] }; });
+const CM_BREAK = CM.annual / CM.dayReturn;
+export const commuteGuide = guide({
+  path: 'uk/guides/season-ticket-or-flexi-season/', crumb: 'Season ticket or Flexi Season?',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>From National Rail and gov.uk</span>',
+  title: "Season ticket, Flexi Season or day tickets: what's cheapest? | How Much Actually?",
+  description: "How to work out the cheapest train ticket for the days you're really in the office, what's happening to rail fares in March 2027, and the refund rule that catches people out.",
+  h1: "Season ticket, Flexi Season or day tickets: what's cheapest for your commute?",
+  standfirst: "It mostly comes down to how many days a week you travel. One day usually means day tickets, two is what a Flexi Season is made for, and five means a full season ticket. Three and four are the ones to check, because the answer depends on your own fares. Here's how to work it out, and what we know so far about fares from March 2027.",
+  photo: 'photo-commute-1200', photoAlt: 'A commuter waiting on a station platform with her ticket as the train pulls in',
+  body: (L) => `
+  <h2>The tickets, in plain terms</h2>
+  <ul>
+    <li><strong>Day returns</strong> cost the most for each trip, but you only pay when you go.</li>
+    <li><strong>A Flexi Season</strong> gives you any 8 days of travel in 28 days, and costs at least 20% less than a monthly season ticket. You don't have to choose the days in advance.</li>
+    <li><strong>A weekly or monthly season</strong> covers as many trips as you like on your route, weekends included.</li>
+    <li><strong>An annual season</strong> is the cheapest way to travel every day, usually costing about the same as 40 weekly tickets, but you pay for the year up front.</li>
+  </ul>
+
+  <h2>A worked example</h2>
+  <p>Here's what a year costs for someone who travels ${CM.weeks} weeks of it. We've made up the fares to show how the sums work: a ${gbp(CM.dayReturn)} day return, a ${gbp(CM.flexi)} Flexi Season and an annual season at ${gbp(CM.annual)}.</p>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">Example yearly commuting cost by days a week and ticket type</caption>
+    <thead><tr><th scope="col" style="text-align:left">Days a week</th><th scope="col">Day returns</th><th scope="col">Flexi Season</th><th scope="col">Annual season</th></tr></thead>
+    <tbody>${CM_ROWS.map((r) => { const m = Math.min(r.day, r.flexi, r.annual), f = (v) => v === m ? `<strong>${gbp(v)}</strong>` : gbp(v); return `<tr><td style="text-align:left">${r.days}</td><td>${f(r.day)}</td><td>${f(r.flexi)}</td><td>${f(r.annual)}</td></tr>`; }).join('')}</tbody></table>
+  <p class="hint">The cheapest is in bold. For 3 or more days, the Flexi Season column adds day returns for the extra days.</p>
+  <p>On these fares a Flexi Season wins from two days to four, though by four days there's only ${gbp(CM_ROWS[3].annual - CM_ROWS[3].flexi)} a year in it, and the annual ticket would cover your weekends too. On your line it could flip at three.</p>
+
+  <h2>A quick sum for your own route</h2>
+  <p>Look up your fares on National Rail's season ticket calculator, then divide the annual price by the day return. In our example that's ${gbp(CM.annual)} divided by ${gbp(CM.dayReturn)}, which is ${CM_BREAK} days. If you'll travel more days than that in a year, the annual ticket beats day returns. Over ${CM.weeks} weeks it works out at about ${(Math.round(CM_BREAK / CM.weeks * 10) / 10).toLocaleString('en-GB')} days a week.</p>
+  <p>Do it with the days you really go in, not the days in your contract. Holidays, sick days, school plays and working from home when the trains are bad all bring the number down.</p>
+
+  <h2>Will fares go up in March 2027?</h2>
+  <p>It hasn't been announced yet, as far as we can find (28 December 2026). Regulated fares in England, which include most season tickets, have been frozen since March 2026, and National Rail says the freeze runs until March 2027. In the last rise before that, in March 2025, they went up by 4.6%.</p>
+  <p>If fares do rise, each 1% would add ${gbp(CM.annual / 100)} a year to a ${gbp(CM.annual)} season ticket. When you buy a season ticket you pay the price on the day, so renewing before any rise takes effect keeps the old price for as long as the ticket lasts. That's only worth doing if you're sure you'll keep commuting, because of the refund rule below. Scotland, Wales and Transport for London set their own fares.</p>
+
+  <h2>What about the 60p-a-mile cap?</h2>
+  <p>On 17 December 2026 the government said it will cap long-distance Anytime tickets at 60p a mile once Great British Railways starts, which is due in 2027. It could make a big difference if you go in now and then from a long way off: the government says the London to Bristol Anytime fare will halve. The announcement doesn't mention season tickets, so don't count on it for a daily commute.</p>
+
+  <h2>The refund rule that catches people out</h2>
+  <p>You can hand back a season ticket and get some money back, but not a simple share of what's left. The train company works out what you'd have paid for shorter tickets up to that day, takes it off, and may charge up to £10. Because an annual ticket is priced so much lower, that eats up the refund quickly. National Rail says an annual ticket may be worth nothing after 10 months and 12 days.</p>
+  <p>So if you might change jobs, move, or be asked to work from home, a monthly ticket or Flexi Season could be the safer choice even if it costs a little more.</p>
+
+  <h2>Ways to pay less</h2>
+  <ul>
+    <li><strong>Ask about a season ticket loan.</strong> Many employers will buy the annual ticket and take it back from your pay over the year, with no interest.</li>
+    <li><strong>Use a railcard on day returns.</strong> Most railcards don't work on season tickets or Flexi Seasons, but they can cut the cost of day tickets. Check the times, as some don't apply in the morning peak.</li>
+    <li><strong>Go in later if you can.</strong> An Off-Peak return on a couple of days a week can beat every other option.</li>
+    <li><strong>In London, compare contactless.</strong> Flexi Seasons aren't sold for trips entirely within zones 1 to 6. Pay as you go has a weekly cap, so from Monday to Sunday it won't cost more than a 7-day Travelcard.</li>
+    <li><strong>Claim when trains are late.</strong> You can claim Delay Repay on season tickets and Flexi Seasons too. It's easy to forget, and it adds up over a year.</li>
+  </ul>
+
+  <h2>Check yours</h2>
+  <p>Put your own fares and days into our <a href="${L('uk/car/train-commute-cost-calculator/')}">train commute calculator</a> and it'll show the cheapest ticket and what each day in the office costs. Thinking about a job with a longer trip? Our <a href="${L('uk/money/is-a-new-job-worth-it/')}">new job calculator</a> sets the travel against the extra pay.</p>`,
+  sources: ext('https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/flexi-season-tickets/', 'National Rail: Flexi Season tickets') + ext('https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/season-tickets/', 'National Rail: season tickets, refunds and London travel') + ext('https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/season-ticket-calculator/', 'National Rail: season ticket calculator') + ext('https://www.nationalrail.co.uk/faresfreeze/', 'National Rail: fares frozen in England until March 2027') + ext('https://www.bbc.co.uk/news/articles/cwygx71g3n7o', 'BBC News: rail fares to be frozen, and the March 2025 rise') + ext('https://www.gov.uk/government/news/pms-10-year-plan-for-britain-end-to-rip-off-rail-fares-and-free-bus-travel-for-16-and-17-year-olds-17-december-2026', 'gov.uk: 60p-a-mile cap on long-distance Anytime fares, 17 December 2026'),
+  related: Object.assign(['commute', 'new-job'], { heading: 'Work it out for your commute' })
+});
+
+// ---------- Maternity pay ----------
+const MT = E.MATERNITY;
+const MT_ROWS = [24000, 32000, 45000].map((salary) => ({ salary, ...E.maternityPay({ salary, pensionPct: 5, leaveWeeks: 39 }) }));
+const MT32 = MT_ROWS[1], MT_YEAR = E.maternityPay({ salary: 32000, pensionPct: 5, leaveWeeks: 52 });
+export const maternityGuide = guide({
+  path: 'uk/guides/maternity-pay-explained/', crumb: 'Maternity pay explained',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: `<span>Reviewed 28 December 2026</span><span>Tax year ${E.TAX.year}</span><span>From gov.uk</span>`,
+  title: "Maternity pay explained: what you'll get and how to plan for the drop | How Much Actually?",
+  description: `How Statutory Maternity Pay works, what it leaves you with after tax, who qualifies, the dates to tell your employer, and how to plan for the months when your pay falls to £${MT.flat} a week.`,
+  h1: "Maternity pay: what you'll get, and how to plan for the drop",
+  standfirst: `By law, most employees get 90% of their pay for 6 weeks, then £${MT.flat} a week for 33 weeks, then nothing if they take the full year. On a ${gbp(32000)} salary, that takes you from about ${gbp(MT32.normalNetMonth)} a month after tax to about ${gbp(MT32.phases[1].netMonth)}. It's a big drop, but it's one you can see coming, and your employer may pay more.`,
+  photo: 'photo-baby-costs-1200', photoAlt: 'Parents on the sofa with their newborn, a bottle, nappies and a notebook on the table',
+  body: (L) => `
+  <h2>What you'll have each month</h2>
+  <p>Statutory Maternity Pay (SMP) is paid through your wages, so tax and National Insurance come off as usual. This is roughly what's left each month if your employer pays only the legal minimum and you pay 5% into a pension.</p>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">Monthly take-home pay on Statutory Maternity Pay by salary</caption>
+    <thead><tr><th scope="col" style="text-align:left">Salary</th><th scope="col">Normal month</th><th scope="col">Weeks 1 to 6</th><th scope="col">Weeks 7 to 39</th></tr></thead>
+    <tbody>${MT_ROWS.map((r) => `<tr><td style="text-align:left">${gbp(r.salary)}</td><td>${gbp(r.normalNetMonth)}</td><td>${gbp(r.phases[0].netMonth)}</td><td>${gbp(r.phases[1].netMonth)}</td></tr>`).join('')}</tbody></table>
+  <p>From week 7, everyone in the table gets the same amount, so the more you earn, the further you fall. Over 39 weeks, someone on ${gbp(32000)} takes home about ${gbp(MT32.drop)} less than if they'd been at work. If they take the full 52 weeks, the last 13 are unpaid and the gap grows to about ${gbp(MT_YEAR.drop)}.</p>
+  <p>The weekly rate is due to go up to £201.11 in April 2027, so if your leave runs past then, those weeks will be a little better.</p>
+
+  <h2>Check what your employer pays first</h2>
+  <p>Many employers pay more than the minimum, for example some weeks at full pay and then some at half. It'll be in your contract or staff handbook, or you can ask HR without giving a reason. Look for two things: how long you need to have worked there, and whether you'd have to pay any of the extra back if you don't return.</p>
+
+  <h2>Who gets Statutory Maternity Pay</h2>
+  <p>You need to have worked for the same employer without a break for at least 26 weeks, up to and into the 15th week before the week your baby is due. You also need to earn at least £129 a week on average. That's going up to £133 in April 2027.</p>
+  <p>If you've not been there long enough, you still get the time off. Employees can take up to 52 weeks of maternity leave from their first day in a job.</p>
+
+  <h2>If you don't qualify, look at Maternity Allowance</h2>
+  <p>This is for people who are self-employed, have changed jobs recently or have stopped working. You need to have been employed or self-employed for at least 26 of the 66 weeks before your baby is due. If you were employed, it's £${MT.flat} a week or 90% of your average earnings, whichever is less, for up to 39 weeks. If you're self-employed, it's between £27 and £${MT.flat} a week, depending on your National Insurance. You claim it from the government on gov.uk, and your employer isn't involved.</p>
+  <p>If you get Universal Credit, it goes down by the same amount as your Maternity Allowance, so use a benefits calculator before you plan around it.</p>
+
+  <h2>Dates to put in your diary</h2>
+  <ul>
+    <li><strong>15 weeks before you're due:</strong> the latest you should tell your employer you're pregnant, when the baby is due and when you want to start your leave.</li>
+    <li><strong>28 days before you want your pay to start:</strong> ask for Statutory Maternity Pay. You'll also need to give proof, normally the MATB1 certificate from your midwife or doctor.</li>
+    <li><strong>11 weeks before you're due:</strong> usually the earliest your leave can start.</li>
+    <li><strong>48 hours after you register the birth:</strong> you can claim Child Benefit. It can only be backdated 3 months, so don't leave it.</li>
+    <li><strong>8 weeks before you go back:</strong> the notice you need to give if you want to change your return date.</li>
+  </ul>
+
+  <h2>Money that helps fill the gap</h2>
+  <ul>
+    <li><strong>Child Benefit</strong> is £${MT.childBenefit} a week for your first child, which is about ${gbp(MT.childBenefit * 52 / 12)} a month, and £${MT.childBenefitExtra.toFixed(2)} for each one after that. If either parent's income is over ${gbp(MT.hicbcFrom)}, some of it is paid back in tax, and all of it from ${gbp(MT.hicbcTo)}. It's still worth making a claim, because it gives the parent at home National Insurance credits towards their State Pension.</li>
+    <li><strong>Holiday</strong> keeps building up while you're off. Tacked on to the end of your leave, it can replace some of the unpaid weeks with full pay.</li>
+    <li><strong>Keeping in touch days</strong> let you work up to 10 days without ending your maternity pay, if you and your employer both want to. Agree what you'll be paid before you go in.</li>
+    <li><strong>Sharing the leave</strong> can help if your partner earns less than you or their employer pays more. You can split up to 50 weeks of leave and 37 weeks of pay between you.</li>
+    <li><strong>The Sure Start Maternity Grant</strong> is a one-off £500, usually for a first child, if you already get certain benefits. Claim within 6 months of the birth. Scotland has its own Pregnancy and Baby Payment instead.</li>
+  </ul>
+
+  <h2>How to plan for it</h2>
+  <p>Work out the shortfall in your lowest month, then multiply it by the number of months. On ${gbp(32000)}, that's about ${gbp(MT32.normalNetMonth - MT32.phases[1].netMonth)} a month from week 7. Then look at it from both ends: what you could put aside before the baby comes, and which bills you could bring down before your pay does. Our <a href="${L('uk/money/budget-planner/')}">budget planner</a> is a good place to start.</p>
+  <p>It's a good idea to look ahead to childcare too, since it can cost more than you'd expect in the first few months back. Our <a href="${L('uk/guides/what-nursery-really-costs/')}">nursery guide</a> explains the free hours and when they start.</p>
+
+  <h2>Your job while you're away</h2>
+  <p>If you take 26 weeks or less, you have the right to come back to the same job. If you take longer, it should be the same job or, if that isn't possible, a similar one on terms at least as good. You're still entitled to pay rises while you're off. If your role is made redundant, your employer has to offer you a suitable alternative job if there is one, and that protection lasts until 18 months after the birth.</p>
+
+  <h2>See your own months</h2>
+  <p>Our <a href="${L('uk/money/maternity-pay-calculator/')}">maternity pay calculator</a> works out each stage of your leave after tax, including your employer's scheme, Child Benefit and your partner's pay, against your usual bills.</p>`,
+  sources: ext('https://www.gov.uk/maternity-pay-leave/pay', 'gov.uk: Statutory Maternity Pay') + ext('https://www.gov.uk/maternity-pay-leave/eligibility', 'gov.uk: who qualifies') + ext('https://www.gov.uk/maternity-pay-leave/how-to-claim', 'gov.uk: how to claim, and the notice to give') + ext('https://www.gov.uk/maternity-allowance', 'gov.uk: Maternity Allowance') + ext('https://www.gov.uk/employee-rights-when-on-leave', 'gov.uk: your rights during leave, keeping in touch days and redundancy') + ext('https://www.gov.uk/shared-parental-leave-and-pay', 'gov.uk: Shared Parental Leave and Pay') + ext('https://www.gov.uk/child-benefit', 'gov.uk: Child Benefit') + ext('https://www.gov.uk/sure-start-maternity-grant', 'gov.uk: Sure Start Maternity Grant') + ext('https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028', 'gov.uk: benefit rates 2027 to 2028') + ext('https://sdworx-payhr.co.uk/2026/11/26/statutory-parental-leave-rates-for-april-2027-confirmed/', 'SD Worx: statutory parental pay rates from April 2027'),
+  related: Object.assign(['baby-costs', 'nursery'], { heading: 'Work it out for your family' })
+});
+
+// ---------- Redundancy ----------
+const RD = E.REDUNDANCY;
+const RD_ROWS = [[24, 3, 450], [35, 6, 600], [45, 10, 650], [52, 20, 900]].map(([age, years, weeklyPay]) => ({ age, years, weeklyPay, ...E.redundancyPay({ age, years, weeklyPay }) }));
+const RD45 = RD_ROWS[2];
+export const redundancyGuide = guide({
+  path: 'uk/guides/made-redundant-what-youre-owed/', crumb: 'Made redundant',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>England, Wales and Scotland</span><span>From gov.uk and Acas</span>',
+  title: "Made redundant? What you're owed and what to do first | How Much Actually?",
+  description: `What you're owed if you're made redundant: statutory pay up to ${gbp(RD.weekCap * 30)}, notice, holiday and what's taxed, plus your rights, the deadlines and what you can claim.`,
+  h1: "Made redundant? What you're owed, and what to do first",
+  standfirst: "If you've just been told your job is at risk, it's a horrible thing to have to deal with, and you don't have to sort it all today. Start with the money. You should get your notice and any holiday you're owed, and if you've been there at least 2 years, redundancy pay on top. Here's how to check the figures, and what to do next.",
+  photo: 'photo-redundancy-pay-1200', photoAlt: 'A man at his dining table reading a letter, with a laptop and his glasses beside him',
+  body: (L) => `
+  <h2>The money you should get</h2>
+  <p>There are up to four parts to it, and it's worth checking each one separately:</p>
+  <ul>
+    <li><strong>Statutory redundancy pay</strong>, if you're an employee with at least 2 years' service. This is the legal minimum.</li>
+    <li><strong>Extra redundancy pay</strong>, if your contract or your employer offers more than the minimum. Many do.</li>
+    <li><strong>Notice pay.</strong> You either work your notice and are paid as normal, or you're paid instead of working it. By law it's at least a week if you've been there between a month and 2 years, then a week for each full year, up to 12 weeks. Your contract may give you more.</li>
+    <li><strong>Holiday</strong> you've built up and not taken, plus any wages, overtime or bonus you're owed.</li>
+  </ul>
+
+  <h2>How statutory redundancy pay is worked out</h2>
+  <p>For each full year you've worked there, you get half a week's pay for years when you were under 22, a week's pay from 22 to 40, and a week and a half from 41. Only your last ${RD.maxYears} years count, and a week's pay is capped at £${RD.weekCap}. That makes the most anyone can get ${gbp(RD.weekCap * 30)}.</p>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">Examples of statutory redundancy pay and minimum notice</caption>
+    <thead><tr><th scope="col" style="text-align:left">Age and service</th><th scope="col">Weekly pay</th><th scope="col">Redundancy pay</th><th scope="col">Weeks of notice</th></tr></thead>
+    <tbody>${RD_ROWS.map((r) => `<tr><td style="text-align:left">${r.age}, with ${r.years} years</td><td>${gbp(r.weeklyPay)}</td><td>${gbp(r.statutory)}</td><td>${r.noticeWeeks}</td></tr>`).join('')}</tbody></table>
+  <p>The person on ${gbp(RD_ROWS[3].weeklyPay)} a week is held back by the cap. Notice isn't capped in the same way: it's based on what you really earn. For the 45-year-old, ${RD45.noticeWeeks} weeks' notice is worth another ${gbp(RD45.noticePay)} before tax.</p>
+  <p>These figures are for people made redundant on or after ${RD.capFrom}. The cap usually changes each April. Northern Ireland has its own.</p>
+
+  <h2>What's taxed and what isn't</h2>
+  <p>The first ${gbp(RD.taxFree)} of redundancy pay is tax-free, counting statutory and any extra together. You pay Income Tax on anything above that, but not National Insurance.</p>
+  <p>Notice pay, holiday pay, wages and bonuses are taxed like normal pay. There's one trap: if you leave without working your full notice, part of any extra redundancy payment can be treated as notice pay and taxed, even if the total is under ${gbp(RD.taxFree)}. Your employer has to work this out, so ask for it in writing.</p>
+
+  <h2>Your rights before it's final</h2>
+  <ul>
+    <li><strong>You should be consulted.</strong> Your employer has to talk to you about why it's happening and whether there's another way. If 20 or more people are going, there are stricter rules, and it has to start at least 30 days before anyone leaves (45 days for 100 or more).</li>
+    <li><strong>You should be considered for other jobs there.</strong> If you're offered one, you can try it for 4 weeks. If it isn't right, say so before the 4 weeks are up and you keep your redundancy pay. Turning down a suitable job without a good reason can lose you your redundancy pay.</li>
+    <li><strong>You can take time off to look for work</strong> if you'll have 2 years' service by the end of your notice. Your employer only has to pay you up to 40% of a week's pay for it.</li>
+    <li><strong>There's extra protection</strong> if you're on maternity or other parental leave, or came back recently. You must be offered a suitable alternative job if there is one.</li>
+  </ul>
+
+  <h2>What changes on 1 January 2027</h2>
+  <p>If your job ends on or after 1 January 2027, you can claim unfair dismissal once you've worked there for 6 months. Until then it's 2 years. The limit on compensation for unfair dismissal goes at the same time. This matters if you think redundancy was used as an excuse, or that you were picked unfairly.</p>
+  <p>It doesn't change redundancy pay. You still need 2 years' service for that.</p>
+
+  <h2>Don't miss the deadlines</h2>
+  <p>You have 6 months from the day your job ends to claim statutory redundancy pay. Most other employment tribunal claims now have a limit of 6 months less a day, for problems on or after 1 October 2026. You need to contact Acas before you can claim, and going through your employer's appeal process doesn't stop the clock.</p>
+
+  <h2>If your employer has gone bust</h2>
+  <p>You can still be paid. If your employer is insolvent and can't pay, you claim redundancy pay, unpaid wages, holiday and notice from the government through the Insolvency Service. You'll need a case reference number, which should come from whoever is handling the insolvency.</p>
+
+  <h2>What to do in the first week</h2>
+  <ol>
+    <li><strong>Get it in writing.</strong> Ask for your leaving date, a breakdown of each payment and how it was worked out.</li>
+    <li><strong>Check the sums</strong> with our <a href="${L('uk/money/redundancy-pay-calculator/')}">redundancy pay calculator</a>, and check your contract for anything better.</li>
+    <li><strong>See if you're covered.</strong> Some mortgage, loan and income protection policies pay out for redundancy, and there may be legal cover on your home insurance.</li>
+    <li><strong>Work out how long the money will last.</strong> Our <a href="${L('uk/money/budget-planner/')}">budget planner</a> will give you a monthly figure to divide it by.</li>
+    <li><strong>Claim what you can as soon as your job ends.</strong> New Style Jobseeker's Allowance depends on your National Insurance record, lasts up to 182 days, and isn't affected by savings, so a redundancy payment won't rule you out. Universal Credit does look at savings, and you can't normally get it with more than £16,000.</li>
+  </ol>
+  <p>If you think you'll struggle with the mortgage, rent or bills, tell the lender, landlord or supplier early, before you miss a payment. They have more ways to help at that point.</p>
+
+  <h2>Free help</h2>
+  <p>Acas runs a free helpline on your rights at work. Citizens Advice can help with benefits and with talking to your employer, and MoneyHelper is good on making the money last. If you're in a union, call them first. If you're offered a settlement agreement, you'll need independent legal advice before you sign, and employers often pay towards it.</p>`,
+  sources: ext('https://www.gov.uk/redundancy-your-rights/redundancy-pay', 'gov.uk: statutory redundancy pay and the weekly cap') + ext('https://www.gov.uk/redundancy-your-rights/notice-periods', 'gov.uk: notice periods and notice pay') + ext('https://www.gov.uk/redundancy-your-rights/consultation', 'gov.uk: consultation') + ext('https://www.gov.uk/redundancy-your-rights/suitable-alternative-employment', 'gov.uk: alternative jobs, trial periods and time off') + ext('https://www.gov.uk/termination-payments-and-tax-when-you-leave-a-job/what-you-pay-tax-and-national-insurance-on', "gov.uk: what's taxed when you leave a job") + ext('https://www.acas.org.uk/dismissals/law-changes', 'Acas: dismissal law changes on 1 January 2027') + ext('https://www.acas.org.uk/employment-tribunal-time-limits', 'Acas: employment tribunal time limits') + ext('https://www.gov.uk/claim-redundancy', 'gov.uk: claim if your employer is insolvent') + ext('https://www.gov.uk/guidance/new-style-jobseekers-allowance', "gov.uk: New Style Jobseeker's Allowance") + ext('https://www.gov.uk/universal-credit/eligibility', 'gov.uk: Universal Credit and savings'),
+  related: Object.assign(['redundancy-pay', 'budget-planner'], { heading: 'Work it out for yourself' })
+});
+
+// ---------- Take-home pay ----------
+const TH_ROWS = [25000, 35000, 45000, 60000, 80000].map((gross) => E.takeHome({ gross, pensionPct: 5 }));
+const TH35 = TH_ROWS[1], TH35L = E.takeHome({ gross: 35000, pensionPct: 5, loans: ['plan2'] });
+const TAXC = E.TAX, HR = 50270;
+const keepOf = (from, loans = []) => Math.round(E.payRise(from, from + 100, { loans }).extraNet);
+export const takeHomeGuide = guide({
+  path: 'uk/guides/how-take-home-pay-works/', crumb: 'How take-home pay works',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: `<span>Reviewed 28 December 2026</span><span>Tax year ${TAXC.year}</span><span>From gov.uk</span>`,
+  title: 'How take-home pay works: what comes off your salary and why | How Much Actually?',
+  description: `Where your salary goes before it reaches your bank: Income Tax, National Insurance, pension and student loan for ${TAXC.year}, with examples from £25,000 to £80,000, and how to check your payslip and tax code.`,
+  h1: 'Where does my pay go? How take-home pay works',
+  standfirst: `On a ${gbp(35000)} salary, about ${gbp(TH35.net / 12)} a month reaches your bank if you pay 5% into a pension. The rest goes on Income Tax, National Insurance and that pension, and a student loan if you're repaying one. Here's how each one is worked out, and how to spot when your payslip is wrong.`,
+  photo: 'photo-take-home-pay-1200', photoAlt: 'A woman at a desk at home checking her payslip with a calculator and laptop',
+  body: (L) => `
+  <h2>What people really take home</h2>
+  <p>These are for England, Wales and Northern Ireland, for someone with one job, no student loan and 5% of their pay going into a workplace pension.</p>
+  <table class="period-table num" style="max-width:680px"><caption class="sr-only">Take-home pay by salary, ${TAXC.year}</caption>
+    <thead><tr><th scope="col" style="text-align:left">Salary</th><th scope="col">Tax</th><th scope="col">NI</th><th scope="col">Pension</th><th scope="col">A month</th></tr></thead>
+    <tbody>${TH_ROWS.map((r) => `<tr><td style="text-align:left">${gbp(r.gross)}</td><td>${gbp(r.tax)}</td><td>${gbp(r.ni)}</td><td>${gbp(r.pension)}</td><td>${gbp(r.net / 12)}</td></tr>`).join('')}</tbody></table>
+  <p class="hint">Tax, National Insurance (NI) and pension are for the year. The last column is what reaches your bank each month.</p>
+
+  <h2>Income Tax</h2>
+  <p>You don't pay tax on the first ${gbp(TAXC.personalAllowance)} you earn. After that it's 20% on pay up to ${gbp(HR)}, 40% on the part above that, and 45% on anything over £125,140. Only the slice inside each band is taxed at that rate, so a pay rise that takes you into the 40% band never leaves you with less.</p>
+  <p>Scotland has its own rates and more bands, so the same salary can come out differently there. Wales sets part of its own rate, though for now it comes to the same total as England.</p>
+  <p>Above ${gbp(TAXC.taperFrom)}, you start to lose your tax-free allowance, which makes the next slice of pay very expensive. Our <a href="${L('uk/guides/100k-tax-trap/')}">guide to the £100,000 tax trap</a> covers it.</p>
+
+  <h2>National Insurance</h2>
+  <p>This is 8% of what you earn between ${gbp(TAXC.ni.pt)} and ${gbp(TAXC.ni.uel)} a year, and 2% above that. It goes towards your State Pension and some benefits. It's worked out on each payday separately, so a month with a bonus or lots of overtime can look odd, and you don't normally get it evened out later like tax. You stop paying it when you reach State Pension age.</p>
+
+  <h2>Your pension</h2>
+  <p>What you pay in comes out of your pay, but it costs you less than it looks. On ${gbp(35000)}, putting in 5% is ${gbp(TH35.pension)} a year, and your tax bill drops by ${gbp(TH35.pension * 0.2)} because of it. Your employer pays in as well, and you'd lose that if you opted out.</p>
+  <p>If your employer offers salary sacrifice, you save National Insurance on your contributions too. Higher rate taxpayers in some schemes have to claim part of their tax relief themselves, and lots of people don't realise. Our <a href="${L('uk/guides/claim-higher-rate-pension-tax-relief/')}">pension tax relief guide</a> shows you how to check.</p>
+
+  <h2>Student loan</h2>
+  <p>You repay 9% of whatever you earn above the threshold for your plan, before tax. It has nothing to do with how much you owe. A postgraduate loan is 6%, and it's taken on top of the other plans.</p>
+  <table class="period-table num" style="max-width:480px"><caption class="sr-only">Student loan repayment thresholds, ${TAXC.year}</caption>
+    <thead><tr><th scope="col" style="text-align:left">Plan</th><th scope="col">You repay above</th></tr></thead>
+    <tbody>${[['Plan 1', 'plan1'], ['Plan 2', 'plan2'], ['Plan 4 (Scotland)', 'plan4'], ['Plan 5', 'plan5'], ['Postgraduate', 'pg']].map(([n, k]) => `<tr><td style="text-align:left">${n}</td><td>${gbp(TAXC.loans[k][0])}</td></tr>`).join('')}</tbody></table>
+  <p>On ${gbp(35000)} with a Plan 2 loan, that's ${gbp(TH35L.loan)} a year, which brings the monthly figure down from ${gbp(TH35.net / 12)} to ${gbp(TH35L.net / 12)}.</p>
+
+  <h2>What you keep of a pay rise</h2>
+  <p>From each extra £100 before pension, a basic rate taxpayer keeps £${keepOf(35000)}, and someone earning between ${gbp(HR)} and ${gbp(TAXC.taperFrom)} keeps £${keepOf(60000)}. With a Plan 2 student loan it's £${keepOf(35000, ['plan2'])} and £${keepOf(60000, ['plan2'])}. Our <a href="${L('uk/money/pay-rise-take-home-calculator/')}">pay rise calculator</a> does the sum for your own offer.</p>
+  <p>The tax-free allowance and the 40% starting point are staying the same in 2027 to 2028. So if your pay goes up next year, a bigger share of it will go in tax, even though the rates on wages haven't changed.</p>
+
+  <h2>How to check your payslip</h2>
+  <ol>
+    <li><strong>Find your tax code.</strong> Most people with one job have 1257L. If yours is different there may be a good reason, such as a company car or medical insurance, but it's worth knowing what it is.</li>
+    <li><strong>Look for W1, M1, X or NONCUM</strong> after or near it. That means you're on an emergency code, often because you've just started a job. You could be paying the wrong amount of tax until it's sorted. Giving your employer your P45 usually fixes it.</li>
+    <li><strong>Be wary of BR or 0T on your main job.</strong> Those codes give you no tax-free allowance. BR is normal for a second job.</li>
+    <li><strong>Check your student loan plan</strong> is the right one, and that repayments stop when you've paid it off.</li>
+    <li><strong>Compare the total</strong> with our <a href="${L('uk/money/take-home-pay-calculator/')}">take-home pay calculator</a>. A few pounds out is normal. If it's a lot more, ask your payroll team first.</li>
+  </ol>
+  <p>You can see and update your tax code in your personal tax account on gov.uk or in the HMRC app. If you've paid too much, you normally get it back through your wages in the same tax year, or as a refund afterwards.</p>
+
+  <h2>Married, and one of you earns under ${gbp(TAXC.personalAllowance)}?</h2>
+  <p>You may be able to move £1,260 of the lower earner's tax-free allowance to the other, as long as they're a basic rate taxpayer (or on the starter, basic or intermediate rate in Scotland). It's called Marriage Allowance, it's for civil partners too, and it's worth up to ${gbp(1260 * 0.2)} a year. It's free to claim on gov.uk, so there's no need to pay a company to do it.</p>`,
+  sources: ext('https://www.gov.uk/income-tax-rates', 'gov.uk: Income Tax rates and Personal Allowances') + ext('https://www.gov.uk/national-insurance-rates-letters', 'gov.uk: National Insurance rates') + ext('https://www.gov.uk/repaying-your-student-loan/what-you-pay', 'gov.uk: student loan repayments and thresholds') + ext('https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief', 'gov.uk: tax relief on pension contributions') + ext('https://www.gov.uk/tax-codes', 'gov.uk: tax codes and what they mean') + ext('https://www.gov.uk/marriage-allowance', 'gov.uk: Marriage Allowance') + ext('https://www.gov.uk/scottish-rate-income-tax', 'gov.uk: Income Tax in Scotland') + ext('https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances', 'gov.uk: tax rates and allowances for 2027 to 2028'),
+  related: Object.assign(['take-home-pay', 'pay-rise'], { heading: 'Work it out for yourself' })
+});
+
+// ---------- Side income ----------
+const SI = E.SIDE_INCOME;
+const SI_ROWS = [[800, 100], [2400, 300], [3500, 400], [6000, 1500]].map(([income, costs]) => { const o = { income, costs, job: 30000 }; return { income, costs, a: E.sideIncome({ ...o, year: 2026 }), b: E.sideIncome({ ...o, year: 2027 }) }; });
+export const sideIncomeGuide = guide({
+  path: 'uk/guides/side-income-tax/', crumb: 'Side income and tax',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: '<span>Reviewed 28 December 2026</span><span>From gov.uk</span>',
+  title: 'Side income and tax: when do you need to tell HMRC? | How Much Actually?',
+  description: 'The £1,000 limit on side income, why it is due to rise to £3,000 in April 2027, what counts when you sell on Vinted or eBay, how much tax you would pay, and what to do if you missed the deadline.',
+  h1: 'Side income and tax: when do you need to tell HMRC?',
+  standfirst: `If you take more than ${gbp(SI[2026].limit)} in a tax year from selling things, gigs or freelance work, you need to tell HMRC, even if you made very little after costs. From 6 April 2027 the limit is due to go up to ${gbp(SI[2027].limit)}. Clearing out your own wardrobe on Vinted is different, and usually doesn't count at all.`,
+  photo: 'photo-planning-1200', photoAlt: 'A couple at a table at home with a laptop, calculator and notebook',
+  body: (L) => `
+  <h2>Which limit applies to you</h2>
+  <p>There's been a lot in the news about a ${gbp(SI[2027].limit)} limit, and it's easy to think it's already here. It depends when you were paid.</p>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">Side income limit and deadlines by tax year</caption>
+    <thead><tr><th scope="col" style="text-align:left">Paid between</th><th scope="col">Limit</th><th scope="col">Register by</th><th scope="col">Return and tax due</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left">6 April 2025 and 5 April 2026</td><td>${gbp(SI[2025].limit)}</td><td>5 Oct 2026</td><td>31 Jan 2027</td></tr>
+      <tr><td style="text-align:left">6 April 2026 and 5 April 2027</td><td>${gbp(SI[2026].limit)}</td><td>5 Oct 2027</td><td>31 Jan 2028</td></tr>
+      <tr><td style="text-align:left">6 April 2027 and 5 April 2028</td><td>${gbp(SI[2027].limit)}</td><td>5 Oct 2028</td><td>31 Jan 2029</td></tr>
+    </tbody></table>
+  <p class="hint">The ${gbp(SI[2027].limit)} limit was announced in the October 2026 Budget and still has to be passed by Parliament.</p>
+
+  <h2>What counts, and what doesn't</h2>
+  <p>HMRC is interested in whether you're trading. You probably are if you make things to sell, buy things to sell on for more, or get paid for doing something: dog walking, tutoring, deliveries, cleaning, making videos. Hiring out your tools counts too. If you're given free products for promoting something online, their value counts as income.</p>
+  <p>Selling your own belongings is usually fine. HMRC says it's unlikely you'll need to tell them about clearing out the loft, however many things you sell. The exception is a single item, or a matching set, that goes for more than ${gbp(SI.possession)}, when there may be Capital Gains Tax to pay on any profit.</p>
+  <p>The line gets crossed when a clear-out turns into a small business. If you start picking things up at car boot sales to sell on, that part is trading.</p>
+
+  <h2>The mistake that catches people out</h2>
+  <p>The limit is on everything you're paid, before you take off fees, postage or materials. Say you sell ${gbp(1500)} of cakes and spend ${gbp(1300)} making them. You've only made ${gbp(200)}, but you still need to tell HMRC, because ${gbp(1500)} is over the limit.</p>
+  <p>It's also one limit for all your side work together. ${gbp(700)} from selling candles and ${gbp(700)} from babysitting puts you over.</p>
+
+  <h2>What tax you'd pay</h2>
+  <p>Once you're over the limit, you can take off either the tax-free allowance or your real costs, whichever is bigger, and you pay tax on the rest. You can't use both. Here's what it comes to for someone with a ${gbp(30000)} job in England, Wales or Northern Ireland.</p>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">Tax on side income now and from April 2027 for someone earning £30,000</caption>
+    <thead><tr><th scope="col" style="text-align:left">You take</th><th scope="col">Your costs</th><th scope="col">Tax now</th><th scope="col">From April 2027</th></tr></thead>
+    <tbody>${SI_ROWS.map((r) => `<tr><td style="text-align:left">${gbp(r.income)}</td><td>${gbp(r.costs)}</td><td>${gbp(r.a.total)}</td><td>${gbp(r.b.total)}</td></tr>`).join('')}</tbody></table>
+  <p>A basic rate taxpayer can save up to ${gbp((SI[2027].limit - SI[2026].limit) * 0.2)} a year from the higher allowance, and a higher rate taxpayer up to ${gbp((SI[2027].limit - SI[2026].limit) * 0.4)}. If your real costs are already more than ${gbp(SI[2027].limit)}, it won't change your tax.</p>
+  <p>You only pay National Insurance on side income if your profit is over ${gbp(SI.class4.from)}.</p>
+
+  <h2>If you've missed the date to register</h2>
+  <p>If you went over ${gbp(SI[2025].limit)} between April 2025 and April 2026, the date to register was 5 October 2026. Lots of people miss it. Here's what to do:</p>
+  <ol>
+    <li><strong>Register for Self Assessment on gov.uk now.</strong> You'll be sent a tax reference number, which you need before you can file.</li>
+    <li><strong>Pay what you owe by 31 January 2027</strong>, even if your return isn't finished. HMRC bases the penalty for registering late on the tax still unpaid after that date, so paying on time can mean there's no penalty.</li>
+    <li><strong>Send your return by the date HMRC gives you.</strong> If you register after 5 October, that's 3 months from the date on its letter or email.</li>
+  </ol>
+  <p>If you'd already registered, your return is due by 31 January, and sending it late means a £100 penalty even if you owe nothing. Can't pay it all at once? You may be able to set up a payment plan with HMRC. It's better to ask before the deadline than after.</p>
+
+  <h2>Vinted or eBay says it's told HMRC about me</h2>
+  <p>Selling sites have to send HMRC the details of anyone who sells 30 or more items, or takes more than about £1,700, in a calendar year. It isn't a new tax, and it doesn't mean you owe anything. If you were selling your own things, you usually don't need to do anything. If you were trading, check that what you've told HMRC matches. The site counts from January to December, and the tax year runs from April to April, so the figures won't be the same.</p>
+
+  <h2>When it's worth registering anyway</h2>
+  <p>You can choose to register even if you're under the limit. It might help if you made a loss you'd like to claim, or if you need to show you're self-employed to get Tax-Free Childcare or Maternity Allowance.</p>
+
+  <h2>When the allowance doesn't help</h2>
+  <ul>
+    <li>You can't use it on money from your own employer, your husband, wife or civil partner's employer, or a company or partnership that one of you is connected with.</li>
+    <li>It doesn't count for Universal Credit. Report what you earn as usual.</li>
+    <li>It doesn't cover rent. Letting a room, home or driveway has a separate ${gbp(1000)} allowance, and there's a Rent a Room Scheme if you take in a lodger.</li>
+  </ul>
+
+  <h2>Keep it simple</h2>
+  <p>Write down what you're paid and what you spend as you go, even if you think you'll stay under. A note on your phone or a basic spreadsheet is enough to start with. If you're near ${gbp(SI[2026].limit)} in March, it's useful to know that the date you're paid decides which tax year it falls in.</p>
+
+  <h2>Check yours</h2>
+  <p>Our <a href="${L('uk/money/side-income-tax-checker/')}">side income checker</a> gives you a yes or no, a rough tax bill and the dates to act by, for any of the three tax years. If you're close to the limit, check with <a href="https://www.gov.uk/check-additional-income-tax" rel="noopener">HMRC's own tool</a> too.</p>`,
+  sources: ext('https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income', 'gov.uk: tax-free allowances on property and trading income') + ext('https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms', 'gov.uk: income from online platforms') + ext('https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance', 'gov.uk: increasing the trading allowance to £3,000') + ext('https://www.gov.uk/self-assessment-tax-returns/deadlines', 'gov.uk: Self Assessment deadlines') + ext('https://www.gov.uk/self-assessment-tax-returns/penalties', 'gov.uk: Self Assessment penalties') + ext('https://www.gov.uk/guidance/selling-goods-or-services-on-a-digital-platform', 'gov.uk: what selling sites report to HMRC') + ext('https://www.gov.uk/capital-gains-tax-personal-possessions', 'gov.uk: Capital Gains Tax on personal possessions') + ext('https://www.gov.uk/difficulties-paying-hmrc', "gov.uk: if you can't pay your tax bill"),
+  related: Object.assign(['side-income', 'take-home-pay'], { heading: 'Check your own' })
+});
+
+// ---------- Junior ISAs ----------
+const JI = E.JUNIOR_ISA, near = (n) => gbp(Math.round(n / 100) * 100);
+const JI_ROWS = [0, 5, 10, 15].map((age) => [age, E.juniorIsa({ age, monthly: 50, target: 10000 })]);
+export const juniorIsaGuide = guide({
+  path: 'uk/guides/junior-isa-explained/', crumb: 'Junior ISAs explained',
+  published: '2026-12-28', reviewed: '28 December 2026',
+  meta: `<span>Reviewed 28 December 2026</span><span>Rules for ${JI.year}</span><span>Examples, not advice</span>`,
+  title: 'Junior ISAs explained: is one right for your child? | How Much Actually?',
+  description: 'How Junior ISAs work in 2026/27: the £9,000 limit, cash or stocks and shares, what £50 a month could be worth at 18, who controls the money, Child Trust Funds and when another account is better.',
+  h1: 'Junior ISAs explained: is one right for your child?',
+  standfirst: `A Junior ISA is a tax-free account for a child's savings or investments. It's a good fit if you're happy for the money to be locked away until they're 18, and for them to decide what happens to it then. If either of those bothers you, another account may suit you better.`,
+  photo: 'photo-junior-isa-1200', photoAlt: 'A mum and her young son putting a pound coin into a clay money pot at home',
+  body: (L) => `
+  <h2>The rules in short</h2>
+  <ul>
+    <li><strong>You can pay in up to ${gbp(JI.limit)} a year for each child.</strong> That's the total from everyone, across cash and investments, from 6 April to 5 April. You can't carry over what you don't use, and it doesn't touch your own ISA allowance.</li>
+    <li><strong>A parent or guardian opens it, and anyone can pay in.</strong> That includes grandparents, aunts and friends. At 16 or 17, a child can open their own.</li>
+    <li><strong>It's locked until they're 18.</strong> Nobody can take money out before then, including you, except in very rare cases such as a terminal illness.</li>
+    <li><strong>The money is your child's.</strong> They can take over running the account at 16. At 18 it turns into an adult ISA in their name, and they can spend it or keep it.</li>
+    <li><strong>There's no tax</strong> on the interest or growth.</li>
+  </ul>
+
+  <h2>Cash or investments?</h2>
+  <p>There are two kinds of Junior ISA, and a child can have one of each.</p>
+  <p><strong>Cash</strong> works like a savings account. The balance won't fall, and you'll know roughly what you're getting. At the start of December 2026 you could get around 4%, and a little more from some local building societies. The risk is that prices rise faster than the interest.</p>
+  <p><strong>Stocks and shares</strong> means the money is invested, and it can go down as well as up. Over long periods, investments have usually grown faster than cash, but there's no guarantee, and you'll pay charges.</p>
+  <p>Time makes the biggest difference. With a new baby, there are 18 years to get over any bad ones. With a 15-year-old, a fall just before their birthday could be hard to make up. Some families start with investments and move to cash as 18 gets closer. You can switch between the two types without losing the tax benefits, as long as you ask the new provider to do the transfer.</p>
+
+  <h2>What £50 a month could be worth at 18</h2>
+  <table class="period-table num" style="max-width:660px"><caption class="sr-only">What £50 a month in a Junior ISA could be worth at 18, by the child's age when you start</caption>
+    <thead><tr><th scope="col" style="text-align:left">Start at</th><th scope="col">You pay in</th><th scope="col">Cash</th><th scope="col">Invested</th></tr></thead>
+    <tbody>${JI_ROWS.map(([a, r]) => `<tr><td style="text-align:left">${a ? 'Age ' + a : 'Birth'}</td><td>${gbp(r.paid)}</td><td>${near(r.cash.pot)}</td><td>${near(r.low.pot)} to ${near(r.high.pot)}</td></tr>`).join('')}</tbody></table>
+  <p class="hint">Cash at ${JI.cashRate}%, the rate on ${JI.cashName.replace('&', '&amp;')}'s Junior ISA, as if it never changed. Investments growing by ${JI.growth.low}% to ${JI.growth.high}% a year, with ${JI.feePct}% in charges. These are examples, and investments could do worse than this.</p>
+  <p>Notice that cash beats the lower investment figure. Investing isn't automatically better. It gives you a chance of more, along with a chance of less.</p>
+  <p>Prices will go up over 18 years too. If they rise by ${JI.inflationPct}% a year, ${near(JI_ROWS[0][1].cash.pot)} at 18 would buy about what ${near(JI_ROWS[0][1].cash.today)} does now.</p>
+
+  <h2>Working back from a target</h2>
+  <p>It can be easier to start with what you'd like them to have. To reach ${gbp(10000)} by 18 in a cash Junior ISA paying ${JI.cashRate}%, you'd need to put in about:</p>
+  <ul>${JI_ROWS.map(([a, r]) => `<li><strong>${gbp(Math.ceil(r.cash.need))} a month</strong> ${a ? `if you start when they're ${a}` : 'from birth'}</li>`).join('')}</ul>
+  <p>The average paid into a Junior ISA was ${gbp(JI.average)} in 2024/25, according to HMRC. Nobody needs to get anywhere near the ${gbp(JI.limit)} limit for it to be worthwhile, and many accounts let you start with ${gbp(1)} or a small monthly amount.</p>
+
+  <h2>When something else might be better</h2>
+  <ul>
+    <li><strong>You might need the money.</strong> You can't get it back, even in an emergency. Build up your own savings first.</li>
+    <li><strong>You want a say in how it's spent.</strong> At 18 it's theirs, whether it goes on uni, a car or a very good summer. If you'd rather decide, save in your own name, perhaps in your own ISA.</li>
+    <li><strong>They'll want it before 18.</strong> A children's savings account lets you get at it for a school trip or a bike.</li>
+    <li><strong>You have expensive debts.</strong> Clearing a credit card will almost always save you more than a Junior ISA earns.</li>
+  </ul>
+
+  <h2>The £100 rule for parents</h2>
+  <p>If you give your child money and it earns more than £100 a year in interest in an ordinary account, all of that interest is taxed as if it were yours. The £100 is for each parent, and it doesn't apply to money from grandparents or friends. Junior ISAs aren't affected at all, which is one of the best reasons for a parent to use one. At ${JI.cashRate}%, you'd reach £100 with about ${near(100 / JI.cashRate * 100)} saved.</p>
+
+  <h2>If they were born before 2011</h2>
+  <p>Children born between 1 September 2002 and 2 January 2011 may have a Child Trust Fund, which the government set up with a payment to start it off. A child can't have both, so if you'd like a Junior ISA, ask the provider to move the trust fund into it. It's worth comparing, as Child Trust Funds sometimes have higher charges or lower rates. If you've lost track of one, you can <a href="https://www.gov.uk/child-trust-funds/find-a-child-trust-fund" rel="noopener">find it for free on gov.uk</a>, so don't pay anyone to look.</p>
+
+  <h2>Before you open one</h2>
+  <ol>
+    <li><strong>Check for a Child Trust Fund</strong> if your child was born before 3 January 2011.</li>
+    <li><strong>Decide on cash, investments or some of each.</strong> Think about how many years are left.</li>
+    <li><strong>Compare rates or charges.</strong> For cash, look at the rate, and whether it includes a bonus that runs out. For investments, add up the platform and fund charges.</li>
+    <li><strong>Set up a monthly payment you won't miss</strong>, and tell grandparents how to pay in. It beats another plastic toy.</li>
+    <li><strong>Talk to your child about it</strong> as they get older, so it doesn't come as a surprise at 18.</li>
+  </ol>
+  <p>This is general information, not advice. If you're not sure about investing, <a href="https://www.moneyhelper.org.uk/" rel="noopener">MoneyHelper</a> is free and independent.</p>
+
+  <h2>Try your own figures</h2>
+  <p>Our <a href="${L('uk/money/junior-isa-calculator/')}">Junior ISA calculator</a> shows what your payments could be worth at 18, in cash and in investments, and what you'd need to put in to reach a target.</p>`,
+  sources: ext('https://www.gov.uk/junior-individual-savings-accounts', 'gov.uk: Junior ISAs, who can have one and how they work') + ext('https://www.gov.uk/child-trust-funds', 'gov.uk: Child Trust Funds') + ext('https://www.which.co.uk/money/savings-and-isas/isas/best-junior-cash-isas-aTblN9u99wlN', 'Which?: cash Junior ISA rates, 1 December 2026') + ext('https://www.which.co.uk/money/savings-and-isas/savings-accounts/childrens-savings-accounts/children-and-income-tax-aK3586V9ocjp', 'Which?: the £100 rule on children\'s savings') + ext('https://www.gov.uk/government/statistics/annual-savings-statistics-2026/commentary-for-annual-savings-statistics-september-2026', 'HMRC: savings statistics, September 2026') + ext('https://handbook.fca.org.uk/handbook/COBS/13/Annex2.html', 'FCA Handbook: growth rates used in examples'),
+  related: Object.assign(['junior-isa', 'savings-growth'], { heading: 'Check your own' })
+});
+
 export const guidesIndex = page({
   path: 'uk/guides/', title: 'UK money guides: energy bills, tax, savings, pensions and mortgages | How Much Actually?', description: 'Plain-English guides with real figures: tax on the State Pension and savings from April 2027, fixed mortgages ending, the January price cap rise and the £100k tax trap. Each links to a free calculator.', active: 'guides',
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/junior-isa-explained/')}"><img src="${L('assets/img/photo-junior-isa-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Junior ISAs explained: is one right for your child?</h2><p>Cash or investments, what it could be worth at 18, who controls the money, and when an ordinary account is better.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/side-income-tax/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Side income and tax: when do you need to tell HMRC?</h2><p>Which limit applies, what counts if you sell online, the tax you'd pay, and what to do if you missed the deadline.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/season-ticket-or-flexi-season/')}"><img src="${L('assets/img/photo-commute-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Travel</span><h2>Season ticket, Flexi Season or day tickets?</h2><p>How to find the cheapest ticket for the days you really travel, and what we know about fares from March 2027.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/are-premium-bonds-worth-it/')}"><img src="${L('assets/img/photo-premium-bonds-couple-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Are Premium Bonds worth it?</h2><p>What you'd really win in a typical year, how it compares with savings after tax, and who they suit.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/how-take-home-pay-works/')}"><img src="${L('assets/img/photo-take-home-pay-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Where does my pay go? How take-home pay works</h2><p>Tax, National Insurance, pension and student loan explained, with examples and how to check your payslip.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/maternity-pay-explained/')}"><img src="${L('assets/img/photo-baby-costs-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Maternity pay: what you'll get, and how to plan for the drop</h2><p>What each stage leaves you with after tax, who qualifies, the dates to remember and what helps fill the gap.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/made-redundant-what-youre-owed/')}"><img src="${L('assets/img/photo-redundancy-pay-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Made redundant? What you're owed, and what to do first</h2><p>Redundancy pay, notice and tax, your rights before it's final, the deadlines and what you can claim.</p><div class="guide-meta">6 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/100-household-energy-payment/')}"><img src="${L('assets/img/photo-energy-payment-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>The £100 energy payment: who gets it, and when</h2><p>Who qualifies, how it's paid, the 1 March deadline for bank details, and what to do in bands E to H.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/wrong-council-tax-band/')}"><img src="${L('assets/img/photo-council-tax-band-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Are you in the wrong council tax band?</h2><p>Why bands still use 1991 values, the evidence that works, the risk of going up a band, and how refunds work.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/energy-direct-debit-gone-up/')}"><img src="${L('assets/img/photo-energy-direct-debit-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag red">Bills</span><h2>Why has my energy Direct Debit gone up, and is it right?</h2><p>How suppliers set your payment, why it rises in January, how to check it's fair, and how to get credit back.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/how-to-make-a-budget/')}"><img src="${L('assets/img/photo-budget-planner-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>How to make a budget that actually works</h2><p>Work from take-home pay, plan for the yearly bills, and cut the big three before the small stuff.</p><div class="guide-meta">4 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/what-nursery-really-costs/')}"><img src="${L('assets/img/photo-nursery-play-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>What does nursery really cost?</h2><p>How the free hours and Tax-Free Childcare cut the bill in England, who qualifies, the extra charges to ask about, and a worked example.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-an-electric-car-cheaper-to-run/')}"><img src="${L('assets/img/photo-ev-charging-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Is an electric car cheaper to run than petrol?</h2><p>Home, street and rapid charging against petrol, vehicle tax, the Electric Car Grant and the 3p-a-mile charge from 2028.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/lease-pcp-or-buy-car-finance-explained/')}"><img src="${L('assets/img/photo-car-finance-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Lease, PCP or buy? Car finance explained</h2><p>What each really costs, your right to hand a car back, and where car finance commission claims stand now.</p><div class="guide-meta">6 min read · Reviewed 27 December 2026</div></div></a>

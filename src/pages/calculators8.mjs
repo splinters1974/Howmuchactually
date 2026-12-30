@@ -1,5 +1,6 @@
 import { calcPage, field } from '../lib/layout.mjs';
 import { byId } from '../data/calculators.mjs';
+import { exTable } from '../lib/tables.mjs';
 import { createRequire } from 'node:module';
 const req = createRequire(import.meta.url);
 const E = req('../../assets/js/engine.js');
@@ -29,7 +30,42 @@ const jobFields = (p, j, title) => `<fieldset><legend>${title}</legend>
       <div class="form-row">${field(p + 'sal', 'Salary a year', j.gross, '£', { step: 500, hint: 'Before tax' })}${field(p + 'hrs', 'Hours a week', j.hoursWeek, 'hrs', { step: 0.5 })}</div>
       <div class="form-row">${field(p + 'pen', 'Your pension', j.pensionPct, '%', { step: 0.5, hint: 'Of your salary' })}${field(p + 'emp', "Employer's pension", j.employerPct, '%', { step: 0.5, hint: 'What they put in on top' })}</div>
       <div class="form-row">${field(p + 'days', 'Days a week you travel in', j.officeDays, 'days', { step: 0.5, hint: 'Put 0 if you work from home' })}${field(p + 'mins', 'Travel time each way', j.minsEachWay, 'mins', { step: 5 })}</div>
-      <div class="form-row">${field(p + 'miles', 'Miles each way, if you drive', j.milesEachWay, 'miles', { step: 1 })}${field(p + 'travel', 'Tickets, parking and other travel', j.travelMonth, '£ a month', { step: 5, hint: 'Train or bus season ticket, parking, tolls' })}</div></fieldset>`;
+      <div class="form-row">${field(p + 'miles', 'Miles each way, if you drive', j.milesEachWay, 'miles', { step: 1 })}${field(p + 'travel', 'Tickets, parking and other travel', j.travelMonth, '£ a month', { step: 5, hint: 'Train or bus season ticket, parking, tolls' })}</div>
+      <div class="form-row">${field(p + 'care', 'Childcare this job needs', 0, '£ a month', { step: 10, hint: 'Such as breakfast club or extra nursery hours, after any free hours or Tax-Free Childcare' })}</div></fieldset>`;
+
+// ---------- Commuting examples ----------
+// The salary before tax you'd need for `extra` more a year in take-home pay
+const grossFor = (from, extra) => { let lo = from, hi = from + 200000; const net = (g) => E.takeHome({ gross: g, pensionPct: 5 }).net, want = net(from) + extra; for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (net(mid) < want) lo = mid; else hi = mid; } return hi; };
+const MPH = 30; // our assumption for an average drive to work
+const drive = (mins, from = 35000) => {
+  const j = E.jobCosts({ gross: from, pensionPct: 5, hoursWeek: 37.5, officeDays: 5, milesEachWay: mins / 60 * MPH, minsEachWay: mins, pencePerMile: PPM });
+  const hourly = j.th.net / j.workHours;
+  return { ...j, miles: mins / 60 * MPH, fuelRise: grossFor(from, j.commute) - from, allRise: grossFor(from, j.commute + j.commuteHours * hourly) - from };
+};
+function jobTables() {
+  const d = drive(40), now = { ...JOB_EX.now, pencePerMile: PPM };
+  const far = { ...JOB_EX.offer, milesEachWay: 40 / 60 * MPH, minsEachWay: 40, pencePerMile: PPM };
+  const offer = (label, o) => { const r = E.jobCompare(now, { ...far, ...o }), h = r.b.hours - r.a.hours; return [label, (r.net < 0 ? '−' : '') + gbp(Math.abs(r.net)), Math.round(h) + ' hours', (r.net < 0 ? '−' : '') + gbp2(Math.abs(r.net / h))]; };
+  const per = (g, x) => gbp(Math.ceil(g / x) * x);
+  return `<h2 id="40-minutes">Is driving 40 minutes to work worth it?</h2>
+    <p>It costs more than most people expect. A 40-minute drive each way, five days a week, takes about ${Math.round(d.commuteHours)} hours a year, roughly ${Math.round(d.commuteHours / 7.5)} working days. If you average ${MPH}mph, that's ${d.miles} miles each way and about ${gbp(d.commute)} a year in fuel. From a £35,000 salary, you'd need a rise of around ${per(d.fuelRise, 100)} just to cover the fuel, and around ${per(d.allRise, 100)} for the travel time to pay as well as your working hours do.</p>
+    ${exTable('What a daily drive to work costs, and the pay rise that covers it', ['Drive each way', 'Fuel a year', 'Time a year', 'Rise to cover fuel', 'Rise to cover fuel and time'], [20, 40, 60].map((m) => { const x = drive(m); return [`${m} minutes, ${x.miles} miles`, gbp(x.commute), Math.round(x.commuteHours) + ' hours', per(x.fuelRise, 100), per(x.allRise, 100)]; }))}
+    <p>This compares the drive with working from home, at ${PPM}p a mile for fuel, with 5% going into a pension. Driving three days a week instead of five cuts the fuel and the time by two fifths.</p>
+    <h2>Higher pay with a longer commute: five offers compared</h2>
+    <p>You're on £35,000 and drive 20 minutes to work two days a week. Each offer is five days a week with a 40-minute drive, unless we say otherwise. The last column is what you gain for each extra hour the job takes out of your week, travel included.</p>
+    ${exTable('Five job offers with a longer commute, after tax and travel', ['Offer', 'Better off a year', 'Extra time a year', 'Gain per extra hour'], [
+      offer('£38,000', { gross: 38000 }), offer('£40,000', { gross: 40000 }), offer('£45,000', { gross: 45000 }),
+      offer('£45,000, plus £150 a month childcare', { gross: 45000, careMonth: 150 }),
+      offer('£45,000, by train at £250 a month', { gross: 45000, milesEachWay: 0, travelMonth: 250 })])}
+    <p>To check your own journey, use our <a href="../../car/train-commute-cost-calculator/">train commute calculator</a> for tickets and our <a href="../../car/car-cost-per-mile/">car cost per mile calculator</a> for driving. If longer days mean more childcare, our <a href="../nursery-costs-calculator/">nursery costs calculator</a> works out what you'd pay after free hours. You can also see <a href="../take-home-pay-calculator/">what you'd take home from the new salary</a>.</p>
+    <h2>Things a calculator can't price</h2>
+    <p>Money and hours are only part of it. Before you decide, it's worth thinking about these too:</p>
+    <ul><li>how the job itself compares: the work, the people, your manager and where it could lead</li>
+    <li>how secure it is, including the notice period and any probation. You usually need two years in a job to qualify for statutory redundancy pay</li>
+    <li>holiday, sick pay, flexible hours and whether you can work from home</li>
+    <li>what a longer day would do to family time, sleep and exercise</li>
+    <li>how reliable the journey is, and what happens when the train is cancelled or the motorway's shut.</li></ul>`;
+}
 
 export const pages8 = [
 (() => {
@@ -66,20 +102,22 @@ export const pages8 = [
     meta: `<span>Tax year ${E.TAX.year}</span><span>Your own figures</span>`,
     title: 'Is the new job worth it? Salary and commute comparison calculator UK',
     description: 'Compare your job now with a job offer: take-home pay after tax, National Insurance, pension and student loan, minus commuting costs, plus what you earn for every hour including travel.',
-    h1: 'Is the new job worth it?',
-    answer: `<strong>Not always as much as the salary suggests.</strong> Tax and National Insurance take a share of any rise, and a longer commute costs money and time. In our example, a job paying ${gbp(extraGross)} more, with a 25-mile drive five days a week instead of 8 miles twice a week, leaves you about ${gbp(r.net)} a year better off after tax and fuel. Counting travel time, your pay per hour goes from ${gbp2(r.a.hourly)} to ${gbp2(r.b.hourly)}. Put in your own figures to see yours.`,
+    h1: 'Is a new job worth it? Compare salary and commuting costs',
+    answer: `<strong>A new job is worth it financially if the extra take-home pay beats the extra cost and time of getting there.</strong> Tax and National Insurance take a share of any rise, and a longer commute costs money and time. In our example, a job paying ${gbp(extraGross)} more, with a 25-mile drive five days a week instead of 8 miles twice a week, leaves you about ${gbp(r.net)} a year better off after tax and fuel. Counting travel time, your pay per hour goes from ${gbp2(r.a.hourly)} to ${gbp2(r.b.hourly)}. Put in your own figures to see yours.`,
     inputs: `${jobFields('a-', JOB_EX.now, 'Your job now')}${jobFields('b-', JOB_EX.offer, 'The new job')}
     <fieldset><legend>About you</legend>
       <div class="form-row">${field('ppm', 'Cost of driving a mile', PPM, 'p', { step: 0.1, hint: `Fuel only, at ${T.fuel.petrol}p a litre and ${T.mpg.petrol} mpg. Our <a href="../../car/car-cost-per-mile/">car cost per mile calculator</a> adds servicing, tyres and lost value` })}${sel('loan', 'Student loan', [['', 'None', 1], ['plan1', 'Plan 1'], ['plan2', 'Plan 2'], ['plan4', 'Plan 4 (Scotland)'], ['plan5', 'Plan 5']])}</div>
       <label class="check"><input type="checkbox" id="scot"> I pay Scottish Income Tax</label>
       <label class="check"><input type="checkbox" id="sac"> My pension is paid by salary sacrifice in both jobs</label></fieldset>`,
     result: `${head()}<div class="cost-split num"><div><div class="label">Better off a year, after commuting</div><div class="val" data-out="year">–</div></div><div><div class="label">A month</div><div class="val" data-out="month">–</div></div></div>
+      <p class="result-note" data-out="perhour"></p>
       <table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Now</th><th scope="col">New job</th></tr></thead><tbody data-out="table"></tbody></table><p class="result-note" data-out="note"></p>`,
+    extra: jobTables(),
     changes: `<ul><li>You can't get tax relief on the cost of getting to your normal workplace. HMRC calls it ordinary commuting, so the whole cost comes out of your take-home pay.</li><li>Your employer's pension payments aren't in your take-home pay, but they're part of what the job is worth. We show them separately.</li><li>Holiday, bonuses, flexible hours, sick pay and progression matter too, and don't show up here. A job with more holiday pays more for each hour you actually work.</li><li>Moving into the higher-rate band (over £50,270 outside Scotland) means you keep less of each extra pound. Our <a href="../pay-rise-take-home-calculator/">pay rise calculator</a> shows how much of a rise you keep.</li><li>If you'd drive more, insurance and servicing can go up too. For the full cost of each mile, use the car cost per mile calculator and put the figure in above.</li><li>This is a guide, not advice. It uses ${E.TAX.year} tax rates and assumes you work all year at both jobs.</li></ul>`,
-    method: `<p>For each job we work out take-home pay for the ${E.TAX.year} tax year: salary less your pension contribution, Income Tax, National Insurance and any student loan, using the same sums as our pay rise calculator. We assume ${E.WORK_WEEKS} working weeks a year, which is 52 weeks less the 5.6 weeks' paid holiday most workers get. Commuting costs are days travelled in a year times two journeys times the miles and the cost per mile, plus twelve months of tickets, parking and other travel. Pay per hour is take-home pay after commuting, divided by your working hours plus your travel time over those weeks.</p>`,
+    method: `<p>For each job we work out take-home pay for the ${E.TAX.year} tax year: salary less your pension contribution, Income Tax, National Insurance and any student loan, using the same sums as our pay rise calculator. We assume ${E.WORK_WEEKS} working weeks a year, which is 52 weeks less the 5.6 weeks' paid holiday most workers get. Commuting costs are days travelled in a year times two journeys times the miles and the cost per mile, plus twelve months of tickets, parking and other travel. Any childcare the job needs comes off as well. Pay per hour is take-home pay after commuting and childcare, divided by your working hours plus your travel time over those weeks. The gain per extra hour is how much better off you'd be, divided by the extra hours of work and travel. In the commuting examples, the 30mph average speed is our assumption.</p>`,
     sources: ext('https://www.gov.uk/income-tax-rates', 'gov.uk: Income Tax rates and Personal Allowances, 2026 to 2027') + ext('https://www.gov.uk/guidance/ordinary-commuting-and-private-travel-490-chapter-3', 'gov.uk: ordinary commuting and private travel, no tax relief for travel to your permanent workplace') + ext('https://www.gov.uk/government/publications/simplifying-holiday-entitlement-and-holiday-pay-calculations/holiday-pay-and-entitlement-reforms-from-1-january-2024', 'gov.uk: holiday entitlement, 5.6 weeks and 46.4 working weeks a year') + ext('https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay', 'gov.uk: workplace pensions, what you and your employer pay'),
-    faq: [['How do I compare two job offers?', "Look at take-home pay, not salary. Then take off what it costs to get there, and add what the employer puts into your pension. Finally, think about the hours: a job with a long commute pays less for each hour you spend on it."], ['Can I claim tax relief on my commute?', "No. Travel between home and your normal workplace counts as ordinary commuting, and there's no tax relief on it. You can claim for business travel to other places, but not for the daily journey."], ['How much is my commute costing me?', "Put the same salary in both columns and change only the travel. The difference is what the commute costs you each year, in money and in hours."], ['Should I count my employer\'s pension?', "Yes, but separately. It's money you won't see until you retire, so we keep it out of the take-home figure. If one employer pays much more into your pension, it can make up for a lower salary."]],
-    related: ['pay-rise', 'car-cost-per-mile']
+    faq: [['Is driving 40 minutes to work worth it?', `It can be, if the job pays enough more. Five days a week, a 40-minute drive each way takes about ${Math.round(drive(40).commuteHours)} hours a year and about ${gbp(drive(40).commute)} in fuel, if you average 30mph. From £35,000 you'd need a rise of about ${gbp(Math.ceil(drive(40).fuelRise / 100) * 100)} before tax to cover the fuel alone.`], ['How do I compare two job offers?', "Look at take-home pay, not salary. Then take off what it costs to get there, and add what the employer puts into your pension. Finally, think about the hours: a job with a long commute pays less for each hour you spend on it."], ['Can I claim tax relief on my commute?', "No. Travel between home and your normal workplace counts as ordinary commuting, and there's no tax relief on it. You can claim for business travel to other places, but not for the daily journey."], ['How much is my commute costing me?', "Put the same salary in both columns and change only the travel. The difference is what the commute costs you each year, in money and in hours."], ['Should I count my employer\'s pension?', "Yes, but separately. It's money you won't see until you retire, so we keep it out of the take-home figure. If one employer pays much more into your pension, it can make up for a lower salary."]],
+    related: ['pay-rise', 'take-home-pay']
   });
 })()
 ];

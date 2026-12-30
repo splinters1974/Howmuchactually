@@ -56,7 +56,7 @@ export const pages11 = [
       ['When do the free hours start?', "From the term after your child turns 9 months old, if you're eligible. You can apply from when your child is 23 weeks old, and you must reconfirm your details every 3 months."],
       ['Is it worth going back to work after paying for nursery?', "Look at what's left of your take-home pay after nursery, which this calculator shows. Even when it's small, the free hours grow as your child gets older and you keep building your pension and career."]
     ],
-    related: ['new-job', 'pay-rise']
+    related: ['baby-costs', 'new-job']
   });
 })()
 ];

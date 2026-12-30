@@ -86,8 +86,11 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 | Heat pump install | £12,000 | Government estimate (via Rightmove) |
 | Boiler Upgrade Scheme | £7,500; £9,000 off-gas to Mar 2027 | GOV.UK |
 | New gas boiler | £3,700 | Energy Saving Trust (via Which?) |
-| Solar system cost | £7,600 per 4.5kWp | Energy Saving Trust (via Which?) |
-| Solar yield, self-use, export, battery cost | 850 kWh/kWp, 40%/75%, 12p, £3,000 | Estimates, labelled on page |
+| Solar system cost | £7,600 per 4.5kWp | Energy Saving Trust |
+| Solar yield, export price | 850 kWh/kWp, 12p | Estimates, labelled on page |
+| Solar self-use, with and without a battery | Formula in `SOLAR.fit` | Fitted to MCS MGD 003 issue 2.0 tables |
+| Battery cost and life | £4,600 for 5kWh, 10 to 12 years | Energy Saving Trust. Extra kWh priced from the gaps in DESNZ 2025/26 medians (£1,300, £890 and £630 per kWh) |
+| Solar and battery tariff | Import 40% below and above the day price, export 11p by day and 30p from 4pm to 7pm | Octopus Flux, London, Nov 2026, via Geko Energy. Check when the price cap changes |
 | Device battery sizes, charger efficiency | phone 15Wh etc, 85% | Estimates, labelled on page |
 | Christmas lights wattage | 5W to 10W per 100 LEDs | EDF |
 | Washing temperatures | 30°C = 62%, 20°C = 38% of 40°C energy | Which? |
@@ -98,9 +101,9 @@ Each calculator has a base score plus weights for answers (heating type, what yo
 
 ## Going live: search engines
 
-One switch. Set `INDEXING = true` in `src/lib/layout.mjs`, run `node build.mjs`, commit and deploy. That removes the noindex tag from every page, opens robots.txt and points it at the sitemap, and lets the IndexNow plugin (`netlify-plugins/indexnow/`) tell Bing about changed pages after each production deploy. The key file is `ab40052de14eebbec93e9ff588347af8.txt` at the site root; don't delete it.
+One switch. Set `INDEXING = true` in `src/lib/layout.mjs`, run `node build.mjs`, commit and deploy. That removes the noindex tag from every page, opens robots.txt and points it at the sitemap, and lets the IndexNow plugin (`netlify-plugins/indexnow/`) tell Bing about changed pages after each production deploy. The key file is `a01a01d4ed00701d62cd6ccc28184264.txt` at the site root; don't delete it.
 
-On launch day: add the site to Google Search Console and Bing Webmaster Tools (verify with a DNS record at the domain registrar), submit `https://howmuchactually.com/sitemap.xml` to both, and check the first Netlify deploy log shows "IndexNow: sent".
+On launch day: add the site to Google Search Console and Bing Webmaster Tools (verify with a DNS record at the domain registrar), submit `https://howmuchactually.com/sitemap.xml` to both, and check the first Netlify deploy log shows "IndexNow: HTTP 200 accepted".
 
 - Page dates: the build stores a fingerprint of every page in `src/data/page-dates.json`. When a page's content changes, its date moves to that day. That date goes into the sitemap and the page's structured data. Commit the file with each build.
 - Share images: `python3 tools/og-images.py` makes the 1200x630 preview images in `assets/og/` from `tools/og-manifest.json` (written by the build). Run it after changing a page title or calculator question. It only redraws images whose headline changed. Needs Pillow.
@@ -179,7 +182,7 @@ All copy follows `docs/VOICE.md`: a knowledgeable friend talking to a household 
 - Share preview images for every page, Open Graph and X (Twitter) tags.
 - FAQs on all 24 calculators (14 new). Fixed the pay-rise FAQ, which wrongly said a rise always leaves you better off: Child Benefit from £60,000 and childcare support at £100,000 can make it worse.
 - Region-by-region table of January's rise on the bill page, in plain HTML.
-- IndexNow build plugin for Bing.
+- IndexNow build plugin for Bing (see "IndexNow" below).
 
 ## v0.11: brand v1.0 applied
 - Built from the "How Much Actually?" design system (How Much Actually? Brand Guidelines v1.0 and Logo Assets v1.0, Dec 2026). Name is "How Much Actually?" with no comma, always with the question mark.
@@ -292,3 +295,20 @@ Based on Search Console 21 Nov - 20 Dec: 3,523 impressions, 2 clicks, average po
 - **Moving in together: how should we split the bills?** (`uk/money/moving-in-together-bill-split/`): splits rent and bills by take-home pay, 50/50 or a chosen share. Take-home pay comes from `takeHome` (5% pension by default) and can be typed over. Engine: `splitBills`. Starting bills are in `BILLS` in `src/pages/calculators10.mjs`: rent from ONS (one-bedroom, UK), Council Tax from MHCLG (average per home, England), energy from `TARIFFS.next`; the rest are examples. UPDATE EACH APRIL.
 - `BUILD_DATE=YYYY-MM-DD node build.mjs` stamps changed pages with a set date, for updates prepared ahead of time.
 - **Bill alerts sign-up** (`signup()` in `src/lib/layout.mjs`, Netlify form `bill-alerts`): on the home page, the energy bill and fixed tariff calculators and the January guide. Needs form detection switched on in Netlify, then a redeploy, or sign-ups fail. `SIGNUP = false` removes every box. Each sign-up stores the email, page and wording version (`CONSENT`). Nothing is sent automatically: every email needs an unsubscribe link and a sender address.
+
+## v0.23: side income checker
+
+- **Do I need to tell HMRC about my side income?** (`uk/money/side-income-tax-checker/`, cluster `pay`): yes or no, tax owed and dates to act by, for 2025/26, 2026/27 and 2027/28. Engine: `sideIncome`, figures in `SIDE_INCOME` (limit, register and pay dates, Scottish bands by year). Dates change to "Now" by themselves once a deadline passes. Rental income is left out on purpose.
+- **To recheck:** the £3,000 limit once the Finance Bill 2026-27 is law (remove "still has to be passed by Parliament" from the calculator, its script and the guide). Each April, add a new year to `SIDE_INCOME` and the year list, and drop the oldest once its January deadline has passed.
+- **Guide:** `uk/guides/side-income-tax/`.
+
+## v0.24: Junior ISA
+
+- **What could a Junior ISA be worth at 18?** (`uk/money/junior-isa-calculator/`, cluster `saving`): cash and investments side by side, today's money, and what to pay in to reach a target. Engine: `juniorIsa`, figures in `JUNIOR_ISA`.
+- **UPDATE EACH APRIL:** the yearly limit and tax year (frozen at £9,000 until April 2031, according to Which?). Check the cash rate then too: it's NS&I's Junior ISA, 3.9% in December 2026.
+- **Guide:** `uk/guides/junior-isa-explained/`. HMRC's average payment comes out each September.
+- No provider links that pay us, and no recommending cash or investments: it's information, not advice (FCA).
+
+## IndexNow
+
+`netlify-plugins/indexnow/` runs after every successful production deploy and tells Bing and the other IndexNow search engines (not Google, which doesn't take part) which public pages are new, materially changed or removed. It reads the sitemap, skips noindex pages and pages whose canonical points elsewhere, and never re-sends unchanged pages. Failed sends retry on the next deploy. The result shows in the Netlify deploy log as "IndexNow: ...". Tests: `node --test netlify-plugins/indexnow/selftest.cjs`. The key file is `a01a01d4ed00701d62cd6ccc28184264.txt` at the site root; don't delete it.
