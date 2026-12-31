@@ -6,9 +6,33 @@
   "kicker": "Free UK calculators"
  },
  {
-  "path": "uk/home-energy/",
-  "slug": "home-energy",
-  "headline": "Home and energy calculators",
+  "path": "uk/about/",
+  "slug": "about",
+  "headline": "About us",
+  "kicker": ""
+ },
+ {
+  "path": "uk/terms/",
+  "slug": "terms",
+  "headline": "Terms of use",
+  "kicker": ""
+ },
+ {
+  "path": "uk/privacy/",
+  "slug": "privacy",
+  "headline": "Privacy and cookies",
+  "kicker": ""
+ },
+ {
+  "path": "uk/accessibility/",
+  "slug": "accessibility",
+  "headline": "Accessibility",
+  "kicker": ""
+ },
+ {
+  "path": "uk/how-we-make-money/",
+  "slug": "how-we-make-money",
+  "headline": "How we make money",
   "kicker": ""
  },
  {
@@ -16,6 +40,66 @@
   "slug": "how-we-calculate",
   "headline": "How we work things out",
   "kicker": ""
+ },
+ {
+  "path": "uk/money/cost-of-moving-house/",
+  "slug": "money-cost-of-moving-house",
+  "headline": "How much will it cost to move house?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/mortgage-overpayment-calculator/",
+  "slug": "money-mortgage-overpayment-calculator",
+  "headline": "What will my mortgage cost, and is it worth overpaying?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/car/lease-pcp-or-buy/",
+  "slug": "car-lease-pcp-or-buy",
+  "headline": "Should I lease, take PCP or buy my next car?",
+  "kicker": "Car & travel"
+ },
+ {
+  "path": "uk/home-energy/",
+  "slug": "home-energy",
+  "headline": "Home energy: what everything costs to run",
+  "kicker": "Home & energy"
+ },
+ {
+  "path": "uk/money/",
+  "slug": "money",
+  "headline": "Money and household bills",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/pay-and-tax/",
+  "slug": "money-pay-and-tax",
+  "headline": "Pay, work and tax: what do you really take home?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/family-and-childcare/",
+  "slug": "money-family-and-childcare",
+  "headline": "Family finances: childcare, maternity pay and saving for children",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/savings-and-pensions/",
+  "slug": "money-savings-and-pensions",
+  "headline": "Savings and pensions: how much could yours grow, and what gets taxed?",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/money/buying-and-moving-home/",
+  "slug": "money-buying-and-moving-home",
+  "headline": "Buying, owning and moving home: what it really costs",
+  "kicker": "Money & bills"
+ },
+ {
+  "path": "uk/car/",
+  "slug": "car",
+  "headline": "Car and travel: what does it really cost to run?",
+  "kicker": "Car & travel"
  },
  {
   "path": "uk/home-energy/appliance-running-costs/",
@@ -144,18 +228,6 @@
   "kicker": "Money & bills"
  },
  {
-  "path": "uk/money/",
-  "slug": "money",
-  "headline": "Money and bills calculators",
-  "kicker": ""
- },
- {
-  "path": "uk/car/",
-  "slug": "car",
-  "headline": "Car and travel cost calculators",
-  "kicker": ""
- },
- {
   "path": "uk/all-calculators/",
   "slug": "all-calculators",
   "headline": "All UK cost calculators, A to Z",
@@ -184,24 +256,6 @@
   "slug": "money-pay-rise-take-home-calculator",
   "headline": "How much of my pay rise will I actually keep?",
   "kicker": "Money & bills"
- },
- {
-  "path": "uk/money/cost-of-moving-house/",
-  "slug": "money-cost-of-moving-house",
-  "headline": "How much will it cost to move house?",
-  "kicker": "Money & bills"
- },
- {
-  "path": "uk/money/mortgage-overpayment-calculator/",
-  "slug": "money-mortgage-overpayment-calculator",
-  "headline": "What will my mortgage cost, and is it worth overpaying?",
-  "kicker": "Money & bills"
- },
- {
-  "path": "uk/car/lease-pcp-or-buy/",
-  "slug": "car-lease-pcp-or-buy",
-  "headline": "Should I lease, take PCP or buy my next car?",
-  "kicker": "Car & travel"
  },
  {
   "path": "uk/home-energy/is-a-new-boiler-worth-it/",
@@ -340,36 +394,6 @@
   "slug": "money-junior-isa-calculator",
   "headline": "What could a Junior ISA be worth at 18?",
   "kicker": "Money & bills"
- },
- {
-  "path": "uk/about/",
-  "slug": "about",
-  "headline": "About us",
-  "kicker": ""
- },
- {
-  "path": "uk/terms/",
-  "slug": "terms",
-  "headline": "Terms of use",
-  "kicker": ""
- },
- {
-  "path": "uk/privacy/",
-  "slug": "privacy",
-  "headline": "Privacy and cookies",
-  "kicker": ""
- },
- {
-  "path": "uk/accessibility/",
-  "slug": "accessibility",
-  "headline": "Accessibility",
-  "kicker": ""
- },
- {
-  "path": "uk/how-we-make-money/",
-  "slug": "how-we-make-money",
-  "headline": "How we make money",
-  "kicker": ""
  },
  {
   "path": "uk/guides/january-2027-energy-price-cap/",

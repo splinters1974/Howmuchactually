@@ -1,0 +1,894 @@
+{
+ "air-fryer-vs-oven": {
+  "jan": {
+   "af": "11.3p",
+   "ov": "39.2p",
+   "rate-label": "At 32.69p/kWh",
+   "table": "<tr><td>Per meal</td><td>11.3p</td><td>39.2p</td><td>27.9p</td></tr><tr><td>Per week</td><td>45.1p</td><td>£1.57</td><td>£1.12</td></tr><tr><td>Per month</td><td>£1.95</td><td>£6.80</td><td>£4.84</td></tr><tr><td>Per year</td><td>£23.46</td><td>£81.59</td><td>£58.14</td></tr>",
+   "verdict": "The air fryer is cheaper. Cooking 4 meals a week, it saves you about <span class=\"save\">£58 a year</span>."
+  },
+  "now": {
+   "af": "9.1p",
+   "ov": "31.6p",
+   "rate-label": "At 26.32p/kWh",
+   "table": "<tr><td>Per meal</td><td>9.1p</td><td>31.6p</td><td>22.5p</td></tr><tr><td>Per week</td><td>36.3p</td><td>£1.26</td><td>90p</td></tr><tr><td>Per month</td><td>£1.57</td><td>£5.47</td><td>£3.90</td></tr><tr><td>Per year</td><td>£18.89</td><td>£65.69</td><td>£46.81</td></tr>",
+   "verdict": "The air fryer is cheaper. Cooking 4 meals a week, it saves you about <span class=\"save\">£47 a year</span>."
+  }
+ },
+ "appliance-running-costs": {
+  "jan": {
+   "kwh": "That's 2,912 kWh a year if it runs at full power the whole time.",
+   "rate-label": "At 32.69p/kWh",
+   "table": "<tr><td>Per hour</td><td>65.4p</td></tr><tr><td>Per day of use</td><td>£2.62</td></tr><tr><td>Per week</td><td>£18.31</td></tr><tr><td>Per month</td><td>£79.33</td></tr><tr><td>Per year</td><td>£951.93</td></tr>",
+   "verdict": "That's about <strong>£79.33</strong> a month"
+  },
+  "now": {
+   "kwh": "That's 2,912 kWh a year if it runs at full power the whole time.",
+   "rate-label": "At 26.32p/kWh",
+   "table": "<tr><td>Per hour</td><td>52.6p</td></tr><tr><td>Per day of use</td><td>£2.11</td></tr><tr><td>Per week</td><td>£14.74</td></tr><tr><td>Per month</td><td>£63.87</td></tr><tr><td>Per year</td><td>£766.44</td></tr>",
+   "verdict": "That's about <strong>£63.87</strong> a month"
+  }
+ },
+ "baby-costs": {
+  "jan": {
+   "drop": "£10,202",
+   "low": "£917",
+   "note": "Child Benefit adds about £117 a month for this baby.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>1 to 6</td><td>£1,925</td><td>£2,043</td></tr><tr><td>7 to 39</td><td>£800</td><td>£917</td></tr><tr class=\"total-row\"><td>Normally</td><td>£2,107</td><td>£2,107</td></tr>",
+   "verdict": "Over 39 weeks your take-home drops by about <strong>£10,202</strong>, from £2,107 a month to as little as £800. Add your bills to see what's left."
+  },
+  "now": {
+   "drop": "£10,202",
+   "low": "£917",
+   "note": "Child Benefit adds about £117 a month for this baby.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>1 to 6</td><td>£1,925</td><td>£2,043</td></tr><tr><td>7 to 39</td><td>£800</td><td>£917</td></tr><tr class=\"total-row\"><td>Normally</td><td>£2,107</td><td>£2,107</td></tr>",
+   "verdict": "Over 39 weeks your take-home drops by about <strong>£10,202</strong>, from £2,107 a month to as little as £800. Add your bills to see what's left."
+  }
+ },
+ "bill-split": {
+  "jan": {
+   "a": "£1,154",
+   "b": "£848",
+   "left-a": "£1,406",
+   "left-b": "£1,032",
+   "mode": "Split by take-home pay: 58/42",
+   "table": "<tr><td>Rent</td><td>£1,150</td><td>£663</td><td>£487</td></tr><tr><td>Council Tax</td><td>£156</td><td>£90</td><td>£66</td></tr><tr><td>Gas and electricity</td><td>£181</td><td>£104</td><td>£77</td></tr><tr><td>Water</td><td>£50</td><td>£29</td><td>£21</td></tr><tr><td>Broadband and TV</td><td>£50</td><td>£29</td><td>£21</td></tr><tr><td>Home insurance</td><td>£15</td><td>£9</td><td>£6</td></tr><tr><td>Food shopping</td><td>£400</td><td>£231</td><td>£169</td></tr><tr class=\"total-row\"><td>Total</td><td>£2,002</td><td>£1,154</td><td>£848</td></tr>",
+   "verdict": "Your bills come to £2,002 a month. You'd pay <span class=\"save\">£1,154</span> and your partner would pay <span class=\"save\">£848</span>.",
+   "ways": "<tr><td>50/50</td><td>£1,001</td><td>£1,001</td></tr>"
+  },
+  "now": {
+   "a": "£1,154",
+   "b": "£848",
+   "left-a": "£1,406",
+   "left-b": "£1,032",
+   "mode": "Split by take-home pay: 58/42",
+   "table": "<tr><td>Rent</td><td>£1,150</td><td>£663</td><td>£487</td></tr><tr><td>Council Tax</td><td>£156</td><td>£90</td><td>£66</td></tr><tr><td>Gas and electricity</td><td>£181</td><td>£104</td><td>£77</td></tr><tr><td>Water</td><td>£50</td><td>£29</td><td>£21</td></tr><tr><td>Broadband and TV</td><td>£50</td><td>£29</td><td>£21</td></tr><tr><td>Home insurance</td><td>£15</td><td>£9</td><td>£6</td></tr><tr><td>Food shopping</td><td>£400</td><td>£231</td><td>£169</td></tr><tr class=\"total-row\"><td>Total</td><td>£2,002</td><td>£1,154</td><td>£848</td></tr>",
+   "verdict": "Your bills come to £2,002 a month. You'd pay <span class=\"save\">£1,154</span> and your partner would pay <span class=\"save\">£848</span>.",
+   "ways": "<tr><td>50/50</td><td>£1,001</td><td>£1,001</td></tr>"
+  }
+ },
+ "budget-planner": {
+  "jan": {
+   "in": "£0",
+   "note": "Your biggest costs: gas and electricity (£181 a month).",
+   "out": "£181",
+   "rate-label": "A month",
+   "table": "<tr><td>Home</td><td>£181</td><td>100%</td></tr><tr class=\"total-row\"><td>Total out</td><td>£181</td><td>100%</td></tr>",
+   "verdict": "You spend about <span class=\"warn\">£181 a month</span>. Add what comes in to see what's left."
+  },
+  "now": {
+   "in": "£0",
+   "note": "Your biggest costs: gas and electricity (£181 a month).",
+   "out": "£181",
+   "rate-label": "A month",
+   "table": "<tr><td>Home</td><td>£181</td><td>100%</td></tr><tr class=\"total-row\"><td>Total out</td><td>£181</td><td>100%</td></tr>",
+   "verdict": "You spend about <span class=\"warn\">£181 a month</span>. Add what comes in to see what's left."
+  }
+ },
+ "car-cost-per-mile": {
+  "jan": {
+   "bars": "<li><span>Lost value</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:100%\"></span></span><span class=\"v\">£2,250</span></li><li><span>Fuel</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:76.20112761904763%\"></span></span><span class=\"v\">£1,715</span></li><li><span>Insurance</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:26.666666666666668%\"></span></span><span class=\"v\">£600</span></li><li><span>Servicing and MOT</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:13.333333333333334%\"></span></span><span class=\"v\">£300</span></li><li><span>Tyres and repairs</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:11.11111111111111%\"></span></span><span class=\"v\">£250</span></li><li><span>Car tax</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:8.88888888888889%\"></span></span><span class=\"v\">£200</span></li><li><span>Everything else</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:4.444444444444445%\"></span></span><span class=\"v\">£100</span></li>",
+   "mile": "68p",
+   "month": "£451",
+   "note": "If you use it for work, HMRC's 55p a mile rate covers about 81% of the full cost of each mile.",
+   "rate-label": "Petrol car",
+   "verdict": "Your car costs you about <strong>68p a mile</strong>, or £5,415 a year. Fuel is only 21p of that."
+  },
+  "now": {
+   "bars": "<li><span>Lost value</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:100%\"></span></span><span class=\"v\">£2,250</span></li><li><span>Fuel</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:76.20112761904763%\"></span></span><span class=\"v\">£1,715</span></li><li><span>Insurance</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:26.666666666666668%\"></span></span><span class=\"v\">£600</span></li><li><span>Servicing and MOT</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:13.333333333333334%\"></span></span><span class=\"v\">£300</span></li><li><span>Tyres and repairs</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:11.11111111111111%\"></span></span><span class=\"v\">£250</span></li><li><span>Car tax</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:8.88888888888889%\"></span></span><span class=\"v\">£200</span></li><li><span>Everything else</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:4.444444444444445%\"></span></span><span class=\"v\">£100</span></li>",
+   "mile": "68p",
+   "month": "£451",
+   "note": "If you use it for work, HMRC's 55p a mile rate covers about 81% of the full cost of each mile.",
+   "rate-label": "Petrol car",
+   "verdict": "Your car costs you about <strong>68p a mile</strong>, or £5,415 a year. Fuel is only 21p of that."
+  }
+ },
+ "christmas-dinner": {
+  "jan": {
+   "bars": "<li><span>Oven</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£1.58</span></li><li><span>Hob</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:42%\"></span></span><span class=\"v\">66.3p</span></li><li><span>Microwave</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:2.5%\"></span></span><span class=\"v\">3.9p</span></li>",
+   "per": "38p",
+   "rate-label": "Electricity 26.32p · gas 7.97p",
+   "total": "£2.28",
+   "verdict": "About £2.28 to cook the whole meal, which is 38p a head."
+  },
+  "now": {
+   "bars": "<li><span>Oven</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£1.58</span></li><li><span>Hob</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:42%\"></span></span><span class=\"v\">66.3p</span></li><li><span>Microwave</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:2.5%\"></span></span><span class=\"v\">3.9p</span></li>",
+   "per": "38p",
+   "rate-label": "Electricity 26.32p · gas 7.97p",
+   "total": "£2.28",
+   "verdict": "About £2.28 to cook the whole meal, which is 38p a head."
+  }
+ },
+ "christmas-lights": {
+  "jan": {
+   "bars": "<li><span>LED cluster lights, outdoor</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">60.7p</span></li><li><span>LED tree lights</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:60.00000000000001%\"></span></span><span class=\"v\">36.4p</span></li><li><span>Window or mantel lights</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:60.00000000000001%\"></span></span><span class=\"v\">36.4p</span></li>",
+   "day": "3.5p",
+   "season": "£1.34",
+   "verdict": "About £1.34 for the whole season, so leave them on and enjoy them."
+  },
+  "now": {
+   "bars": "<li><span>LED cluster lights, outdoor</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">60.7p</span></li><li><span>LED tree lights</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:60.00000000000001%\"></span></span><span class=\"v\">36.4p</span></li><li><span>Window or mantel lights</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:60.00000000000001%\"></span></span><span class=\"v\">36.4p</span></li>",
+   "day": "3.5p",
+   "season": "£1.34",
+   "verdict": "About £1.34 for the whole season, so leave them on and enjoy them."
+  }
+ },
+ "commute": {
+  "jan": {
+   "best": "£3,410",
+   "perday": "£25.83",
+   "rate-label": "132 days in the office a year",
+   "table": "<tr class=\"total-row\"><td>Flexi Season tickets, plus day returns for the extra days</td><td>£3,410</td><td>£25.83</td></tr><tr><td>Day returns</td><td>£3,960</td><td>£30.00</td></tr><tr><td>An annual season ticket</td><td>£4,800</td><td>£36.36</td></tr><tr><td>Monthly season tickets</td><td>£5,060</td><td>£38.33</td></tr><tr><td>Weekly season tickets</td><td>£5,280</td><td>£40.00</td></tr>",
+   "verdict": "Your cheapest option is <span class=\"save\">Flexi Season tickets, plus day returns for the extra days</span>, about £3,410 a year, £550 less than day returns."
+  },
+  "now": {
+   "best": "£3,410",
+   "perday": "£25.83",
+   "rate-label": "132 days in the office a year",
+   "table": "<tr class=\"total-row\"><td>Flexi Season tickets, plus day returns for the extra days</td><td>£3,410</td><td>£25.83</td></tr><tr><td>Day returns</td><td>£3,960</td><td>£30.00</td></tr><tr><td>An annual season ticket</td><td>£4,800</td><td>£36.36</td></tr><tr><td>Monthly season tickets</td><td>£5,060</td><td>£38.33</td></tr><tr><td>Weekly season tickets</td><td>£5,280</td><td>£40.00</td></tr>",
+   "verdict": "Your cheapest option is <span class=\"save\">Flexi Season tickets, plus day returns for the extra days</span>, about £3,410 a year, £550 less than day returns."
+  }
+ },
+ "cooking-costs": {
+  "jan": {
+   "bars": "<li><span>Microwave</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:11.904761904761903%\"></span></span><span class=\"v\">4.9p</span></li><li><span>Gas hob</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:19.40224102965003%\"></span></span><span class=\"v\">8p</span></li><li><span>Induction hob</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:28.57142857142857%\"></span></span><span class=\"v\">11.8p</span></li><li><span>Air fryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:29.761904761904763%\"></span></span><span class=\"v\">12.3p</span></li><li><span>Gas oven</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:34.92403385337005%\"></span></span><span class=\"v\">14.4p</span></li><li><span>Electric hob ring</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:41.66666666666667%\"></span></span><span class=\"v\">17.2p</span></li><li><span>Slow cooker</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:57.14285714285714%\"></span></span><span class=\"v\">23.5p</span></li><li><span>Electric oven</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">41.2p</span></li>",
+   "rate-label": "Jan–Mar 2027 · electricity 32.69p, gas 10.96p",
+   "verdict": "The microwave is cheapest, at 4.9p a meal. The electric oven costs 41.2p.",
+   "year": "Cooking 7 meals a week, the difference between the cheapest and most expensive way adds up to about £132 a year."
+  },
+  "now": {
+   "bars": "<li><span>Microwave</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:11.904761904761903%\"></span></span><span class=\"v\">3.9p</span></li><li><span>Gas hob</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:17.52381655972081%\"></span></span><span class=\"v\">5.8p</span></li><li><span>Induction hob</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:28.571428571428566%\"></span></span><span class=\"v\">9.5p</span></li><li><span>Air fryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:29.761904761904763%\"></span></span><span class=\"v\">9.9p</span></li><li><span>Gas oven</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:31.542869807497464%\"></span></span><span class=\"v\">10.5p</span></li><li><span>Electric hob ring</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:41.66666666666667%\"></span></span><span class=\"v\">13.8p</span></li><li><span>Slow cooker</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:57.14285714285713%\"></span></span><span class=\"v\">19p</span></li><li><span>Electric oven</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">33.2p</span></li>",
+   "rate-label": "Oct–Dec 2026 · electricity 26.32p, gas 7.97p",
+   "verdict": "The microwave is cheapest, at 3.9p a meal. The electric oven costs 33.2p.",
+   "year": "Cooking 7 meals a week, the difference between the cheapest and most expensive way adds up to about £106 a year."
+  }
+ },
+ "council-tax-band": {
+  "jan": {
+   "likely": "B to D",
+   "note": "Prices in your region have changed by about 4.2 times since 1991.",
+   "past": "£59,760",
+   "rate-label": "England, 1991 values",
+   "table": "<tr><td>A</td><td>Up to £40,000</td></tr><tr><td>B</td><td>£40,001 to £52,000</td></tr><tr class=\"total-row\"><td>C (our estimate)</td><td>£52,001 to £68,000</td></tr><tr><td>D (yours)</td><td>£68,001 to £88,000</td></tr><tr><td>E</td><td>£88,001 to £120,000</td></tr><tr><td>F</td><td>£120,001 to £160,000</td></tr><tr><td>G</td><td>£160,001 to £320,000</td></tr><tr><td>H</td><td>Over £320,000</td></tr>",
+   "verdict": "Our estimate is band C, lower than yours, but it's close to the edge. Compare with identical homes nearby before you do anything."
+  },
+  "now": {
+   "likely": "B to D",
+   "note": "Prices in your region have changed by about 4.2 times since 1991.",
+   "past": "£59,760",
+   "rate-label": "England, 1991 values",
+   "table": "<tr><td>A</td><td>Up to £40,000</td></tr><tr><td>B</td><td>£40,001 to £52,000</td></tr><tr class=\"total-row\"><td>C (our estimate)</td><td>£52,001 to £68,000</td></tr><tr><td>D (yours)</td><td>£68,001 to £88,000</td></tr><tr><td>E</td><td>£88,001 to £120,000</td></tr><tr><td>F</td><td>£120,001 to £160,000</td></tr><tr><td>G</td><td>£160,001 to £320,000</td></tr><tr><td>H</td><td>Over £320,000</td></tr>",
+   "verdict": "Our estimate is band C, lower than yours, but it's close to the edge. Compare with identical homes nearby before you do anything."
+  }
+ },
+ "dehumidifier-running-costs": {
+  "jan": {
+   "hour": "7.2p",
+   "month": "£17.45",
+   "rate-label": "At 32.69p/kWh",
+   "table": "<tr><td>Per hour</td><td>7.2p</td></tr><tr><td>Per day</td><td>57.5p</td></tr><tr><td>Per week</td><td>£4.03</td></tr><tr><td>Per month</td><td>£17.45</td></tr><tr><td>Per year</td><td>£209.43</td></tr>",
+   "verdict": "That's 57.5p a day if it runs for 8 hours."
+  },
+  "now": {
+   "hour": "5.8p",
+   "month": "£14.05",
+   "rate-label": "At 26.32p/kWh",
+   "table": "<tr><td>Per hour</td><td>5.8p</td></tr><tr><td>Per day</td><td>46.3p</td></tr><tr><td>Per week</td><td>£3.24</td></tr><tr><td>Per month</td><td>£14.05</td></tr><tr><td>Per year</td><td>£168.62</td></tr>",
+   "verdict": "That's 46.3p a day if it runs for 8 hours."
+  }
+ },
+ "device-charging": {
+  "jan": {
+   "bars": "<li><span>Laptop<em class=\"per-charge\">2.31p a charge</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£6.00/yr</span></li><li><span>Phone<em class=\"per-charge\">0.58p a charge</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:35%\"></span></span><span class=\"v\">£2.10/yr</span></li><li><span>Tablet or iPad<em class=\"per-charge\">1.15p a charge</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:30%\"></span></span><span class=\"v\">£1.80/yr</span></li><li><span>Smartwatch<em class=\"per-charge\">0.06p a charge</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:3.5000000000000004%\"></span></span><span class=\"v\">21p/yr</span></li>",
+   "month": "84.2p",
+   "rate-label": "At 32.69p/kWh",
+   "verdict": "Your phone costs 0.58p to charge, which is 17.5p a month or £2.10 over a whole year.",
+   "year": "£10.11"
+  },
+  "now": {
+   "bars": "<li><span>Laptop<em class=\"per-charge\">1.86p a charge</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£4.83/yr</span></li><li><span>Phone<em class=\"per-charge\">0.46p a charge</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:35%\"></span></span><span class=\"v\">£1.69/yr</span></li><li><span>Tablet or iPad<em class=\"per-charge\">0.93p a charge</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:30%\"></span></span><span class=\"v\">£1.45/yr</span></li><li><span>Smartwatch<em class=\"per-charge\">0.05p a charge</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:3.4999999999999996%\"></span></span><span class=\"v\">16.9p/yr</span></li>",
+   "month": "67.8p",
+   "rate-label": "At 26.32p/kWh",
+   "verdict": "Your phone costs 0.46p to charge, which is 14.1p a month or £1.69 over a whole year.",
+   "year": "£8.14"
+  }
+ },
+ "economy-7": {
+  "jan": {
+   "be": "Economy 7 pays once more than 36% of your electricity is used at night. You're using 40% at night now.",
+   "e7": "£1,280",
+   "single": "£1,311",
+   "verdict": "Economy 7 saves you about <span class=\"save\">£31 a year</span>."
+  },
+  "now": {
+   "be": "Economy 7 pays once more than 34% of your electricity is used at night. You're using 40% at night now.",
+   "e7": "£1,058",
+   "single": "£1,095",
+   "verdict": "Economy 7 saves you about <span class=\"save\">£37 a year</span>."
+  }
+ },
+ "electric-blanket-vs-heating": {
+  "jan": {
+   "a": "9.8p",
+   "b": "£1.96",
+   "rate-label": "At 32.69p/kWh",
+   "table": "<tr><td>Per night</td><td>9.8p</td><td>£1.96</td></tr><tr><td>Per week</td><td>68.6p</td><td>£13.73</td></tr><tr><td>Per month</td><td>£2.97</td><td>£59.50</td></tr><tr><td>Winter (20 weeks)</td><td>£13.73</td><td>£274.60</td></tr>",
+   "verdict": "Using the blanket instead saves about <span class=\"save\">£261</span> over 20 weeks."
+  },
+  "now": {
+   "a": "7.9p",
+   "b": "£1.58",
+   "rate-label": "At 26.32p/kWh",
+   "table": "<tr><td>Per night</td><td>7.9p</td><td>£1.58</td></tr><tr><td>Per week</td><td>55.3p</td><td>£11.05</td></tr><tr><td>Per month</td><td>£2.40</td><td>£47.90</td></tr><tr><td>Winter (20 weeks)</td><td>£11.05</td><td>£221.09</td></tr>",
+   "verdict": "Using the blanket instead saves about <span class=\"save\">£210</span> over 20 weeks."
+  }
+ },
+ "electric-heater-running-costs": {
+  "jan": {
+   "hour": "65.4p",
+   "rate-label": "At 32.69p/kWh",
+   "season": "£476",
+   "table": "<tr><td>Per hour</td><td>65.4p</td></tr><tr><td>Per day</td><td>£2.62</td></tr><tr><td>Per week</td><td>£18.31</td></tr><tr><td>Per month</td><td>£79.33</td></tr><tr><td>Winter (26 weeks)</td><td>£475.97</td></tr>",
+   "verdict": "That's £2.62 a day, or about £79.33 a month while you're using it."
+  },
+  "now": {
+   "hour": "52.6p",
+   "rate-label": "At 26.32p/kWh",
+   "season": "£383",
+   "table": "<tr><td>Per hour</td><td>52.6p</td></tr><tr><td>Per day</td><td>£2.11</td></tr><tr><td>Per week</td><td>£14.74</td></tr><tr><td>Per month</td><td>£63.87</td></tr><tr><td>Winter (26 weeks)</td><td>£383.22</td></tr>",
+   "verdict": "That's £2.11 a day, or about £63.87 a month while you're using it."
+  }
+ },
+ "energy-bill-increase": {
+  "jan": {
+   "after": "£2,167",
+   "area": "GB average, Direct Debit",
+   "before": "£1,724",
+   "h-after": "Jan–Mar",
+   "h-before": "Oct–Dec",
+   "l-after": "A year at January's prices",
+   "l-before": "A year at last year's prices",
+   "lq-after": "At January's prices",
+   "lq-before": "At last year's prices",
+   "q-diff": "If January's prices lasted a whole year, you'd pay about <strong>£36.91</strong> more a month, a rise of 26%.",
+   "q-new": "£541",
+   "q-old": "£430",
+   "table": "<tr><td>Electricity units</td><td>£658</td><td>£817</td><td>+£159</td></tr><tr><td>Electricity standing</td><td>£200</td><td>£200</td><td>£0</td></tr><tr><td>Gas units</td><td>£757</td><td>£1,041</td><td>+£284</td></tr><tr><td>Gas standing</td><td>£108</td><td>£108</td><td>£0</td></tr>",
+   "verdict": "From January to March, you'll pay about <strong>£541</strong>, which is £111 more than at last year's prices."
+  },
+  "now": {
+   "after": "£2,167",
+   "area": "GB average, Direct Debit",
+   "before": "£1,724",
+   "h-after": "Jan–Mar",
+   "h-before": "Oct–Dec",
+   "l-after": "A year at January's prices",
+   "l-before": "A year at today's prices",
+   "lq-after": "At January's prices",
+   "lq-before": "At today's prices",
+   "q-diff": "If January's prices lasted a whole year, you'd pay about <strong>£36.91</strong> more a month, a rise of 26%.",
+   "q-new": "£541",
+   "q-old": "£430",
+   "table": "<tr><td>Electricity units</td><td>£658</td><td>£817</td><td>+£159</td></tr><tr><td>Electricity standing</td><td>£200</td><td>£200</td><td>£0</td></tr><tr><td>Gas units</td><td>£757</td><td>£1,041</td><td>+£284</td></tr><tr><td>Gas standing</td><td>£108</td><td>£108</td><td>£0</td></tr>",
+   "verdict": "From January to March, you'll pay about <strong>£541</strong>, which is £111 more than at today's prices."
+  }
+ },
+ "energy-direct-debit": {
+  "jan": {
+   "fair": "£174",
+   "note": "Raising your payment now spreads the cost and avoids a bigger catch-up later.",
+   "now": "£150",
+   "rate-label": "Price cap Jan–Mar 2027, GB average, Direct Debit",
+   "table": "<tr><td>Your energy for a year</td><td>£2,167</td></tr><tr><td>Less your credit</td><td>−£80</td></tr><tr class=\"total-row\"><td>Fair payment a month</td><td>£174</td></tr><tr><td>After 12 more months at what you pay now</td><td>£287 in debt</td></tr>",
+   "verdict": "You're paying about <span class=\"warn\">£24 a month too little</span>. A fair payment is about £174 a month, so you'd build up debt."
+  },
+  "now": {
+   "fair": "£174",
+   "note": "Raising your payment now spreads the cost and avoids a bigger catch-up later.",
+   "now": "£150",
+   "rate-label": "Price cap Jan–Mar 2027, GB average, Direct Debit",
+   "table": "<tr><td>Your energy for a year</td><td>£2,167</td></tr><tr><td>Less your credit</td><td>−£80</td></tr><tr class=\"total-row\"><td>Fair payment a month</td><td>£174</td></tr><tr><td>After 12 more months at what you pay now</td><td>£287 in debt</td></tr>",
+   "verdict": "You're paying about <span class=\"warn\">£24 a month too little</span>. A fair payment is about £174 a month, so you'd build up debt."
+  }
+ },
+ "energy-payment": {
+  "jan": {
+   "amount": "£100",
+   "how": "Automatic",
+   "note": "It shows on your bank statement as GOV ENERGY PAYMENT. It isn’t taxable and doesn’t affect benefits.",
+   "rate-label": "Household Energy Payment",
+   "table": "<tr><td>4 January 2027</td><td style=\"text-align:left\">Payments start. Your home must be your main home on this date</td></tr><tr><td>January 2027</td><td style=\"text-align:left\">Your council writes to tell you how you’ll be paid</td></tr><tr><td>31 March 2027</td><td style=\"text-align:left\">Most payments should be made by now</td></tr><tr><td>31 May 2027</td><td style=\"text-align:left\">The scheme closes</td></tr>",
+   "verdict": "<span class=\"save\">Yes, you should get £100.</span> As you pay by Direct Debit, your council should pay it straight into your bank account. You don't need to do anything."
+  },
+  "now": {
+   "amount": "£100",
+   "how": "Automatic",
+   "note": "It shows on your bank statement as GOV ENERGY PAYMENT. It isn’t taxable and doesn’t affect benefits.",
+   "rate-label": "Household Energy Payment",
+   "table": "<tr><td>4 January 2027</td><td style=\"text-align:left\">Payments start. Your home must be your main home on this date</td></tr><tr><td>January 2027</td><td style=\"text-align:left\">Your council writes to tell you how you’ll be paid</td></tr><tr><td>31 March 2027</td><td style=\"text-align:left\">Most payments should be made by now</td></tr><tr><td>31 May 2027</td><td style=\"text-align:left\">The scheme closes</td></tr>",
+   "verdict": "<span class=\"save\">Yes, you should get £100.</span> As you pay by Direct Debit, your council should pay it straight into your bank account. You don't need to do anything."
+  }
+ },
+ "ev-vs-petrol": {
+  "jan": {
+   "bars": "<li><span>Home only</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:43.85243902439024%\"></span></span><span class=\"v\">£822</span></li><li><span>Public slow or fast only</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:65.85365853658539%\"></span></span><span class=\"v\">£1,234</span></li><li><span>Petrol</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:91.4762012195122%\"></span></span><span class=\"v\">£1,715</span></li><li><span>Rapid only</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£1,874</span></li>",
+   "ev": "£968",
+   "fuel": "£1,715",
+   "fuel-h": "Petrol",
+   "fuel-l": "Petrol, a year",
+   "rate-label": "Per year · 8,000 miles",
+   "table": "<tr><td>Per mile</td><td>21.4p</td><td>12.1p</td></tr><tr><td>Per month</td><td>£142.88</td><td>£80.70</td></tr><tr><td>Per year</td><td>£1,715</td><td>£968</td></tr>",
+   "verdict": "The electric car is cheaper to run, by about <span class=\"save\">£746 a year</span>. That's £62 a month."
+  },
+  "now": {
+   "bars": "<li><span>Home only</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:35.30731707317074%\"></span></span><span class=\"v\">£662</span></li><li><span>Public slow or fast only</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:65.85365853658539%\"></span></span><span class=\"v\">£1,234</span></li><li><span>Petrol</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:91.4762012195122%\"></span></span><span class=\"v\">£1,715</span></li><li><span>Rapid only</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£1,874</span></li>",
+   "ev": "£840",
+   "fuel": "£1,715",
+   "fuel-h": "Petrol",
+   "fuel-l": "Petrol, a year",
+   "rate-label": "Per year · 8,000 miles",
+   "table": "<tr><td>Per mile</td><td>21.4p</td><td>10.5p</td></tr><tr><td>Per month</td><td>£142.88</td><td>£70.02</td></tr><tr><td>Per year</td><td>£1,715</td><td>£840</td></tr>",
+   "verdict": "The electric car is cheaper to run, by about <span class=\"save\">£874 a year</span>. That's £73 a month."
+  }
+ },
+ "fixed-vs-variable-tariff": {
+  "jan": {
+   "be": "This fix costs the same as prices staying at January's level all year.",
+   "fixed": "£2,167",
+   "scen": "<tr><td>Low (-10%)</td><td>£2,004</td><td>Fixing costs £162 more</td></tr><tr><td>Middle (0%)</td><td>£2,167</td><td>Same</td></tr><tr><td>High (+10%)</td><td>£2,329</td><td>Fixing saves £162</td></tr>",
+   "variable": "£2,167",
+   "verdict": "If prices hold at January's level, fixing and not fixing cost about the same."
+  },
+  "now": {
+   "be": "This fix costs the same as prices staying at January's level all year.",
+   "fixed": "£2,167",
+   "scen": "<tr><td>Low (-10%)</td><td>£2,004</td><td>Fixing costs £162 more</td></tr><tr><td>Middle (0%)</td><td>£2,167</td><td>Same</td></tr><tr><td>High (+10%)</td><td>£2,329</td><td>Fixing saves £162</td></tr>",
+   "variable": "£2,167",
+   "verdict": "If prices hold at January's level, fixing and not fixing cost about the same."
+  }
+ },
+ "gas-vs-electric-heating": {
+  "jan": {
+   "perkwh": "<li><span>Gas boiler</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:39.44361470498264%\"></span></span><span class=\"v\">12.9p</span></li><li><span>Plug-in heater</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">32.7p</span></li><li><span>Heat pump</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:35.71428571428572%\"></span></span><span class=\"v\">11.7p</span></li>",
+   "rate-label": "Jan–Mar 2027 · electricity 32.69p, gas 10.96p",
+   "scenario": "<li><span>One room, plug-in</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:84.50881995133818%\"></span></span><span class=\"v\">£3.27</span></li><li><span>Whole house, gas</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£3.87</span></li><li><span>Whole house, heat pump</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:90.54516423357664%\"></span></span><span class=\"v\">£3.50</span></li>",
+   "verdict": "Heating just the room you're in with a plug-in heater is cheaper here, by 59.9p a day. That works as long as the rest of the house can stay cool."
+  },
+  "now": {
+   "perkwh": "<li><span>Gas boiler</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:35.62488825317361%\"></span></span><span class=\"v\">9.4p</span></li><li><span>Plug-in heater</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">26.3p</span></li><li><span>Heat pump</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:35.714285714285715%\"></span></span><span class=\"v\">9.4p</span></li>",
+   "rate-label": "Oct–Dec 2026 · electricity 26.32p, gas 7.97p",
+   "scenario": "<li><span>One room, plug-in</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:93.33333333333333%\"></span></span><span class=\"v\">£2.63</span></li><li><span>Whole house, gas</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:99.74968710888612%\"></span></span><span class=\"v\">£2.81</span></li><li><span>Whole house, heat pump</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£2.82</span></li>",
+   "verdict": "Heating just the room you're in with a plug-in heater is cheaper here, by 18.1p a day. That works as long as the rest of the house can stay cool."
+  }
+ },
+ "gym-membership": {
+  "jan": {
+   "be": "4",
+   "per": "£7.50",
+   "rate-label": "Your figures",
+   "table": "<tr><td>Membership, first year</td><td>£360</td></tr><tr><td>Paying as you go, a year</td><td>£384</td></tr><tr><td>Visits a year</td><td>48</td></tr><tr><td>Locked in for the minimum term (12 months)</td><td>£360</td></tr>",
+   "verdict": "<span class=\"save\">Yes, it's worth it.</span> Each visit costs you £7.50, against £8.00 paying as you go. That saves you about £24 a year."
+  },
+  "now": {
+   "be": "4",
+   "per": "£7.50",
+   "rate-label": "Your figures",
+   "table": "<tr><td>Membership, first year</td><td>£360</td></tr><tr><td>Paying as you go, a year</td><td>£384</td></tr><tr><td>Visits a year</td><td>48</td></tr><tr><td>Locked in for the minimum term (12 months)</td><td>£360</td></tr>",
+   "verdict": "<span class=\"save\">Yes, it's worth it.</span> Each visit costs you £7.50, against £8.00 paying as you go. That saves you about £24 a year."
+  }
+ },
+ "habit-savings": {
+  "jan": {
+   "covers": "A year's saving would cover about <strong>5 months</strong> of a typical home's energy bills.",
+   "m1": "£82",
+   "m12": "£988",
+   "m3": "£247",
+   "m6": "£494",
+   "verdict": "Giving that up would save you about <span class=\"save\">£988 a year</span>."
+  },
+  "now": {
+   "covers": "A year's saving would cover about <strong>5 months</strong> of a typical home's energy bills.",
+   "m1": "£82",
+   "m12": "£988",
+   "m3": "£247",
+   "m6": "£494",
+   "verdict": "Giving that up would save you about <span class=\"save\">£988 a year</span>."
+  }
+ },
+ "heat-pump-worth-it": {
+  "jan": {
+   "hp": "£943",
+   "now": "£1,149",
+   "pay": "It would cost you £4,500 to have fitted, after the grant. It would pay for itself in about <strong>22 years</strong>.",
+   "rate-label": "Jan–Mar 2027 · electricity 32.69p, gas 10.96p",
+   "verdict": "On these figures, a heat pump would save you about <span class=\"save\">£207 a year</span>."
+  },
+  "now": {
+   "hp": "£943",
+   "now": "£1,149",
+   "pay": "It would cost you £4,500 to have fitted, after the grant. It would pay for itself in about <strong>22 years</strong>.",
+   "rate-label": "Jan–Mar 2027 · electricity 32.69p, gas 10.96p",
+   "verdict": "On these figures, a heat pump would save you about <span class=\"save\">£207 a year</span>."
+  }
+ },
+ "heated-airer-vs-tumble-dryer": {
+  "jan": {
+   "bars": "<li><span>Heated airer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:28.30188679245283%\"></span></span><span class=\"v\">49p</span></li><li><span>Dehumidifier</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:29.056603773584904%\"></span></span><span class=\"v\">50.3p</span></li><li><span>Heat pump dryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:41.50943396226416%\"></span></span><span class=\"v\">71.9p</span></li><li><span>Condenser dryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:98.11320754716982%\"></span></span><span class=\"v\">£1.70</span></li><li><span>Vented dryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£1.73</span></li>",
+   "payback": "A £60 airer would save you about £252 a year against your condenser dryer, so it pays for itself in <strong>3 months</strong>.",
+   "rate-label": "At 32.69p/kWh · per load",
+   "table": "<tr><td>Per load</td><td>49p</td><td>£1.73</td></tr><tr><td>Per week</td><td>£1.96</td><td>£6.93</td></tr><tr><td>Per year</td><td>£101.99</td><td>£360.37</td></tr>",
+   "verdict": "Heated airer is cheapest, at 49p a load. Choosing it over a vented dryer saves about <span class=\"save\">£258 a year</span>."
+  },
+  "now": {
+   "bars": "<li><span>Heated airer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:28.30188679245283%\"></span></span><span class=\"v\">39.5p</span></li><li><span>Dehumidifier</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:29.056603773584904%\"></span></span><span class=\"v\">40.5p</span></li><li><span>Heat pump dryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:41.509433962264154%\"></span></span><span class=\"v\">57.9p</span></li><li><span>Condenser dryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:98.11320754716982%\"></span></span><span class=\"v\">£1.37</span></li><li><span>Vented dryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£1.39</span></li>",
+   "payback": "A £60 airer would save you about £203 a year against your condenser dryer, so it pays for itself in <strong>4 months</strong>.",
+   "rate-label": "At 26.32p/kWh · per load",
+   "table": "<tr><td>Per load</td><td>39.5p</td><td>£1.39</td></tr><tr><td>Per week</td><td>£1.58</td><td>£5.58</td></tr><tr><td>Per year</td><td>£82.12</td><td>£290.15</td></tr>",
+   "verdict": "Heated airer is cheapest, at 39.5p a load. Choosing it over a vented dryer saves about <span class=\"save\">£208 a year</span>."
+  }
+ },
+ "home-running-costs": {
+  "jan": {
+   "bars": "<li><span>Gas (heating, hot water, hob)</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill top\" style=\"width:100%\"></span></span><span class=\"v\">£86.58</span></li><li><span>Electric heater</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:57.3879700637531%\"></span></span><span class=\"v\">£49.69</span></li><li><span>Standing charges</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:29.64021066247805%\"></span></span><span class=\"v\">£25.66</span></li><li><span>Electric shower</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:17.216391019125926%\"></span></span><span class=\"v\">£14.91</span></li><li><span>Electric oven</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:13.088484400505093%\"></span></span><span class=\"v\">£11.33</span></li><li><span>Tumble dryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:12.270454125473524%\"></span></span><span class=\"v\">£10.62</span></li><li><span>Washing machine</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:9.816363300378821%\"></span></span><span class=\"v\">£8.50</span></li><li><span>Kettle</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:5.73879700637531%\"></span></span><span class=\"v\">£4.97</span></li>",
+   "month": "£212.27",
+   "rate-label": "Electricity 32.69p · gas 10.96p",
+   "year": "£2,547"
+  },
+  "now": {
+   "bars": "<li><span>Gas (heating, hot water, hob)</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill top\" style=\"width:100%\"></span></span><span class=\"v\">£62.96</span></li><li><span>Electric heater</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:63.539539094388765%\"></span></span><span class=\"v\">£40.01</span></li><li><span>Standing charges</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:40.80339246859266%\"></span></span><span class=\"v\">£25.69</span></li><li><span>Electric shower</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:19.06186172831663%\"></span></span><span class=\"v\">£12.00</span></li><li><span>Electric oven</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:14.491473828544803%\"></span></span><span class=\"v\">£9.12</span></li><li><span>Tumble dryer</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:13.585756714260757%\"></span></span><span class=\"v\">£8.55</span></li><li><span>Washing machine</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:10.868605371408604%\"></span></span><span class=\"v\">£6.84</span></li><li><span>Kettle</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:6.353953909438877%\"></span></span><span class=\"v\">£4.00</span></li>",
+   "month": "£169.18",
+   "rate-label": "Electricity 26.32p · gas 7.97p",
+   "year": "£2,030"
+  }
+ },
+ "junior-isa": {
+  "jan": {
+   "cash": "£15,500",
+   "mid": "£16,400",
+   "need": "To reach <strong>£10,000</strong> by 18, you'd need to put in about <strong>£33 a month</strong> in cash, or £31 if it's invested and grows at the middle rate.",
+   "note": "These are examples, not promises.",
+   "paid": "£10,800",
+   "rate-label": "At 18, in 18 years",
+   "table": "<tr><td>Cash at 3.9%</td><td>£15,500</td><td>£10,900</td></tr><tr><td>Invested, low (2%)</td><td>£12,400</td><td>£8,700</td></tr><tr><td>Invested, middle (5%)</td><td>£16,400</td><td>£11,500</td></tr><tr><td>Invested, high (8%)</td><td>£22,000</td><td>£15,400</td></tr>",
+   "verdict": "You'd have paid in £10,800. In cash, it could be worth about <strong>£15,500</strong> when they're 18. Invested, it could be about £12,400 to £22,000, or less if investments do badly."
+  },
+  "now": {
+   "cash": "£15,500",
+   "mid": "£16,400",
+   "need": "To reach <strong>£10,000</strong> by 18, you'd need to put in about <strong>£33 a month</strong> in cash, or £31 if it's invested and grows at the middle rate.",
+   "note": "These are examples, not promises.",
+   "paid": "£10,800",
+   "rate-label": "At 18, in 18 years",
+   "table": "<tr><td>Cash at 3.9%</td><td>£15,500</td><td>£10,900</td></tr><tr><td>Invested, low (2%)</td><td>£12,400</td><td>£8,700</td></tr><tr><td>Invested, middle (5%)</td><td>£16,400</td><td>£11,500</td></tr><tr><td>Invested, high (8%)</td><td>£22,000</td><td>£15,400</td></tr>",
+   "verdict": "You'd have paid in £10,800. In cash, it could be worth about <strong>£15,500</strong> when they're 18. Invested, it could be about £12,400 to £22,000, or less if investments do badly."
+  }
+ },
+ "lease-pcp-buy": {
+  "jan": {
+   "best": "£15,597",
+   "best-label": "Lease, in total",
+   "month": "£433",
+   "note": "With PCP, paying the final payment and keeping the car works out £500 better than handing it back, because it's worth more than the final payment. Your PCP quote adds £4,606 in interest and fees to the car's £30,000 cash price, or about 7.4% APR. Buying costs £14,500 in lost value, plus £3,084 in interest if you borrow. Every total includes the savings interest you give up.",
+   "rate-label": "Over 3 years",
+   "table": "<tr class=\"total-row\"><td>Lease</td><td>£15,597</td><td>£433</td></tr><tr><td>Cash</td><td>£18,246</td><td>£507</td></tr><tr><td>Hire purchase or loan</td><td>£19,748</td><td>£549</td></tr><tr><td>PCP</td><td>£20,468</td><td>£569</td></tr>",
+   "verdict": "<strong>Lease</strong> works out cheapest, at about £15,597 over 3 years. That's <span class=\"save\">£2,649 less</span> than paying cash."
+  },
+  "now": {
+   "best": "£15,597",
+   "best-label": "Lease, in total",
+   "month": "£433",
+   "note": "With PCP, paying the final payment and keeping the car works out £500 better than handing it back, because it's worth more than the final payment. Your PCP quote adds £4,606 in interest and fees to the car's £30,000 cash price, or about 7.4% APR. Buying costs £14,500 in lost value, plus £3,084 in interest if you borrow. Every total includes the savings interest you give up.",
+   "rate-label": "Over 3 years",
+   "table": "<tr class=\"total-row\"><td>Lease</td><td>£15,597</td><td>£433</td></tr><tr><td>Cash</td><td>£18,246</td><td>£507</td></tr><tr><td>Hire purchase or loan</td><td>£19,748</td><td>£549</td></tr><tr><td>PCP</td><td>£20,468</td><td>£569</td></tr>",
+   "verdict": "<strong>Lease</strong> works out cheapest, at about £15,597 over 3 years. That's <span class=\"save\">£2,649 less</span> than paying cash."
+  }
+ },
+ "low-standing-charge": {
+  "jan": {
+   "be": "<strong>They cost the same at about 2,498 kWh a year.</strong> Use less than that and the low standing charge tariff is cheaper. Use more and your normal tariff is.",
+   "low": "£858",
+   "note": "Standing charges alone: £200 a year on your normal tariff, £0 on the low one.",
+   "rate-label": "Electricity, 2,500 kWh a year",
+   "std": "£858",
+   "verdict": "Both tariffs cost about the same for your use."
+  },
+  "now": {
+   "be": "<strong>They cost the same at about 2,498 kWh a year.</strong> Use less than that and the low standing charge tariff is cheaper. Use more and your normal tariff is.",
+   "low": "£858",
+   "note": "Standing charges alone: £200 a year on your normal tariff, £0 on the low one.",
+   "rate-label": "Electricity, 2,500 kWh a year",
+   "std": "£858",
+   "verdict": "Both tariffs cost about the same for your use."
+  }
+ },
+ "mortgage-overpay": {
+  "jan": {
+   "pay": "£1,111.66",
+   "rate-label": "Repayment",
+   "saved": "£21,142",
+   "table": "<tr><td>Monthly payment</td><td>£1,111.66</td><td>£1,211.66</td></tr><tr><td>Paid off in</td><td>25 years</td><td>21 years 6 months</td></tr><tr><td>Total interest</td><td>£133,499</td><td>£112,358</td></tr>",
+   "verdict": "Overpaying would clear your mortgage <span class=\"save\">3 years 6 months sooner</span> and save you £21,142 in interest."
+  },
+  "now": {
+   "pay": "£1,111.66",
+   "rate-label": "Repayment",
+   "saved": "£21,142",
+   "table": "<tr><td>Monthly payment</td><td>£1,111.66</td><td>£1,211.66</td></tr><tr><td>Paid off in</td><td>25 years</td><td>21 years 6 months</td></tr><tr><td>Total interest</td><td>£133,499</td><td>£112,358</td></tr>",
+   "verdict": "Overpaying would clear your mortgage <span class=\"save\">3 years 6 months sooner</span> and save you £21,142 in interest."
+  }
+ },
+ "mortgage-rate-rise": {
+  "jan": {
+   "month": "£20",
+   "note": "For your mortgage, each 0.25% change in the rate is worth about £20 a month.",
+   "rate-label": "4% to 4.25%",
+   "table": "<tr><td>Monthly payment now</td><td>£908.97</td></tr><tr><td>Monthly payment at the new rate</td><td>£928.85</td></tr><tr><td>Of which interest, first month</td><td>£531.25</td></tr>",
+   "verdict": "Your payment would go up by about £20 a month, from £909 to £929.",
+   "year": "£239"
+  },
+  "now": {
+   "month": "£20",
+   "note": "For your mortgage, each 0.25% change in the rate is worth about £20 a month.",
+   "rate-label": "4% to 4.25%",
+   "table": "<tr><td>Monthly payment now</td><td>£908.97</td></tr><tr><td>Monthly payment at the new rate</td><td>£928.85</td></tr><tr><td>Of which interest, first month</td><td>£531.25</td></tr>",
+   "verdict": "Your payment would go up by about £20 a month, from £909 to £929.",
+   "year": "£239"
+  }
+ },
+ "moving-house": {
+  "jan": {
+   "note": "That's 1.7% of the price in tax.",
+   "rate-label": "England",
+   "rest": "£8,815",
+   "table": "<tr><td>Stamp Duty</td><td>£5,000</td></tr><tr><td>Solicitor for the purchase</td><td>£1,500</td></tr><tr><td>Survey</td><td>£500</td></tr><tr><td>Mortgage fees</td><td>£1,000</td></tr><tr><td>Estate agent</td><td>£3,750</td></tr><tr><td>Solicitor for the sale</td><td>£1,000</td></tr><tr><td>EPC</td><td>£65</td></tr><tr><td>Removals</td><td>£700</td></tr><tr><td>Anything else</td><td>£300</td></tr><tr class=\"total-row\"><td>Total</td><td>£13,815</td></tr>",
+   "tax": "£5,000",
+   "tax-label": "Stamp Duty",
+   "verdict": "Moving will cost you about <strong>£13,815</strong> on top of your deposit."
+  },
+  "now": {
+   "note": "That's 1.7% of the price in tax.",
+   "rate-label": "England",
+   "rest": "£8,815",
+   "table": "<tr><td>Stamp Duty</td><td>£5,000</td></tr><tr><td>Solicitor for the purchase</td><td>£1,500</td></tr><tr><td>Survey</td><td>£500</td></tr><tr><td>Mortgage fees</td><td>£1,000</td></tr><tr><td>Estate agent</td><td>£3,750</td></tr><tr><td>Solicitor for the sale</td><td>£1,000</td></tr><tr><td>EPC</td><td>£65</td></tr><tr><td>Removals</td><td>£700</td></tr><tr><td>Anything else</td><td>£300</td></tr><tr class=\"total-row\"><td>Total</td><td>£13,815</td></tr>",
+   "tax": "£5,000",
+   "tax-label": "Stamp Duty",
+   "verdict": "Moving will cost you about <strong>£13,815</strong> on top of your deposit."
+  }
+ },
+ "new-boiler": {
+  "jan": {
+   "note": "That's 24% less gas for the same warmth.",
+   "payback": "14.9 years",
+   "rate-label": "Gas at 10.96p/kWh",
+   "save": "£249",
+   "table": "<tr><td>Gas used a year</td><td>9,500 kWh</td><td>7,228 kWh</td></tr><tr><td>Gas cost a year</td><td>£1,041</td><td>£792</td></tr><tr><td>Repairs a year</td><td>£0</td><td>£0</td></tr>",
+   "verdict": "On savings alone, a new boiler would take about 15 years to pay for itself. It's usually better to replace it when it fails."
+  },
+  "now": {
+   "note": "That's 24% less gas for the same warmth.",
+   "payback": "20.4 years",
+   "rate-label": "Gas at 7.97p/kWh",
+   "save": "£181",
+   "table": "<tr><td>Gas used a year</td><td>9,500 kWh</td><td>7,228 kWh</td></tr><tr><td>Gas cost a year</td><td>£757</td><td>£576</td></tr><tr><td>Repairs a year</td><td>£0</td><td>£0</td></tr>",
+   "verdict": "On savings alone, a new boiler would take about 20 years to pay for itself. It's usually better to replace it when it fails."
+  }
+ },
+ "new-job": {
+  "jan": {
+   "month": "£103",
+   "note": "The new job adds about 286 hrs of travel a year, roughly 38 working days. An extra £400 a year would also go into your pension. It's not in your take-home pay, but it's still your money.",
+   "perhour": "You'd give up about 286 hours more a year to work and travel, so you'd gain about <strong>£4.32 for each extra hour</strong>.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>Salary</td><td>£35,000</td><td>£40,000</td></tr><tr><td>Take-home pay</td><td>£27,320</td><td>£30,720</td></tr><tr><td>Commuting costs</td><td>−£318</td><td>−£2,482</td></tr><tr class=\"total-row\"><td>Left after commuting</td><td>£27,002</td><td>£28,237</td></tr><tr><td>Into your pension (you and employer)</td><td>£2,800</td><td>£3,200</td></tr><tr><td>Time commuting a year</td><td>62 hrs</td><td>348 hrs</td></tr><tr class=\"total-row\"><td>Pay per hour, including travel</td><td>£14.99</td><td>£13.52</td></tr>",
+   "verdict": "The new job would leave you about <span class=\"save\">£1,235 a year</span> better off after tax and commuting. That's £103 a month.",
+   "year": "£1,235"
+  },
+  "now": {
+   "month": "£103",
+   "note": "The new job adds about 286 hrs of travel a year, roughly 38 working days. An extra £400 a year would also go into your pension. It's not in your take-home pay, but it's still your money.",
+   "perhour": "You'd give up about 286 hours more a year to work and travel, so you'd gain about <strong>£4.32 for each extra hour</strong>.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>Salary</td><td>£35,000</td><td>£40,000</td></tr><tr><td>Take-home pay</td><td>£27,320</td><td>£30,720</td></tr><tr><td>Commuting costs</td><td>−£318</td><td>−£2,482</td></tr><tr class=\"total-row\"><td>Left after commuting</td><td>£27,002</td><td>£28,237</td></tr><tr><td>Into your pension (you and employer)</td><td>£2,800</td><td>£3,200</td></tr><tr><td>Time commuting a year</td><td>62 hrs</td><td>348 hrs</td></tr><tr class=\"total-row\"><td>Pay per hour, including travel</td><td>£14.99</td><td>£13.52</td></tr>",
+   "verdict": "The new job would leave you about <span class=\"save\">£1,235 a year</span> better off after tax and commuting. That's £103 a month.",
+   "year": "£1,235"
+  }
+ },
+ "nursery": {
+  "jan": {
+   "month": "£484",
+   "rate-label": "England, tax year 2026 to 2027",
+   "table": "<tr><td>Nursery fees</td><td>£15,300</td></tr><tr><td>Extra charges (meals, nappies)</td><td>£510</td></tr><tr><td>Free hours (1,140 hours)</td><td>−£8,550</td></tr><tr><td>Tax-Free Childcare</td><td>−£1,452</td></tr><tr class=\"total-row\"><td>You pay</td><td>£5,808</td></tr><tr><td>Your take-home pay</td><td>£25,280</td></tr><tr class=\"total-row\"><td>Left after nursery</td><td>£19,472</td></tr>",
+   "verdict": "Nursery will cost you about <span class=\"warn\">£5,808 a year</span>, or £484 a month, after 1,140 free hours and £1,452 of Tax-Free Childcare. That leaves <span class=\"save\">£19,472</span> of your take-home pay, about £1,623 a month.",
+   "year": "£5,808"
+  },
+  "now": {
+   "month": "£484",
+   "rate-label": "England, tax year 2026 to 2027",
+   "table": "<tr><td>Nursery fees</td><td>£15,300</td></tr><tr><td>Extra charges (meals, nappies)</td><td>£510</td></tr><tr><td>Free hours (1,140 hours)</td><td>−£8,550</td></tr><tr><td>Tax-Free Childcare</td><td>−£1,452</td></tr><tr class=\"total-row\"><td>You pay</td><td>£5,808</td></tr><tr><td>Your take-home pay</td><td>£25,280</td></tr><tr class=\"total-row\"><td>Left after nursery</td><td>£19,472</td></tr>",
+   "verdict": "Nursery will cost you about <span class=\"warn\">£5,808 a year</span>, or £484 a month, after 1,140 free hours and £1,452 of Tax-Free Childcare. That leaves <span class=\"save\">£19,472</span> of your take-home pay, about £1,623 a month.",
+   "year": "£5,808"
+  }
+ },
+ "pay-rise": {
+  "jan": {
+   "keep": "68p",
+   "month": "£170",
+   "note": "An extra £150 a year also goes into your pension. That's still your money, just for later.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>Salary a year</td><td>£35,000</td><td>£38,000</td><td>£3,000</td></tr><tr><td>Salary a month</td><td>£2,917</td><td>£3,167</td><td>£250</td></tr><tr><td>Pension</td><td>−£1,750</td><td>−£1,900</td><td>−£150</td></tr><tr><td>Income Tax</td><td>−£4,136</td><td>−£4,706</td><td>−£570</td></tr><tr><td>National Insurance</td><td>−£1,794</td><td>−£2,034</td><td>−£240</td></tr><tr class=\"total-row\"><td>Take-home a year</td><td>£27,320</td><td>£29,360</td><td>£2,040</td></tr><tr class=\"total-row\"><td>Take-home a month</td><td>£2,277</td><td>£2,447</td><td>£170</td></tr>",
+   "verdict": "Of your £3,000 rise, you'll keep about <span class=\"save\">£2,040 a year</span>. That's £170 more in your pocket each month."
+  },
+  "now": {
+   "keep": "68p",
+   "month": "£170",
+   "note": "An extra £150 a year also goes into your pension. That's still your money, just for later.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>Salary a year</td><td>£35,000</td><td>£38,000</td><td>£3,000</td></tr><tr><td>Salary a month</td><td>£2,917</td><td>£3,167</td><td>£250</td></tr><tr><td>Pension</td><td>−£1,750</td><td>−£1,900</td><td>−£150</td></tr><tr><td>Income Tax</td><td>−£4,136</td><td>−£4,706</td><td>−£570</td></tr><tr><td>National Insurance</td><td>−£1,794</td><td>−£2,034</td><td>−£240</td></tr><tr class=\"total-row\"><td>Take-home a year</td><td>£27,320</td><td>£29,360</td><td>£2,040</td></tr><tr class=\"total-row\"><td>Take-home a month</td><td>£2,277</td><td>£2,447</td><td>£170</td></tr>",
+   "verdict": "Of your £3,000 rise, you'll keep about <span class=\"save\">£2,040 a year</span>. That's £170 more in your pocket each month."
+  }
+ },
+ "phone-contract": {
+  "jan": {
+   "contract": "£1,136",
+   "rate-label": "Over 24 months",
+   "simonly": "£1,039",
+   "table": "<tr><td>The phone</td><td>£0</td><td>£799</td></tr><tr><td>Monthly payments</td><td>£1,136</td><td>£240</td></tr><tr><td>Total</td><td>£1,136</td><td>£1,039</td></tr><tr><td>Works out a month</td><td>£47.33</td><td>£43.29</td></tr>",
+   "verdict": "Buying the phone and going SIM-only saves you about <span class=\"save\">£97</span> over 24 months. That's £4 a month."
+  },
+  "now": {
+   "contract": "£1,136",
+   "rate-label": "Over 24 months",
+   "simonly": "£1,039",
+   "table": "<tr><td>The phone</td><td>£0</td><td>£799</td></tr><tr><td>Monthly payments</td><td>£1,136</td><td>£240</td></tr><tr><td>Total</td><td>£1,136</td><td>£1,039</td></tr><tr><td>Works out a month</td><td>£47.33</td><td>£43.29</td></tr>",
+   "verdict": "Buying the phone and going SIM-only saves you about <span class=\"save\">£97</span> over 24 months. That's £4 a month."
+  }
+ },
+ "premium-bonds": {
+  "jan": {
+   "median": "£350",
+   "note": "You'd expect about 6 prizes a year, nearly all of them £25 to £100.",
+   "rate-label": "Odds 21,000 to 1",
+   "save": "£400",
+   "table": "<tr><td>Unlucky (1 in 10 win this or less)</td><td>£150 <span class=\"hint\">(1.5% a year)</span></td></tr><tr class=\"total-row\"><td>Typical (half win more, half less)</td><td>£350 <span class=\"hint\">(3.5% a year)</span></td></tr><tr><td>Lucky (1 in 10 win this or more)</td><td>£650 <span class=\"hint\">(6.5% a year)</span></td></tr><tr><td>Average (the 4.35% prize rate)</td><td>£435 <span class=\"hint\">(4.4% a year)</span></td></tr><tr><td>Savings account, after tax</td><td>£400 <span class=\"hint\">(4% a year)</span></td></tr>",
+   "verdict": "A savings account would likely pay you more: <span class=\"save\">£400</span> after tax, against a typical win of £350 a year."
+  },
+  "now": {
+   "median": "£350",
+   "note": "You'd expect about 6 prizes a year, nearly all of them £25 to £100.",
+   "rate-label": "Odds 21,000 to 1",
+   "save": "£400",
+   "table": "<tr><td>Unlucky (1 in 10 win this or less)</td><td>£150 <span class=\"hint\">(1.5% a year)</span></td></tr><tr class=\"total-row\"><td>Typical (half win more, half less)</td><td>£350 <span class=\"hint\">(3.5% a year)</span></td></tr><tr><td>Lucky (1 in 10 win this or more)</td><td>£650 <span class=\"hint\">(6.5% a year)</span></td></tr><tr><td>Average (the 4.35% prize rate)</td><td>£435 <span class=\"hint\">(4.4% a year)</span></td></tr><tr><td>Savings account, after tax</td><td>£400 <span class=\"hint\">(4% a year)</span></td></tr>",
+   "verdict": "A savings account would likely pay you more: <span class=\"save\">£400</span> after tax, against a typical win of £350 a year."
+  }
+ },
+ "redundancy-pay": {
+  "jan": {
+   "rate-label": "From 6 April 2026",
+   "stat": "£7,800",
+   "table": "<tr><td>Weekly pay we used</td><td>£650</td></tr><tr class=\"total-row\"><td>Statutory redundancy pay</td><td>£7,800</td></tr><tr><td>Tax-free</td><td>£7,800</td></tr><tr><td>Taxable</td><td>£0</td></tr><tr><td>Statutory notice (10 weeks), taxed</td><td>£6,500</td></tr>",
+   "verdict": "You're due at least <span class=\"save\">£7,800</span> in statutory redundancy pay, all tax-free.",
+   "weeks": "12"
+  },
+  "now": {
+   "rate-label": "From 6 April 2026",
+   "stat": "£7,800",
+   "table": "<tr><td>Weekly pay we used</td><td>£650</td></tr><tr class=\"total-row\"><td>Statutory redundancy pay</td><td>£7,800</td></tr><tr><td>Tax-free</td><td>£7,800</td></tr><tr><td>Taxable</td><td>£0</td></tr><tr><td>Statutory notice (10 weeks), taxed</td><td>£6,500</td></tr>",
+   "verdict": "You're due at least <span class=\"save\">£7,800</span> in statutory redundancy pay, all tax-free.",
+   "weeks": "12"
+  }
+ },
+ "savings-growth": {
+  "jan": {
+   "chart": "<svg viewBox=\"0 0 560 200\" role=\"img\"><path d=\"M8.0,178.0 L23.5,173.9 L39.1,169.9 L54.6,165.8 L70.2,161.6 L85.7,157.5 L101.3,153.3 L116.8,149.1 L132.3,144.9 L147.9,140.6 L163.4,136.3 L179.0,132.0 L194.5,127.6 L210.1,123.1 L225.6,118.7 L241.1,114.2 L256.7,109.6 L272.2,105.0 L287.8,100.3 L303.3,95.6 L318.9,90.8 L334.4,85.9 L349.9,81.0 L365.5,76.0 L381.0,71.0 L396.6,65.8 L412.1,60.6 L427.7,55.4 L443.2,50.0 L458.7,44.6 L474.3,39.0 L489.8,33.4 L505.4,27.7 L520.9,21.9 L536.5,16.0 L552.0,10.0 L552,178 L8,178 Z\" class=\"g-area\"></path><path d=\"M8.0,178.0 L23.5,173.9 L39.1,169.9 L54.6,165.8 L70.2,161.6 L85.7,157.5 L101.3,153.3 L116.8,149.1 L132.3,144.9 L147.9,140.6 L163.4,136.3 L179.0,132.0 L194.5,127.6 L210.1,123.1 L225.6,118.7 L241.1,114.2 L256.7,109.6 L272.2,105.0 L287.8,100.3 L303.3,95.6 L318.9,90.8 L334.4,85.9 L349.9,81.0 L365.5,76.0 L381.0,71.0 L396.6,65.8 L412.1,60.6 L427.7,55.4 L443.2,50.0 L458.7,44.6 L474.3,39.0 L489.8,33.4 L505.4,27.7 L520.9,21.9 L536.5,16.0 L552.0,10.0\" class=\"g-pot\"></path><path d=\"M8.0,178.0 L23.5,174.8 L39.1,171.6 L54.6,168.6 L70.2,165.5 L85.7,162.6 L101.3,159.6 L116.8,156.8 L132.3,154.0 L147.9,151.3 L163.4,148.6 L179.0,145.9 L194.5,143.3 L210.1,140.8 L225.6,138.3 L241.1,135.9 L256.7,133.5 L272.2,131.2 L287.8,128.9 L303.3,126.6 L318.9,124.4 L334.4,122.3 L349.9,120.1 L365.5,118.1 L381.0,116.0 L396.6,114.0 L412.1,112.1 L427.7,110.1 L443.2,108.3 L458.7,106.4 L474.3,104.6 L489.8,102.8 L505.4,101.1 L520.9,99.4 L536.5,97.7 L552.0,96.1\" class=\"g-paid\"></path><text x=\"8\" y=\"194\" text-anchor=\"start\">Now</text><text x=\"287.77142857142854\" y=\"194\" text-anchor=\"middle\">18 yrs</text><text x=\"552\" y=\"194\" text-anchor=\"end\">35 yrs</text></svg>\n      <div class=\"g-key\"><span class=\"k-pot\">Your pot</span><span class=\"k-paid\">What it cost you</span></div>",
+   "later": "Start 10 years later, at 40, and it could be about <strong>£34,002</strong>. Waiting saves you £10,878 in payments, but costs you about <strong>£28,084</strong> by 65.",
+   "note": "Every £100 you pay puts £125 in your pension. On your statement it would show as about £124,166, but that will buy less by then. Growth is an example, not a promise.",
+   "paid": "£30,272",
+   "pot": "£62,086",
+   "rate-label": "By age 65, in today's money",
+   "table": "<tr><td>You put in</td><td>£30,272</td></tr><tr><td>Tax relief</td><td>£7,568</td></tr><tr><td>Your employer</td><td>£0</td></tr><tr><td>Growth, after charges</td><td>£24,246</td></tr><tr class=\"total-row\"><td>Your pot</td><td>£62,086</td></tr>",
+   "verdict": "By 65, your pension could be worth about <strong>£62,086</strong> in today's money."
+  },
+  "now": {
+   "chart": "<svg viewBox=\"0 0 560 200\" role=\"img\"><path d=\"M8.0,178.0 L23.5,173.9 L39.1,169.9 L54.6,165.8 L70.2,161.6 L85.7,157.5 L101.3,153.3 L116.8,149.1 L132.3,144.9 L147.9,140.6 L163.4,136.3 L179.0,132.0 L194.5,127.6 L210.1,123.1 L225.6,118.7 L241.1,114.2 L256.7,109.6 L272.2,105.0 L287.8,100.3 L303.3,95.6 L318.9,90.8 L334.4,85.9 L349.9,81.0 L365.5,76.0 L381.0,71.0 L396.6,65.8 L412.1,60.6 L427.7,55.4 L443.2,50.0 L458.7,44.6 L474.3,39.0 L489.8,33.4 L505.4,27.7 L520.9,21.9 L536.5,16.0 L552.0,10.0 L552,178 L8,178 Z\" class=\"g-area\"></path><path d=\"M8.0,178.0 L23.5,173.9 L39.1,169.9 L54.6,165.8 L70.2,161.6 L85.7,157.5 L101.3,153.3 L116.8,149.1 L132.3,144.9 L147.9,140.6 L163.4,136.3 L179.0,132.0 L194.5,127.6 L210.1,123.1 L225.6,118.7 L241.1,114.2 L256.7,109.6 L272.2,105.0 L287.8,100.3 L303.3,95.6 L318.9,90.8 L334.4,85.9 L349.9,81.0 L365.5,76.0 L381.0,71.0 L396.6,65.8 L412.1,60.6 L427.7,55.4 L443.2,50.0 L458.7,44.6 L474.3,39.0 L489.8,33.4 L505.4,27.7 L520.9,21.9 L536.5,16.0 L552.0,10.0\" class=\"g-pot\"></path><path d=\"M8.0,178.0 L23.5,174.8 L39.1,171.6 L54.6,168.6 L70.2,165.5 L85.7,162.6 L101.3,159.6 L116.8,156.8 L132.3,154.0 L147.9,151.3 L163.4,148.6 L179.0,145.9 L194.5,143.3 L210.1,140.8 L225.6,138.3 L241.1,135.9 L256.7,133.5 L272.2,131.2 L287.8,128.9 L303.3,126.6 L318.9,124.4 L334.4,122.3 L349.9,120.1 L365.5,118.1 L381.0,116.0 L396.6,114.0 L412.1,112.1 L427.7,110.1 L443.2,108.3 L458.7,106.4 L474.3,104.6 L489.8,102.8 L505.4,101.1 L520.9,99.4 L536.5,97.7 L552.0,96.1\" class=\"g-paid\"></path><text x=\"8\" y=\"194\" text-anchor=\"start\">Now</text><text x=\"287.77142857142854\" y=\"194\" text-anchor=\"middle\">18 yrs</text><text x=\"552\" y=\"194\" text-anchor=\"end\">35 yrs</text></svg>\n      <div class=\"g-key\"><span class=\"k-pot\">Your pot</span><span class=\"k-paid\">What it cost you</span></div>",
+   "later": "Start 10 years later, at 40, and it could be about <strong>£34,002</strong>. Waiting saves you £10,878 in payments, but costs you about <strong>£28,084</strong> by 65.",
+   "note": "Every £100 you pay puts £125 in your pension. On your statement it would show as about £124,166, but that will buy less by then. Growth is an example, not a promise.",
+   "paid": "£30,272",
+   "pot": "£62,086",
+   "rate-label": "By age 65, in today's money",
+   "table": "<tr><td>You put in</td><td>£30,272</td></tr><tr><td>Tax relief</td><td>£7,568</td></tr><tr><td>Your employer</td><td>£0</td></tr><tr><td>Growth, after charges</td><td>£24,246</td></tr><tr class=\"total-row\"><td>Your pot</td><td>£62,086</td></tr>",
+   "verdict": "By 65, your pension could be worth about <strong>£62,086</strong> in today's money."
+  }
+ },
+ "savings-tax": {
+  "jan": {
+   "next": "£192.00",
+   "note": "In a cash ISA, this interest would be tax-free, saving you £192.00 a year from April.",
+   "now": "£160.00",
+   "table": "<tr><td>Interest a year</td><td>£1,800.00</td></tr><tr><td>Personal Savings Allowance (£1,000.00)</td><td>£1,000.00</td></tr><tr><td>Interest that's taxed</td><td>£800.00</td></tr><tr><td>Tax from April 2027</td><td>£192.00</td></tr>",
+   "verdict": "From April 2027 you'd pay about £192.00 a year in tax on your interest, £32.00 more than this year."
+  },
+  "now": {
+   "next": "£192.00",
+   "note": "In a cash ISA, this interest would be tax-free, saving you £192.00 a year from April.",
+   "now": "£160.00",
+   "table": "<tr><td>Interest a year</td><td>£1,800.00</td></tr><tr><td>Personal Savings Allowance (£1,000.00)</td><td>£1,000.00</td></tr><tr><td>Interest that's taxed</td><td>£800.00</td></tr><tr><td>Tax from April 2027</td><td>£192.00</td></tr>",
+   "verdict": "From April 2027 you'd pay about £192.00 a year in tax on your interest, £32.00 more than this year."
+  }
+ },
+ "shower-cost": {
+  "jan": {
+   "bars": "<li><span>Energy</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">41.4p</span></li><li><span>Water</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:36.918937792759074%\"></span></span><span class=\"v\">15.3p</span></li>",
+   "bath": "A bath of 80 litres costs about <strong>69.7p</strong>. That's 13p more than your shower.",
+   "day": "£1.13",
+   "each": "56.7p",
+   "month": "£34.39",
+   "rate-label": "At 32.69p/kWh",
+   "save": "Showers two minutes shorter would save your household about <strong>£103 a year</strong>.",
+   "verdict": "Each shower costs about 56.7p, or £413 a year. That's 36 litres of water and 1.3 kWh of energy.",
+   "year": "£413"
+  },
+  "now": {
+   "bars": "<li><span>Energy</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">33.3p</span></li><li><span>Water</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:45.85410624792151%\"></span></span><span class=\"v\">15.3p</span></li>",
+   "bath": "A bath of 80 litres costs about <strong>59.8p</strong>. That's 11.2p more than your shower.",
+   "day": "97.3p",
+   "each": "48.6p",
+   "month": "£29.50",
+   "rate-label": "At 26.32p/kWh",
+   "save": "Showers two minutes shorter would save your household about <strong>£88 a year</strong>.",
+   "verdict": "Each shower costs about 48.6p, or £354 a year. That's 36 litres of water and 1.3 kWh of energy.",
+   "year": "£354"
+  }
+ },
+ "side-income": {
+  "jan": {
+   "dates": "<tr><td>By 5 October 2027</td><td style=\"text-align:left\">Register for Self Assessment on gov.uk</td></tr><tr><td>By 31 January 2028</td><td style=\"text-align:left\">Send your tax return online</td></tr><tr><td>By 31 January 2028</td><td style=\"text-align:left\">Pay the tax you owe</td></tr>",
+   "note": "We've used the £1,000 allowance because it's bigger than your costs. You can't take off both. From 6 April 2027 the limit is due to be £3,000, so on the same amount you'd have nothing to report and nothing to pay.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>You took</td><td>£2,400</td></tr><tr><td>Tax-free allowance</td><td>−£1,000</td></tr><tr class=\"total-row\"><td>Taxable profit</td><td>£1,400</td></tr><tr><td>Income Tax</td><td>£280</td></tr>",
+   "tax": "£280",
+   "tell": "Yes",
+   "verdict": "<strong>Yes.</strong> You took £2,400, which is over the £1,000 limit for this tax year. You'd pay about £280 in tax."
+  },
+  "now": {
+   "dates": "<tr><td>By 5 October 2027</td><td style=\"text-align:left\">Register for Self Assessment on gov.uk</td></tr><tr><td>By 31 January 2028</td><td style=\"text-align:left\">Send your tax return online</td></tr><tr><td>By 31 January 2028</td><td style=\"text-align:left\">Pay the tax you owe</td></tr>",
+   "note": "We've used the £1,000 allowance because it's bigger than your costs. You can't take off both. From 6 April 2027 the limit is due to be £3,000, so on the same amount you'd have nothing to report and nothing to pay.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>You took</td><td>£2,400</td></tr><tr><td>Tax-free allowance</td><td>−£1,000</td></tr><tr class=\"total-row\"><td>Taxable profit</td><td>£1,400</td></tr><tr><td>Income Tax</td><td>£280</td></tr>",
+   "tax": "£280",
+   "tell": "Yes",
+   "verdict": "<strong>Yes.</strong> You took £2,400, which is over the £1,000 limit for this tax year. You'd pay about £280 in tax."
+  }
+ },
+ "solar-panels-worth-it": {
+  "jan": {
+   "a": "13 years",
+   "b": "21 years",
+   "c": "20 years",
+   "ha": "Panels",
+   "hb": "+ Battery",
+   "la": "Panels pay back in",
+   "note": "The table shows a normal tariff, where the battery adds about £223 a year. On a solar and battery tariff, where you charge cheaply overnight and sell in the evening, it would add about £229. A 10kWh battery at about £6,850 would do better there, taking about 18 years. To pay back within 10 years, your battery would need to cost about £2,250 or less. These are typical prices unless you've put in your own quote.",
+   "rate-label": "Buying at 32.69p, selling at 12p",
+   "table": "<tr><td>Power you make</td><td>3,825 kWh</td><td>3,825 kWh</td></tr><tr><td>Power you use yourself</td><td>695 kWh</td><td>1,846 kWh</td></tr><tr><td>Off your bill</td><td>£227</td><td>£604</td></tr><tr><td>Earned from spare power</td><td>£376</td><td>£222</td></tr><tr class=\"total-row\"><td>Better off a year</td><td>£603</td><td>£826</td></tr><tr><td>Cost</td><td>£7,600</td><td>£12,200</td></tr>",
+   "verdict": "<span class=\"save\">The panels should pay for themselves</span> in about 13 years, and last 25 or more. The battery would take about 20 years to pay for itself on a solar tariff, or 21 on a normal one. Most only last 10 to 12, so it's not worth it on savings alone."
+  },
+  "now": {
+   "a": "14 years",
+   "b": "31 years",
+   "c": "21 years",
+   "ha": "Panels",
+   "hb": "+ Battery",
+   "la": "Panels pay back in",
+   "note": "The table shows a normal tariff, where the battery adds about £150 a year. On a solar and battery tariff, where you charge cheaply overnight and sell in the evening, it would add about £218. A 10kWh battery at about £6,850 would do better there, taking about 16 years. To pay back within 10 years, your battery would need to cost about £2,150 or less. These are typical prices unless you've put in your own quote.",
+   "rate-label": "Buying at 26.32p, selling at 12p",
+   "table": "<tr><td>Power you make</td><td>3,825 kWh</td><td>3,825 kWh</td></tr><tr><td>Power you use yourself</td><td>695 kWh</td><td>1,846 kWh</td></tr><tr><td>Off your bill</td><td>£183</td><td>£486</td></tr><tr><td>Earned from spare power</td><td>£376</td><td>£222</td></tr><tr class=\"total-row\"><td>Better off a year</td><td>£558</td><td>£708</td></tr><tr><td>Cost</td><td>£7,600</td><td>£12,200</td></tr>",
+   "verdict": "<span class=\"save\">The panels should pay for themselves</span> in about 14 years, and last 25 or more. The battery would take about 21 years to pay for itself on a solar tariff, or 31 on a normal one. Most only last 10 to 12, so it's not worth it on savings alone."
+  }
+ },
+ "state-pension-tax": {
+  "jan": {
+   "month": "£0.00",
+   "rate-label": "2027/28",
+   "table": "<tr><td>Total income</td><td>£13,036.40</td></tr><tr><td>Tax before the Pension Tax Allowance</td><td>£93.28</td></tr><tr><td>Pension Tax Allowance used</td><td>−£93.28</td></tr><tr><td>Tax to pay</td><td>£0.00</td></tr>",
+   "tax": "£0.00",
+   "verdict": "You won't pay any tax. The Pension Tax Allowance cancels the £93.28 you'd otherwise owe."
+  },
+  "now": {
+   "month": "£0.00",
+   "rate-label": "2027/28",
+   "table": "<tr><td>Total income</td><td>£13,036.40</td></tr><tr><td>Tax before the Pension Tax Allowance</td><td>£93.28</td></tr><tr><td>Pension Tax Allowance used</td><td>−£93.28</td></tr><tr><td>Tax to pay</td><td>£0.00</td></tr>",
+   "tax": "£0.00",
+   "verdict": "You won't pay any tax. The Pension Tax Allowance cancels the £93.28 you'd otherwise owe."
+  }
+ },
+ "subscription-audit": {
+  "jan": {
+   "bars": "<li class=\"cut\"><span>Gym <em>rarely</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£360/yr</span></li><li class=\"\"><span>Music</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:39.96666666666667%\"></span></span><span class=\"v\">£144/yr</span></li><li class=\"\"><span>Video streaming</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:36.63333333333333%\"></span></span><span class=\"v\">£132/yr</span></li><li class=\"cut\"><span>Magazine <em>not used</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:16.666666666666664%\"></span></span><span class=\"v\">£60.00/yr</span></li><li class=\"\"><span>Cloud storage</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:9.966666666666667%\"></span></span><span class=\"v\">£35.88/yr</span></li>",
+   "month": "£60.97",
+   "rate-label": "Your subscriptions",
+   "verdict": "If you cancelled the 2 you rarely or never use, you'd save <span class=\"save\">£420 a year</span>.",
+   "year": "£732"
+  },
+  "now": {
+   "bars": "<li class=\"cut\"><span>Gym <em>rarely</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£360/yr</span></li><li class=\"\"><span>Music</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:39.96666666666667%\"></span></span><span class=\"v\">£144/yr</span></li><li class=\"\"><span>Video streaming</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:36.63333333333333%\"></span></span><span class=\"v\">£132/yr</span></li><li class=\"cut\"><span>Magazine <em>not used</em></span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:16.666666666666664%\"></span></span><span class=\"v\">£60.00/yr</span></li><li class=\"\"><span>Cloud storage</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:9.966666666666667%\"></span></span><span class=\"v\">£35.88/yr</span></li>",
+   "month": "£60.97",
+   "rate-label": "Your subscriptions",
+   "verdict": "If you cancelled the 2 you rarely or never use, you'd save <span class=\"save\">£420 a year</span>.",
+   "year": "£732"
+  }
+ },
+ "take-home-pay": {
+  "jan": {
+   "keep": "68p",
+   "month": "£2,277",
+   "note": "£1,750 a year goes into your pension. That's still your money, just for later.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>Salary</td><td>£35,000</td><td>£2,917</td><td>£673</td></tr><tr><td>Pension</td><td>−£1,750</td><td>−£146</td><td>−£34</td></tr><tr><td>Income Tax</td><td>−£4,136</td><td>−£345</td><td>−£80</td></tr><tr><td>National Insurance</td><td>−£1,794</td><td>−£150</td><td>−£35</td></tr><tr class=\"total-row\"><td>Take-home</td><td>£27,320</td><td>£2,277</td><td>£525</td></tr>",
+   "verdict": "On £35,000 a year you take home about <span class=\"save\">£2,277 a month</span>, or £27,320 a year."
+  },
+  "now": {
+   "keep": "68p",
+   "month": "£2,277",
+   "note": "£1,750 a year goes into your pension. That's still your money, just for later.",
+   "rate-label": "Tax year 2026 to 2027",
+   "table": "<tr><td>Salary</td><td>£35,000</td><td>£2,917</td><td>£673</td></tr><tr><td>Pension</td><td>−£1,750</td><td>−£146</td><td>−£34</td></tr><tr><td>Income Tax</td><td>−£4,136</td><td>−£345</td><td>−£80</td></tr><tr><td>National Insurance</td><td>−£1,794</td><td>−£150</td><td>−£35</td></tr><tr class=\"total-row\"><td>Take-home</td><td>£27,320</td><td>£2,277</td><td>£525</td></tr>",
+   "verdict": "On £35,000 a year you take home about <span class=\"save\">£2,277 a month</span>, or £27,320 a year."
+  }
+ },
+ "tv-broadband": {
+  "jan": {
+   "bars": "<li><span>Keep your package</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£1,980</span></li><li><span>Switch when it ends (March 2028)</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:78.27272727272728%\"></span></span><span class=\"v\">£1,550</span></li><li><span>Switch now</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:56.945454545454545%\"></span></span><span class=\"v\">£1,128</span></li>",
+   "rate-label": "Over the next 2 years",
+   "table": "<tr><td>A month now</td><td>£75.00</td><td>£46.98</td></tr><tr><td>A month just before your contract ends</td><td>£78.00</td><td>£46.98</td></tr><tr><td>A month once your contract ends</td><td>£90.00</td><td>£46.98</td></tr>",
+   "verdict": "Switching now would save you about <span class=\"save\">£852</span> over the next two years. That's £36 a month."
+  },
+  "now": {
+   "bars": "<li><span>Keep your package</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:100%\"></span></span><span class=\"v\">£1,980</span></li><li><span>Switch when it ends (February 2028)</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:78.27272727272728%\"></span></span><span class=\"v\">£1,550</span></li><li><span>Switch now</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:56.945454545454545%\"></span></span><span class=\"v\">£1,128</span></li>",
+   "rate-label": "Over the next 2 years",
+   "table": "<tr><td>A month now</td><td>£75.00</td><td>£46.98</td></tr><tr><td>A month just before your contract ends</td><td>£78.00</td><td>£46.98</td></tr><tr><td>A month once your contract ends</td><td>£90.00</td><td>£46.98</td></tr>",
+   "verdict": "Switching now would save you about <span class=\"save\">£852</span> over the next two years. That's £36 a month."
+  }
+ },
+ "washing-machine-and-dishwasher": {
+  "jan": {
+   "dw": "33.6p",
+   "hand": "30.6p",
+   "rate-label": "At 32.69p/kWh",
+   "temp-save": "Washing at 30°C instead of 40°C would save about <strong>£18 a year</strong>.",
+   "verdict": "Each wash costs about 43.9p, including the water.",
+   "wm": "43.9p",
+   "wm-year": "£91"
+  },
+  "now": {
+   "dw": "27.9p",
+   "hand": "25.7p",
+   "rate-label": "At 26.32p/kWh",
+   "temp-save": "Washing at 30°C instead of 40°C would save about <strong>£15 a year</strong>.",
+   "verdict": "Each wash costs about 39.5p, including the water.",
+   "wm": "39.5p",
+   "wm-year": "£82"
+  }
+ }
+}

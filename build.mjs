@@ -20,11 +20,12 @@ const lastmod = {};
 
 const out = process.env.OUT || '.';
 const { home } = await import('./src/pages/home.mjs');
-const { hub, method } = await import('./src/pages/hub.mjs');
+const { method } = await import('./src/pages/hub.mjs');
+const { hub, moneyHub, carHub, TOPIC_PAGES } = await import('./src/pages/hubs.mjs');
 const { pages: p1 } = await import('./src/pages/calculators.mjs');
 const { pages2 } = await import('./src/pages/calculators2.mjs');
 const { pages3 } = await import('./src/pages/calculators3.mjs');
-const { moneyHub, carHub, allCalcs, myHome, notFound } = await import('./src/pages/areas.mjs');
+const { allCalcs, myHome, notFound } = await import('./src/pages/areas.mjs');
 const { pages4 } = await import('./src/pages/calculators4.mjs');
 const { pages5 } = await import('./src/pages/calculators5.mjs');
 const { pages6 } = await import('./src/pages/calculators6.mjs');
@@ -41,7 +42,7 @@ const pages = [...p1, ...pages2, ...pages3, ...pages4, ...pages5, ...pages6, ...
 
 const { about, terms, privacy, accessibility, thanks, money: moneyPage } = await import('./src/pages/legal.mjs');
 const { GUIDE_PAGES, guidesIndex } = await import('./src/pages/guides.mjs');
-const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method, 'uk/about/': about, 'uk/terms/': terms, 'uk/privacy/': privacy, 'uk/accessibility/': accessibility, 'uk/how-we-make-money/': moneyPage, 'uk/guides/': guidesIndex, 'uk/money/': moneyHub, 'uk/car/': carHub, 'uk/all-calculators/': allCalcs, 'uk/my-home/': myHome, ...GUIDE_PAGES };
+const files = { 'uk/': home, 'uk/home-energy/': hub, 'uk/how-we-calculate/': method, 'uk/about/': about, 'uk/terms/': terms, 'uk/privacy/': privacy, 'uk/accessibility/': accessibility, 'uk/how-we-make-money/': moneyPage, 'uk/guides/': guidesIndex, 'uk/money/': moneyHub, ...TOPIC_PAGES, 'uk/car/': carHub, 'uk/all-calculators/': allCalcs, 'uk/my-home/': myHome, ...GUIDE_PAGES };
 CALCS.filter((c) => !c.path.includes('#')).forEach((c, i) => { files[c.path] = pages.find((p) => p.includes(`<link rel="canonical" href="${SITE}${c.path}">`)); });
 
 // Sitemap safety net: every calculator and every guide in the site search must be a built page, so nothing new is left out of the sitemap

@@ -1,9 +1,22 @@
 // Shared page shell. Every page is generated through page(); nothing is hand-copied.
 import { CALCS, IMPACT, AREAS, GUIDE_INDEX, CALC_GUIDES, CLUSTERS } from '../data/calculators.mjs';
 import { SEO } from '../data/seo.mjs';
+import { nextSteps } from '../data/next.mjs';
+import { TOPICS, topicOf } from '../data/topics.mjs';
+import { LEAD, exampleTable } from '../data/examples.mjs';
+import { readFileSync, existsSync } from 'node:fs';
+
+// The answers each calculator gives with its starting figures, read off the real calculators by tools/default-results.py.
+// They go into the page as it's served, so there's a real answer there before (or without) any JavaScript.
+const RESULTS_FILE = './src/data/default-results.json';
+const RESULTS = existsSync(RESULTS_FILE) ? JSON.parse(readFileSync(RESULTS_FILE, 'utf8')) : {};
+const BUILD_DAY = process.env.BUILD_DATE || new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+const PERIOD = BUILD_DAY >= '2027-01-01' ? 'jan' : 'now';
+const defaults = (id) => (RESULTS[id] || {})[PERIOD] || {};
+const fillResults = (id, html) => Object.entries(defaults(id)).reduce((h, [k, v]) => h.replace(new RegExp(`(<[a-z0-9]+(?=[^>]*\\bdata-out="${k}")(?![^>]*\\shidden)[^>]*>)(?:–)?(</)`), (_, a, b) => a + v + b), html);
 
 export const SITE = 'https://howmuchactually.com/';
-export const CHECKED = '4 Dec 2026';
+export const CHECKED = '31 Dec 2026';
 const PREVIEW = process.env.PREVIEW === '1';
 // THE LAUNCH SWITCH. false = every page says noindex and robots.txt blocks all crawlers (mockup).
 // true = pages are indexable, robots.txt allows crawling and points to the sitemap, and IndexNow pings Bing on each deploy.
@@ -73,7 +86,7 @@ function footer(L) {
     <div><img class="footer-logo" src="${L('assets/img/brand/hma-stacked-dark.png')}" width="200" height="87" alt="How Much Actually?">
       <p class="footer-tagline">${TAGLINE}</p>
       <p style="font-size:.92rem;max-width:36ch">Free calculators. Real UK costs. Better decisions. We don't sell energy, and we don't earn anything if you switch.</p></div>
-    <div><h2 class="foot-h">Calculators</h2><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
+    <div><h2 class="foot-h">Calculators</h2><ul>${Object.values(AREAS).map((a) => `<li><a href="${L(a.path)}">${a.name.replace('&', '&amp;')}</a></li>`).join('')}${['pay', 'family', 'savings', 'home'].map((k) => `<li><a href="${L(TOPICS[k].path)}">${TOPICS[k].name}</a></li>`).join('')}<li><a href="${L('uk/all-calculators/')}">All calculators, A to Z</a></li><li><a href="${L('uk/my-home/')}">My home settings</a></li><li><a href="${L('uk/guides/')}">Guides</a></li></ul></div>
     <div><h2 class="foot-h">About</h2><ul><li><a href="${L('uk/about/')}">About us</a></li><li><a href="${L('uk/how-we-calculate/')}">How we work things out</a></li><li><a href="${L('uk/how-we-calculate/#sources')}">Sources</a></li><li><a href="${L('uk/how-we-make-money/')}">How we make money</a></li><li><a href="${L('uk/about/#contact')}">Contact and corrections</a></li></ul></div>
     <div><h2 class="foot-h">Legal</h2><ul><li><a href="${L('uk/terms/')}">Terms of use</a></li><li><a href="${L('uk/privacy/')}">Privacy</a></li><li><a href="${L('uk/privacy/#cookies')}">Cookies and storage</a></li><li><a href="${L('uk/accessibility/')}">Accessibility</a></li></ul></div>
   </div>
@@ -201,30 +214,43 @@ export function calcPage(o) {
   </div>
   <div class="calc-layout" data-calc="${c.id}">
     <form class="card calc-panel" novalidate>${o.areaBar !== false ? priceSetting() : ''}${o.inputs}<p class="field-error" data-err aria-live="polite"></p></form>
-    <aside class="card result-card" aria-live="polite" aria-label="Result">${o.result}</aside>
+    <aside class="card result-card" aria-live="polite" aria-label="Result">${fillResults(c.id, o.result)}<noscript><p class="hint">These are the answers for the figures we start you off with. To use your own, you'll need JavaScript switched on in your browser.</p></noscript></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
     ${guideLinks(L, c.id)}
     ${o.extra || ''}
+    ${workedExample(o, c)}
     ${o.changes ? `<h2>What could change your answer</h2>${o.changes}` : ''}
     <h2 id="method">How we worked it out</h2>${o.method}
-    <h2 id="sources">Where our figures come from</h2><ul>${o.ofgem === false ? '' : `<li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>`}${o.sources || ''}</ul>
+    <h2 id="sources">Where our figures come from</h2><ul>${(o.ofgem ?? c.area !== 'money') === false ? '' : `<li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>`}${o.sources || ''}</ul>
     ${o.faq ? `<h2>Questions people ask</h2>${o.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}` : ''}
     ${['energy-bill-increase', 'fixed-vs-variable-tariff'].includes(c.id) ? signup(L, c.id) : ''}
     <h2>You might also want to check</h2>
     <div class="grid grid-2" style="margin-top:8px">${(o.related || []).map((id) => relatedCard(L, id)).join('')}</div>
+    ${nextSteps(L, c.id)}
     ${siblingLinks(L, c, o.related || [])}
   </div>
 </div>`
   });
 }
 
+// A plain-words example with the calculator's own answer, plus a comparison table where one helps
+function workedExample(o, c) {
+  const v = defaults(c.id).verdict, lead = LEAD[c.id], t = exampleTable(c.id);
+  if (!(v && lead) && !t) return '';
+  const priced = /data-rate="/.test(o.inputs) ? ` That's at the price cap rates ${PERIOD === 'jan' ? 'for January to March 2027' : 'until 31 December 2026'}.` : '';
+  return `<h2 id="example">${v && lead ? 'A worked example' : 'Examples'}</h2>${v && lead ? `<p>${lead}${priced}</p><p class="worked-answer"><span>The answer</span>${v}</p>` : ''}${t}`;
+}
+
+// Up to the topic hub, which has the key figures and guides as well as the calculators
+const topicLink = (L, c) => { const t = TOPICS[topicOf(c)]; return `<a href="${L(t.path)}">${t.name}: key figures, guides and every calculator</a>`; };
+
 // Every other calculator in the same topic, as plain links, so each topic's pages link to one another
 function siblingLinks(L, c, related) {
   const cl = CLUSTERS.find(([k]) => k === c.cluster);
   const sibs = CALCS.filter((x) => x.cluster === c.cluster && x.id !== c.id && !related.includes(x.id) && !x.path.includes('#'));
-  if (!cl || !sibs.length) return '';
-  return `<nav class="sibling-links" aria-label="More calculators: ${cl[1]}"><h2>More calculators like this</h2><ul>${sibs.map((x) => `<li><a href="${L(x.path)}">${x.q}</a></li>`).join('')}</ul><p><a href="${L(AREAS[c.area].path)}">See all ${AREAS[c.area].name.toLowerCase()} calculators</a></p></nav>`;
+  if (!cl || !sibs.length) return `<p>${topicLink(L, c)}</p>`;
+  return `<nav class="sibling-links" aria-label="More calculators: ${cl[1]}"><h2>More calculators like this</h2><ul>${sibs.map((x) => `<li><a href="${L(x.path)}">${x.q}</a></li>`).join('')}</ul><p>${topicLink(L, c)}</p></nav>`;
 }
 
 function guideLinks(L, id) {

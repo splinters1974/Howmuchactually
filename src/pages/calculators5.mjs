@@ -32,7 +32,16 @@ function carTable() {
   const x = CAR_EX, hpMonthly = (x.buy.borrow + r.hp.loanCost) / x.months, q = E.pcpInterest({ price: x.buy.price, ...x.pcp });
   const leasePaid = x.lease.upfront + x.lease.monthly * x.lease.payments, pcpPaid = x.pcp.deposit + x.pcp.monthly * x.pcp.payments + x.pcp.fees + x.pcp.balloon;
   const dep = x.buy.price - x.buy.borrow;
-  return `<h2 id="is-pcp-worth-it">When is PCP worth it, and when isn't it?</h2>
+  return `<h2 id="pcp-or-lease">What's the difference between PCP and leasing?</h2>
+    <p>The difference is what happens at the end. With a lease (personal contract hire, or PCH) you always hand the car back. With PCP you can hand it back, pay the final payment and keep it, or put any value above that payment towards your next car.</p>
+    ${exTable('PCP and leasing compared', ['What to compare', 'PCP', 'Lease (PCH)'], [
+      ['Upfront', 'A deposit', 'An initial rental, often several months of payments'],
+      ['Can you own the car?', 'Yes, if you pay the final payment', 'No'],
+      ['Mileage limit', 'Yes, with a charge for extra miles if you hand it back', 'Yes, with a charge for extra miles'],
+      ['Who gains if it holds its value?', 'You can', 'The leasing company'],
+      ['In our example', gbp(r.pcp.total) + ' over three years', gbp(r.lease.total) + ' over three years']])}
+    <p>Lease if you know you'll want to hand the car back. Choose PCP if you might want to keep it. Either way, compare the total over the same months and miles, because the monthly figure on its own can mislead you.</p>
+    <h2 id="is-pcp-worth-it">When is PCP worth it, and when isn't it?</h2>
     <p>PCP can make sense if:</p>
     <ul><li>the interest rate is low, or the maker is paying part of your deposit. At 0% there's no interest to lose</li>
     <li>you want a newer car for a set time and a lower monthly payment than hire purchase</li>

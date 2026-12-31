@@ -1,5 +1,6 @@
 import { page, relatedCard, CHECKED, SITE, ogSlug, signup } from '../lib/layout.mjs';
 import { GUIDE_INDEX } from '../data/calculators.mjs';
+import { nextSteps } from '../data/next.mjs';
 import { createRequire } from 'node:module';
 import { CAR_EX, carEx } from './calculators5.mjs';
 import { PPM, GYM_EX, JOB_EX } from './calculators8.mjs';
@@ -22,6 +23,7 @@ function guide({ festive = false, path, crumb, title, description, h1, standfirs
       ${photo ? `<picture><source media="(max-width: 700px)" srcset="${L('assets/img/' + photo.replace(/-1200$/, '-720') + '.webp')}"><img class="guide-photo" src="${L('assets/img/' + photo + '.webp')}" alt="${photoAlt}" width="1200" height="675" fetchpriority="high"></picture>` : ''}
       ${body(L)}
       ${path === 'uk/guides/january-2027-energy-price-cap/' ? signup(L, 'january-guide') : ''}
+      ${nextSteps(L, path)}
       <h2>Sources</h2><ul>${sources}</ul>
       <h2>${related.heading || 'Work it out for your home'}</h2>
       <div class="grid grid-2" style="margin-top:8px">${related.map((id) => relatedCard(L, id)).join('')}</div>

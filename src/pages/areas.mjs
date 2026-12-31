@@ -1,41 +1,6 @@
 import { page, impactBadge, CHECKED, REGION_OPTIONS } from '../lib/layout.mjs';
 import { CALCS, CLUSTERS, AREAS, AZ_NAMES, NEW_SINCE } from '../data/calculators.mjs';
 
-const list = (L, calcs) => `<ul>${calcs.map((c) => `<li data-calc-row="${c.path}"><a href="${L(c.path)}">${impactBadge(c)}<strong>${c.q}</strong><span>${c.short}</span></a></li>`).join('')}</ul>`;
-
-function areaHub(key, { title, description, h1, lede, next }) {
-  const a = AREAS[key];
-  const calcs = CALCS.filter((c) => c.area === key);
-  return page({
-    path: a.path, active: a.nav, title, description, listItems: calcs.filter((c) => !c.path.includes('#')).map((c) => [c.q, c.path]),
-    crumbs: [['Home', 'uk/'], [a.name, a.path]],
-    body: (L) => `<div class="wrap" style="padding-bottom:48px">
-  <h1 class="calc-h1">${h1}</h1>
-  <p class="hero-lede" style="margin:12px 0 0;max-width:60ch">${lede}</p>
-  <div class="hub-list" style="margin-top:28px">
-  ${CLUSTERS.filter(([k]) => calcs.some((c) => c.cluster === k)).map(([k, t]) => `<section class="hub-group" aria-labelledby="g-${k}"><h2 id="g-${k}">${t}</h2>${list(L, calcs.filter((c) => c.cluster === k))}</section>`).join('')}
-  </div>
-  ${next ? `<div class="card soon"><h2>Coming next</h2><p>${next}</p></div>` : ''}
-</div>`
-  });
-}
-
-export const moneyHub = areaHub('money', {
-  title: 'Money and bills calculators UK | How Much Actually?',
-  description: 'Free UK calculators for subscriptions and regular bills. See what you really pay each year and what to cut first.',
-  h1: 'Money &amp; bills',
-  lede: "It's easy to lose track of the money that goes out every month, and hard to know what you'll really get when your pay goes up. These calculators use your own figures to give you an honest answer.",
-  next: "Coming soon: whether a water meter would save you money, and whether overtime is really worth it after tax."
-});
-
-export const carHub = areaHub('car', {
-  title: 'Car and travel cost calculators UK | How Much Actually?',
-  description: 'Free UK calculators for running a car: electric against petrol, charging at home and on the road.',
-  h1: 'Car &amp; travel',
-  lede: "What a car really costs to run, per mile and over a year, using your own mileage and prices.",
-  next: ''
-});
-
 const azGroups = () => {
   const missing = CALCS.filter((c) => !AZ_NAMES[c.id]).map((c) => c.id);
   if (missing.length) throw new Error('A to Z name missing for: ' + missing.join(', '));
