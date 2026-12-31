@@ -74,6 +74,8 @@
   // Typical mpg by engine size: HMRC's mean mpg (advisory fuel rates, 1 December 2026: petrol 50.7, 42.8, 27.2; diesel 55.7, 49.6, 36.6),
   // which comes from makers' figures, so we allow for real driving using more: 23.7% for petrol, 18.1% for diesel (European Commission, March 2024).
   // HMRC reviews its figures every March, June, September and December.
+  // HMRC advisory fuel rates from 1 December 2026, in pence a business mile, for company cars. Same engine sizes. Reviewed 1 March, June, September, December.
+  TARIFFS.companyMileage = { petrol: [16, 19, 29], diesel: [16, 18, 25], e: 7, ePublic: 15, set: '1 Dec 2026' };
   TARIFFS.mpgBySize = { petrol: [41, 35, 22], diesel: [47, 42, 31] };
 
   // ---------- Water: metered household charges per cubic metre, 2026/27 (1 April 2026 to 31 March 2027) ----------

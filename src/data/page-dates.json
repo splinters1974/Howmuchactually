@@ -1,6 +1,6 @@
 {
  "uk/": {
-  "hash": "9f5e54fa8c30de58",
+  "hash": "3d7f2f71cd6c3e78",
   "date": "2026-12-31"
  },
  "uk/home-energy/": {
@@ -36,11 +36,11 @@
   "date": "2026-12-31"
  },
  "uk/car/": {
-  "hash": "927ee9969c9a87c6",
+  "hash": "92690362af584f2e",
   "date": "2026-12-31"
  },
  "uk/all-calculators/": {
-  "hash": "78690c6cc6f18146",
+  "hash": "0e6c68ca98ab9d88",
   "date": "2026-12-31"
  },
  "uk/my-home/": {
@@ -148,7 +148,7 @@
   "date": "2026-12-31"
  },
  "uk/car/electric-vs-petrol-car-running-costs/": {
-  "hash": "1caf2327b10a2949",
+  "hash": "c7912b287d456b37",
   "date": "2026-12-31"
  },
  "uk/how-we-make-money/": {
@@ -164,7 +164,7 @@
   "date": "2026-12-31"
  },
  "uk/car/lease-pcp-or-buy/": {
-  "hash": "7b2c71a79691def4",
+  "hash": "5630d2c0d32267c8",
   "date": "2026-12-31"
  },
  "uk/home-energy/is-a-new-boiler-worth-it/": {
@@ -172,7 +172,7 @@
   "date": "2026-12-31"
  },
  "uk/car/car-cost-per-mile/": {
-  "hash": "8eb34c10b80a4758",
+  "hash": "3a022c8fa249c5a3",
   "date": "2026-12-31"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
@@ -184,7 +184,7 @@
   "date": "2026-12-31"
  },
  "uk/guides/100k-tax-trap/": {
-  "hash": "cc5fde20a5e4f403",
+  "hash": "528bc6be11c5839f",
   "date": "2026-12-31"
  },
  "uk/guides/is-it-cheaper-to-leave-heating-on-all-day/": {
@@ -272,7 +272,7 @@
   "date": "2026-12-31"
  },
  "uk/money/take-home-pay-calculator/": {
-  "hash": "e516c1fb9c6748a7",
+  "hash": "384618441dc5839b",
   "date": "2026-12-31"
  },
  "uk/money/council-tax-band-checker/": {
@@ -292,7 +292,7 @@
   "date": "2026-12-31"
  },
  "uk/car/train-commute-cost-calculator/": {
-  "hash": "8a735f7c8964a205",
+  "hash": "71a0d81bb57261e8",
   "date": "2026-12-31"
  },
  "uk/guides/energy-direct-debit-gone-up/": {
@@ -365,6 +365,10 @@
  },
  "uk/money/buying-and-moving-home/": {
   "hash": "1e652be37c3d8c9f",
+  "date": "2026-12-31"
+ },
+ "uk/car/company-car-or-allowance/": {
+  "hash": "77380b7cdd4f688a",
   "date": "2026-12-31"
  }
 }

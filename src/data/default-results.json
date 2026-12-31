@@ -92,7 +92,7 @@
    "bars": "<li><span>Lost value</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:100%\"></span></span><span class=\"v\">£2,250</span></li><li><span>Fuel</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:76.20112761904763%\"></span></span><span class=\"v\">£1,715</span></li><li><span>Insurance</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:26.666666666666668%\"></span></span><span class=\"v\">£600</span></li><li><span>Servicing and MOT</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:13.333333333333334%\"></span></span><span class=\"v\">£300</span></li><li><span>Tyres and repairs</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:11.11111111111111%\"></span></span><span class=\"v\">£250</span></li><li><span>Car tax</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:8.88888888888889%\"></span></span><span class=\"v\">£200</span></li><li><span>Everything else</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:4.444444444444445%\"></span></span><span class=\"v\">£100</span></li>",
    "mile": "68p",
    "month": "£451",
-   "note": "If you use it for work, HMRC's 55p a mile rate covers about 81% of the full cost of each mile.",
+   "note": "Most of these costs don't change with every trip. An extra mile costs you about 21p in fuel, plus a little wear.",
    "rate-label": "Petrol car",
    "verdict": "Your car costs you about <strong>68p a mile</strong>, or £5,415 a year. Fuel is only 21p of that."
   },
@@ -100,7 +100,7 @@
    "bars": "<li><span>Lost value</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill best\" style=\"width:100%\"></span></span><span class=\"v\">£2,250</span></li><li><span>Fuel</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:76.20112761904763%\"></span></span><span class=\"v\">£1,715</span></li><li><span>Insurance</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:26.666666666666668%\"></span></span><span class=\"v\">£600</span></li><li><span>Servicing and MOT</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:13.333333333333334%\"></span></span><span class=\"v\">£300</span></li><li><span>Tyres and repairs</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:11.11111111111111%\"></span></span><span class=\"v\">£250</span></li><li><span>Car tax</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:8.88888888888889%\"></span></span><span class=\"v\">£200</span></li><li><span>Everything else</span><span class=\"track\" aria-hidden=\"true\"><span class=\"fill\" style=\"width:4.444444444444445%\"></span></span><span class=\"v\">£100</span></li>",
    "mile": "68p",
    "month": "£451",
-   "note": "If you use it for work, HMRC's 55p a mile rate covers about 81% of the full cost of each mile.",
+   "note": "Most of these costs don't change with every trip. An extra mile costs you about 21p in fuel, plus a little wear.",
    "rate-label": "Petrol car",
    "verdict": "Your car costs you about <strong>68p a mile</strong>, or £5,415 a year. Fuel is only 21p of that."
   }
@@ -149,6 +149,30 @@
    "rate-label": "132 days in the office a year",
    "table": "<tr class=\"total-row\"><td>Flexi Season tickets, plus day returns for the extra days</td><td>£3,410</td><td>£25.83</td></tr><tr><td>Day returns</td><td>£3,960</td><td>£30.00</td></tr><tr><td>An annual season ticket</td><td>£4,800</td><td>£36.36</td></tr><tr><td>Monthly season tickets</td><td>£5,060</td><td>£38.33</td></tr><tr><td>Weekly season tickets</td><td>£5,280</td><td>£40.00</td></tr>",
    "verdict": "Your cheapest option is <span class=\"save\">Flexi Season tickets, plus day returns for the extra days</span>, about £3,410 a year, £550 less than day returns."
+  }
+ },
+ "company-car": {
+  "jan": {
+   "allow": "£1,170",
+   "allow-rows": "<tr><td>Running your own car</td><td>£7,950</td></tr><tr><td>Allowance, after tax</td><td>−£3,480</td></tr><tr><td>Mileage payments</td><td>−£3,300</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,170</td></tr>",
+   "car": "£1,528",
+   "car-h": "What the company car costs you a year",
+   "car-label": "Company car",
+   "car-rows": "<tr><td>Company car tax (4%)</td><td>£640</td></tr><tr><td>Charging for 14,000 miles</td><td>£1,308</td></tr><tr><td>Mileage payments</td><td>−£420</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,528</td></tr>",
+   "note": "Small changes can tip this, so check the mileage rate and what your own car would really cost. The electric car rate goes up to 5% in April 2027.",
+   "rate-label": "Tax year 2026/27",
+   "verdict": "The allowance leaves you about <span class=\"save\">£357 a year</span> better off than the company car."
+  },
+  "now": {
+   "allow": "£1,170",
+   "allow-rows": "<tr><td>Running your own car</td><td>£7,950</td></tr><tr><td>Allowance, after tax</td><td>−£3,480</td></tr><tr><td>Mileage payments</td><td>−£3,300</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,170</td></tr>",
+   "car": "£1,273",
+   "car-h": "What the company car costs you a year",
+   "car-label": "Company car",
+   "car-rows": "<tr><td>Company car tax (4%)</td><td>£640</td></tr><tr><td>Charging for 14,000 miles</td><td>£1,053</td></tr><tr><td>Mileage payments</td><td>−£420</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,273</td></tr>",
+   "note": "Small changes can tip this, so check the mileage rate and what your own car would really cost. The electric car rate goes up to 5% in April 2027.",
+   "rate-label": "Tax year 2026/27",
+   "verdict": "There's little in it. The allowance is only about <span class=\"save\">£102 a year</span> better."
   }
  },
  "cooking-costs": {

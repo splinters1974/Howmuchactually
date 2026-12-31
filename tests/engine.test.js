@@ -613,3 +613,30 @@ test('mpg by engine size matches HMRC averages less the real-world gap', () => {
   assert.deepEqual(T.mpgBySize.petrol, [50.7, 42.8, 27.2].map((x) => Math.round(x / 1.237)));
   assert.deepEqual(T.mpgBySize.diesel, [55.7, 49.6, 36.6].map((x) => Math.round(x / 1.181)));
 });
+
+test('company car percentages match HMRC EIM24705 for 2026/27', () => {
+  const p = (co2, o = {}) => E.companyCarPercent({ co2, ...o });
+  assert.equal(E.companyCarPercent({ type: 'e' }), 4);
+  assert.deepEqual([130, 129, 70, 69, 40, 39, 30, 29].map((range) => p(40, { type: 'phev', range })), [4, 7, 7, 10, 10, 14, 14, 16]);
+  assert.deepEqual([51, 54, 55, 60, 65, 70, 74, 75, 79, 80, 100, 130, 154, 155, 250].map((c) => p(c)), [17, 17, 18, 19, 20, 21, 21, 21, 21, 22, 26, 32, 36, 37, 37]);
+  assert.equal(p(130, { type: 'diesel', rde2: false }), 36); assert.equal(p(150, { type: 'diesel', rde2: false }), 37);
+});
+
+test('company car tax: electric, and the higher-of rule from HMRC EIM44071 and EIM44060', () => {
+  const ev = E.companyCarCost({ salary: 70000, listPrice: 40000, type: 'e', foregoneYear: 6000 });
+  close(ev.taxable, 1600); close(ev.carTax, 640); assert.equal(ev.opra, false);
+  // cash of 5,000 given up for a car worth less than that in tax terms: taxed on the 5,000
+  const lo = E.companyCarCost({ salary: 70000, listPrice: 12000, type: 'petrol', co2: 95, foregoneYear: 5000 });
+  close(lo.carValue, 3000); close(lo.taxable, 5000); assert.equal(lo.opra, true);
+  // private fuel: 29,200 x percentage
+  close(E.companyCarCost({ salary: 60000, listPrice: 40000, type: 'petrol', co2: 160, freeFuel: true }).fuelTax, 29200 * .37 * .4);
+  // salary sacrifice at 40% + 2%: 500 a month costs 290
+  close(E.companyCarCost({ salary: 80000, listPrice: 40000, type: 'e', sacrificeMonth: 500 }).swapCost, 6000 * .58);
+});
+
+test('car allowance: tax, mileage and relief', () => {
+  const r = E.carAllowanceCost({ salary: 70000, allowanceMonth: 500, businessMiles: 12000, mileagePence: 25, runningCost: 8000 });
+  close(r.allowance, 3480); close(r.approved, 6000); close(r.paid, 3000); close(r.relief, 1200); close(r.total, 8000 - 3480 - 3000 - 1200);
+  const over = E.carAllowanceCost({ salary: 70000, businessMiles: 1000, mileagePence: 65 });
+  close(over.over, 100); close(over.overTax, 42);
+});

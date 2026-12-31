@@ -15,6 +15,7 @@ const JAN = `These use the price cap rate from 1 January 2027 (${EL}p a kWh for 
 export const LEAD = {
   'commute': "You go in three days a week, 44 weeks a year. A day return is £30, a Flexi Season £190, a weekly ticket £120, a monthly £460 and an annual £4,800.",
   'ev-vs-petrol': "You drive 8,000 miles a year. The petrol car does 35 miles to the gallon at 165p a litre. The electric one does 3.5 miles per kWh and is charged at home 80% of the time.",
+  'company-car': "You earn £60,000 in England and drive 8,000 personal and 6,000 business miles a year. You could have a £40,000 electric company car, or £500 a month towards a £30,000 petrol car of your own, with 55p a mile for work trips.",
   'car-cost-per-mile': "A petrol car does 8,000 miles a year at 35 miles to the gallon, with petrol at 165p a litre. It was bought for £20,000 and will be worth £11,000 in four years. Insurance is £600, car tax £200, servicing £300, tyres and repairs £250, and other costs £100 a year.",
   'energy-payment': "You live in England, in a band C home you live in yourself, and pay your council tax by Direct Debit.",
   'air-fryer-vs-oven': "The same meal takes 18 minutes in a 1,500W air fryer or 30 minutes in a 2,400W oven, plus time to heat up. You cook it four times a week.",

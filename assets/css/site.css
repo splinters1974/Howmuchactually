@@ -657,7 +657,7 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .ex-table tbody th { font-size: .95rem; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 600; }
 .ex-table { margin-bottom: 14px; }
 .worked-answer { background: var(--navy-50); border-left: 4px solid var(--orange-500); border-radius: var(--r-md); padding: 14px 18px; font-weight: 600; }
-.worked-answer > span { display: block; font-size: .78rem; font-weight: 800; color: var(--muted); }
+.worked-answer > span:first-child { display: block; font-size: .78rem; font-weight: 800; color: var(--muted); }
 .ex-table th, .ex-table td { vertical-align: top; }
 @media (max-width: 480px) { .ex-table, .ex-table tbody th { font-size: .86rem; } .ex-table thead th { font-size: .7rem; letter-spacing: 0; } .ex-table th, .ex-table td { padding: 9px 4px; } }
 .period-table tr.total-row th { font-weight: 800; border-top: 2px solid var(--line-strong); }
