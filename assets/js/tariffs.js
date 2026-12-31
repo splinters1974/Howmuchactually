@@ -71,6 +71,10 @@
   TARIFFS.fuel = { petrol: 165, diesel: 185, set: '9 Dec 2026' };
   // Starting real-world fuel economy for each fuel, also set by the owner
   TARIFFS.mpg = { petrol: 35, diesel: 45 };
+  // Typical mpg by engine size: HMRC's mean mpg (advisory fuel rates, 1 December 2026: petrol 50.7, 42.8, 27.2; diesel 55.7, 49.6, 36.6),
+  // which comes from makers' figures, so we allow for real driving using more: 23.7% for petrol, 18.1% for diesel (European Commission, March 2024).
+  // HMRC reviews its figures every March, June, September and December.
+  TARIFFS.mpgBySize = { petrol: [41, 35, 22], diesel: [47, 42, 31] };
 
   // ---------- Water: metered household charges per cubic metre, 2026/27 (1 April 2026 to 31 March 2027) ----------
   // From each company's 2026/27 charges scheme, as compiled by TariffTracker (Aug 2026). Spot-checked against the company's

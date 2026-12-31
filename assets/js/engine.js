@@ -112,6 +112,17 @@
   }
 
   // Economy 7 vs single rate. Returns annual costs and the night share where they break even.
+  // Rough overnight use for a home without a bill to hand, in kWh a year.
+  // everyday: Ofgem's typical home (May 2026). everydayNight: Elexon's standard household pattern, midnight to 7am.
+  // water: Energy Saving Trust field trial, 4.67 kWh a day. storage: heat for a small home, from Ofgem's low gas figure at 85% boiler efficiency, less hot water.
+  // car: 8,000 miles at 3.5 miles a kWh, with 10% lost while charging (our electric car calculator's figures).
+  const OVERNIGHT = { everyday: 2500, everydayNight: 0.17, water: 1700, storage: 3400, car: 2540 };
+  function overnightUse({ storage = false, water = false, car = false } = {}) {
+    const O = OVERNIGHT, moved = (storage ? O.storage : 0) + (water ? O.water : 0) + (car ? O.car : 0);
+    const kwh = O.everyday + moved;
+    return { kwh, night: moved + O.everyday * O.everydayNight, share: (moved + O.everyday * O.everydayNight) / kwh };
+  }
+
   function economy7({ kwh, nightShare, single, singleStanding, day, night, e7Standing }) {
     assertInputs({ kwh, nightShare, single, singleStanding, day, night, e7Standing });
     const s = (kwh * single + 365 * singleStanding) / 100;
@@ -889,7 +900,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

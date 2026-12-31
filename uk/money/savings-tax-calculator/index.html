@@ -50,7 +50,7 @@
     <img class="calc-photo" src="../../../assets/img/thumb-savings-tax.webp" alt="A laptop showing a rising savings chart, with coins and a notebook on a table" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="savings-tax">
-    <form class="card calc-panel" novalidate><fieldset><legend>Your income</legend>
+    <form class="card calc-panel" novalidate><p class="start-note"><strong>Don't know a figure? Leave ours in.</strong> We've filled in an example, so just change what you know.</p><fieldset><legend>Your income</legend>
       <div class="form-row"><div><label for="inc">Other income a year</label><div class="input-unit"><input id="inc" type="number" inputmode="decimal" min="0" step="500" value="35000"><span>£</span></div><p class="hint field-hint">Pay, pensions (including the State Pension), self-employed profit and rent, before tax. Leave out savings interest</p></div></div></fieldset>
     <fieldset><legend>Your savings outside an ISA</legend>
       <div class="form-row"><div><label for="bal">Amount saved</label><div class="input-unit"><input id="bal" type="number" inputmode="decimal" min="0" step="500" value="40000"><span>£</span></div><p class="hint field-hint">Savings accounts, fixed-rate bonds and current account interest. Leave out ISAs and Premium Bonds, which aren't taxed</p></div><div><label for="rate">Interest rate</label><div class="input-unit"><input id="rate" type="number" inputmode="decimal" min="0" step="0.05" value="4.5"><span>%</span></div><p class="hint field-hint">Your average rate across these accounts</p></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>

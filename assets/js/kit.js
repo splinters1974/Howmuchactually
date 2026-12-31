@@ -336,7 +336,21 @@
         auto = next;
       });
     };
-    follow(ppl, T.fuel); follow(document.querySelector('[data-calc] #mpg'), T.mpg);
+    const mpg = document.querySelector('[data-calc] #mpg'), size = document.querySelector('[data-calc] #engine');
+    follow(ppl, T.fuel); follow(mpg, T.mpg);
+    // "Don't know your mpg?" menu: fills in the fuel and a typical mpg. Typing an mpg or changing the fuel puts it back to the start.
+    if (!size || !mpg) return;
+    let picking = false;
+    const set = (el, v, ev) => { el.value = v; el.dispatchEvent(new Event(ev, { bubbles: true })); };
+    size.addEventListener('change', () => {
+      const [fuel, m2] = size.value ? size.value.split(':') : [ft.value, T.mpg[ft.value]];
+      if (m2 == null) return;
+      picking = true;
+      if (ft.value !== fuel) set(ft, fuel, 'change');
+      set(mpg, m2, 'input'); picking = false;
+    });
+    mpg.addEventListener('input', () => { if (!picking) size.value = ''; });
+    ft.addEventListener('change', () => { if (picking || !size.value) return; size.value = ''; if (T.mpg[ft.value] != null) set(mpg, T.mpg[ft.value], 'input'); });
   })();
 
   window.HMA.kit = { waterSelects, wireWater, num, rate, period, gasFor, bind, out, m, anyNull, table, T, paintRates, home, readHome, encodeInputs, shared, loadScript };

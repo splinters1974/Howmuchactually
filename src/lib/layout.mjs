@@ -1,4 +1,5 @@
 // Shared page shell. Every page is generated through page(); nothing is hand-copied.
+import { createRequire } from 'node:module';
 import { CALCS, IMPACT, AREAS, GUIDE_INDEX, CALC_GUIDES, CLUSTERS } from '../data/calculators.mjs';
 import { SEO } from '../data/seo.mjs';
 import { nextSteps } from '../data/next.mjs';
@@ -49,6 +50,12 @@ export const icons = {
   search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#525C72" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
+
+// "Don't know your mpg?": fills in a typical figure by fuel and engine size (kit.js does the filling in)
+export const engineMenu = () => { const s = createRequire(import.meta.url)('../../assets/js/tariffs.js').mpgBySize; const row = (f, names) => s[f].map((v, i) => `<option value="${f}:${v}">${names[i]}: ${v} mpg</option>`).join('');
+  return `<label for="engine">Don't know your mpg? Pick your engine</label><select id="engine"><option value="" selected>Choose fuel and engine size</option><optgroup label="Petrol">${row('petrol', ['Petrol up to 1.4 litre', 'Petrol 1.4 to 2 litre', 'Petrol over 2 litre'])}</optgroup><optgroup label="Diesel">${row('diesel', ['Diesel up to 1.6 litre', 'Diesel 1.6 to 2 litre', 'Diesel over 2 litre'])}</optgroup></select><p class="hint field-hint">This fills in a typical figure for you. Your logbook shows the engine size, or <a href="https://www.gov.uk/get-vehicle-information-from-dvla" rel="noopener">look it up on gov.uk</a> with your number plate. Got a hybrid? Use the figure on your dashboard if you can</p>`; };
+export const MPG_SOURCES = [['https://www.gov.uk/guidance/advisory-fuel-rates', "HMRC: average mpg by engine size, from its advisory fuel rates, December 2026"], ['https://climate.ec.europa.eu/news-other-reads/news/first-commission-report-real-world-co2-emissions-cars-and-vans-using-data-board-fuel-consumption-2024-03-18_en', 'European Commission: how much more fuel cars use on the road than in tests (23.7% for petrol, 18.1% for diesel)']];
+export const MPG_METHOD = "<p>If you pick your engine size instead of typing your mpg, we use HMRC's average for that size. Those averages come from makers' figures, and cars use more on real roads, so we allow for petrol cars using 23.7% more fuel and diesels 18.1% more, which is what the European Commission found. HMRC's figures are for newer company cars, so an older car may do fewer miles to the gallon.</p>";
 
 export function rateField(name, { label = 'Your electricity price', fuel = 'electricity' } = {}) {
   const now = fuel === 'gas' ? '7.97p' : '26.32p';
@@ -193,6 +200,10 @@ const EXPLAIN = `<details class="explain"><summary>New to kWh and standing charg
 // Plain text for structured data: no tags, no entities
 const strip = (h) => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
+// One line at the top of the form, so nobody gives up for want of a figure. Pages that start blank don't get it.
+const NO_START = ['energy-payment', 'budget-planner', 'subscription-audit', 'habit-savings', 'council-tax-band', 'side-income'];
+const startNote = (o, c) => NO_START.includes(c.id) ? '' : `<p class="start-note">${c.area === 'home-energy' ? "<strong>Don't know a figure? Leave ours in.</strong> We start you off with typical ones." : "<strong>Don't know a figure? Leave ours in.</strong> We've filled in an example, so just change what you know."}</p>`;
+
 export function calcPage(o) {
   const c = o.calc;
   return page({
@@ -213,7 +224,7 @@ export function calcPage(o) {
     ${o.photo ? `<img class="calc-photo${o.photoOnPhones ? ' on-phones' : ''}" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
   </div>
   <div class="calc-layout" data-calc="${c.id}">
-    <form class="card calc-panel" novalidate>${o.areaBar !== false ? priceSetting() : ''}${o.inputs}<p class="field-error" data-err aria-live="polite"></p></form>
+    <form class="card calc-panel" novalidate>${startNote(o, c)}${o.areaBar !== false ? priceSetting() : ''}${o.inputs}<p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result">${fillResults(c.id, o.result)}<noscript><p class="hint">These are the answers for the figures we start you off with. To use your own, you'll need JavaScript switched on in your browser.</p></noscript></aside>
   </div>
   <div class="prose section" style="padding-top:56px">
