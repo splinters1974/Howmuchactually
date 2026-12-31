@@ -23,6 +23,9 @@ export const about = page({
   <p>Yours. We don't sell energy, appliances, heat pumps or solar panels, and nobody pays us when you switch supplier or buy something. If that ever changes, for example if we carry adverts or links that earn us money, we'll label them clearly on every page where they appear, and they won't change how we work anything out.</p>
   <h2>How we work</h2>
   <p>Every calculator shows how it gets its answer and where its figures come from. When we've had to make a guess, we say so, and you can change it. Every page also tells you when we last checked the prices. If you'd like the detail, it's all on our <a href="../how-we-calculate/">how we work it out</a> page.</p>
+  <p>We cover seven topics: <a href="../home-energy/">home energy</a>, <a href="../money/">household bills</a>, <a href="../money/pay-and-tax/">pay and tax</a>, <a href="../money/family-and-childcare/">family and childcare</a>, <a href="../money/savings-and-pensions/">savings and pensions</a>, <a href="../money/buying-and-moving-home/">buying and moving home</a>, and <a href="../car/">cars and travel</a>. Everything's for people in the UK, and we say when something only applies in one nation.</p>
+  <h2>What we aren't</h2>
+  <p>We're not financial advisers, and we don't pretend to be. Our calculators give you a clear estimate to think with. For a big decision about a pension, a mortgage or debt, we point you to free, impartial help such as MoneyHelper or Citizens Advice.</p>
   <h2 id="contact">Spotted a mistake?</h2>
   <p>Please tell us. We'll look into it, put it right if we've got it wrong, and note the change on the page. You can email us at ${O.email}.</p>
   <h2>Who runs this site</h2>

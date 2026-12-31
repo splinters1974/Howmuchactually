@@ -31,9 +31,6 @@ export const SEO = {
     title: 'UK money guides: energy bills, tax, pensions and mortgages',
     description: 'Plain-English guides with real UK figures on energy bills, tax, pensions, savings, mortgages and work. Each one links to a free calculator.'
   },
-  'uk/car/': {
-    description: 'Free UK car cost calculators: electric vs petrol running costs, lease vs PCP vs buying, and the true cost per mile with your own figures.'
-  },
   'uk/all-calculators/': {
     title: 'All UK cost calculators, A to Z | How Much Actually?',
     description: 'Every free calculator in one list: energy bills and appliances, take-home pay and tax, savings, mortgages, cars and subscriptions.'
@@ -132,9 +129,6 @@ export const SEO = {
   'uk/home-energy/is-a-new-boiler-worth-it/': {
     title: 'Is a new boiler worth it? Savings and payback calculator',
   },
-  'uk/home-energy/are-solar-panels-worth-it/': {
-    title: 'Are solar panels worth it? UK payback calculator',
-  },
   'uk/home-energy/cost-of-cooking-christmas-dinner/': {
     title: 'What does it cost to cook Christmas dinner? UK calculator',
   },
@@ -193,4 +187,36 @@ export const SEO = {
   'uk/car/car-cost-per-mile/': {
     title: 'What does my car cost per mile? UK running cost calculator',
   },
+
+  // Set 31 December 2026 (SEO, AEO and GEO brief)
+  "uk/guides/100-household-energy-payment/": { title: "The £100 energy payment: who gets it, and when it's paid", description: "Most homes in England in council tax bands A to D get £100 from 4 January 2027. Who qualifies, when it's paid, and what to do if you aren't covered." },
+  "uk/guides/are-premium-bonds-worth-it/": { title: "Are Premium Bonds worth it? What you'd really win", description: "What a typical saver wins from Premium Bonds in a year, how that compares with a savings account after tax, and who they suit. With real prize odds." },
+  "uk/guides/energy-direct-debit-gone-up/": { title: "Why has my energy Direct Debit gone up, and is it right?", description: "Why suppliers put Direct Debits up, how to check whether yours is fair, when you can ask for a refund of your credit, and what to say to get it lowered." },
+  "uk/guides/how-take-home-pay-works/": { title: "How take-home pay works: UK tax and payslip explained", description: "Where your pay goes: Income Tax, National Insurance, pension and student loan explained with 2026/27 examples, plus how to check your payslip and tax code." },
+  "uk/guides/how-to-make-a-budget/": { title: "How to make a budget that works, in half an hour", description: "A simple way to make a household budget: start from take-home pay, count the yearly bills most people forget, and cut the biggest costs first." },
+  "uk/guides/is-an-electric-car-cheaper-to-run/": { title: "Is an electric car cheaper to run than petrol? UK 2027", description: "Usually yes if you can charge at home, and often no if you rely on rapid chargers. What each mile costs, and what else to weigh up before you switch." },
+  "uk/guides/junior-isa-explained/": { title: "Junior ISA explained: is one right for your child?", description: "How a Junior ISA works, cash or investments, what £50 a month could be worth at 18, who controls the money, and when ordinary savings are the better choice." },
+  "uk/guides/lease-pcp-or-buy-car-finance-explained/": { title: "Car finance explained: PCP vs lease vs hire purchase", description: "The difference between PCP, leasing, hire purchase and a loan in plain English: what you pay, who owns the car, the catches, and how to compare two quotes." },
+  "uk/guides/made-redundant-what-youre-owed/": { title: "Made redundant? What you're owed and what to do first", description: "Redundancy pay, notice, holiday pay and tax if you're made redundant in England, Wales or Scotland, with worked examples and the time limits to know about." },
+  "uk/guides/maternity-pay-explained/": { title: "Maternity pay explained: how much you'll get in 2026/27", description: "Statutory Maternity Pay is 90% of your pay for 6 weeks, then £194.32 a week for 33. What that leaves after tax, who qualifies and how to plan for the drop." },
+  "uk/guides/season-ticket-or-flexi-season/": { title: "Season ticket, Flexi Season or day tickets: which is best?", description: "How to find the cheapest train ticket for the days you really travel, when a Flexi Season beats an annual, the refund rule to know, and fares from March 2027." },
+  "uk/guides/side-income-tax/": { title: "Side income tax: when do you need to tell HMRC?", description: "You can take up to £1,000 a year from a side income before telling HMRC, rising to £3,000 in April 2027. What counts, deadlines, and selling your own things." },
+  "uk/guides/what-nursery-really-costs/": { title: "How much does nursery cost? Free hours and tax help", description: "What a nursery place costs a working family in England once 30 free hours and Tax-Free Childcare come off, with a full worked example and what to watch for." },
+  "uk/guides/wrong-council-tax-band/": { title: "Are you in the wrong council tax band? How to check", description: "How to check your council tax band against your neighbours, how to challenge it, what you could get back, and the risk that your band goes up instead." },
+  "uk/home-energy/100-energy-payment-checker/": { title: "Will I get the £100 energy payment? Free checker", description: "Answer four quick questions to see if you'll get the £100 Household Energy Payment, how it's paid, and what to do if you're in band E or above or rent." },
+  "uk/home-energy/energy-direct-debit-checker/": { title: "Is my energy Direct Debit too high? UK calculator", description: "See what your energy Direct Debit should be from your own use and the January 2027 price cap, and whether you're paying too much or building up a debt." },
+  "uk/money/maternity-pay-calculator/": { title: "Maternity pay calculator UK: your take-home each month" },
+  "uk/money/nursery-costs-calculator/": { title: "Nursery cost calculator: after free hours and tax help", description: "What nursery will really cost you a month after 30 free hours and Tax-Free Childcare in England, and how much of your take-home pay is left at the end." },
+  "uk/money/redundancy-pay-calculator/": { title: "Redundancy pay calculator UK 2026/27: what you're owed" },
+  "uk/money/take-home-pay-calculator/": { title: "Take-home pay calculator UK 2026/27: after tax and NI", description: "Your pay after Income Tax, National Insurance, pension and student loan, a month and a year, for England, Wales, Northern Ireland or Scotland. 2026/27 rates." },
+  "uk/car/train-commute-cost-calculator/": { description: "Compare day returns, Flexi Season, weekly, monthly and annual tickets for the days you really go in, and see which is cheapest over a year of commuting." },
+  "uk/home-energy/are-solar-panels-worth-it/": { title: "Are solar panels worth it? UK payback calculator", description: "How long solar panels and a battery take to pay for themselves in a home like yours, what you'd save a year, and what you're paid for the spare power." },
+  "uk/money/budget-planner/": { description: "Free UK budget planner. Put in what comes in and goes out, weekly, monthly or yearly, and see what's left and where it all goes. Nothing leaves your device." },
+  "uk/money/council-tax-band-checker/": { description: "Estimate the council tax band your home should be in from its value today, and see whether it's worth challenging. For England, Scotland and Wales." },
+  "uk/money/junior-isa-calculator/": { description: "See what paying into a Junior ISA could be worth at 18, in cash or investments, and what you'd need to save each month to reach a target. Free UK calculator." },
+  "uk/money/premium-bonds-calculator/": { description: "See what you'd typically win from Premium Bonds in a year with the amount you hold, how likely you are to win nothing, and what savings would pay instead." },
+  "uk/money/side-income-tax-checker/": { description: "Check whether you need to tell HMRC about money from selling, freelancing or renting something out, how much tax you might pay, and when it's due." },
+  "uk/money/": { title: "UK money calculators: pay, tax, bills, savings and moving", description: "Free UK calculators and plain answers on take-home pay, childcare, household bills, savings, pensions and moving home, with real figures for 2026/27." },
+  "uk/home-energy/": { title: "Home energy costs UK: what everything costs to run in 2027", description: "What a home costs to heat and power in the UK, what each appliance adds, and which changes save the most, with January 2027 prices and free calculators." },
+  "uk/car/": { title: "Cost of running a car UK: fuel, finance and cost per mile", description: "What a car really costs a year and a mile in the UK, petrol against electric, and lease against PCP or buying, with worked examples and free calculators." },
 };

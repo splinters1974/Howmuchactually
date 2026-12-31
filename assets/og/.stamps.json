@@ -1,6 +1,6 @@
 {
  "home": "498697b6247d",
- "home-energy": "a9d359e57088",
+ "home-energy": "f2f6f6384872",
  "how-we-calculate": "198bcdd59385",
  "home-energy-appliance-running-costs": "42150ca3ae35",
  "home-energy-electric-heater-running-costs": "f6476e97b002",
@@ -23,8 +23,8 @@
  "home-energy-are-solar-panels-worth-it": "238d901faba7",
  "car-electric-vs-petrol-car-running-costs": "23a2bf9cb68d",
  "money-subscription-cost-calculator": "9cf4ffb2e5e1",
- "money": "d5329e09e345",
- "car": "84bbcbc885ec",
+ "money": "e71d8bfb4ba9",
+ "car": "c6305f1a4dfd",
  "all-calculators": "2a394234cfea",
  "my-home": "d1f6dc1c03d5",
  "money-tv-and-broadband-cost": "c4723c7df108",
@@ -88,5 +88,9 @@
  "money-side-income-tax-checker": "f5cbe7c7eeee",
  "guides-side-income-tax": "ae84ba302786",
  "money-junior-isa-calculator": "29817292651c",
- "guides-junior-isa-explained": "cc216c7ea128"
+ "guides-junior-isa-explained": "cc216c7ea128",
+ "money-pay-and-tax": "4e7799f25bfe",
+ "money-family-and-childcare": "28e0afac2350",
+ "money-savings-and-pensions": "2c61c6555ab0",
+ "money-buying-and-moving-home": "9e2953f39b2d"
 }

@@ -1,5 +1,6 @@
 import { page, toolCard, finder, priceSetting, signup, CHECKED } from '../lib/layout.mjs';
-import { CALCS, AREAS, CLUSTERS, byId } from '../data/calculators.mjs';
+import { CALCS, AREAS, byId } from '../data/calculators.mjs';
+import { TOPICS as HUBS } from '../data/topics.mjs';
 
 const AREA_ICONS = {"home-energy": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg>", "money": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 5.5a4 4 0 0 0-7 2.6V12\"/><path d=\"M6 12h8\"/><path d=\"M8 12v3c0 2-1 3-2.5 4H17\"/></svg>", "car": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 17h14v-5l-2-5H7l-2 5z\"/><path d=\"M3 12h18\"/><circle cx=\"7.5\" cy=\"17\" r=\"1.8\"/><circle cx=\"16.5\" cy=\"17\" r=\"1.8\"/></svg>"};
 
@@ -23,7 +24,7 @@ const FEATURED = {
 const CHOICES = [
   ['My energy bill', "What January's price rise adds", byId['energy-bill-increase'].path],
   ['What costs most at home', 'Your appliances and heating, ranked', byId['home-running-costs'].path],
-  ['My pay, tax and savings', 'What you really get to keep', AREAS.money.path],
+  ['My pay, tax and savings', 'What you really get to keep', HUBS.pay.path],
   ['My car', 'Fuel, finance and cost per mile', AREAS.car.path]
 ];
 
@@ -35,9 +36,8 @@ const TIMELY = [
   ['fixed-vs-variable-tariff', 'Should I fix my energy?', 'Compare a deal with the price cap', null, null],
   ['pay-rise', 'Pay rise calculator', 'What you keep after tax', null, null]
 ];
-// Descriptive links to each topic's own list on its section page
-const TOPIC_NAMES = { bills: 'Energy bills and tariffs', upgrades: 'Heat pumps, boilers and solar', pay: 'Pay, tax and childcare', kitchen: 'Cooking and appliances' };
-const TOPICS = CLUSTERS.filter(([k]) => k !== 'christmas').map(([k, t]) => { const c = CALCS.find((x) => x.cluster === k); return c && [TOPIC_NAMES[k] || t, AREAS[c.area].path + (c.area === 'home-energy' ? '#' : '#g-') + k]; }).filter(Boolean);
+// Descriptive links to each topic hub, and to the energy lists people look for most
+const TOPICS = [...Object.values(HUBS).map((t) => [t.name, t.path]), ['Heating', 'uk/home-energy/#heating'], ['Appliance running costs', 'uk/home-energy/appliance-running-costs/'], ['Heat pumps, boilers and solar', 'uk/home-energy/#upgrades']];
 
 export const home = page({
   path: 'uk/', active: '',
