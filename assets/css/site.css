@@ -838,3 +838,4 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 .ex-table th.tx, .ex-table td.tx { text-align: left; }
 .ex-table .tx { padding-left: 12px; }
 .hub-prose .hub-guides { padding: 0; }
+.bars li.mine { font-weight: 700; }
