@@ -29,7 +29,7 @@ export const LEAD = {
   'energy-direct-debit': "A typical home uses 2,500 kWh of electricity and 9,500 kWh of gas a year. It pays £150 a month and is £80 in credit.",
   'fixed-vs-variable-tariff': "A typical home is offered a one-year fix at exactly January's price cap rates, with no exit fee.",
   'gas-vs-electric-heating': "You could heat the whole house with an 85% efficient gas boiler for five hours, or just the room you're in with a 2kW plug-in heater.",
-  'heated-airer-vs-tumble-dryer': "You dry four loads a week. A 250W heated airer takes six hours a load, and a vented tumble dryer uses 5.3 kWh a load.",
+  'heated-airer-vs-tumble-dryer': "You dry four loads a week in a condenser dryer that uses 5.2 kWh a load. A 250W heated airer takes six hours a load.",
   'heat-pump-worth-it': "A home using 9,500 kWh of gas a year swaps an 85% efficient boiler for a heat pump that gives 2.8 units of heat for each unit of electricity.",
   'new-boiler': "A home using 9,500 kWh of gas a year has an old G-rated boiler, at 70% efficiency, and could fit a 92% efficient one for £3,700.",
   'low-standing-charge': "You use 2,500 kWh of electricity a year, and you're offered a tariff with no standing charge but a dearer unit rate of 34.33p a kWh.",
