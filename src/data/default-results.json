@@ -154,7 +154,7 @@
  "company-car": {
   "jan": {
    "allow": "£1,170",
-   "allow-rows": "<tr><td>Running your own car</td><td>£7,950</td></tr><tr><td>Allowance, after tax</td><td>−£3,480</td></tr><tr><td>Mileage payments</td><td>−£3,300</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,170</td></tr>",
+   "allow-rows": "<tr><td>Value your car loses</td><td>£3,500</td></tr><tr><td>Fuel for 14,000 miles</td><td>£3,000</td></tr><tr><td>Insurance, tax and upkeep</td><td>£1,450</td></tr><tr><td>Allowance, after tax</td><td>−£3,480</td></tr><tr><td>Mileage payments</td><td>−£3,300</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,170</td></tr>",
    "car": "£1,528",
    "car-h": "What the company car costs you a year",
    "car-label": "Company car",
@@ -165,7 +165,7 @@
   },
   "now": {
    "allow": "£1,170",
-   "allow-rows": "<tr><td>Running your own car</td><td>£7,950</td></tr><tr><td>Allowance, after tax</td><td>−£3,480</td></tr><tr><td>Mileage payments</td><td>−£3,300</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,170</td></tr>",
+   "allow-rows": "<tr><td>Value your car loses</td><td>£3,500</td></tr><tr><td>Fuel for 14,000 miles</td><td>£3,000</td></tr><tr><td>Insurance, tax and upkeep</td><td>£1,450</td></tr><tr><td>Allowance, after tax</td><td>−£3,480</td></tr><tr><td>Mileage payments</td><td>−£3,300</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,170</td></tr>",
    "car": "£1,273",
    "car-h": "What the company car costs you a year",
    "car-label": "Company car",

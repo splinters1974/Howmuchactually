@@ -24,13 +24,17 @@
   if (kit.shared) Object.keys(table).forEach((id) => { auto[id] = table[id](); }); else follow();
   ['c-type', 'c-size', 'o-type', 'o-size'].forEach((id) => $(id).addEventListener('change', follow));
 
+  const getOwn = () => root.querySelector('input[name="o-own"]:checked').value;
   const show = () => {
     const mode = root.querySelector('input[name="mode"]:checked').value, ct = val('c-type'), ot = val('o-type');
     root.querySelectorAll('[data-side]').forEach((el) => { el.hidden = mode !== 'both' && el.dataset.side !== mode; });
     root.querySelectorAll('[data-box]').forEach((el) => { el.hidden = mode !== 'both' && el.dataset.box !== mode; });
     root.querySelectorAll('[data-ctype]').forEach((el) => { el.hidden = !el.dataset.ctype.split(' ').includes(ct); });
     root.querySelectorAll('[data-otype]').forEach((el) => { el.hidden = !el.dataset.otype.split(' ').includes(ot); });
-    root.querySelectorAll('[data-own]').forEach((el) => { el.hidden = el.dataset.own !== val('o-own'); });
+    root.querySelectorAll('[data-own]').forEach((el) => { el.hidden = el.dataset.own !== getOwn(); });
+    const lease = getOwn() === 'lease';
+    root.querySelector('[data-pack]').hidden = val('l-serv') !== 'pack';
+    root.querySelector('[data-upkeep]').hidden = lease && val('l-serv') !== 'own';
     root.querySelector('[data-ss]').hidden = val('how') !== 'ss';
     return mode;
   };
@@ -73,16 +77,18 @@
     }
 
     if (useAllow) {
-      const buy = val('o-own') === 'buy';
-      const r = { rate: num(root, 'a-rate'), insurance: num(root, 'ins'), tax: num(root, 'vtax'), servicing: num(root, 'serv'), repairs: num(root, 'rep'), other: num(root, 'oth') };
-      const g = buy ? { price: num(root, 'o-price'), valueLater: num(root, 'o-worth'), years: num(root, 'o-years') } : { up: num(root, 'l-up'), mon: num(root, 'l-mon'), term: num(root, 'l-term') };
+      const buy = getOwn() === 'buy', serv = buy ? 'own' : val('l-serv');
+      const r = { rate: num(root, 'a-rate'), insurance: num(root, 'ins'), tax: buy ? num(root, 'vtax') : 0, servicing: serv === 'own' ? num(root, 'serv') : 0, repairs: serv === 'own' ? num(root, 'rep') : 0, other: num(root, 'oth') };
+      const g = buy ? { price: num(root, 'o-price'), valueLater: num(root, 'o-worth'), years: num(root, 'o-years') } : { up: num(root, 'l-up'), mon: num(root, 'l-mon'), term: num(root, 'l-term'), pack: serv === 'pack' ? num(root, 'l-pack') : 0 };
       const en = energy(miles, val('o-type'), 'o', p);
       if (anyNull(r) || anyNull(g) || anyNull(en)) return false;
       if (buy ? g.years <= 0 : g.term < 1) return buy ? "Put in how many years you'd keep the car." : 'Put in how many months the lease runs.';
       const { rate: aRate, ...costs } = r;
       const cost = carCostPerMile({ miles, ...en, ...costs, ...(buy ? g : { leaseYear: (g.up + g.mon * Math.max(0, g.term - 1)) / (g.term / 12) }) });
-      own = carAllowanceCost({ salary: base.salary, scotland, allowanceMonth: allowMonth, businessMiles: base.business, mileagePence: aRate, runningCost: cost.total });
-      rows('allow-rows', [['Running your own car', cost.total], ['Allowance, after tax', -own.allowance], ['Mileage payments', -own.paid], ['Tax on mileage payments', own.overTax], ['Tax relief you can claim', -own.relief]], own.total);
+      const part = (...names) => cost.parts.filter((x) => names.includes(x[0])).reduce((s, x) => s + x[1], 0), pack = buy ? 0 : g.pack * 12;
+      const energyCost = part('Fuel', 'Charging'), carItself = part('Lost value', 'Lease payments');
+      own = carAllowanceCost({ salary: base.salary, scotland, allowanceMonth: allowMonth, businessMiles: base.business, mileagePence: aRate, runningCost: cost.total + pack });
+      rows('allow-rows', [[buy ? 'Value your car loses' : 'Lease, with the deposit spread', carItself], ['Maintenance package', pack], [`${val('o-type') === 'e' ? 'Charging' : 'Fuel'} for ${miles.toLocaleString('en-GB')} miles`, energyCost], [buy ? 'Insurance, tax and upkeep' : serv === 'own' ? 'Insurance and upkeep' : 'Insurance and other costs', cost.total - energyCost - carItself], ['Allowance, after tax', -own.allowance], ['Mileage payments', -own.paid], ['Tax on mileage payments', own.overTax], ['Tax relief you can claim', -own.relief]], own.total);
       out(root, 'allow', own.total < 0 ? w(-own.total) + ' spare' : w(own.total));
       if (own.relief > 0) notes.push(`You're paid ${w(own.under)} less than HMRC's approved amount for your business miles. You have to claim the ${w(own.relief)} of tax relief yourself, on gov.uk or a tax return.`);
       if (own.overTax > 0) notes.push(`You're paid ${w(own.over)} more than HMRC's approved amount, so part of your mileage money is taxed.`);
