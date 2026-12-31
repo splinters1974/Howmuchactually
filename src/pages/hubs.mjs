@@ -1,7 +1,7 @@
 // Topic hubs: the main question answered, the key figures, worked examples, then every calculator and guide on that topic.
 // Three are the existing area pages (home energy, money, car); four sit under money. All figures come from the engine or the
 // rates file, and every other fact is already sourced on one of our own pages. UPDATE EACH APRIL with the tax year.
-import { page, impactBadge, finder, CHECKED, SITE } from '../lib/layout.mjs';
+import { page, dated, impactBadge, finder, CHECKED, SITE } from '../lib/layout.mjs';
 import { CALCS, CLUSTERS, AREAS, GUIDE_INDEX } from '../data/calculators.mjs';
 import { TOPICS } from '../data/topics.mjs';
 import { exTable } from '../lib/tables.mjs';
@@ -253,7 +253,7 @@ export const carHub = topicHub('car', {
     <h2>Lease, PCP or buy?</h2>
     <p>There isn't one right answer, because it depends on the quotes you're given and what the car's worth at the end. A lease fixes the cost and you never own the car. PCP has lower monthly payments than hire purchase, with a big final payment if you want to keep it. Hire purchase and cash leave you owning the car. <a href="${L('uk/car/lease-pcp-or-buy/')}">See the same £30,000 car worked through all four ways</a>, then try your own quotes.</p>
     <h2>Company car or car allowance?</h2>
-    <p>If your employer offers both, compare what each one costs you after tax. In 2026/27 an electric company car is taxed on 4% of its list price, so a £40,000 one costs a 40% taxpayer £640 a year. A high-emission petrol car is taxed on up to 37%, which would be £5,920. An allowance of £500 a month is worth about £290 to the same person, and you pay for the car out of that. <a href="${L('uk/car/company-car-or-allowance/')}">Compare the two with your own miles</a>.</p>
+    <p>If your employer offers both, compare what each one costs you after tax. ${dated('In 2026/27 an electric company car is taxed on 4% of its list price, so a £40,000 one costs a 40% taxpayer £640 a year.', 'In 2027/28 an electric company car is taxed on 5% of its list price, so a £40,000 one costs a 40% taxpayer £800 a year.')} A high-emission petrol car is taxed on up to 37%, which would be £5,920. An allowance of £500 a month is worth about £290 to the same person, and you pay for the car out of that. <a href="${L('uk/car/company-car-or-allowance/')}">Compare the two with your own miles</a>.</p>
     <h2>Driving or the train?</h2>
     <p>For a commute, compare the train with what the extra miles cost you, which is mostly fuel if you'd own the car anyway. Twenty miles each way is about ${gbp2(40 * parts.running)} a day in petrol for this car, before parking. <a href="${L('uk/car/train-commute-cost-calculator/')}">Find the cheapest train ticket for the days you go in</a>, or <a href="${L('uk/money/is-a-new-job-worth-it/')}">see whether a job with a longer commute is worth it</a>.</p>`,
   guides: ['claim-tax-back-on-work-mileage', 'is-an-electric-car-cheaper-to-run', 'lease-pcp-or-buy-car-finance-explained', 'season-ticket-or-flexi-season', 'is-a-new-job-worth-it'],

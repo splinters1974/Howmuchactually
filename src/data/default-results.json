@@ -160,7 +160,7 @@
    "car-label": "Company car",
    "car-rows": "<tr><td>Company car tax (4%)</td><td>£640</td></tr><tr><td>Charging for 14,000 miles</td><td>£1,308</td></tr><tr><td>Mileage payments</td><td>−£420</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,528</td></tr>",
    "note": "Small changes can tip this, so check the mileage rate and what your own car would really cost. The electric car rate goes up to 5% in April 2027.",
-   "rate-label": "Tax year 2026/27",
+   "rate-label": "Company car rates for 2026/27",
    "verdict": "The allowance leaves you about <span class=\"save\">£357 a year</span> better off than the company car."
   },
   "now": {
@@ -171,7 +171,7 @@
    "car-label": "Company car",
    "car-rows": "<tr><td>Company car tax (4%)</td><td>£640</td></tr><tr><td>Charging for 14,000 miles</td><td>£1,053</td></tr><tr><td>Mileage payments</td><td>−£420</td></tr><tr class=\"total-row\"><td>Left for you to pay</td><td>£1,273</td></tr>",
    "note": "Small changes can tip this, so check the mileage rate and what your own car would really cost. The electric car rate goes up to 5% in April 2027.",
-   "rate-label": "Tax year 2026/27",
+   "rate-label": "Company car rates for 2026/27",
    "verdict": "There's little in it. The allowance is only about <span class=\"save\">£102 a year</span> better."
   }
  },

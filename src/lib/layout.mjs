@@ -52,8 +52,13 @@ export const icons = {
 };
 
 // "Don't know your mpg?": fills in a typical figure by fuel and engine size (kit.js does the filling in)
+// Words for this tax year and the next. The page swaps them itself on 6 April 2027 (site.js), so nothing goes out of date.
+// The old year's words can go at the next yearly update. Don't put one inside another.
+export const dated = (now, next, tag = 'span') => `<${tag} data-until="2027-04-05">${now}</${tag}><${tag} data-from="2027-04-06" hidden>${next}</${tag}>`;
+const thisYear = (html) => html.replace(/<(span|div) data-from="[^"]*" hidden>[\s\S]*?<\/\1>/g, '');
+
 export const engineMenu = () => { const s = createRequire(import.meta.url)('../../assets/js/tariffs.js').mpgBySize; const row = (f, names) => s[f].map((v, i) => `<option value="${f}:${v}">${names[i]}: ${v} mpg</option>`).join('');
-  return `<label for="engine">Don't know your mpg? Pick your engine</label><select id="engine"><option value="" selected>Choose fuel and engine size</option><optgroup label="Petrol">${row('petrol', ['Petrol, 1.4 litre or smaller', 'Petrol, 1.5 to 2.0 litre', 'Petrol, 2.1 litre or bigger'])}</optgroup><optgroup label="Diesel">${row('diesel', ['Diesel, 1.6 litre or smaller', 'Diesel, 1.7 to 2.0 litre', 'Diesel, 2.1 litre or bigger'])}</optgroup></select><p class="hint field-hint">This fills in a typical figure for you. Your logbook shows the engine size, or <a href="https://www.gov.uk/get-vehicle-information-from-dvla" rel="noopener">look it up on gov.uk</a> with your number plate. Got a hybrid? Use the figure on your dashboard if you can</p>`; };
+  return `<label for="engine">Don't know your mpg? Pick your engine</label><select id="engine"><option value="" selected>Choose fuel and engine size</option><optgroup label="Petrol">${row('petrol', ['Petrol, 1.4 litre or smaller', 'Petrol, 1.5 to 2.0 litre', 'Petrol, 2.1 litre or bigger'])}</optgroup><optgroup label="Diesel">${row('diesel', ['Diesel, 1.6 litre or smaller', 'Diesel, 1.7 to 2.0 litre', 'Diesel, 2.1 litre or bigger'])}</optgroup></select><p class="hint field-hint">This fills in an average for that size. An SUV or an older car may do fewer miles to the gallon. Your logbook shows the engine size, or <a href="https://www.gov.uk/get-vehicle-information-from-dvla" rel="noopener">look it up on gov.uk</a> with your number plate. Got a hybrid? Use the figure on your dashboard if you can</p>`; };
 export const MPG_SOURCES = [['https://www.gov.uk/guidance/advisory-fuel-rates', "HMRC: average mpg by engine size, from its advisory fuel rates, December 2026"], ['https://climate.ec.europa.eu/news-other-reads/news/first-commission-report-real-world-co2-emissions-cars-and-vans-using-data-board-fuel-consumption-2024-03-18_en', 'European Commission: how much more fuel cars use on the road than in tests (23.7% for petrol, 18.1% for diesel)']];
 export const MPG_METHOD = "<p>If you pick your engine size instead of typing your mpg, we use HMRC's average for that size. Those averages come from makers' figures, and cars use more on real roads, so we allow for petrol cars using 23.7% more fuel and diesels 18.1% more, which is what the European Commission found. HMRC's figures are for newer company cars, so an older car may do fewer miles to the gallon.</p>";
 
@@ -211,7 +216,7 @@ export function calcPage(o) {
     crumbs: [['Home', 'uk/'], [AREAS[c.area].name, AREAS[c.area].path], [o.crumb, c.path]],
     ogHeadline: c.q, ogKicker: AREAS[c.area].name,
     pageType: o.faq ? 'FAQPage' : 'WebPage',
-    mainEntity: o.faq ? o.faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) : null,
+    mainEntity: o.faq ? o.faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(thisYear(a)) } })) : null,
     jsonld: { '@type': 'WebApplication', '@id': SITE + c.path + '#app', name: c.q, description: o.description, url: SITE + c.path, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, inLanguage: 'en-GB', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, publisher: { '@id': SITE + '#org' } },
     body: (L) => `<div class="wrap">
   <div class="calc-hero${o.photo ? ' with-photo' : ''}">

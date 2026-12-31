@@ -647,3 +647,16 @@ test('mileage tax relief: LITRG and gov.uk examples', () => {
   close(E.mileageRelief({ miles: 5000, paidPence: 25, ratePct: 40, year: '2025/26' }).relief, 400);
   assert.equal(E.mileageRelief({ miles: 5000, paidPence: 60, ratePct: 20 }).relief, 0);
 });
+
+test('April 2027 switch: company car and mileage rules by date (Budget 2026 OOTLAR)', () => {
+  assert.equal(E.companyCarRules('2027-04-05').year, '2026/27'); assert.equal(E.companyCarRules('2027-04-06').year, '2027/28');
+  const rules = E.companyCarRules('2027-04-06'), p = (co2, o = {}) => E.companyCarPercent({ co2, rules, ...o });
+  assert.equal(E.companyCarPercent({ type: 'e', rules }), 5); assert.equal(rules.zero, rules.electricNext['2027/28']);
+  assert.deepEqual([130, 70, 40, 30, 29].map((range) => p(40, { type: 'phev', range })), [5, 8, 11, 15, 17]);
+  assert.deepEqual([51, 54, 55, 60, 65, 70, 74, 75, 80, 100, 130, 154, 155].map((c) => p(c)), [18, 18, 19, 20, 21, 21, 21, 21, 22, 26, 32, 36, 37]);
+  close(E.companyCarCost({ rules, salary: 60000, listPrice: 40000, type: 'petrol', co2: 160, freeFuel: true }).fuelTax, 30200 * .37 * .4);
+  close(E.carAllowanceCost({ rules, salary: 70000, businessMiles: 12000, mileagePence: 0 }).approved, 6200);
+  close(E.mileageRelief({ miles: 12000, paidPence: 0, ratePct: 20, year: '2027/28' }).approved, 6200);
+  assert.deepEqual(E.mileageYears('2027-04-05').map((y) => y.year), ['2026/27', '2025/26', '2024/25', '2023/24', '2022/23']);
+  assert.deepEqual(E.mileageYears('2027-04-06').map((y) => y.year), ['2027/28', '2026/27', '2025/26', '2024/25', '2023/24']);
+});

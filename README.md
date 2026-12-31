@@ -312,3 +312,12 @@ Based on Search Console 21 Nov - 20 Dec: 3,523 impressions, 2 clicks, average po
 ## IndexNow
 
 `netlify-plugins/indexnow/` runs after every successful production deploy and tells Bing and the other IndexNow search engines (not Google, which doesn't take part) which public pages are new, materially changed or removed. It reads the sitemap, skips noindex pages and pages whose canonical points elsewhere, and never re-sends unchanged pages. Failed sends retry on the next deploy. The result shows in the Netlify deploy log as "IndexNow: ...". Tests: `node --test netlify-plugins/indexnow/selftest.cjs`. The key file is `a01a01d4ed00701d62cd6ccc28184264.txt` at the site root; don't delete it.
+
+## 6 April 2027 switch (company car page and mileage guide)
+
+Both pages already hold the 2027/28 figures and move to them by themselves at midnight on 6 April 2027. Nothing needs pushing.
+
+- `COMPANY_CARS` and `MILEAGE_YEARS` in `assets/js/engine.js` hold one entry per tax year. `companyCarRules(date)` and `mileageYears(date)` pick the right ones, and years close to claims by themselves.
+- `dated(now, next)` in `src/lib/layout.mjs` writes both wordings into the page. `site.js` shows the right one.
+- **Yearly tidy-up:** remove the old wording, add the next year, and update the "2026/27" page title and the worked example on the company car page.
+- **Four times a year:** `TARIFFS.companyMileage` follows HMRC's advisory fuel rates, which change on 1 March, June, September and December. The monthly price check looks at them.
