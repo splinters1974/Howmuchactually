@@ -560,6 +560,20 @@
   }
 
   // ---------- Car: cost per mile ----------
+  // ---------- Mileage tax relief on your own car ----------
+  // UPDATE EACH APRIL: add the new year, drop the oldest. The rate above 10,000 miles is due to be 35p from 6 April 2027.
+  const MILEAGE_YEARS = [
+    { year: '2026/27', first: 55, after: 25, by: '5 April 2031' }, { year: '2025/26', first: 45, after: 25, by: '5 April 2030' },
+    { year: '2024/25', first: 45, after: 25, by: '5 April 2029' }, { year: '2023/24', first: 45, after: 25, by: '5 April 2028' }, { year: '2022/23', first: 45, after: 25, by: '5 April 2027' }
+  ];
+  function mileageRelief({ miles, paidPence, ratePct, year = '2026/27' }) {
+    assertInputs({ miles, paidPence, ratePct });
+    const y = MILEAGE_YEARS.find((x) => x.year === year);
+    const approved = (Math.min(miles, 10000) * y.first + Math.max(0, miles - 10000) * y.after) / 100, paid = miles * paidPence / 100;
+    const gap = Math.max(0, approved - paid);
+    return { approved, paid, gap, relief: gap * ratePct / 100 };
+  }
+
   // ---------- Company car or car allowance ----------
   // UPDATE EACH APRIL. 2026/27: HMRC EIM24705 (percentages), gov.uk travel rates (55p/25p mileage, fuel multiplier).
   const COMPANY_CAR = {
@@ -949,7 +963,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { COMPANY_CAR, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { MILEAGE_YEARS, mileageRelief, COMPANY_CAR, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

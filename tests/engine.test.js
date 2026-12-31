@@ -640,3 +640,10 @@ test('car allowance: tax, mileage and relief', () => {
   const over = E.carAllowanceCost({ salary: 70000, businessMiles: 1000, mileagePence: 65 });
   close(over.over, 100); close(over.overTax, 42);
 });
+
+test('mileage tax relief: LITRG and gov.uk examples', () => {
+  close(E.mileageRelief({ miles: 500, paidPence: 45, ratePct: 20 }).gap, 50); // LITRG: 10p on 500 miles
+  close(E.mileageRelief({ miles: 12000, paidPence: 0, ratePct: 20 }).approved, 6000); // gov.uk: 10,000 x 55p + 2,000 x 25p
+  close(E.mileageRelief({ miles: 5000, paidPence: 25, ratePct: 40, year: '2025/26' }).relief, 400);
+  assert.equal(E.mileageRelief({ miles: 5000, paidPence: 60, ratePct: 20 }).relief, 0);
+});
