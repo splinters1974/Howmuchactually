@@ -22,7 +22,7 @@ export const LEAD = {
   'solar-panels-worth-it': "A typical home in the Midlands with two or three people puts in 4.5kWp of panels for £7,600 and a 5kWh battery for £4,600. Someone's at home about half the week.",
   'cooking-costs': "You cook the same meal five ways: 45 minutes in an electric or gas oven, on the hob, in a microwave or in an air fryer.",
   'dehumidifier-running-costs': "A 220W compressor dehumidifier, which suits most homes, runs for eight hours a day.",
-  'economy-7': "You use 3,400 kWh of electricity a year and 40% of it is during the cheap night hours.",
+  'economy-7': "You use 3,400 kWh of electricity a year and 42% of it is during the cheap night hours.",
   'electric-blanket-vs-heating': "You use a 100W electric blanket for three hours a night, instead of a 2,000W heater for the same time.",
   'electric-heater-running-costs': "A 2,000W fan heater is on for four hours a day, every day.",
   'energy-bill-increase': "A typical home uses 2,500 kWh of electricity and 9,500 kWh of gas a year, and pays by Direct Debit.",

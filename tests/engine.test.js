@@ -601,3 +601,15 @@ test('Junior ISA: pots, target and limit', () => {
   assert.equal(E.juniorIsa({ age: 5, monthly: 750 }).over, false); assert.equal(E.juniorIsa({ age: 5, monthly: 751 }).over, true);
   assert.throws(() => E.juniorIsa({ age: 18, monthly: 10 }));
 });
+
+test('overnight guess: Ofgem typical home plus what runs at night', () => {
+  const none = E.overnightUse(), all = E.overnightUse({ storage: true, water: true, car: true });
+  close(none.kwh, 2500); close(none.share, 0.17);
+  close(all.kwh, 10140); close(all.night, 3400 + 1700 + 2540 + 425);
+  const heat = E.overnightUse({ storage: true }); assert.ok(heat.share > 0.6 && heat.share < 0.7);
+});
+
+test('mpg by engine size matches HMRC averages less the real-world gap', () => {
+  assert.deepEqual(T.mpgBySize.petrol, [50.7, 42.8, 27.2].map((x) => Math.round(x / 1.237)));
+  assert.deepEqual(T.mpgBySize.diesel, [55.7, 49.6, 36.6].map((x) => Math.round(x / 1.181)));
+});

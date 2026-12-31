@@ -217,16 +217,16 @@
  },
  "economy-7": {
   "jan": {
-   "be": "Economy 7 pays once more than 36% of your electricity is used at night. You're using 40% at night now.",
-   "e7": "£1,280",
+   "be": "Economy 7 pays once more than 36% of your electricity is used at night. You're using 42% at night now.",
+   "e7": "£1,265",
    "single": "£1,311",
-   "verdict": "Economy 7 saves you about <span class=\"save\">£31 a year</span>."
+   "verdict": "Economy 7 saves you about <span class=\"save\">£47 a year</span>."
   },
   "now": {
-   "be": "Economy 7 pays once more than 34% of your electricity is used at night. You're using 40% at night now.",
-   "e7": "£1,058",
+   "be": "Economy 7 pays once more than 34% of your electricity is used at night. You're using 42% at night now.",
+   "e7": "£1,046",
    "single": "£1,095",
-   "verdict": "Economy 7 saves you about <span class=\"save\">£37 a year</span>."
+   "verdict": "Economy 7 saves you about <span class=\"save\">£49 a year</span>."
   }
  },
  "electric-blanket-vs-heating": {
