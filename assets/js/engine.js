@@ -563,9 +563,11 @@
   // ---------- Mileage tax relief on your own car ----------
   // UPDATE EACH APRIL: add the new year, drop the oldest. The rate above 10,000 miles is due to be 35p from 6 April 2027.
   const MILEAGE_YEARS = [
-    { year: '2026/27', first: 55, after: 25, by: '5 April 2031' }, { year: '2025/26', first: 45, after: 25, by: '5 April 2030' },
+    { year: '2027/28', first: 55, after: 35, by: '5 April 2032' }, { year: '2026/27', first: 55, after: 25, by: '5 April 2031' }, { year: '2025/26', first: 45, after: 25, by: '5 April 2030' },
     { year: '2024/25', first: 45, after: 25, by: '5 April 2029' }, { year: '2023/24', first: 45, after: 25, by: '5 April 2028' }, { year: '2022/23', first: 45, after: 25, by: '5 April 2027' }
   ];
+  // The tax year we're in and the four before it, on a date given as YYYY-MM-DD. A year opens on 6 April and closes for claims four years after it ends.
+  const mileageYears = (iso) => MILEAGE_YEARS.filter((y) => { const start = Number(y.year.slice(0, 4)); return iso >= `${start}-04-06` && iso <= `${start + 5}-04-05`; });
   function mileageRelief({ miles, paidPence, ratePct, year = '2026/27' }) {
     assertInputs({ miles, paidPence, ratePct });
     const y = MILEAGE_YEARS.find((x) => x.year === year);
@@ -575,21 +577,26 @@
   }
 
   // ---------- Company car or car allowance ----------
-  // UPDATE EACH APRIL. 2026/27: HMRC EIM24705 (percentages), gov.uk travel rates (55p/25p mileage, fuel multiplier).
-  const COMPANY_CAR = {
-    year: '2026/27', fuelMultiplier: 29200, max: 37, dieselExtra: 4, opraOver: 75, listContribution: 5000,
-    zero: 4, plugIn: [[130, 4], [70, 7], [40, 10], [30, 14], [0, 16]], // plug-in hybrids at 1 to 50g/km, by electric range in miles
-    mileage: { first: 55, limit: 10000, after: 25 },
-    electricNext: { '2026/27': 4, '2027/28': 5, '2028/29': 7, '2029/30': 9 }
-  };
+  // ADD A YEAR EACH APRIL. 2026/27: HMRC EIM24705 (percentages), gov.uk travel rates (55p/25p mileage, fuel multiplier).
+  // 2027/28: Budget 2026 OOTLAR Annex A (percentages), 2.6 (fuel multiplier) and 2.7 (35p over 10,000 miles).
+  // plugIn: hybrids at 1 to 50g/km, by electric range in miles. low: other cars under 75g/km, by CO2.
+  const CAR_SHARED = { max: 37, dieselExtra: 4, opraOver: 75, listContribution: 5000, electricNext: { '2026/27': 4, '2027/28': 5, '2028/29': 7, '2029/30': 9 } };
+  const COMPANY_CARS = [
+    { ...CAR_SHARED, year: '2027/28', from: '2027-04-06', fuelMultiplier: 30200, zero: 5, plugIn: [[130, 5], [70, 8], [40, 11], [30, 15], [0, 17]],
+      low: [[70, 21], [65, 21], [60, 20], [55, 19], [0, 18]], mileage: { first: 55, limit: 10000, after: 35 } },
+    { ...CAR_SHARED, year: '2026/27', from: '2026-04-06', fuelMultiplier: 29200, zero: 4, plugIn: [[130, 4], [70, 7], [40, 10], [30, 14], [0, 16]],
+      low: [[70, 21], [65, 20], [60, 19], [55, 18], [0, 17]], mileage: { first: 55, limit: 10000, after: 25 } }
+  ];
+  const COMPANY_CAR = COMPANY_CARS.find((c) => c.year === '2026/27');
+  // The rules for a date given as YYYY-MM-DD, so pages move to the new tax year by themselves on 6 April
+  const companyCarRules = (iso) => COMPANY_CARS.find((c) => iso >= c.from) || COMPANY_CAR;
   // The percentage of the list price that counts as extra pay. type: 'e' electric, 'phev', 'petrol', 'diesel'
-  function companyCarPercent({ type = 'petrol', co2 = 0, range = 0, rde2 = true }) {
-    const C = COMPANY_CAR; assertInputs({ co2, range });
+  function companyCarPercent({ type = 'petrol', co2 = 0, range = 0, rde2 = true, rules = COMPANY_CAR }) {
+    const C = rules; assertInputs({ co2, range });
     if (type === 'e' || co2 === 0) return C.zero;
     let pct;
     if (co2 <= 50) pct = C.plugIn.find(([mi]) => range >= mi)[1];
-    else if (co2 < 55) pct = 17;
-    else if (co2 < 75) pct = 18 + Math.floor((co2 - 55) / 5);
+    else if (co2 < 75) pct = C.low.find(([g]) => co2 >= g)[1];
     else pct = 21 + Math.floor((co2 - 75) / 5);
     if (type === 'diesel' && !rde2) pct += C.dieselExtra;
     return Math.min(C.max, pct);
@@ -597,9 +604,9 @@
   const incomeTaxOn = (income, scotland) => bandTax(Math.max(0, income - Math.max(0, TAX.personalAllowance - Math.max(0, income - TAX.taperFrom) / 2)), scotland ? TAX.scot : TAX.ruk);
   const niOn = (pay) => Math.max(0, Math.min(pay, TAX.ni.uel) - TAX.ni.pt) * TAX.ni.main + Math.max(0, pay - TAX.ni.uel) * TAX.ni.upper;
   // What a company car costs the driver in a year. foregone: cash given up to have it (an allowance turned down); sacrificeMonth: gross pay given up
-  function companyCarCost({ salary, scotland = false, listPrice, type, co2 = 0, range = 0, rde2 = true, freeFuel = false, contributionMonth = 0, sacrificeMonth = 0, foregoneYear = 0, fuelCost = 0, businessMiles = 0, mileagePence = 0 }) {
+  function companyCarCost({ salary, scotland = false, listPrice, type, co2 = 0, range = 0, rde2 = true, freeFuel = false, contributionMonth = 0, sacrificeMonth = 0, foregoneYear = 0, fuelCost = 0, businessMiles = 0, mileagePence = 0, rules = COMPANY_CAR }) {
     assertInputs({ salary, listPrice, contributionMonth, sacrificeMonth, foregoneYear, fuelCost, businessMiles, mileagePence });
-    const C = COMPANY_CAR, pct = companyCarPercent({ type, co2, range, rde2 }), carValue = listPrice * pct / 100;
+    const C = rules, pct = companyCarPercent({ type, co2, range, rde2, rules }), carValue = listPrice * pct / 100;
     const given = foregoneYear + sacrificeMonth * 12, opra = type !== 'e' && co2 > C.opraOver && given > carValue;
     const paidIn = contributionMonth * 12, taxable = Math.max(0, (opra ? given : carValue) - paidIn);
     const fuelTaxable = freeFuel && type !== 'e' ? C.fuelMultiplier * pct / 100 : 0;
@@ -610,9 +617,9 @@
     return { pct, carValue, opra, taxable, fuelTaxable, carTax, fuelTax, swapCost, paidIn, fuel, mileage, total: carTax + fuelTax + swapCost + paidIn + fuel - mileage };
   }
   // What a car allowance leaves the driver to pay, once the running cost of their own car is counted
-  function carAllowanceCost({ salary, scotland = false, allowanceMonth = 0, businessMiles = 0, mileagePence = 0, runningCost = 0 }) {
+  function carAllowanceCost({ salary, scotland = false, allowanceMonth = 0, businessMiles = 0, mileagePence = 0, runningCost = 0, rules = COMPANY_CAR }) {
     assertInputs({ salary, allowanceMonth, businessMiles, mileagePence, runningCost });
-    const M = COMPANY_CAR.mileage, a = allowanceMonth * 12, tax = (x) => incomeTaxOn(x, scotland), top = salary + a;
+    const M = rules.mileage, a = allowanceMonth * 12, tax = (x) => incomeTaxOn(x, scotland), top = salary + a;
     const allowance = a - (tax(top) - tax(salary)) - (niOn(top) - niOn(salary));
     const paid = businessMiles * mileagePence / 100;
     const approved = (Math.min(businessMiles, M.limit) * M.first + Math.max(0, businessMiles - M.limit) * M.after) / 100;
@@ -963,7 +970,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { MILEAGE_YEARS, mileageRelief, COMPANY_CAR, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
