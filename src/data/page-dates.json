@@ -28,7 +28,7 @@
   "date": "2026-12-31"
  },
  "uk/guides/": {
-  "hash": "c6b56291fbcd18e6",
+  "hash": "52a7071128eb5ce1",
   "date": "2027-01-01"
  },
  "uk/money/": {
@@ -36,8 +36,8 @@
   "date": "2026-12-31"
  },
  "uk/car/": {
-  "hash": "92690362af584f2e",
-  "date": "2027-01-01"
+  "hash": "60800fbe150ac067",
+  "date": "2026-12-31"
  },
  "uk/all-calculators/": {
   "hash": "93b4c57ce3e476fb",
@@ -172,7 +172,7 @@
   "date": "2027-01-01"
  },
  "uk/car/car-cost-per-mile/": {
-  "hash": "3a022c8fa249c5a3",
+  "hash": "ef618e9f5b313fcf",
   "date": "2026-12-31"
  },
  "uk/money/savings-and-pension-growth-calculator/": {
@@ -352,7 +352,7 @@
   "date": "2026-12-31"
  },
  "uk/money/pay-and-tax/": {
-  "hash": "d8f90e8ed7b770b9",
+  "hash": "bb37efda319c77d4",
   "date": "2026-12-31"
  },
  "uk/money/family-and-childcare/": {
@@ -368,7 +368,11 @@
   "date": "2027-01-01"
  },
  "uk/car/company-car-or-allowance/": {
-  "hash": "2a1a862bb566787d",
+  "hash": "0ef68699cc5eed0e",
   "date": "2027-01-01"
+ },
+ "uk/guides/claim-tax-back-on-work-mileage/": {
+  "hash": "176b2d13a98ce5d2",
+  "date": "2026-12-31"
  }
 }

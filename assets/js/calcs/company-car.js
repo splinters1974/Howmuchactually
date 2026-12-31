@@ -90,7 +90,7 @@
       own = carAllowanceCost({ salary: base.salary, scotland, allowanceMonth: allowMonth, businessMiles: base.business, mileagePence: aRate, runningCost: cost.total + pack });
       rows('allow-rows', [[buy ? 'Value your car loses' : 'Lease, with the deposit spread', carItself], ['Maintenance package', pack], [`${val('o-type') === 'e' ? 'Charging' : 'Fuel'} for ${miles.toLocaleString('en-GB')} miles`, energyCost], [buy ? 'Insurance, tax and upkeep' : serv === 'own' ? 'Insurance and upkeep' : 'Insurance and other costs', cost.total - energyCost - carItself], ['Allowance, after tax', -own.allowance], ['Mileage payments', -own.paid], ['Tax on mileage payments', own.overTax], ['Tax relief you can claim', -own.relief]], own.total);
       out(root, 'allow', own.total < 0 ? w(-own.total) + ' spare' : w(own.total));
-      if (own.relief > 0) notes.push(`You're paid ${w(own.under)} less than HMRC's approved amount for your business miles. You have to claim the ${w(own.relief)} of tax relief yourself, on gov.uk or a tax return.`);
+      if (own.relief > 0) notes.push(`You're paid ${w(own.under)} less than HMRC's approved amount for your business miles. You have to <a href="../../guides/claim-tax-back-on-work-mileage/">claim the ${w(own.relief)} of tax relief yourself</a>.`);
       if (own.overTax > 0) notes.push(`You're paid ${w(own.over)} more than HMRC's approved amount, so part of your mileage money is taxed.`);
     }
 

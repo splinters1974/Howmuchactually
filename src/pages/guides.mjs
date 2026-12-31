@@ -1,4 +1,5 @@
-import { page, relatedCard, CHECKED, SITE, ogSlug, signup } from '../lib/layout.mjs';
+import { page, relatedCard, CHECKED, SITE, ogSlug, signup, field } from '../lib/layout.mjs';
+import { exTable } from '../lib/tables.mjs';
 import { GUIDE_INDEX } from '../data/calculators.mjs';
 import { nextSteps } from '../data/next.mjs';
 import { createRequire } from 'node:module';
@@ -11,9 +12,9 @@ const article = (path, headline, description, published = '2026-12-05') => ({ '@
 
 // Every guide registers itself here, so build.mjs publishes it and adds it to the sitemap without a hand-kept list
 export const GUIDE_PAGES = {};
-function guide({ festive = false, path, crumb, title, description, h1, standfirst, photo, photoAlt, body, related, sources, published, reviewed = REVIEWED, meta }) {
+function guide({ scripts = [], festive = false, path, crumb, title, description, h1, standfirst, photo, photoAlt, body, related, sources, published, reviewed = REVIEWED, meta }) {
   return (GUIDE_PAGES[path] = page({
-    path, title, description, active: 'guides', festive,
+    path, title, description, active: 'guides', festive, scripts,
     crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/'], [crumb, path]],
     jsonld: article(path, h1, description, published), ogType: 'article', ogHeadline: h1, ogKicker: 'Guide',
     body: (L) => `<article class="wrap prose guide" style="padding-bottom:40px">
@@ -1380,6 +1381,86 @@ export const takeHomeGuide = guide({
   sources: ext('https://www.gov.uk/income-tax-rates', 'gov.uk: Income Tax rates and Personal Allowances') + ext('https://www.gov.uk/national-insurance-rates-letters', 'gov.uk: National Insurance rates') + ext('https://www.gov.uk/repaying-your-student-loan/what-you-pay', 'gov.uk: student loan repayments and thresholds') + ext('https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief', 'gov.uk: tax relief on pension contributions') + ext('https://www.gov.uk/tax-codes', 'gov.uk: tax codes and what they mean') + ext('https://www.gov.uk/marriage-allowance', 'gov.uk: Marriage Allowance') + ext('https://www.gov.uk/scottish-rate-income-tax', 'gov.uk: Income Tax in Scotland') + ext('https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances', 'gov.uk: tax rates and allowances for 2027 to 2028'),
   related: Object.assign(['take-home-pay', 'pay-rise'], { heading: 'Work it out for yourself' })
 });
+// ---------- Mileage tax relief ----------
+const MR = (miles, paid, ratePct, year = '2026/27') => E.mileageRelief({ miles, paidPence: paid, ratePct, year });
+const MR_A = MR(5000, 25, 20), MR_B = MR(5000, 25, 20, '2025/26');
+const MR_ROWS = [[2000, 25], [5000, 25], [5000, 0], [8000, 19], [12000, 30]];
+export const mileageGuide = guide({
+  path: 'uk/guides/claim-tax-back-on-work-mileage/', crumb: 'Mileage tax relief',
+  published: '2026-12-31', reviewed: '31 December 2026',
+  meta: '<span>Reviewed 31 December 2026</span><span>From gov.uk and HMRC</span>',
+  scripts: ['calcs/mileage-relief.js'],
+  title: 'Mileage tax relief: how to claim if you get less than 55p',
+  description: 'Paid less than 55p a mile for work trips in your own car? Work out your tax relief for this year and the last four, then see how to claim it from HMRC.',
+  h1: 'Paid less than 55p a mile for work? How to claim the tax back',
+  standfirst: `If you use your own car for work and your employer pays you less than 55p a mile, you can claim tax relief on the difference. Someone paid 25p a mile for 5,000 miles gets ${gbp(MR_A.relief)} back this year as a basic-rate taxpayer, or ${gbp(MR_A.relief * 2)} at the higher rate. You can also claim for the four years before, and the oldest one closes on 5 April 2027.`,
+  photo: 'photo-petrol-pump-1200', photoAlt: 'Filling a car at a petrol station',
+  body: (L) => `
+  <h2 id="calculator">Work out what you can claim</h2>
+  <div class="calc-layout" data-calc="mileage-tax-relief">
+    <form class="card calc-panel" novalidate>
+      <fieldset><legend>Your work mileage</legend>
+        <div class="form-row">${field('mr-miles', 'Business miles a year', 5000, 'miles', { step: 100, hint: 'Your normal commute doesn\'t count' })}${field('mr-paid', 'What your employer pays', 25, 'p a mile', { step: 1, hint: 'Put 0 if you get nothing' })}</div>
+        <div><label for="mr-rate">Your top rate of Income Tax</label><select id="mr-rate"><optgroup label="England, Wales and Northern Ireland"><option value="20" selected>20% (up to £50,270)</option><option value="40">40% (£50,270 to £125,140)</option><option value="45">45% (over £125,140)</option></optgroup><optgroup label="Scotland"><option value="19">19% starter rate</option><option value="20.0">20% basic rate</option><option value="21">21% intermediate rate</option><option value="42">42% higher rate</option><option value="45.0">45% advanced rate</option><option value="48">48% top rate</option></optgroup></select></div>
+      </fieldset><p class="field-error" data-err aria-live="polite"></p></form>
+    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag">Tax you could get back</span>
+      <p class="verdict" data-out="verdict">You could get about <span class="save">${gbp(MR_A.relief)}</span> back for this tax year, and up to ${gbp(MR_B.relief * 4)} more for the four years before.</p>
+      <table class="period-table num"><thead><tr><th scope="col">Tax year</th><th scope="col">Tax back</th><th scope="col">Claim by</th></tr></thead><tbody data-out="years">${E.MILEAGE_YEARS.map((y) => `<tr><td>${y.year}</td><td>${gbp(MR(5000, 25, 20, y.year).relief)}</td><td>${y.by}</td></tr>`).join('')}</tbody></table>
+      <p class="result-note" data-out="note">This assumes the same miles and the same pay per mile each year. Work out each year on its own if yours changed.</p></aside>
+  </div>
+  <p class="hint">This is an estimate, not tax advice. You can't get back more tax than you paid in that year.</p>
+
+  <h2>How mileage tax relief works</h2>
+  <p>HMRC sets an approved amount for using your own car or van for work. For 2026/27 it's 55p a mile for the first 10,000 business miles and 25p after that. Before 6 April 2026 the first rate was 45p. It covers fuel, insurance, servicing and wear, so you can't claim those separately.</p>
+  <p>Your employer doesn't have to pay that much. If they pay less, or nothing, you can claim tax relief on the gap. You don't get the whole gap back, only the tax on it.</p>
+  <p>Take 5,000 miles paid at 25p. The approved amount is ${gbp(MR_A.approved)} and you were paid ${gbp(MR_A.paid)}, so the gap is ${gbp(MR_A.gap)}. At 20%, that's ${gbp(MR_A.relief)} back.</p>
+  ${exTable('Mileage tax relief for 2026/27', ['Miles and pay', 'Gap you claim on', 'Back at 20%', 'Back at 40%'], MR_ROWS.map(([mi, pd]) => { const r = MR(mi, pd, 20); return [`${mi.toLocaleString('en-GB')} miles at ${pd}p`, gbp(r.gap), gbp(r.relief), gbp(r.relief * 2)]; }))}
+  <p>If your gap is over £2,500 in a year, you'll need to claim on a Self Assessment tax return.</p>
+  <p>The rate is the same for petrol, diesel, hybrid and electric cars. For a motorbike it's 24p a mile, and for a bicycle 20p. The rate for miles over 10,000 is due to go up from 25p to 35p in April 2027.</p>
+
+  <h2>Which miles count</h2>
+  <p>Trips you make to do your job count. Travelling to and from your usual workplace doesn't, however far away it is.</p>
+  <ul>
+    <li><strong>Usually counts:</strong> visiting customers, driving between two workplaces for the same employer, going to a meeting or course elsewhere, and travelling to a temporary workplace.</li>
+    <li><strong>Doesn't count:</strong> your normal commute, or a personal trip with a quick work stop added on.</li>
+  </ul>
+  <p>A workplace is usually temporary if you go there for a short time or a one-off task. If you expect to work mostly at one site for more than 24 months, HMRC treats it as a normal workplace, so those miles stop counting. The rules on this are detailed, so check HMRC's guidance if you work at one site for long stretches.</p>
+
+  <h2>What you'll need: a mileage log</h2>
+  <p>HMRC asks for a copy of your mileage log with your claim. For every journey, it has to show:</p>
+  <ul><li>the reason for the trip</li><li>the postcode you started from</li><li>the postcode you went to.</li></ul>
+  <p>Add the date and the miles too, as you'll need them for the sums. If you haven't kept a log, your work calendar, expense claims and phone's location history can help you put one together. Only claim for trips you can back up.</p>
+  <p>You'll also need to know what your employer paid you for mileage that year. It should be on your payslips or expenses system.</p>
+
+  <h2>How to claim</h2>
+  <ol>
+    <li><strong>Add up your business miles</strong> for each tax year, which runs from 6 April to 5 April.</li>
+    <li><strong>Work out the approved amount</strong>, then take off what your employer paid you.</li>
+    <li><strong>Claim on gov.uk.</strong> Use the <a href="https://www.gov.uk/tax-relief-for-employees/vehicles-you-use-for-work" rel="noopener">vehicles you use for work</a> page if you don't fill in a tax return. You can also post form P87.</li>
+    <li><strong>Use your tax return instead</strong> if you already do Self Assessment, or if the gap plus your other job expenses is more than £2,500 in a year.</li>
+  </ol>
+  <p>For this tax year, HMRC usually changes your tax code so you pay less tax. For earlier years, you'll get a refund or a new tax code.</p>
+  <p>It's free to claim yourself. Refund companies will do it for you, but they take a cut, so check the fee before you sign anything.</p>
+
+  <h2>How far back can you go?</h2>
+  <p>You can claim for this tax year and the four before it. Each one closes four years after it ended, so 2022/23 closes on 5 April 2027. For years before 2026/27, use 45p a mile for the first 10,000 miles, not 55p.</p>
+
+  <h2>If you get a car allowance</h2>
+  <p>A car allowance is taxed as pay, so it doesn't count as mileage money. If you get an allowance and 15p a mile, you can still claim on the difference between 15p and 55p. Our <a href="${L('uk/car/company-car-or-allowance/')}">company car or allowance calculator</a> includes this when it compares the two.</p>
+
+  <h2>If you drive a company car</h2>
+  <p>The 55p rate isn't for you, because your employer pays for the car. But if you pay for fuel or electricity on work trips and get back less than it cost, you can claim tax relief on the difference. Keep records of what the fuel really cost.</p>
+
+  <h2>Questions people ask</h2>
+  <details class="faq"><summary>Can I claim mileage back from the government?</summary><p>You can claim the tax back, not the full 55p. If your employer pays you nothing, a basic-rate taxpayer gets 11p for each of the first 10,000 miles and a higher-rate taxpayer gets 22p.</p></details>
+  <details class="faq"><summary>Does my employer have to pay 55p a mile?</summary><p>No. There's no law that says they must pay for business mileage at that rate. It's the most they can pay you tax-free. Your contract or expenses policy will say what you get.</p></details>
+  <details class="faq"><summary>What if my employer pays more than 55p?</summary><p>The extra counts as pay, so you're taxed on it.</p></details>
+  <details class="faq"><summary>Can I claim mileage for an electric car?</summary><p>Yes, at the same 55p a mile if it's your own car. The rates for electric company cars are different and much lower.</p></details>
+  <details class="faq"><summary>Can I claim for driving to work?</summary><p>Not to your usual workplace. You may be able to claim for travel to a temporary one.</p></details>`,
+  sources: ext('https://www.gov.uk/tax-relief-for-employees/vehicles-you-use-for-work', 'gov.uk: tax relief for vehicles you use for work') + ext('https://www.gov.uk/guidance/send-an-income-tax-relief-claim-for-job-expenses-by-post-or-phone', 'gov.uk: claim job expenses by post, evidence and the £2,500 limit (updated 21 December 2026)') + ext('https://www.gov.uk/government/publications/rates-and-allowances-travel-mileage-and-fuel-allowances/travel-mileage-and-fuel-rates-and-allowances', 'gov.uk: approved mileage rates for 2026/27 and earlier years') + ext('https://www.gov.uk/guidance/ordinary-commuting-and-private-travel-490-chapter-3', 'HMRC: what counts as ordinary commuting') + ext('https://www.litrg.org.uk/working/employment/taxable-employment-income/employment-expenses-using-your-own-car', 'Low Incomes Tax Reform Group: using your own car for work') + ext('https://www.litrg.org.uk/tax-nic/how-tax-collected/tax-refunds', 'Low Incomes Tax Reform Group: deadlines for claiming tax back') + ext('https://www.icaew.com/insights/tax-news/2026/oct-2026/budget-changes-for-employers-and-employees', 'ICAEW: the rate above 10,000 miles going up to 35p from April 2027'),
+  related: Object.assign(['company-car', 'car-cost-per-mile'], { heading: 'Work it out for yourself' })
+});
+
 
 // ---------- Side income ----------
 const SI = E.SIDE_INCOME;
@@ -1529,6 +1610,7 @@ export const guidesIndex = page({
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/claim-tax-back-on-work-mileage/')}"><img src="${L('assets/img/photo-petrol-pump-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Paid less than 55p a mile for work? How to claim the tax back</h2><p>What you can claim for this year and the last four, which miles count, the log HMRC asks for, and how to do it.</p><div class="guide-meta">5 min read · Reviewed 31 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/junior-isa-explained/')}"><img src="${L('assets/img/photo-junior-isa-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Junior ISAs explained: is one right for your child?</h2><p>Cash or investments, what it could be worth at 18, who controls the money, and when an ordinary account is better.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/side-income-tax/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Side income and tax: when do you need to tell HMRC?</h2><p>Which limit applies, what counts if you sell online, the tax you'd pay, and what to do if you missed the deadline.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/season-ticket-or-flexi-season/')}"><img src="${L('assets/img/photo-commute-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Travel</span><h2>Season ticket, Flexi Season or day tickets?</h2><p>How to find the cheapest ticket for the days you really travel, and what we know about fares from March 2027.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
