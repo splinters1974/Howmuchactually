@@ -396,6 +396,12 @@
   "kicker": "Money & bills"
  },
  {
+  "path": "uk/car/company-car-or-allowance/",
+  "slug": "car-company-car-or-allowance",
+  "headline": "Should I take the company car or the car allowance?",
+  "kicker": "Car & travel"
+ },
+ {
   "path": "uk/guides/january-2027-energy-price-cap/",
   "slug": "guides-january-2027-energy-price-cap",
   "headline": "January's energy price rise, explained",

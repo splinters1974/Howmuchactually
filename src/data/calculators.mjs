@@ -152,8 +152,11 @@ export const CALCS = [
   { id: 'lease-pcp-buy', area: 'car', path: 'uk/car/lease-pcp-or-buy/', q: 'Should I lease, take PCP or buy my next car?', short: 'Compare a lease, a PCP deal and buying over the same time, counting what the car is worth at the end.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-car-finance',
     keys: ['lease', 'leasing', 'car lease', 'pcp', 'pch', 'personal contract hire', 'personal contract purchase', 'hire purchase', 'hp', 'car finance', 'balloon', 'buy a car', 'new car', 'car loan', 'car'],
     score: { base: 1, goal_buy: 3 }, why: { base: 'The cheapest monthly payment is not always the cheapest deal.', goal_buy: 'Getting a new car? Check the full cost of each way to pay.' } },
+  { id: 'company-car', area: 'car', path: 'uk/car/company-car-or-allowance/', q: 'Should I take the company car or the car allowance?', short: "Company car tax against what's left of an allowance after tax, with your mileage, fuel and salary sacrifice counted.", tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-car-finance',
+    keys: ['company car', 'company car tax', 'car allowance', 'cash allowance', 'benefit in kind', 'bik', 'p11d', 'salary sacrifice', 'electric company car', 'ev salary sacrifice', 'mileage allowance', '55p', '45p', 'amap', 'business miles', 'mileage relief', 'fuel card', 'fuel benefit', 'work car'],
+    score: { base: 1, goal_buy: 2 }, why: { base: 'The right choice can be worth thousands of pounds a year.', goal_buy: 'If your employer offers a car or cash, compare them before you buy.' } },
   { id: 'car-cost-per-mile', area: 'car', path: 'uk/car/car-cost-per-mile/', q: 'What does my car cost a mile?', short: 'Fuel, insurance, tax, servicing and lost value, added up per mile and per year.', tag: 'Car', cluster: 'motoring', impact: 'big', thumb: 'thumb-petrol-pump',
-    keys: ['cost per mile', 'per mile', 'car cost', 'running costs', 'car running costs', 'mileage', 'mpg', 'insurance', 'car tax', 'ved', 'depreciation', 'mileage allowance', '55p', 'amap', 'car allowance', 'company car', 'cash allowance', 'running a car'],
+    keys: ['cost per mile', 'per mile', 'car cost', 'running costs', 'car running costs', 'mileage', 'mpg', 'insurance', 'car tax', 'ved', 'depreciation', 'amap', 'running a car'],
     score: { base: 1 }, why: { base: 'Most people only count the fuel. The real cost per mile is usually far higher.' } }
 ];
 CALCS.forEach((c) => { if (!c.area) c.area = 'home-energy'; });
@@ -279,7 +282,7 @@ export const CALC_GUIDES = {
 export const AZ_NAMES = {
   'junior-isa': 'Junior ISA', 'side-income': 'Side income and HMRC',
   'air-fryer-vs-oven': 'Air fryer or oven', 'appliance-running-costs': 'Appliance running costs', 'bill-split': 'Bill split for couples', 'budget-planner': 'Budget planner',
-  'car-cost-per-mile': 'Car cost per mile', 'device-charging': 'Charging phones and laptops', 'christmas-dinner': 'Christmas dinner',
+  'car-cost-per-mile': 'Car cost per mile', 'company-car': 'Company car or car allowance', 'device-charging': 'Charging phones and laptops', 'christmas-dinner': 'Christmas dinner',
   'christmas-lights': 'Christmas lights', 'cooking-costs': 'Cooking costs compared', 'dehumidifier-running-costs': 'Dehumidifier running costs',
   'economy-7': 'Economy 7', 'energy-direct-debit': 'Energy Direct Debit check', 'electric-blanket-vs-heating': 'Electric blanket or heating', 'ev-vs-petrol': 'Electric car or petrol',
   'electric-heater-running-costs': 'Electric heater running costs', 'energy-bill-increase': 'Energy bill increase',

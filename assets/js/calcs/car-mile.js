@@ -42,20 +42,7 @@
     const rows = r.parts.filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]);
     const max = rows.length ? rows[0][1] : 1;
     out(root, 'bars', rows.map(([n, c], i) => `<li><span>${n}</span><span class="track" aria-hidden="true"><span class="fill${i === 0 ? ' best' : ''}" style="width:${c / max * 100}%"></span></span><span class="v">${m(c, { whole: true })}</span></li>`).join(''));
-    const amap = 0.55;
-    out(root, 'note', r.perMile <= amap
-      ? `If you use it for work, HMRC's 55p a mile rate would more than cover the full cost of those miles.`
-      : `If you use it for work, HMRC's 55p a mile rate covers about ${Math.round(amap / r.perMile * 100)}% of the full cost of each mile.`);
-    // Car allowance, after tax and National Insurance at the person's top rate
-    const allow = num(root, 'allow'), band = Number(root.querySelector('#band').value);
-    const aBox = root.querySelector('[data-out="allow"]');
-    if (allow > 0) {
-      const netYear = allow * 12 * (1 - band / 100), left = r.total - netYear;
-      aBox.hidden = false;
-      aBox.innerHTML = `Your car allowance of ${m(allow, { whole: true })} a month is worth about <strong>${m(netYear / 12, { whole: true })} a month</strong> after tax and NI. ` + (left > 0
-        ? `That covers ${Math.round(netYear / r.total * 100)}% of the car, leaving <strong>${m(left, { whole: true })} a year</strong> (${pence(left / v.miles)} a mile) for you to pay yourself.`
-        : `That covers the whole cost of the car, with about ${m(-left, { whole: true })} a year to spare.`);
-    } else aBox.hidden = true;
+    out(root, 'note', `Most of these costs don't change with every trip. An extra mile costs you about ${pence(r.running)} in ${electric ? 'electricity' : 'fuel'}, plus a little wear.`);
     out(root, 'rate-label', ({ petrol: 'Petrol', diesel: 'Diesel', e: 'Electric' }[ftype]) + (lease ? ' lease car' : ' car'));
   });
 })();
