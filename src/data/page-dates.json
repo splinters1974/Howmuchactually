@@ -4,7 +4,7 @@
   "date": "2027-01-01"
  },
  "uk/home-energy/": {
-  "hash": "58c07edc14327b61",
+  "hash": "9eb0a4c802212c02",
   "date": "2027-01-01"
  },
  "uk/how-we-calculate/": {
@@ -28,19 +28,19 @@
   "date": "2026-12-31"
  },
  "uk/guides/": {
-  "hash": "52a7071128eb5ce1",
+  "hash": "abce1f998c314bbd",
   "date": "2027-01-01"
  },
  "uk/money/": {
-  "hash": "1bf1059f7b3c8fd5",
-  "date": "2026-12-31"
+  "hash": "cc931fe8ce2ce20e",
+  "date": "2027-01-01"
  },
  "uk/car/": {
-  "hash": "69b5cb17e2b3d0d3",
-  "date": "2026-12-31"
+  "hash": "6ac2dfbf9f47bb2b",
+  "date": "2027-01-01"
  },
  "uk/all-calculators/": {
-  "hash": "93b4c57ce3e476fb",
+  "hash": "fc9507b3a5246e39",
   "date": "2027-01-01"
  },
  "uk/my-home/": {
@@ -224,16 +224,16 @@
   "date": "2026-12-31"
  },
  "uk/money/is-my-gym-membership-worth-it/": {
-  "hash": "801071b6042cee28",
-  "date": "2026-12-31"
+  "hash": "a547116cde981c01",
+  "date": "2027-01-01"
  },
  "uk/money/is-a-new-job-worth-it/": {
   "hash": "2270c3e9985badfe",
   "date": "2026-12-31"
  },
  "uk/guides/gym-membership-cost-per-visit/": {
-  "hash": "c2f45ecc0c8ee6ec",
-  "date": "2026-12-31"
+  "hash": "66fadb80f59170f9",
+  "date": "2027-01-01"
  },
  "uk/guides/is-a-new-job-worth-it/": {
   "hash": "52f3bdf793b2902b",
@@ -352,19 +352,19 @@
   "date": "2026-12-31"
  },
  "uk/money/pay-and-tax/": {
-  "hash": "bb37efda319c77d4",
-  "date": "2026-12-31"
+  "hash": "c380908ba6a62a66",
+  "date": "2027-01-01"
  },
  "uk/money/family-and-childcare/": {
   "hash": "e5dd7c58b0c05310",
   "date": "2026-12-31"
  },
  "uk/money/savings-and-pensions/": {
-  "hash": "f64230f72cf2cbda",
-  "date": "2026-12-31"
+  "hash": "a7d6ec393a029dd0",
+  "date": "2027-01-01"
  },
  "uk/money/buying-and-moving-home/": {
-  "hash": "a710b30d35265adb",
+  "hash": "30c35caafa17dfb3",
   "date": "2027-01-01"
  },
  "uk/car/company-car-or-allowance/": {

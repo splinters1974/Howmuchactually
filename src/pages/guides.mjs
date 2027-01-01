@@ -540,13 +540,13 @@ const gbp2g = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2
 
 export const gymGuide = guide({
   path: 'uk/guides/gym-membership-cost-per-visit/', crumb: 'Is your gym membership worth it?',
-  published: '2026-12-14', reviewed: '14 December 2026',
-  meta: '<span>Reviewed 14 December 2026</span><span>New subscription rules from 1 January 2027</span>',
+  published: '2026-12-14', reviewed: '1 January 2027',
+  meta: '<span>Reviewed 1 January 2027</span><span>New subscription rules from 1 January 2027</span>',
   title: 'Is your gym membership worth it? Cost per visit, and the new rules from January 2027',
   description: 'How to work out what each gym visit really costs, how often you need to go to beat paying as you go, and what the new subscription rules from 1 January 2027 mean for memberships.',
   h1: 'Is your gym membership worth it?',
   photo: 'photo-gym-1200', photoAlt: 'A bright gym with a rack of dumbbells, a woman on a cross-trainer and a man using a cable machine',
-  standfirst: `January is when most people join a gym, and new rules on subscriptions are due to start on 1 January 2027. Before you sign up, or keep paying for one you hardly use, it's worth working out what each visit really costs you.`,
+  standfirst: `January is when most people join a gym, and new rules on subscriptions started on 1 January 2027. Before you sign up, or keep paying for one you hardly use, it's worth working out what each visit really costs you.`,
   body: (L) => `
   <h2>The short version</h2>
   <ul>
@@ -562,13 +562,13 @@ export const gymGuide = guide({
     <tbody>${gymRows.map(([v, r]) => `<tr><td>${v}</td><td>${gbp2g(r.perVisit)}</td><td>${r.saving >= 0 ? 'Costs ' + gbp(r.saving) + ' more a year' : 'Saves ' + gbp(-r.saving) + ' a year'}</td></tr>`).join('')}</tbody></table>
   <p class="hint">These are example prices, not a gym we've looked at. Put in your own in the calculator.</p>
 
-  <h2>What changes on 1 January 2027</h2>
-  <p>The government says new subscription rules come into force in January 2027, timed for when many people sign up to new subscriptions. They're due to cover new contracts taken out from 1 January, once Parliament approves the regulations. How they apply when an older membership renews isn't settled yet, so check with your gym.</p>
+  <h2>What changed on 1 January 2027</h2>
+  <p>New subscription rules are now in force. They cover contracts taken out on or after 1 January 2027. If you joined before then, your membership isn't covered, even when it renews, so go by the terms in your contract. If you join now, you should get:</p>
   <ul>
     <li><strong>Clearer information before you sign</strong>, including the price and how to cancel.</li>
-    <li><strong>Regular reminders</strong>, so a membership doesn't roll on without you noticing.</li>
-    <li><strong>A new 14-day cooling-off period</strong> after a trial ends or a longer contract renews, so you can cancel then.</li>
-    <li><strong>An easier way to leave.</strong> The aim is to make leaving a subscription as easy as joining it.</li>
+    <li><strong>Regular reminders</strong>, at least every six months on a rolling monthly membership, so it doesn't carry on without you noticing.</li>
+    <li><strong>A new 14-day cooling-off period</strong> after a free or cheap trial ends, or when a contract renews for a year or more.</li>
+    <li><strong>An easier way to leave.</strong> If you could join online, you must be able to leave online too.</li>
   </ul>
 
   <h2>Ways to pay less</h2>
@@ -582,7 +582,7 @@ export const gymGuide = guide({
 
   <h2>Check your own figures</h2>
   <p>Our <a href="${L('uk/money/is-my-gym-membership-worth-it/')}">gym membership calculator</a> works out your cost per visit and how often you need to go. For everything else you pay for each month, try our <a href="${L('uk/money/subscription-cost-calculator/')}">subscription audit</a>.</p>`,
-  sources: ext(SUBS_GOV, 'gov.uk: new subscription rules to come into force in January 2027 (9 August 2026)') + ext('https://www.osborneclarke.com/insights/draft-regulations-set-out-uk-dmcca-subscription-contracts-regime-ahead-january-2027-launch', 'Osborne Clarke: draft regulations set 1 January 2027 for new subscription contracts, subject to Parliament') + ext('https://www.gov.uk/consumer-protection-rights', 'gov.uk: consumer protection rights'),
+  sources: ext(SUBS_GOV, 'gov.uk: new subscription rules to come into force in January 2027 (9 August 2026)') + ext('https://assets.publishing.service.gov.uk/media/6b198c6032c9f5eec411ecb6/subscription-contracts-rules-guidance.pdf', 'gov.uk: guidance on the subscription contracts rules, for contracts from 1 January 2027') + ext('https://www.gov.uk/consumer-protection-rights', 'gov.uk: consumer protection rights'),
   related: Object.assign(['gym-membership', 'subscription-audit'], { heading: 'Work it out for yourself' })
 });
 
@@ -1627,7 +1627,7 @@ export const guidesIndex = page({
       <a class="card guide-card" href="${L('uk/guides/is-an-electric-car-cheaper-to-run/')}"><img src="${L('assets/img/photo-ev-charging-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Is an electric car cheaper to run than petrol?</h2><p>Home, street and rapid charging against petrol, vehicle tax, the Electric Car Grant and the 3p-a-mile charge from 2028.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/lease-pcp-or-buy-car-finance-explained/')}"><img src="${L('assets/img/photo-car-finance-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Lease, PCP or buy? Car finance explained</h2><p>What each really costs, your right to hand a car back, and where car finance commission claims stand now.</p><div class="guide-meta">6 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-a-new-job-worth-it/')}"><img src="${L('assets/img/photo-job-offer-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is the new job worth it? What to compare beyond the salary</h2><p>Take-home pay, the real cost of a longer commute, and what you earn for every hour including travel.</p><div class="guide-meta">5 min read · Reviewed 14 December 2026</div></div></a>
-      <a class="card guide-card" href="${L('uk/guides/gym-membership-cost-per-visit/')}"><img src="${L('assets/img/photo-gym-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is your gym membership worth it?</h2><p>What each visit really costs, how often you need to go, and the new subscription rules from 1 January 2027.</p><div class="guide-meta">4 min read · Reviewed 14 December 2026</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/gym-membership-cost-per-visit/')}"><img src="${L('assets/img/photo-gym-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is your gym membership worth it?</h2><p>What each visit really costs, how often you need to go, and the new subscription rules from 1 January 2027.</p><div class="guide-meta">4 min read · Reviewed 1 January 2027</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/state-pension-tax-2027/')}"><img src="${L('assets/img/photo-retired-couple-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Will I pay tax on my State Pension from April 2027?</h2><p>Who pays, how the new Pension Tax Allowance works, and why a little savings interest can mean a tax bill.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/savings-tax-2027/')}"><img src="${L('assets/img/photo-savings-tax-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Savings tax rises to 24%: how to keep your interest tax-free</h2><p>What changes in April 2027, the allowances that don't, and five ways to pay less, including the fixed-bond trap.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/fixed-mortgage-ending/')}"><img src="${L('assets/img/photo-mortgage-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Home</span><h2>Your fixed mortgage deal is ending: what to do</h2><p>When to lock in a new rate, what the standard variable rate costs you, and what to do if the new payment is too much.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
