@@ -96,6 +96,20 @@ test('solar: share used yourself matches the MCS MGD 003 tables', () => {
   // MCS table 4-2: kWh used at 3,500 kWh a year
   [['home', 1140], ['half', 905], ['out', 611]].forEach(([home, want]) => close(E.solarSelfUse({ home, useKwh: 3500, genKwh: 3750 }), want, 75));
 });
+test('solar: roof direction factors match the SAP 10.2 formula, and yields follow the roof', () => {
+  // SAP 10.2 Tables U3 (Midlands), U4 and U5
+  const H = [28, 55, 97, 153, 191, 208, 194, 163, 121, 69, 35, 23], dec = [-20.7, -12.8, -1.8, 9.8, 18.8, 23.1, 21.2, 13.7, 2.9, -8.7, -18.4, -23], days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const K = { n: [26.3, -38.5, 14.8, -16.5, 27.3, -11.9, -1.06, 0.0872, -0.191], ne: [0.165, -3.68, 3, 6.38, -4.53, -0.405, -4.38, 4.89, -1.99], e: [1.44, -2.36, 1.07, -0.514, 1.89, -1.64, -0.542, -0.757, 0.604], se: [-2.95, 2.89, 1.17, 5.67, -3.54, -4.28, -2.72, -0.25, 3.07], s: [-0.66, -0.106, 2.93, 3.63, -0.374, -7.4, -2.71, -0.991, 4.59] };
+  const sun = (o, tilt) => { const k = K[o], s = Math.sin(tilt / 2 * Math.PI / 180), f = (i) => k[i] * s ** 3 + k[i + 1] * s ** 2 + k[i + 2] * s; return H.reduce((t, h, m) => { const c = Math.cos((52.6 - dec[m]) * Math.PI / 180); return t + days[m] * h * (f(0) * c * c + f(3) * c + f(6) + 1); }, 0) * 0.024; };
+  const south = sun('s', 35);
+  Object.keys(K).forEach((o) => close(sun(o, 35) / south, E.SOLAR.facing[o], 0.006));
+  close(sun('s', 10) / south, E.SOLAR.facing.flat, 0.006);
+  close(south * 0.8, E.SOLAR.south[850], 20);
+  assert.equal(E.solarYield(), 855);
+  assert.equal(E.solarYield({ region: 950, facing: 's' }), 950);
+  assert.equal(E.solarYield({ region: 850, facing: 's', shade: 'lot' }), 450);
+  assert.throws(() => E.solarYield({ facing: 'up' }));
+});
 test('solar: self-use never beats what you use or 95% of what you make', () => {
   assert.ok(E.solarSelfUse({ home: 'home', useKwh: 1000, genKwh: 6000, batteryKwh: 20 }) <= 1000);
   assert.ok(E.solarSelfUse({ home: 'home', useKwh: 6000, genKwh: 500, batteryKwh: 20 }) <= 475);

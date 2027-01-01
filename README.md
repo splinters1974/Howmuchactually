@@ -87,7 +87,8 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 | Boiler Upgrade Scheme | £7,500; £9,000 off-gas to Mar 2027 | GOV.UK |
 | New gas boiler | £3,700 | Energy Saving Trust (via Which?) |
 | Solar system cost | £7,600 per 4.5kWp | Energy Saving Trust |
-| Solar yield, export price | 850 kWh/kWp, 12p | Estimates, labelled on page |
+| Solar yield | 830 to 950 kWh/kWp facing south, by region, then roof direction and shade | SAP 10.2 |
+| Solar export price | 12p | Estimate, labelled on page |
 | Solar self-use, with and without a battery | Formula in `SOLAR.fit` | Fitted to MCS MGD 003 issue 2.0 tables |
 | Battery cost and life | £4,600 for 5kWh, 10 to 12 years | Energy Saving Trust. Extra kWh priced from the gaps in DESNZ 2025/26 medians (£1,300, £890 and £630 per kWh) |
 | Solar and battery tariff | Import 40% below and above the day price, export 11p by day and 30p from 4pm to 7pm | Octopus Flux, London, Nov 2026, via Geko Energy. Check when the price cap changes |
@@ -327,3 +328,4 @@ Both pages already hold the 2027/28 figures and move to them by themselves at mi
 - **Yearly tidy-up:** remove the old wording, add the next year, and update the "2026/27" page title and the worked example on the company car page.
 - **Four times a year:** `TARIFFS.companyMileage` follows HMRC's advisory fuel rates, which change on 1 March, June, September and December. The monthly price check looks at them.
 - **Device charging and gym pages (1 January 2027):** iPad and MacBook battery sizes (`IPADS`, `LAPTOPS` in calculators2.mjs) are from Apple's spec pages; add new models when they launch. The gym guide (`gym-membership-cost-per-visit`) now answers "how much does a gym membership cost" and the calculator keeps "is it worth it", so the two don't compete. Gym chain prices: `CHAINS` and `DAYPASS` in guides.mjs, `GYM_PRICES` in calculators8.mjs, from Which? and MoneySavingExpert. **Check every January.**
+- **Solar calculator, roof questions (1 January 2027):** asks roof direction, shade and number of panels. `SOLAR.south`, `SOLAR.facing` and `SOLAR.shade` in engine.js come from SAP 10.2 (Appendix U and Table M1), and `solarYield()` turns them into kWh per kWp. The region menu's values (950, 850, 800, 750) are now only names, kept so older shared links work. A yield typed in from a quote is used as it is. No referrals, quotes or contact form on this page, by the owner's choice. Samsung tablets (`TABS`) were added to device charging on the same day.

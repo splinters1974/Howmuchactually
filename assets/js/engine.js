@@ -151,6 +151,14 @@
     peakUse: 0.2,        // our assumption: share of a home's electricity used from 4pm to 7pm
     batteryLife: [10, 12], panelLife: 25, inverterLife: 12, // Energy Saving Trust
     kwp: 4.5, cost: 7600, batteryKwh: 5, batteryCost: 4600,  // Energy Saving Trust typical prices
+    panelWatts: 450,     // our assumption for one panel, so 10 panels make a 4.5kWp system
+    // kWh a year for each kWp facing due south at 35 degrees with no shade: SAP 10.2 (kWp x sun on the panels x 0.8), rounded.
+    // The keys are the values in the page's region menu, kept as they were so that older shared links still work.
+    south: { 950: 950, 850: 900, 800: 860, 750: 830 },
+    // Output against a south-facing roof at 35 degrees, worked out from SAP 10.2 Appendix U (Midlands). Flat means panels tilted 10 degrees to the south.
+    facing: { s: 1, se: 0.95, e: 0.83, flat: 0.94, ne: 0.69, n: 0.64 },
+    // SAP 10.2 Table M1: shade by how much of the southern sky is blocked (under 10%, 10 to 25%, 25 to 60%, 60 to 80%)
+    shade: { none: 1, some: 0.8, lot: 0.5, heavy: 0.35 },
     perExtraKwh: [445, 185]                                  // each kWh from 5 to 10, then above 10: gaps between the size bands in DESNZ 2025/26 median prices
   };
   function solarSelfUse({ genKwh, useKwh, home = 'half', batteryKwh = 0 }) {
@@ -163,6 +171,12 @@
     const cycles = batteryKwh * SOLAR.usable * w * 365 / useKwh;
     const stored = room > 0 && cycles > 0 ? room * (1 - Math.exp(-((cycles / room) ** z))) : 0;
     return Math.min((direct + stored) * useKwh, genKwh * SOLAR.maxShare, useKwh);
+  }
+  // Power each kWp makes in a year on this roof, to the nearest 5 kWh
+  function solarYield({ region = 850, facing = 'se', shade = 'none' } = {}) {
+    const y = SOLAR.south[region] * SOLAR.facing[facing] * SOLAR.shade[shade];
+    if (!(y > 0)) throw new RangeError('unknown region, roof direction or shade');
+    return Math.round(y / 5) * 5;
   }
   // Typical fitted price of a battery by size
   function batteryPrice(kwh) {
@@ -981,7 +995,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, evSacrifice, livingWage, sacrificeFloor, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, evSacrifice, livingWage, sacrificeFloor, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarYield, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
