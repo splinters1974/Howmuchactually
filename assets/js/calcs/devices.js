@@ -17,10 +17,12 @@
   render();
   root.querySelector('[data-add]').addEventListener('click', () => { sync(); items.push(['My device', 20, 3, 100, 1, 1]); render(); const nm = list.lastElementChild.querySelector('[data-name]'); nm.focus(); nm.select(); root.dispatchEvent(new Event('input')); });
   function sync() { list.querySelectorAll('.row-item').forEach((r) => { const i = +r.dataset.i; const nm = r.querySelector('[data-name]'); items[i] = [nm ? nm.value || 'My device' : items[i][0], +r.querySelector('[data-wh]').value, +r.querySelector('[data-per]').value, +r.querySelector('[data-pct]').value, r.querySelector('[data-on]').checked ? 1 : 0, nm ? 1 : 0]; r.classList.toggle('off', !items[i][4]); }); }
-  // Picking a phone fills in its battery size. Typing a different size puts the menu back to the start.
-  const model = root.querySelector('#phone-model');
-  model.addEventListener('change', () => { const el = root.querySelector('#wh0'); el.value = model.value || 15; });
-  list.addEventListener('input', (e) => { if (e.target.id === 'wh0' && e.target.value !== model.value) model.value = ''; });
+  // Picking a phone, iPad or MacBook fills in its battery size. Typing a different size puts the menu back to the start.
+  [['#phone-model', 'wh0', 15], ['#tablet-model', 'wh1', 30], ['#laptop-model', 'wh2', 60]].forEach(([id, box, usual]) => {
+    const model = root.querySelector(id);
+    model.addEventListener('change', () => { root.querySelector('#' + box).value = model.value || usual; });
+    list.addEventListener('input', (e) => { if (e.target.id === box && e.target.value !== model.value) model.value = ''; });
+  });
   const each = (x) => (x > 0 && x < 0.1 ? (x * 100).toFixed(2) + 'p' : m(x));
   bind(root, () => {
     sync();

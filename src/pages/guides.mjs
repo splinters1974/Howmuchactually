@@ -4,7 +4,7 @@ import { GUIDE_INDEX } from '../data/calculators.mjs';
 import { nextSteps } from '../data/next.mjs';
 import { createRequire } from 'node:module';
 import { CAR_EX, carEx } from './calculators5.mjs';
-import { PPM, GYM_EX, JOB_EX } from './calculators8.mjs';
+import { PPM, GYM_EX, GYM_PRICES, WHICH_GYMS, JOB_EX } from './calculators8.mjs';
 import { NURSERY_EX } from './calculators11.mjs';
 
 const REVIEWED = '5 December 2026';
@@ -63,7 +63,7 @@ export const janGuide = guide({
   <h2>What you can still do</h2>
   <p>First, find out what it means for you rather than an average home. Put your yearly use, your area and how you pay into the <a href="${L('uk/home-energy/energy-bill-increase/')}">bill increase calculator</a>. It takes a minute, and then you're working with a real number.</p>
   <p>Next, see whether a fixed deal would help. Fixing locks in your prices, but it only saves you money if the price cap ends up higher than your fix. The <a href="${L('uk/home-energy/fixed-vs-variable-energy/')}">fixed or variable calculator</a> shows you how much prices would need to rise for it to pay off.</p>
-  <p>Then look at where your money goes. In most homes it's heating, drying clothes and hot water that cost the most, far more than lights or chargers. <a href="${L('uk/home-energy/home-running-costs/')}">See what costs most in yours</a>.</p>
+  <p>Then look at where your money goes. In most homes it's heating, drying clothes and hot water that cost the most, far more than lights or <a href="${L('uk/home-energy/device-charging-cost/')}">phone and iPad chargers</a>. <a href="${L('uk/home-energy/home-running-costs/')}">See what costs most in yours</a>.</p>
   <p>And if you're worried about paying, please don't wait. Get in touch with your supplier early and ask about a payment plan or any help they offer. Citizens Advice can help too, for free.</p>
   <h2>Would a low standing charge tariff help?</h2>
   <p>Some suppliers are now offering tariffs with a low or no daily standing charge, in exchange for a higher price for each unit. They suit homes that use little energy, like small flats, because the standing charge is a big part of their bill. Most other homes end up paying more, and with January's rise all in the unit price, a higher unit rate costs more than it did. Put your yearly use and the prices you're offered into our <a href="${L('uk/home-energy/low-standing-charge-tariff/')}">low standing charge calculator</a> to see which side of the line you're on.</p>
@@ -304,6 +304,7 @@ export const heatingGuide = guide({
     <li><strong>Lower your boiler's flow temperature.</strong> Many combi boilers are set hotter than they need to be. A lower setting lets a condensing boiler run more efficiently, and it costs nothing to change.</li>
     <li><strong>Close curtains at dusk</strong> and stop draughts under doors. Cheap, and it keeps the heat you've paid for.</li>
   </ul>
+  <p>Heating is where the money is. Unplugging small things makes very little difference: <a href="${L('uk/home-energy/device-charging-cost/')}">charging an iPad or phone</a> costs about a penny or less a time.</p>
 
   <h2>Work out your own numbers</h2>
   <p>See how much heating costs in your home, and whether gas or electric heaters are cheaper for you, with our <a href="${L('uk/home-energy/gas-vs-electric-heating/')}">gas or electric heating calculator</a>. Our <a href="${L('uk/home-energy/home-running-costs/')}">home running costs calculator</a> shows how heating compares with everything else. And if your boiler is old, <a href="${L('uk/home-energy/is-a-new-boiler-worth-it/')}">see what a new one would save</a>, or <a href="${L('uk/home-energy/is-a-heat-pump-worth-it/')}">compare a heat pump</a>.</p>`,
@@ -535,32 +536,46 @@ export const mortGuide = guide({
 // ---------- Gym membership guide ----------
 const gymRows = [1, 2, 4, 8].map((v) => [v, E.membershipValue({ ...GYM_EX, visitsMonth: v })]);
 const gymBE = E.membershipValue(GYM_EX).breakEven;
+// Which?'s average monthly price and range for each chain, read 1 January 2027. CHECK each January.
+const CHAINS = [['The Gym Group', 23.99, '£12.99 to £37.99', 'Free classes'], ['PureGym', GYM_PRICES.puregym, '£10.50 to £49.99', 'Free classes'], ['JD Gyms', 26.99, '£13.50 to £29.99', 'Free classes'], ['Everyone Active', 34.99, '£14.99 to £52.49', 'Pool at some'], ['Anytime Fitness', 39.99, '£26.99 to £65.95', 'Open 24/7'], ['Better', 40, '£19.95 to £95', 'Some online classes'], ['Bannatyne', 58.99, '£35.99 to £89.99', 'Pool at some'], ['Nuffield Health', GYM_PRICES.nuffield, '£52 to £125', 'Pool, sauna, classes'], ['Virgin Active', 119.99, '£69.99 to £299', 'Pool, sauna, classes'], ['David Lloyd', 144, '£62 to £329', 'Pool, spa, studios']];
+// Cheapest monthly and day prices at the two biggest budget chains, MoneySavingExpert (updated 3 March 2026)
+const DAYPASS = [['PureGym', 17.99, 5.99], ['The Gym Group', 15.99, 8.99]];
+const gymP = (n) => (n % 1 ? '£' + n.toFixed(2) : '£' + n);
 const SUBS_GOV = 'https://www.gov.uk/government/news/pm-starts-roll-out-of-everyday-fixes-on-the-cost-of-living-ending-rip-off-discounts-and-subscription-traps';
 const gbp2g = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export const gymGuide = guide({
-  path: 'uk/guides/gym-membership-cost-per-visit/', crumb: 'Is your gym membership worth it?',
+  path: 'uk/guides/gym-membership-cost-per-visit/', crumb: 'How much does a gym membership cost?',
   published: '2026-12-14', reviewed: '1 January 2027',
   meta: '<span>Reviewed 1 January 2027</span><span>New subscription rules from 1 January 2027</span>',
-  title: 'Is your gym membership worth it? Cost per visit, and the new rules from January 2027',
-  description: 'How to work out what each gym visit really costs, how often you need to go to beat paying as you go, and what the new subscription rules from 1 January 2027 mean for memberships.',
-  h1: 'Is your gym membership worth it?',
+  title: 'How much does a gym membership cost in the UK? Prices at the big chains',
+  description: 'Average UK gym membership prices at the big chains, how a monthly fee compares with day passes, and what the new subscription rules from 1 January 2027 mean for memberships.',
+  h1: 'How much does a gym membership cost in the UK?',
   photo: 'photo-gym-1200', photoAlt: 'A bright gym with a rack of dumbbells, a woman on a cross-trainer and a man using a cable machine',
-  standfirst: `January is when most people join a gym, and new rules on subscriptions started on 1 January 2027. Before you sign up, or keep paying for one you hardly use, it's worth working out what each visit really costs you.`,
+  standfirst: `About £40 a month on average, according to Which?. Budget chains average around £24 to £27, and health clubs with a pool can be £60 to well over £100. What matters more is how often you'll go, so here are the prices, what each visit works out at, and the new rules on leaving.`,
   body: (L) => `
   <h2>The short version</h2>
   <ul>
+    <li>The average across the chains Which? compared is £40 a month. The Gym Group was the cheapest at £23.99.</li>
     <li>Divide what the membership costs in a year by the number of times you actually go. That's your cost per visit.</li>
     <li>Compare it with the price of a day pass, a single swim or one class. If paying each time is cheaper, the membership isn't saving you money.</li>
     <li>With a £${GYM_EX.monthly} a month membership and £${GYM_EX.payg} visits, you need to go about ${Math.round(gymBE)} times a month to break even.</li>
   </ul>
+
+  <h2 id="prices">What the big UK gyms charge</h2>
+  <p>These are average monthly prices from Which?'s gym comparison, with the lowest and highest it found for each chain. Prices vary a lot from one branch to the next, so check your local one. Joining fees are extra.</p>
+  ${exTable('Average monthly gym membership price by UK chain', ['Gym', 'Average a month', 'Lowest to highest', 'What you get', 'A year'], CHAINS.map(([n, p, r, w]) => [n, gymP(p), r, w, gbp(p * 12)]))}
+
+  <h2>Monthly membership or day passes?</h2>
+  <p>If you only go now and then, a day pass can work out cheaper, and it doesn't tie you in. These are the lowest prices MoneySavingExpert listed in March 2026, so yours may be higher:</p>
+  ${exTable('Monthly membership against day passes at two budget gyms', ['Gym', 'Monthly from', 'Day pass from', 'Monthly wins if you go'], DAYPASS.map(([n, mo, day]) => [n, gymP(mo), gymP(day), (Math.floor(mo / day) === 1 ? 'More than once a month' : `More than ${Math.floor(mo / day)} times a month`)]))}
 
   <h2>What each visit costs you</h2>
   <p>Using our example of £${GYM_EX.monthly} a month, with a single visit costing £${GYM_EX.payg} if you pay as you go:</p>
   <table class="period-table num" style="max-width:600px"><caption class="sr-only">Cost per visit by how often you go</caption>
     <thead><tr><th scope="col">Visits a month</th><th scope="col">Cost per visit</th><th scope="col">Paying as you go instead</th></tr></thead>
     <tbody>${gymRows.map(([v, r]) => `<tr><td>${v}</td><td>${gbp2g(r.perVisit)}</td><td>${r.saving >= 0 ? 'Costs ' + gbp(r.saving) + ' more a year' : 'Saves ' + gbp(-r.saving) + ' a year'}</td></tr>`).join('')}</tbody></table>
-  <p class="hint">These are example prices, not a gym we've looked at. Put in your own in the calculator.</p>
+  <p class="hint">These are example prices. Put in your own in the <a href="${L('uk/money/is-my-gym-membership-worth-it/')}">gym membership calculator</a>.</p>
 
   <h2>What changed on 1 January 2027</h2>
   <p>New subscription rules are now in force. They cover contracts taken out on or after 1 January 2027. If you joined before then, your membership isn't covered, even when it renews, so go by the terms in your contract. If you join now, you should get:</p>
@@ -581,8 +596,8 @@ export const gymGuide = guide({
   </ul>
 
   <h2>Check your own figures</h2>
-  <p>Our <a href="${L('uk/money/is-my-gym-membership-worth-it/')}">gym membership calculator</a> works out your cost per visit and how often you need to go. For everything else you pay for each month, try our <a href="${L('uk/money/subscription-cost-calculator/')}">subscription audit</a>.</p>`,
-  sources: ext(SUBS_GOV, 'gov.uk: new subscription rules to come into force in January 2027 (9 August 2026)') + ext('https://assets.publishing.service.gov.uk/media/6b198c6032c9f5eec411ecb6/subscription-contracts-rules-guidance.pdf', 'gov.uk: guidance on the subscription contracts rules, for contracts from 1 January 2027') + ext('https://www.gov.uk/consumer-protection-rights', 'gov.uk: consumer protection rights'),
+  <p>Our <a href="${L('uk/money/is-my-gym-membership-worth-it/')}">is it worth it calculator</a> works out your cost per visit and how often you need to go. It also covers <a href="${L('uk/money/is-my-gym-membership-worth-it/')}#extras">whether a pool and classes are worth paying more for</a>. For everything else you pay for each month, try our <a href="${L('uk/money/subscription-cost-calculator/')}">subscription audit</a>.</p>`,
+  sources: ext(WHICH_GYMS, 'Which?: average monthly price at each gym chain') + ext('https://www.moneysavingexpert.com/deals/cheap-gym-membership/', 'MoneySavingExpert: gym day pass and monthly prices (updated 3 March 2026)') + ext(SUBS_GOV, 'gov.uk: new subscription rules to come into force in January 2027 (9 August 2026)') + ext('https://assets.publishing.service.gov.uk/media/6b198c6032c9f5eec411ecb6/subscription-contracts-rules-guidance.pdf', 'gov.uk: guidance on the subscription contracts rules, for contracts from 1 January 2027') + ext('https://www.gov.uk/consumer-protection-rights', 'gov.uk: consumer protection rights'),
   related: Object.assign(['gym-membership', 'subscription-audit'], { heading: 'Work it out for yourself' })
 });
 
@@ -886,6 +901,7 @@ export const ddGuide = guide({
   <ul>
     <li><strong>Send a meter reading</strong>, with a photo, so your supplier isn't working from an estimate. A smart meter should do this for you; check it's sending readings.</li>
     <li><strong>Ask how it was worked out.</strong> Ask for the yearly use and prices it used, and compare them with your own.</li>
+    <li><strong>Check what's really using the energy</strong> if the yearly figure looks high. It'll be heating, hot water and big appliances. Small things barely count, and <a href="${L('uk/home-energy/device-charging-cost/')}">charging your phone, iPad and laptop</a> comes to a few pounds a year each.</li>
     <li><strong>Ask for a lower amount</strong> in the app or by phone, showing your own sums. Suppliers can refuse if your figure wouldn't cover what you use.</li>
     <li><strong>Complain if it isn't sorted.</strong> Use your supplier's complaints process. After 8 weeks, or if you get a final answer you're unhappy with, you can go to the Energy Ombudsman for free.</li>
   </ul>
@@ -1720,7 +1736,7 @@ export const guidesIndex = page({
       <a class="card guide-card" href="${L('uk/guides/is-an-electric-car-cheaper-to-run/')}"><img src="${L('assets/img/photo-ev-charging-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Is an electric car cheaper to run than petrol?</h2><p>Home, street and rapid charging against petrol, vehicle tax, the Electric Car Grant and the 3p-a-mile charge from 2028.</p><div class="guide-meta">5 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/lease-pcp-or-buy-car-finance-explained/')}"><img src="${L('assets/img/photo-car-finance-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Lease, PCP or buy? Car finance explained</h2><p>What each really costs, your right to hand a car back, and where car finance commission claims stand now.</p><div class="guide-meta">6 min read · Reviewed 27 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/is-a-new-job-worth-it/')}"><img src="${L('assets/img/photo-job-offer-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is the new job worth it? What to compare beyond the salary</h2><p>Take-home pay, the real cost of a longer commute, and what you earn for every hour including travel.</p><div class="guide-meta">5 min read · Reviewed 14 December 2026</div></div></a>
-      <a class="card guide-card" href="${L('uk/guides/gym-membership-cost-per-visit/')}"><img src="${L('assets/img/photo-gym-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Is your gym membership worth it?</h2><p>What each visit really costs, how often you need to go, and the new subscription rules from 1 January 2027.</p><div class="guide-meta">4 min read · Reviewed 1 January 2027</div></div></a>
+      <a class="card guide-card" href="${L('uk/guides/gym-membership-cost-per-visit/')}"><img src="${L('assets/img/photo-gym-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>How much does a gym membership cost?</h2><p>Average prices at the big UK chains, what each visit works out at, and the new subscription rules from 1 January 2027.</p><div class="guide-meta">4 min read · Reviewed 1 January 2027</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/state-pension-tax-2027/')}"><img src="${L('assets/img/photo-retired-couple-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Will I pay tax on my State Pension from April 2027?</h2><p>Who pays, how the new Pension Tax Allowance works, and why a little savings interest can mean a tax bill.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/savings-tax-2027/')}"><img src="${L('assets/img/photo-savings-tax-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Savings tax rises to 24%: how to keep your interest tax-free</h2><p>What changes in April 2027, the allowances that don't, and five ways to pay less, including the fixed-bond trap.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/fixed-mortgage-ending/')}"><img src="${L('assets/img/photo-mortgage-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Home</span><h2>Your fixed mortgage deal is ending: what to do</h2><p>When to lock in a new rate, what the standard variable rate costs you, and what to do if the new payment is too much.</p><div class="guide-meta">5 min read · Reviewed 13 December 2026</div></div></a>

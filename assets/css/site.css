@@ -847,3 +847,6 @@ input[type=date] { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px
 /* Home page questions */
 .finder-any { display: inline-block; white-space: nowrap; font-weight: 600; font-size: .86rem; color: var(--muted); margin-left: 2px; }
 .chip-opt[hidden] { display: none; }
+
+/* Jump links: keep the heading clear of the sticky header */
+h2[id] { scroll-margin-top: 100px; }

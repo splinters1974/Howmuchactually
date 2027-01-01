@@ -73,8 +73,8 @@ export const SEO = {
     description: 'When to lock in a new rate, what happens if you drop onto the standard variable rate, whether to extend your term, and where to get free help.'
   },
   'uk/guides/gym-membership-cost-per-visit/': {
-    title: 'Is your gym membership worth it? Cost per visit, UK',
-    description: 'What each gym visit really costs, how often you need to go to beat paying as you go, and what the new subscription rules from 1 January 2027 mean.'
+    title: 'How much does a gym membership cost in the UK? 2027 prices',
+    description: 'The average UK gym membership is about £40 a month. Compare prices at PureGym, The Gym Group, David Lloyd and more, and see what each visit costs you.'
   },
   'uk/guides/is-a-new-job-worth-it/': {
     description: 'A bigger salary can shrink fast after tax, National Insurance and a longer commute. How to compare a job offer properly, with real 2026/27 figures.'
@@ -89,8 +89,8 @@ export const SEO = {
     description: `A 2kW electric heater costs about ${p(2 * N.electricity.unit)} an hour at January 2027 prices. See the cost per hour, day and month for 1kW, 2kW and 3kW heaters, at your rates.`
   },
   'uk/home-energy/device-charging-cost/': {
-    title: 'How much does it cost to charge an iPhone? UK calculator',
-    description: 'Charging an iPhone costs about half a penny, or around £2 a year. See the cost per charge, month and year for any phone, iPad or laptop at UK prices.'
+    title: 'How much does it cost to charge an iPad or iPhone? UK',
+    description: 'An iPad costs about a penny to charge and an iPhone about half a penny. See the cost per charge, month and year for every iPad, phone and MacBook at UK prices.'
   },
   'uk/home-energy/energy-bill-increase/': {
     title: 'How much has my energy bill gone up? Free UK calculator',
