@@ -83,7 +83,7 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 | Whole-house heat demand | 6kW | Estimate, labelled on page |
 | Water and sewerage | £4.21 per m³ | Thames Water 2026/27 metered charges (example) |
 | Economy 7 typical use | 3,900 kWh | Ofgem TDCV for multi-register meters |
-| Heat pump install | £12,000 | Government estimate (via Rightmove) |
+| Heat pump install | £12,800 | DESNZ Boiler Upgrade Scheme statistics: £12,826 median, July to September 2026 |
 | Boiler Upgrade Scheme | £7,500; £9,000 off-gas to Mar 2027 | GOV.UK |
 | New gas boiler | £3,700 | Energy Saving Trust (via Which?) |
 | Solar system cost | £7,600 per 4.5kWp | Energy Saving Trust |
@@ -329,3 +329,4 @@ Both pages already hold the 2027/28 figures and move to them by themselves at mi
 - **Four times a year:** `TARIFFS.companyMileage` follows HMRC's advisory fuel rates, which change on 1 March, June, September and December. The monthly price check looks at them.
 - **Device charging and gym pages (1 January 2027):** iPad and MacBook battery sizes (`IPADS`, `LAPTOPS` in calculators2.mjs) are from Apple's spec pages; add new models when they launch. The gym guide (`gym-membership-cost-per-visit`) now answers "how much does a gym membership cost" and the calculator keeps "is it worth it", so the two don't compete. Gym chain prices: `CHAINS` and `DAYPASS` in guides.mjs, `GYM_PRICES` in calculators8.mjs, from Which? and MoneySavingExpert. **Check every January.**
 - **Solar calculator, roof questions (1 January 2027):** asks roof direction, shade and number of panels. `SOLAR.south`, `SOLAR.facing` and `SOLAR.shade` in engine.js come from SAP 10.2 (Appendix U and Table M1), and `solarYield()` turns them into kWh per kWp. The region menu's values (950, 850, 800, 750) are now only names, kept so older shared links work. A yield typed in from a quote is used as it is. No referrals, quotes or contact form on this page, by the owner's choice. Samsung tablets (`TABS`) were added to device charging on the same day.
+- **Heat pump calculator, home questions (1 January 2027):** asks fuel (gas, oil, LPG, electric), nation, type of home, bedrooms, age and insulation, or takes the person's own yearly use. `HEAT_PUMP.homes` in engine.js comes from the DESNZ NEED "multiple attributes" table (2026 edition, next due June 2027). Age and insulation change how much heat is needed, not efficiency, because the 2026 government research found no link. **Check:** oil and LPG prices (`oilPpl`, `lpgPpl`) each quarter; the £9,000 grant, which the code drops to £7,500 after 31 March 2027 (the page's table and FAQ text need editing then too); the median price each quarter. No referrals, quotes or contact form, by the owner's choice.

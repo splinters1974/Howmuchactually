@@ -31,7 +31,7 @@ export const LEAD = {
   'fixed-vs-variable-tariff': "A typical home is offered a one-year fix at exactly January's price cap rates, with no exit fee.",
   'gas-vs-electric-heating': "You could heat the whole house with an 85% efficient gas boiler for five hours, or just the room you're in with a 2kW plug-in heater.",
   'heated-airer-vs-tumble-dryer': "You dry four loads a week in a condenser dryer that uses 5.2 kWh a load. A 250W heated airer takes six hours a load.",
-  'heat-pump-worth-it': "A home using 9,500 kWh of gas a year swaps an 85% efficient boiler for a heat pump that gives 2.8 units of heat for each unit of electricity.",
+  'heat-pump-worth-it': "A typical three-bed semi in England uses 10,900 kWh of gas a year in an 85% efficient boiler. Its owners swap to a £12,800 heat pump that gives 2.8 units of heat for each unit of electricity, get the £7,500 grant, and come off gas completely.",
   'new-boiler': "A home using 9,500 kWh of gas a year has an old G-rated boiler, at 70% efficiency, and could fit a 92% efficient one for £3,700.",
   'low-standing-charge': "You use 2,500 kWh of electricity a year, and you're offered a tariff with no standing charge but a dearer unit rate of 34.33p a kWh.",
   'washing-machine-and-dishwasher': "A 40°C wash uses 0.7 kWh of electricity and 50 litres of metered water.",

@@ -48,6 +48,23 @@ test('cooking energy: preheat at full power, cook at duty cycle', () => {
   close(E.cookingEnergyKwh({ kw: 2.4, preheatMins: 12, cookMins: 30, duty: 0.6 }), 1.2);
 });
 
+test('heat pump: home estimates, grant by nation and date, and a sum done by hand', () => {
+  assert.equal(E.homeGasUse(), 10900);
+  assert.equal(E.homeGasUse({ type: 'flat', beds: 2, age: 4 }), 5100);
+  assert.equal(E.homeGasUse({ type: 'det', beds: 7, age: 0, insulation: 'poor' }), 30500);
+  assert.throws(() => E.homeGasUse({ type: 'castle' }));
+  for (const t of Object.values(E.HEAT_PUMP.homes)) { assert.equal(t.length, 5); t.forEach((r) => assert.equal(r.length, 6)); }
+  const jan = new Date('2027-01-01'), may = new Date('2027-05-01');
+  assert.equal(E.heatPumpGrant({ fuel: 'gas', date: jan }), 7500);
+  assert.equal(E.heatPumpGrant({ fuel: 'oil', date: jan }), 9000);
+  assert.equal(E.heatPumpGrant({ fuel: 'oil', date: may }), 7500);
+  assert.equal(E.heatPumpGrant({ fuel: 'oil', nation: 'scot', date: jan }), 7500);
+  assert.equal(E.heatPumpGrant({ nation: 'ni', date: jan }), 0);
+  // 10,000 kWh of gas at 10p is £1,000, plus £100 standing. 8,500 kWh of heat at 2.5 is 3,400 kWh, at 30p £1,020
+  const r = E.heatPumpPlan({ fuelKwh: 10000, effPct: 85, scop: 2.5, elecPence: 30, fuelPence: 10, standing: 100 });
+  close(r.now, 1100); close(r.hp, 1020); close(r.saving, 80); close(r.maxPence, 1100 / 3400 * 100, 1e-9);
+  close(E.heatPumpPlan({ fuelKwh: 10000, effPct: 85, scop: r.needScop, elecPence: 30, fuelPence: 10, standing: 100 }).saving, 0, 1e-9);
+});
 test('heat cost per useful kWh: gas boiler 85%, heat pump COP 3, resistive heater', () => {
   close(E.heatCostPence({ pencePerKwh: 10.96, efficiency: 0.85 }), 12.894117647058824);
   close(E.heatCostPence({ pencePerKwh: 32.69, efficiency: 3 }), 10.896666666666667);

@@ -455,18 +455,22 @@
  },
  "heat-pump-worth-it": {
   "jan": {
-   "hp": "£943",
-   "now": "£1,149",
-   "pay": "It would cost you £4,500 to have fitted, after the grant. It would pay for itself in about <strong>22 years</strong>.",
-   "rate-label": "Jan–Mar 2027 · electricity 32.69p, gas 10.96p",
-   "verdict": "On these figures, a heat pump would save you about <span class=\"save\">£207 a year</span>."
+   "hp": "£1,080",
+   "la": "Boiler, a year",
+   "note": "<p class=\"result-note\">How well it's fitted makes a big difference. A good installation, making 3.5 units of heat from each unit of electricity rather than 2.8, would cost about £870 a year. To match your gas boiler, a heat pump would need to make at least 2.4 units of heat from each unit of electricity. Or, at 2.8, you'd need to pay under 39.4p a kWh for its electricity.</p><p class=\"result-note\">We've estimated your heating from homes like yours, which use about 10,900 kWh of gas a year. Homes vary a lot, so use your own figure if you can find it.</p>",
+   "now": "£1,300",
+   "rate-label": "Electricity 32.69p, gas 10.96p a kWh",
+   "table": "<tr><td>Heat your home needs a year</td><td>9,270 kWh</td></tr><tr><td>Electricity the heat pump would use</td><td>3,310 kWh</td></tr><tr><td>Heat pump, fitted</td><td>£12,800</td></tr><tr><td>Grant</td><td>−£7,500</td></tr><tr class=\"total-row\"><td>You'd pay up front</td><td>£5,300</td></tr>",
+   "verdict": "A heat pump would cost about <span class=\"save\">£220 a year less</span> to run than your gas boiler. You'd pay about £5,300 up front and get it back in about <strong>24 years</strong>."
   },
   "now": {
-   "hp": "£943",
-   "now": "£1,149",
-   "pay": "It would cost you £4,500 to have fitted, after the grant. It would pay for itself in about <strong>22 years</strong>.",
-   "rate-label": "Jan–Mar 2027 · electricity 32.69p, gas 10.96p",
-   "verdict": "On these figures, a heat pump would save you about <span class=\"save\">£207 a year</span>."
+   "hp": "£1,080",
+   "la": "Boiler, a year",
+   "note": "<p class=\"result-note\">How well it's fitted makes a big difference. A good installation, making 3.5 units of heat from each unit of electricity rather than 2.8, would cost about £870 a year. To match your gas boiler, a heat pump would need to make at least 2.4 units of heat from each unit of electricity. Or, at 2.8, you'd need to pay under 39.4p a kWh for its electricity.</p><p class=\"result-note\">We've estimated your heating from homes like yours, which use about 10,900 kWh of gas a year. Homes vary a lot, so use your own figure if you can find it.</p>",
+   "now": "£1,300",
+   "rate-label": "Electricity 32.69p, gas 10.96p a kWh",
+   "table": "<tr><td>Heat your home needs a year</td><td>9,270 kWh</td></tr><tr><td>Electricity the heat pump would use</td><td>3,310 kWh</td></tr><tr><td>Heat pump, fitted</td><td>£12,800</td></tr><tr><td>Grant</td><td>−£7,500</td></tr><tr class=\"total-row\"><td>You'd pay up front</td><td>£5,300</td></tr>",
+   "verdict": "A heat pump would cost about <span class=\"save\">£220 a year less</span> to run than your gas boiler. You'd pay about £5,300 up front and get it back in about <strong>24 years</strong>."
   }
  },
  "heated-airer-vs-tumble-dryer": {

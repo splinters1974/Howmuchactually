@@ -55,6 +55,44 @@
   }
 
 
+  // ---------- Heat pumps ----------
+  const HEAT_PUMP = {
+    // Gas a year, in hundreds of kWh, by home, bedrooms (1 to 5 or more) and age: before 1919, 1919-1944, 1945-1982, 1983-1999, 2000 on, any age.
+    // DESNZ, NEED consumption tables 2026 (gas year 2024, England and Wales): each region's median, averaged by the number of homes. Groups with under 300 homes use the "any age" figure.
+    homes: {
+      det: [[107, 99, 129, 99, 61, 99], [144, 154, 138, 97, 81, 131], [173, 170, 135, 111, 89, 129], [217, 216, 159, 138, 116, 145], [277, 257, 202, 190, 168, 204]],
+      semi: [[91, 101, 75, 54, 49, 69], [114, 103, 91, 71, 58, 88], [138, 122, 106, 87, 72, 109], [185, 159, 129, 117, 99, 143], [234, 186, 145, 153, 150, 200]],
+      end: [[81, 78, 62, 54, 49, 63], [105, 96, 86, 70, 59, 85], [129, 114, 98, 88, 79, 103], [165, 143, 120, 120, 108, 132], [208, 174, 143, 147, 148, 186]],
+      mid: [[69, 71, 56, 51, 47, 60], [87, 84, 78, 63, 56, 80], [110, 101, 89, 84, 79, 97], [145, 123, 109, 118, 105, 128], [185, 156, 128, 141, 143, 177]],
+      bung: [[83, 77, 68, 64, 55, 69], [117, 118, 97, 83, 71, 97], [149, 138, 121, 117, 106, 123], [185, 168, 152, 162, 154, 157], [182, 190, 176, 205, 182, 182]],
+      flat: [[61, 57, 48, 44, 38, 49], [81, 78, 67, 58, 51, 65], [102, 92, 83, 85, 78, 88], [130, 104, 98, 113, 107, 113], [151, 135, 135, 135, 135, 135]]
+    },
+    // Our estimate, based on NEED: cavity wall insulation cuts gas use by a typical 12%, solid wall 17%, loft 3%
+    insulation: { good: 0.9, avg: 1, poor: 1.1 },
+    boiler: 85, scop: 2.8, goodScop: 3.5,
+    cost: 12800, newBoiler: 3700,              // DESNZ median, July to September 2026; Energy Saving Trust average
+    oilPpl: 90, oilKwh: 10.35, lpgPpl: 95, lpgKwh: 7.1, // pence and kWh a litre
+    extraUntil: '2027-03-31'                   // the extra £1,500 for oil and LPG homes: "until March 2027"
+  };
+  function homeGasUse({ type = 'semi', beds = 3, age = 5, insulation = 'avg' } = {}) {
+    const row = HEAT_PUMP.homes[type] && HEAT_PUMP.homes[type][Math.min(5, beds) - 1], f = HEAT_PUMP.insulation[insulation];
+    if (!row || !row[age] || !f) throw new RangeError('unknown home');
+    return Math.round(row[age] * f) * 100;
+  }
+  // Grant for an air source heat pump. England and Wales: Boiler Upgrade Scheme. Scotland: Home Energy Scotland, up to £7,500. Northern Ireland: none.
+  function heatPumpGrant({ nation = 'ew', fuel = 'gas', date = new Date() } = {}) {
+    if (nation === 'ni') return 0;
+    const offGas = fuel === 'oil' || fuel === 'lpg';
+    return nation === 'ew' && offGas && date <= new Date(HEAT_PUMP.extraUntil + 'T23:59:59') ? 9000 : 7500;
+  }
+  // fuelKwh goes into the boiler or heaters; effPct is how much becomes heat; standing is a yearly charge in pounds you'd stop paying
+  function heatPumpPlan({ fuelKwh, effPct = HEAT_PUMP.boiler, scop = HEAT_PUMP.scop, elecPence, fuelPence, standing = 0 }) {
+    assertInputs({ fuelKwh, effPct, scop, elecPence, fuelPence, standing });
+    if (scop === 0) throw new RangeError('efficiency must be above zero');
+    const heat = fuelKwh * effPct / 100, kwh = heat / scop, now = fuelKwh * fuelPence / 100 + standing, hp = kwh * elecPence / 100;
+    return { heat, kwh, now, hp, saving: now - hp, needScop: now > 0 ? heat * elecPence / 100 / now : null, maxPence: kwh > 0 ? now / kwh * 100 : null };
+  }
+
   // Cost of one useful kWh of heat: fuel price divided by efficiency (boiler ~0.85, resistive 1.0, heat pump COP ~3)
   function heatCostPence({ pencePerKwh, efficiency }) {
     assertInputs({ pencePerKwh, efficiency });
@@ -995,7 +1033,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, evSacrifice, livingWage, sacrificeFloor, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarYield, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, evSacrifice, livingWage, sacrificeFloor, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, HEAT_PUMP, homeGasUse, heatPumpGrant, heatPumpPlan, SOLAR, solarYield, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);
