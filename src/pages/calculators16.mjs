@@ -41,7 +41,7 @@ function extra() {
     <p>Usually not, unless you drive a lot of private miles. ${dated(freeFuel(C), freeFuel(N))} Electricity doesn't count as fuel here, so there's no charge if your employer pays for that.</p>
     <h2 id="salary-sacrifice">How does salary sacrifice for a car work?</h2>
     <p>You give up part of your pay before tax, and your employer leases a car for you. You save Income Tax and National Insurance on what you give up, then pay company car tax. It works well for electric cars because their percentage is so low. For anything over ${C.opraOver}g/km of CO2, you're taxed on the pay you gave up if that's more than the car's taxable value, so most of the saving goes.</p>
-    <p>Lower pay can also mean less paid into your pension, a smaller mortgage offer and lower maternity pay. Ask what you'd owe if you left your job before the lease ends.</p>`;
+    <p>Lower pay can also mean less paid into your pension, a smaller mortgage offer and lower maternity pay. Ask what you'd owe if you left your job before the lease ends. Our guide has <a href="../../guides/electric-car-salary-sacrifice/">the costs year by year, and the questions to ask before you sign</a>.</p>`;
 }
 
 export const pages16 = [calcPage({

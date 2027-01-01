@@ -580,7 +580,7 @@
   // ADD A YEAR EACH APRIL. 2026/27: HMRC EIM24705 (percentages), gov.uk travel rates (55p/25p mileage, fuel multiplier).
   // 2027/28: Budget 2026 OOTLAR Annex A (percentages), 2.6 (fuel multiplier) and 2.7 (35p over 10,000 miles).
   // plugIn: hybrids at 1 to 50g/km, by electric range in miles. low: other cars under 75g/km, by CO2.
-  const CAR_SHARED = { max: 37, dieselExtra: 4, opraOver: 75, listContribution: 5000, electricNext: { '2026/27': 4, '2027/28': 5, '2028/29': 7, '2029/30': 9 } };
+  const CAR_SHARED = { max: 37, dieselExtra: 4, opraOver: 75, listContribution: 5000, electricNext: { '2026/27': 4, '2027/28': 5, '2028/29': 7, '2029/30': 9, '2030/31': 10 } };
   const COMPANY_CARS = [
     { ...CAR_SHARED, year: '2027/28', from: '2027-04-06', fuelMultiplier: 30200, zero: 5, plugIn: [[130, 5], [70, 8], [40, 11], [30, 15], [0, 17]],
       low: [[70, 21], [65, 21], [60, 20], [55, 19], [0, 18]], mileage: { first: 55, limit: 10000, after: 35 } },
@@ -616,6 +616,17 @@
     const fuel = freeFuel ? 0 : fuelCost, mileage = freeFuel ? 0 : businessMiles * mileagePence / 100;
     return { pct, carValue, opra, taxable, fuelTaxable, carTax, fuelTax, swapCost, paidIn, fuel, mileage, total: carTax + fuelTax + swapCost + paidIn + fuel - mileage };
   }
+  // An electric car through salary sacrifice: what it takes from take-home pay, year by year, as the percentage goes up. Pay and tax bands stay as they are now.
+  function evSacrifice({ salary, scotland = false, sacrificeMonth, listPrice, rules = COMPANY_CAR, years = 4 }) {
+    const list = Object.entries(rules.electricNext), at = list.findIndex(([y]) => y === rules.year);
+    const rows = list.slice(at, at + years).map(([year, zero]) => { const c = companyCarCost({ salary, scotland, listPrice, type: 'e', sacrificeMonth, rules: { ...rules, year, zero } }); return { year, pct: zero, carTax: c.carTax, swapCost: c.swapCost, month: (c.carTax + c.swapCost) / 12 }; });
+    return { rows, month: rows[0].month, average: rows.reduce((s, r) => s + r.month, 0) / rows.length };
+  }
+  // National Living Wage for people aged 21 and over (gov.uk). ADD A RATE EACH APRIL.
+  const LIVING_WAGE = [{ from: '2027-04-01', rate: 13.21 }, { from: '2026-04-01', rate: 12.71 }];
+  const livingWage = (iso) => (LIVING_WAGE.find((r) => iso >= r.from) || LIVING_WAGE[LIVING_WAGE.length - 1]).rate;
+  // The least someone can earn and still give up this much, as a salary
+  const sacrificeFloor = ({ sacrificeMonth, hours = 37.5, rate }) => rate * hours * 52 + sacrificeMonth * 12;
   // What a car allowance leaves the driver to pay, once the running cost of their own car is counted
   function carAllowanceCost({ salary, scotland = false, allowanceMonth = 0, businessMiles = 0, mileagePence = 0, runningCost = 0, rules = COMPANY_CAR }) {
     assertInputs({ salary, allowanceMonth, businessMiles, mileagePence, runningCost });
@@ -970,7 +981,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, evSacrifice, livingWage, sacrificeFloor, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, SOLAR, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

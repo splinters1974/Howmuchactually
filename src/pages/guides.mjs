@@ -1463,6 +1463,98 @@ export const mileageGuide = guide({
 });
 
 
+// ---------- Electric car salary sacrifice ----------
+// Starting example: an all-in £550 a month for a £40,000 car, the same as the company car calculator. CHECK EACH APRIL.
+const ES = { give: 550, list: 40000, salary: 45000, hours: 37.5 };
+const esRules = ['2026-12-31', '2027-04-06'].map(E.companyCarRules);
+const esCost = (salary, rules) => E.evSacrifice({ salary, sacrificeMonth: ES.give, listPrice: ES.list, rules });
+const ES_A = esCost(ES.salary, esRules[0]), ES_B = esCost(ES.salary, esRules[1]), ES_HI = esCost(60000, esRules[0]), ES_HI_B = esCost(60000, esRules[1]);
+const esFloor = (iso) => E.sacrificeFloor({ sacrificeMonth: ES.give, hours: ES.hours, rate: E.livingWage(iso) });
+const gbpK = (n) => gbp(Math.round(n / 100) * 100);
+const esTable = (rules) => exTable(`Giving up £550 a month for a £40,000 electric car, ${rules.year}`, ['Salary', 'Tax and NI saved a month', 'Tax on the car a month', 'What it costs you a month'], [45000, 60000, 110000, 140000].map((s) => { const r = esCost(s, rules).rows[0]; return [gbp(s), gbp(ES.give - r.swapCost / 12), gbp(r.carTax / 12), gbp(r.month)]; }));
+export const evSacrificeGuide = guide({
+  path: 'uk/guides/electric-car-salary-sacrifice/', crumb: 'Electric car salary sacrifice',
+  published: '2027-01-01', reviewed: '1 January 2027',
+  meta: '<span>Reviewed 1 January 2027</span><span>From gov.uk and HMRC</span>',
+  scripts: ['calcs/ev-sacrifice.js'],
+  title: 'Is electric car salary sacrifice worth it? Costs and catches',
+  description: 'What an electric car through work really takes from your pay each month, how the tax goes up to 2031, and what happens if you leave, go on leave or change your mind.',
+  h1: 'Is an electric car through salary sacrifice worth it?',
+  standfirst: `Often, yes, if you wanted a new car anyway and you expect to stay in your job. Giving up ${gbp(ES.give)} of pay a month for a ${gbp(ES.list)} electric car takes about ${dated(gbp(ES_A.month), gbp(ES_B.month))} from your take-home pay on a ${gbp(ES.salary)} salary, or ${dated(gbp(ES_HI.month), gbp(ES_HI_B.month))} on £60,000. That usually covers insurance and servicing too. The main risk is a big bill if you hand it back early, so check those terms before you sign.`,
+  photo: 'photo-ev-charging-1200', photoAlt: 'An electric car charging on the gravel driveway of a red-brick house at sunset',
+  body: (L) => `
+  <h2 id="calculator">What it would really cost you</h2>
+  <div class="calc-layout" data-calc="ev-salary-sacrifice">
+    <form class="card calc-panel" novalidate>
+      <fieldset><legend>Your pay and the car</legend>
+        <div class="form-row">${field('es-salary', 'Your salary before tax', ES.salary, '£ a year', { step: 500, hint: 'Take off any pension payments' })}${field('es-give', 'Pay you give up, before tax', ES.give, '£ a month', { step: 10, hint: 'An example. Use the gross cost on your quote' })}</div>
+        <div class="form-row">${field('es-list', 'List price of the car', ES.list, '£', { step: 500, hint: 'Called the P11D value on your quote' })}${field('es-hours', 'Hours you work a week', ES.hours, 'hours', { step: 0.5, hint: 'To check against the minimum wage' })}</div>
+        <div><label for="es-nation">Where you live</label><select id="es-nation"><option value="ruk" selected>England, Wales or Northern Ireland</option><option value="scot">Scotland</option></select></div>
+      </fieldset><p class="field-error" data-err aria-live="polite"></p></form>
+    <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag">From your take-home pay</span>
+      <p class="verdict" data-out="verdict">The car would take about <span class="save">${gbp(ES_A.month)} a month</span> from your take-home pay, not ${gbp(ES.give)}.</p>
+      <table class="period-table num"><thead><tr><th scope="col">Tax year</th><th scope="col">Rate</th><th scope="col">Car tax a year</th><th scope="col">Cost a month</th></tr></thead><tbody data-out="years">${ES_A.rows.map((y) => `<tr><td>${y.year}</td><td>${y.pct}%</td><td>${gbp(y.carTax)}</td><td>${gbp(y.month)}</td></tr>`).join('')}</tbody></table>
+      <p class="result-note" data-out="note">Over four years that averages ${gbp(ES_A.average)} a month. Leasing the same car yourself only works out cheaper if the lease, insurance, servicing and tyres come to less than that.</p></aside>
+  </div>
+  <p class="hint">This is an estimate, not financial advice. It doesn't count charging, which you pay for either way.</p>
+
+  <h2>How it works</h2>
+  <p>You agree to a lower salary, and your employer leases an electric car and gives it to you to use. The pay you give up comes off before Income Tax and National Insurance, so you save both. You then pay company car tax, which for an electric car is small.</p>
+  <p>That tax is worked out on a percentage of the car's list price. ${dated("It's 4% in 2026/27, so a £40,000 car adds £1,600 to your taxable pay. That's £320 a year in tax at 20%, or £640 at 40%.", "It's 5% in 2027/28, so a £40,000 car adds £2,000 to your taxable pay. That's £400 a year in tax at 20%, or £800 at 40%.")}</p>
+  ${dated(esTable(esRules[0]), esTable(esRules[1]), 'div')}
+  <p class="hint">For England, Wales and Northern Ireland, with no student loan. You save more in Scotland at some salaries, so use the calculator above.</p>
+  <p>Higher-rate taxpayers save more. People earning just over £100,000 save the most, because of how the <a href="${L('uk/guides/100k-tax-trap/')}">£100,000 tax trap</a> works.</p>
+
+  <h2>What you usually get for the money</h2>
+  <p>Most schemes roll the lease, insurance, servicing, tyres, breakdown cover and road tax into one payment, usually with no deposit. That's why you can't compare it with a bare lease advert. Add insurance, servicing and tyres to the advert price first.</p>
+  <p>You'll still pay for charging, any miles over your limit and damage beyond normal wear. You hand the car back at the end, so you won't own anything. And if you already have a car that's paid for and runs well, keeping it may well be cheaper than any of this.</p>
+
+  <h2>The tax goes up every year until 2031</h2>
+  <p>The percentage for electric cars is ${dated('4% in 2026/27, 5% in 2027/28', '5% in 2027/28')}, 7% in 2028/29, 9% in 2029/30 and 10% in 2030/31. For a £40,000 car, each extra 1% costs a basic-rate taxpayer £80 a year and a higher-rate taxpayer £160. So by the last year of a four-year agreement, you'd pay more than your first quote shows. Ask for the cost in every year, not just the first.</p>
+  <p>Electric cars will also start paying 3p a mile in road tax from 1 April 2028. That's £240 a year for 8,000 miles. The government is still working out how leased cars will pay it, so ask whether the scheme will cover it or pass it on to you.</p>
+
+  <h2>What happens if you leave your job?</h2>
+  <p>The car is tied to your employer, so it normally goes back. Whether that costs you anything depends on the scheme.</p>
+  <p>Many have cover for leaving, which often only starts once you've had the car for a few months. Without it, the bill can be big. One large provider charges half of what's left on the contract if you simply change your mind. With two years to go at ${gbp(ES.give)} a month, that would be ${gbp(ES.give * 24 / 2)}.</p>
+  <p>Get the answers in writing for each of these: resigning, redundancy, being dismissed, long-term sickness, and maternity or other parental leave.</p>
+
+  <h2>What a lower salary can change</h2>
+  <ul>
+    <li><strong>Your pension.</strong> Some employers work out pension payments from your old salary, and some use the new one. If yours pays in 5% and uses the new one, giving up ${gbp(ES.give * 12)} a year means ${gbp(ES.give * 12 * .05)} less from them.</li>
+    <li><strong>Maternity, paternity and sick pay.</strong> Statutory pay can be based on your lower earnings. If you're planning a baby, read our <a href="${L('uk/guides/maternity-pay-explained/')}">maternity pay guide</a> and ask HR what you'd get before you sign.</li>
+    <li><strong>Your mortgage.</strong> Lenders look at your income, so a lower salary can mean a smaller offer. If you're about to buy or remortgage, speak to your lender or broker first.</li>
+    <li><strong>Student loan and childcare.</strong> These can go in your favour. You'd repay your student loan more slowly, and if you earn just over £100,000, it could bring you back under the limit for Tax-Free Childcare. The car's taxable value counts towards that limit.</li>
+  </ul>
+
+  <h2>Who can't do it</h2>
+  <p>Salary sacrifice can't take your pay below the minimum wage. At ${dated("£12.71 an hour, or £13.21 from April 2027, someone", "£13.21 an hour, someone")} aged 21 or over working ${ES.hours} hours a week would need to earn about ${dated(`${gbpK(esFloor('2026-12-31'))} now, and ${gbpK(esFloor('2027-04-06'))} from April,`, gbpK(esFloor('2027-04-06')))} to give up ${gbp(ES.give)} a month. Your employer also has to offer a scheme. You can't set one up yourself.</p>
+
+  <h2>Petrol cars and plug-in hybrids</h2>
+  <p>It rarely works for petrol or diesel. If the car puts out more than 75g/km of CO2, you're taxed on the pay you gave up when that's higher than the car's taxable value, so you lose most of the saving.</p>
+  <p>Be careful with plug-in hybrids too. Ones with a long electric range are taxed at a low rate for now, but from April 2028 they all go to at least 18%. On a £40,000 car, that's £2,880 a year for a 40% taxpayer.</p>
+
+  <h2>Seven questions to ask before you sign</h2>
+  <ol>
+    <li>What will it take from my pay in each year of the agreement?</li>
+    <li>Is insurance included, and what's the excess?</li>
+    <li>What would I owe if I resigned, lost my job or changed my mind?</li>
+    <li>What happens if I'm on maternity leave or off sick for a long time?</li>
+    <li>Will my pension and life cover still use my old salary?</li>
+    <li>How many miles do I get, and what does each extra one cost?</li>
+    <li>Who pays the 3p a mile from April 2028?</li>
+  </ol>
+  <p>Your employer saves National Insurance too. Some put that towards the car, so ask if yours does.</p>
+
+  <h2>Questions people ask</h2>
+  <details class="faq"><summary>Is salary sacrifice cheaper than leasing a car myself?</summary><p>Often, for an electric car, because you pay from your salary before tax. But scheme prices vary, so don't assume it. Compare what the scheme takes from your take-home pay with a personal lease plus insurance, servicing and tyres.</p></details>
+  <details class="faq"><summary>Did the October 2026 Budget change car salary sacrifice?</summary><p>No. It set the electric car rate at 10% for 2030/31, but left the salary sacrifice rules for cars alone. The £2,000 limit you may have read about is for pensions, and starts in April 2029.</p></details>
+  <details class="faq"><summary>Do I own the car at the end?</summary><p>No, you hand it back. If you think you might want to keep it, ask whether the scheme would let you buy it, and for how much.</p></details>
+  <details class="faq"><summary>Can I claim mileage for work trips?</summary><p>Yes, but at HMRC's lower rate for company cars, not 55p a mile, because you aren't using your own car.</p></details>
+  <details class="faq"><summary>What if I'm offered a car allowance instead?</summary><p>An allowance is taxed like the rest of your pay. Our <a href="${L('uk/car/company-car-or-allowance/')}">company car or allowance calculator</a> compares the two, with your own miles.</p></details>`,
+  sources: ext('https://www.gov.uk/guidance/salary-sacrifice-and-the-effects-on-paye', 'gov.uk: salary sacrifice rules, the minimum wage, statutory pay and pensions') + ext('https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances', 'gov.uk: company car percentages from 2026/27 to 2030/31') + ext('https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim44070', 'HMRC: how a car is taxed when you give up cash for it') + ext('https://www.gov.uk/national-minimum-wage-rates', 'gov.uk: minimum wage rates for April 2026 and April 2027') + ext('https://www.gov.uk/government/publications/electric-vehicle-excise-duty-eved/electric-vehicle-excise-duty-eved', 'gov.uk: the 3p a mile charge for electric cars from April 2028') + ext('https://octopusev.com/ev-hub/guide-to-ev-salary-sacrifice', "Octopus EV: what one provider's scheme includes, and its terms for leaving early (we aren't paid for this link)"),
+  related: Object.assign(['company-car', 'ev-vs-petrol'], { heading: 'Work it out for yourself' })
+});
+
 // ---------- Side income ----------
 const SI = E.SIDE_INCOME;
 const SI_ROWS = [[800, 100], [2400, 300], [3500, 400], [6000, 1500]].map(([income, costs]) => { const o = { income, costs, job: 30000 }; return { income, costs, a: E.sideIncome({ ...o, year: 2026 }), b: E.sideIncome({ ...o, year: 2027 }) }; });
@@ -1611,6 +1703,7 @@ export const guidesIndex = page({
   crumbs: [['Home', 'uk/'], ['Guides', 'uk/guides/']], listItems: GUIDE_INDEX.map((g) => [g.q, g.path]),
   body: (L) => `<div class="wrap" style="padding-bottom:40px"><h1 class="calc-h1">Guides</h1><p class="hero-lede">Short, plain-English guides to the costs people are asking about right now. Each one links to a calculator, so you can check your own numbers.</p>
     <div class="grid grid-2" style="margin-top:24px">
+      <a class="card guide-card" href="${L('uk/guides/electric-car-salary-sacrifice/')}"><img src="${L('assets/img/photo-ev-charging-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Is an electric car through salary sacrifice worth it?</h2><p>What it really takes from your pay, how the tax goes up, and what you could owe if you leave your job.</p><div class="guide-meta">5 min read · Reviewed 1 January 2027</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/claim-tax-back-on-work-mileage/')}"><img src="${L('assets/img/photo-petrol-pump-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Car</span><h2>Paid less than 55p a mile for work? How to claim the tax back</h2><p>What you can claim for this year and the last four, which miles count, the log HMRC asks for, and how to do it.</p><div class="guide-meta">5 min read · Reviewed 31 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/junior-isa-explained/')}"><img src="${L('assets/img/photo-junior-isa-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Junior ISAs explained: is one right for your child?</h2><p>Cash or investments, what it could be worth at 18, who controls the money, and when an ordinary account is better.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>
       <a class="card guide-card" href="${L('uk/guides/side-income-tax/')}"><img src="${L('assets/img/photo-planning-720.webp')}" alt="" width="720" height="405" loading="lazy"><div class="guide-body"><span class="tag">Money</span><h2>Side income and tax: when do you need to tell HMRC?</h2><p>Which limit applies, what counts if you sell online, the tax you'd pay, and what to do if you missed the deadline.</p><div class="guide-meta">5 min read · Reviewed 28 December 2026</div></div></a>

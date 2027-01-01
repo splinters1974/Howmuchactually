@@ -319,5 +319,6 @@ Both pages already hold the 2027/28 figures and move to them by themselves at mi
 
 - `COMPANY_CARS` and `MILEAGE_YEARS` in `assets/js/engine.js` hold one entry per tax year. `companyCarRules(date)` and `mileageYears(date)` pick the right ones, and years close to claims by themselves.
 - `dated(now, next)` in `src/lib/layout.mjs` writes both wordings into the page. `site.js` shows the right one.
+- The electric car salary sacrifice guide (`uk/guides/electric-car-salary-sacrifice/`) works the same way. It also uses `LIVING_WAGE` in engine.js (**add the new rate each April**) and `electricNext`, which holds the electric percentages up to 2030/31.
 - **Yearly tidy-up:** remove the old wording, add the next year, and update the "2026/27" page title and the worked example on the company car page.
 - **Four times a year:** `TARIFFS.companyMileage` follows HMRC's advisory fuel rates, which change on 1 March, June, September and December. The monthly price check looks at them.

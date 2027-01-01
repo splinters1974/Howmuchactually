@@ -660,3 +660,14 @@ test('April 2027 switch: company car and mileage rules by date (Budget 2026 OOTL
   assert.deepEqual(E.mileageYears('2027-04-05').map((y) => y.year), ['2026/27', '2025/26', '2024/25', '2023/24', '2022/23']);
   assert.deepEqual(E.mileageYears('2027-04-06').map((y) => y.year), ['2027/28', '2026/27', '2025/26', '2024/25', '2023/24']);
 });
+
+test('electric car salary sacrifice: cost a month as the percentage rises, and the minimum wage floor', () => {
+  const r = E.evSacrifice({ salary: 60000, sacrificeMonth: 550, listPrice: 40000 });
+  assert.deepEqual(r.rows.map((y) => [y.year, y.pct]), [['2026/27', 4], ['2027/28', 5], ['2028/29', 7], ['2029/30', 9]]);
+  close(r.month, (6600 * .58 + 640) / 12); close(r.rows[3].month, (6600 * .58 + 1440) / 12);
+  close(E.evSacrifice({ salary: 45000, sacrificeMonth: 550, listPrice: 40000 }).month, (6600 * .72 + 320) / 12);
+  const next = E.evSacrifice({ salary: 60000, sacrificeMonth: 550, listPrice: 40000, rules: E.companyCarRules('2027-04-06') });
+  assert.deepEqual(next.rows.map((y) => y.pct), [5, 7, 9, 10]);
+  assert.equal(E.livingWage('2027-03-31'), 12.71); assert.equal(E.livingWage('2027-04-01'), 13.21);
+  close(E.sacrificeFloor({ sacrificeMonth: 550, rate: 12.71 }), 12.71 * 37.5 * 52 + 6600);
+});
