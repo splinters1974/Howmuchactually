@@ -97,7 +97,11 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 
 ## Finder logic
 
-Each calculator has a base score plus weights for answers (heating type, what you own, your goal). The top three by total score show with the reason attached to the answer that lifted them most. Christmas calculators get +2 in December. Answers are kept in the visitor's browser only (localStorage). To change the ranking, edit `score` in `src/data/calculators.mjs` and rebuild.
+There are two sets of questions.
+
+**Home page, "Not sure where to start?"** covers every topic. The topics, answers, suggestions and reasons are in `src/data/start.mjs`, and `assets/js/start.js` picks the top three. When you add a calculator, add it there too: `tests/start.test.js` fails if a calculator can never come up. Use `until` for anything with an end date.
+
+**Home & energy page, "Find my savings"** is the original, and only suggests energy calculators. Each calculator has a base score plus weights for answers (heating type, what you own, your goal). The top three by total score show with the reason attached to the answer that lifted them most. Christmas calculators get +2 in December. Answers are kept in the visitor's browser only (localStorage). To change the ranking, edit `score` in `src/data/calculators.mjs` and rebuild.
 
 ## Going live: search engines
 

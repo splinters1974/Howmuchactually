@@ -1,9 +1,9 @@
-/* Find my savings: three quick questions rank the calculators worth your time */
+/* Find my savings, on the Home & energy page: three quick questions rank the energy calculators worth your time */
 (function () {
   'use strict';
   const box = document.querySelector('[data-finder]');
   if (!box) return;
-  const calcs = window.HMA_SEARCH || [];
+  const calcs = (window.HMA_SEARCH || []).filter((c) => c.path.startsWith('uk/home-energy/'));
   const root = document.documentElement.dataset.root || '';
   const preview = document.documentElement.dataset.preview === '1';
   const url = (p) => { let [a, h] = p.split('#'); if (preview && (a === '' || a.endsWith('/'))) a += 'index.html'; return root + a + (h ? '#' + h : ''); };
@@ -18,7 +18,7 @@
   remember.addEventListener('change', () => { try { if (remember.checked) { localStorage.removeItem(OFF); } else { localStorage.removeItem(KEY); localStorage.setItem(OFF, '1'); } } catch (e) { /* ignore */ } });
   function answers() {
     const a = new Set();
-    box.querySelectorAll('input:checked:not([data-remember])').forEach((i) => a.add(i.value));
+    box.querySelectorAll('input:checked:not([data-remember])').forEach((i) => { if (!i.closest('[hidden]')) a.add(i.value); });
     return a;
   }
   function rank(a) {

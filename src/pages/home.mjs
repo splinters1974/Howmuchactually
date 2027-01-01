@@ -1,4 +1,4 @@
-import { page, toolCard, finder, priceSetting, signup, CHECKED } from '../lib/layout.mjs';
+import { page, toolCard, startFinder, priceSetting, signup, CHECKED } from '../lib/layout.mjs';
 import { CALCS, AREAS, byId } from '../data/calculators.mjs';
 import { TOPICS as HUBS } from '../data/topics.mjs';
 
@@ -44,7 +44,7 @@ export const home = page({
   title: 'How Much Actually? Free UK cost of living & money calculators',
   description: 'Work out the real cost of everyday life with free UK calculators for energy bills, pay, tax, savings, childcare, moving home and cars, using your own figures.',
   ogHeadline: 'Find out what things really cost.', ogKicker: 'Free UK calculators',
-  scripts: ['home.js'],
+  scripts: ['home.js', 'start.js'],
   body: (L) => `
 <section class="hero">
   <div class="wrap hero-grid">
@@ -71,8 +71,8 @@ export const home = page({
   </div>
 </section>
 
-<section class="section" id="popular" aria-label="Find my savings">
-  <div class="wrap">${finder()}
+<section class="section" id="popular" aria-label="Find the right tool">
+  <div class="wrap">${startFinder(L)}
     <p style="margin:16px 4px 0"><a class="link-arrow" href="${L('uk/all-calculators/')}">Or browse all ${CALCS.length} calculators, A to Z</a></p>
   </div>
 </section>

@@ -83,7 +83,8 @@ export const privacy = page({
   <h2 id="cookies">Cookies and storage on your device</h2><span id="storage"></span>
   <p>Apart from the analytics cookies above, we don't set any cookies. A few features use your browser's local storage instead:</p>
   <table class="period-table" style="max-width:640px"><thead><tr><th>Name</th><th>What it does</th><th>How long</th></tr></thead><tbody>
-    <tr><td><code>hma-finder</code></td><td>Remembers your answers to "Find my savings" so your top picks are there next time.</td><td>Until you clear it</td></tr>
+    <tr><td><code>hma-finder</code></td><td>Remembers your answers to "Find my savings" on the Home &amp; energy page, so your top picks are there next time.</td><td>Until you clear it</td></tr>
+    <tr><td><code>hma-start</code></td><td>Remembers your answers to "Not sure where to start?" on the home page.</td><td>Until you clear it</td></tr>
     <tr><td><code>hma-finder-off</code></td><td>Remembers that you asked us not to save your answers.</td><td>Until you clear it</td></tr>
     <tr><td><code>hma-area</code></td><td>Remembers where you live and how you pay, if you change them in a calculator, so every calculator uses your prices.</td><td>Until you clear it</td></tr>
     <tr><td><code>hma-home</code></td><td>Your "My home" details (area, tariff, rates, yearly use, type and size of home, number of people, fix end date), so calculators start with your figures. Saved only when you press Save.</td><td>Until you press "Forget my details" or clear it</td></tr>

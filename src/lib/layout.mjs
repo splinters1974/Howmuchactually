@@ -5,6 +5,7 @@ import { SEO } from '../data/seo.mjs';
 import { nextSteps } from '../data/next.mjs';
 import { TOPICS, topicOf } from '../data/topics.mjs';
 import { LEAD, exampleTable } from '../data/examples.mjs';
+import { START, GOALS } from '../data/start.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 
 // The answers each calculator gives with its starting figures, read off the real calculators by tools/default-results.py.
@@ -290,7 +291,32 @@ export function toolCard(L, c, { thumb = true } = {}) {
 // Standard result table for periodic costs
 export const periodTable = (cols) => `<table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">How often</span></th>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody data-out="table"></tbody></table>`;
 
-// "Find my savings": three questions, live top three. Used on the homepage and the hub.
+// "Not sure where to start?" on the home page, covering every topic. Choices live in src/data/start.mjs, and assets/js/start.js runs it.
+export function startFinder(L) {
+  const chip = (name, value, label) => `<label class="chip-opt"><input type="radio" name="${name}" value="${value}"><span>${label}</span></label>`;
+  const first = START.first.slice(0, 3).map((p, i) => `<a class="pick" data-ga-link="finder_pick" href="${L(p.path)}"><span class="pick-n">${i + 1}</span><span class="pick-body"><span class="impact impact-${p.cls}">${p.tag}</span> <strong>${p.q}</strong> <span class="pick-why">${p.why}</span></span><span class="pick-go" aria-hidden="true">→</span></a>`).join('');
+  return `<div class="finder card" data-start>
+    <div class="finder-q">
+      <div class="eyebrow">Find the right tool</div>
+      <h2 style="margin-bottom:6px">Not sure where to start?</h2>
+      <p class="hint" style="font-size:.98rem;margin:0 0 18px">Answer up to three quick questions and we'll suggest the calculators and guides most likely to help.</p>
+      <fieldset><legend>1. What do you want help with?</legend><div class="chip-row">${START.topics.map((t) => chip('topic', t.id, t.label)).join('')}</div></fieldset>
+      <fieldset data-q2 hidden><legend>2. Which of these sounds like you? <span class="finder-any">Pick any that fit</span></legend><div class="chip-row" data-q2-chips></div></fieldset>
+      <fieldset data-q3 hidden><legend>3. What would help most right now?</legend><div class="chip-row">${GOALS.map(([v, l]) => chip('aim', v, l)).join('')}</div></fieldset>
+      <div class="finder-actions"><button type="button" class="btn btn-primary finder-jump" data-jump>See my top three ↓</button><button type="button" class="link-btn" data-reset>Clear answers</button></div>
+    </div>
+    <div class="finder-a" aria-live="polite" tabindex="-1" data-answers>
+      <h3 data-picks-title>Good places to start</h3>
+      <div class="picks" data-picks>${first}</div>
+      <p data-more hidden style="margin:14px 0 0"></p>
+      <p class="hint" style="margin:12px 0 0">This is a rough guide rather than advice. Your answers stay on your phone or computer.</p>
+      <label class="check" style="font-size:.88rem;font-weight:600"><input type="checkbox" data-remember checked> Remember my answers next time</label>
+    </div>
+    <script type="application/json" data-start-data>${JSON.stringify(START).replace(/</g, '\\u003c')}</script>
+  </div>`;
+}
+
+// "Find my savings": three energy questions, live top three. Used on the Home & energy page.
 export function finder({ heading = 'Not sure where to start?', intro = "Answer three quick questions and we'll suggest the calculators most likely to save you money in your home, starting with the biggest." } = {}) {
   const chip = (type, name, value, label) => `<label class="chip-opt"><input type="${type}" name="${name}" value="${value}"><span>${label}</span></label>`;
   return `<div class="finder card" data-finder>
@@ -303,7 +329,7 @@ export function finder({ heading = 'Not sure where to start?', intro = "Answer t
       <fieldset><legend>2. Do you have or use any of these?</legend><div class="chip-row">
         ${chip('checkbox', 'use', 'use_dryer', 'Tumble dryer')}${chip('checkbox', 'use', 'use_eshower', 'Electric shower')}${chip('checkbox', 'use', 'use_heater', 'Plug-in heater')}${chip('checkbox', 'use', 'use_dehum', 'Dehumidifier')}${chip('checkbox', 'use', 'use_airfryer', 'Air fryer')}${chip('checkbox', 'use', 'use_blanket', 'Electric blanket')}${chip('checkbox', 'use', 'use_e7', 'Economy 7 meter')}${chip('checkbox', 'use', 'use_solar', 'Solar panels')}${chip('checkbox', 'use', 'use_ebike', 'E-bike or scooter')}</div></fieldset>
       <fieldset><legend>3. What would help most?</legend><div class="chip-row">
-        ${chip('radio', 'goal', 'goal_cut', 'Cut my bills')}${chip('radio', 'goal', 'goal_jan', "Understand January's rise")}${chip('radio', 'goal', 'goal_buy', 'Decide on a big purchase')}</div></fieldset>
+        ${chip('radio', 'goal', 'goal_cut', 'Cut my bills')}${chip('radio', 'goal', 'goal_jan', "Understand January's rise").replace('<label ', '<label data-until="2027-01-31" ')}${chip('radio', 'goal', 'goal_buy', 'Decide on a big upgrade')}</div></fieldset>
       <div class="finder-actions"><button type="button" class="btn btn-primary finder-jump" data-jump>See my top three ↓</button><button type="button" class="link-btn" data-reset>Clear answers</button></div>
     </div>
     <div class="finder-a" aria-live="polite" tabindex="-1" data-answers>

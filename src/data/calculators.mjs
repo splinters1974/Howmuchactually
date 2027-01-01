@@ -20,7 +20,7 @@ export const CALCS = [
     score: { base: 3, goal_jan: 6 }, why: { base: 'Most homes in England get £100 from 4 January 2027. Check you will.' } },
   { id: 'energy-direct-debit', path: 'uk/home-energy/energy-direct-debit-checker/', q: 'Is my energy Direct Debit right?', short: 'Check whether you pay too much or too little each month, with your balance and the 2027 price cap.', tag: 'Bills', cluster: 'bills', impact: 'big', thumb: 'thumb-energy-direct-debit',
     keys: ['direct debit', 'energy direct debit', 'monthly payment', 'payment too high', 'direct debit too high', 'direct debit increase', 'credit balance', 'in credit', 'in debit', 'energy debt', 'refund credit', 'energy account balance'],
-    score: { base: 2, goal_jan: 6 }, why: { base: 'Suppliers often change Direct Debits after prices change. Check the new figure is fair.', goal_jan: 'Prices rise on 1 January, so many Direct Debits are being reset now.' } },
+    score: { base: 2, goal_jan: 6 }, why: { base: 'Suppliers often change Direct Debits after prices change. Check the new figure is fair.', goal_jan: 'Prices went up on 1 January, so many Direct Debits are being reset now.' } },
   { id: 'low-standing-charge', path: 'uk/home-energy/low-standing-charge-tariff/', q: 'Would a low standing charge tariff save me money?', short: 'See whether a lower daily charge and higher unit rate would cost you more or less.', tag: 'Bills', cluster: 'bills', impact: 'medium', thumb: 'photo-smart-meter-720',
     keys: ['standing charge', 'standing charges', 'daily charge', 'low standing charge', 'no standing charge', 'zero standing charge', 'low user', 'low use', 'small flat'],
     score: { base: 1 }, why: { base: 'Standing charges are the most complained-about part of energy bills.' } },
