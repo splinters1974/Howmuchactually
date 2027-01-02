@@ -70,6 +70,7 @@
     // Our estimate, based on NEED: cavity wall insulation cuts gas use by a typical 12%, solid wall 17%, loft 3%
     insulation: { good: 0.9, avg: 1, poor: 1.1 },
     boiler: 85, scop: 2.8, goodScop: 3.5,
+    tariffCut: 0.15,                           // our assumption: how much less a heat pump tariff costs for each unit, on average. Octopus customers on one saved £151 a year more than on its standard tariff in 2026
     cost: 12800, newBoiler: 3700,              // DESNZ median, July to September 2026; Energy Saving Trust average
     oilPpl: 90, oilKwh: 10.35, lpgPpl: 95, lpgKwh: 7.1, // pence and kWh a litre
     extraUntil: '2027-03-31'                   // the extra £1,500 for oil and LPG homes: "until March 2027"
@@ -91,6 +92,13 @@
     if (scop === 0) throw new RangeError('efficiency must be above zero');
     const heat = fuelKwh * effPct / 100, kwh = heat / scop, now = fuelKwh * fuelPence / 100 + standing, hp = kwh * elecPence / 100;
     return { heat, kwh, now, hp, saving: now - hp, needScop: now > 0 ? heat * elecPence / 100 / now : null, maxPence: kwh > 0 ? now / kwh * 100 : null };
+  }
+
+  // What a heat pump costs up front, and how long it takes to pay back, if the boiler is worn out anyway and if it still works
+  function heatPumpPayback({ install, grant, newBoiler, saving }) {
+    assertInputs({ install, grant, newBoiler });
+    const upfront = Math.max(0, install - grant), extra = Math.max(0, upfront - newBoiler);
+    return { upfront, extra, works: paybackYears({ upfront, annualSaving: saving }), wornOut: paybackYears({ upfront: extra, annualSaving: saving }) };
   }
 
   // Cost of one useful kWh of heat: fuel price divided by efficiency (boiler ~0.85, resistive 1.0, heat pump COP ~3)
@@ -188,7 +196,7 @@
     smart: { night: 0.6, peak: 1.4, dayExport: 11.11, peakExport: 30 },
     peakUse: 0.2,        // our assumption: share of a home's electricity used from 4pm to 7pm
     batteryLife: [10, 12], panelLife: 25, inverterLife: 12, // Energy Saving Trust
-    kwp: 4.5, cost: 7600, batteryKwh: 5, batteryCost: 4600,  // Energy Saving Trust typical prices
+    kwp: 4.5, cost: 7400, batteryKwh: 5, batteryCost: 4600,  // panels: DESNZ 2025/26 average for existing homes, 4 to 10kW, £1,651 a kW, to the nearest £100. Battery: Energy Saving Trust
     panelWatts: 450,     // our assumption for one panel, so 10 panels make a 4.5kWp system
     // kWh a year for each kWp facing due south at 35 degrees with no shade: SAP 10.2 (kWp x sun on the panels x 0.8), rounded.
     // The keys are the values in the page's region menu, kept as they were so that older shared links still work.
@@ -1042,7 +1050,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, evSacrifice, livingWage, sacrificeFloor, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, HEAT_PUMP, homeGasUse, heatPumpGrant, heatPumpPlan, SOLAR, solarYield, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, propertyTaxSteps, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, evSacrifice, livingWage, sacrificeFloor, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, HEAT_PUMP, homeGasUse, heatPumpGrant, heatPumpPlan, heatPumpPayback, SOLAR, solarYield, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, propertyTaxSteps, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

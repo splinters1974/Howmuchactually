@@ -86,7 +86,7 @@ Typical use is Ofgem's 2026 TDCV (2,500 kWh electricity, 9,500 kWh gas), which r
 | Heat pump install | £12,800 | DESNZ Boiler Upgrade Scheme statistics: £12,826 median, July to September 2026 |
 | Boiler Upgrade Scheme | £7,500; £9,000 off-gas to Mar 2027 | GOV.UK |
 | New gas boiler | £3,700 | Energy Saving Trust (via Which?) |
-| Solar system cost | £7,600 per 4.5kWp | Energy Saving Trust |
+| Solar system cost | £7,400 per 4.5kWp | DESNZ 2025/26 average for existing homes, 4 to 10kW, £1,651 a kW |
 | Solar yield | 830 to 950 kWh/kWp facing south, by region, then roof direction and shade | SAP 10.2 |
 | Solar export price | 12p | Estimate, labelled on page |
 | Solar self-use, with and without a battery | Formula in `SOLAR.fit` | Fitted to MCS MGD 003 issue 2.0 tables |

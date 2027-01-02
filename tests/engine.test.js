@@ -712,3 +712,13 @@ test('property tax steps always add up to the total, in every nation', () => {
     assert.equal(x.filter((r) => !r.whole).reduce((a, r) => a + r.part, 0), price);
   }
 });
+
+test('heat pump payback: worn-out boiler and working boiler', () => {
+  const b = E.heatPumpPayback({ install: 12800, grant: 7500, newBoiler: 3700, saving: 200 });
+  assert.deepEqual([b.upfront, b.extra, b.works, b.wornOut], [5300, 1600, 26.5, 8]);
+  assert.equal(E.heatPumpPayback({ install: 9000, grant: 7500, newBoiler: 3700, saving: 200 }).wornOut, 0);
+  assert.equal(E.heatPumpPayback({ install: 12800, grant: 7500, newBoiler: 3700, saving: -5 }).works, null);
+});
+test('starting price for solar follows the government average for existing homes', () => {
+  assert.equal(E.SOLAR.cost, Math.round(E.SOLAR.kwp * 1651 / 100) * 100);
+});

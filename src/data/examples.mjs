@@ -20,7 +20,7 @@ export const LEAD = {
   'energy-payment': "You live in England, in a band C home you live in yourself, and pay your council tax by Direct Debit.",
   'air-fryer-vs-oven': "The same meal takes 18 minutes in a 1,500W air fryer or 30 minutes in a 2,400W oven, plus time to heat up. You cook it four times a week.",
   'appliance-running-costs': "A 2,000W electric heater is on for four hours a day, every day.",
-  'solar-panels-worth-it': "A typical home in the Midlands with two or three people puts 10 panels (4.5kWp) on a roof facing south-east or south-west with no shade, for £7,600, and adds a 5kWh battery for £4,600. Someone's at home about half the week.",
+  'solar-panels-worth-it': "A typical home in the Midlands with two or three people puts 10 panels (4.5kWp) on a roof facing south-east or south-west with no shade, for £7,400, and adds a 5kWh battery for £4,600. Someone's at home about half the week.",
   'cooking-costs': "You cook the same meal five ways: 45 minutes in an electric or gas oven, on the hob, in a microwave or in an air fryer.",
   'dehumidifier-running-costs': "A 220W compressor dehumidifier, which suits most homes, runs for eight hours a day.",
   'economy-7': "You use 3,400 kWh of electricity a year and 42% of it is during the cheap night hours.",
