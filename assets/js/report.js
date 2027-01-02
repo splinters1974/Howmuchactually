@@ -60,6 +60,7 @@
     const blocks = [];
     const walk = (node) => {
       [...node.children].forEach((el) => {
+        if (el.tagName === 'NOSCRIPT') return; // its text is for people without JavaScript, never for the PDF
         if (el.matches('.result-actions, .reminders, button, [hidden], script, .sr-only')) return;
         if (getComputedStyle(el).display === 'none') return;
         if (el.matches('.tag')) blocks.push({ t: 'tag', v: text(el) });

@@ -520,6 +520,15 @@
     return { tax, rows, extra, extraRate, extraName, ftbUsed, ftbSaving: ftbUsed ? standard - Math.round(base) : 0, name: R.name, short: R.short, effective: price > 0 ? tax / price : 0 };
   }
 
+  // The same tax as lines to show: one per band, then any extra on the whole price. Whole pounds that add up to the total exactly.
+  function propertyTaxSteps(t) {
+    const steps = t.rows.map((r) => ({ from: r.from, part: r.to - r.from, rate: r.rate, tax: Math.round(r.tax) }));
+    if (t.extra > 0) steps.push({ whole: true, rate: t.extraRate, tax: Math.round(t.extra) });
+    const gap = t.tax - steps.reduce((a, s) => a + s.tax, 0);
+    if (gap) steps.reduce((a, s) => (s.tax > a.tax ? s : a)).tax += gap;
+    return steps;
+  }
+
   // ---------- Mortgage repayments and overpayments ----------
   // Interest worked out monthly at a twelfth of the yearly rate, as most UK lenders do.
   function mortgagePayment(loan, ratePct, years) {
@@ -1033,7 +1042,7 @@
     return { limit, tell: 'yes', deduct, usesAllowance, profit, tax, ni, total: tax + ni, loss: Math.max(0, costs - income), left: income - costs - tax - ni };
   }
 
-  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, evSacrifice, livingWage, sacrificeFloor, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, HEAT_PUMP, homeGasUse, heatPumpGrant, heatPumpPlan, SOLAR, solarYield, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
+  const api = { MILEAGE_YEARS, mileageYears, mileageRelief, COMPANY_CAR, COMPANY_CARS, companyCarRules, evSacrifice, livingWage, sacrificeFloor, companyCarPercent, companyCarCost, carAllowanceCost, nurseryCost, CHILDCARE, isValidNumber, penceToPounds, applianceCost, annualFuelCost, billChange, cookingEnergyKwh, heatCostPence, fixedVsVariable, hotWaterKwh, electricShowerFlow, paybackYears, OVERNIGHT, overnightUse, economy7, HEAT_PUMP, homeGasUse, heatPumpGrant, heatPumpPlan, SOLAR, solarYield, solarSelfUse, solarPlan, batteryPrice, carRunningCost, subscriptionTotals, contractCost, TAX, takeHome, payRise, WORK_WEEKS, jobCosts, jobCompare, membershipValue, splitBills, habitSaving, TDCV, homeEstimate, PROPERTY_TAX, propertyTax, propertyTaxSteps, mortgagePayment, mortgage, loanInterest, carFinance, savingsForgone, pcpInterest, showerCost, boilerSaving, carCostPerMile, savingsGrowth, JUNIOR_ISA, juniorIsa, standingChargeTradeOff, PENSION_TAX, statePensionTax, savingsTax, SAVINGS_TAX, mortgageRateChange, directDebitCheck, PER_MONTH, budget, CT_BANDS, CT_REGIONS, CT_NOW, councilTaxBand, MATERNITY, maternityPay, REDUNDANCY, redundancyPay, PREMIUM_BONDS, premiumBonds, commuteCost, ENERGY_PAYMENT, energyPayment, SIDE_INCOME, sideIncome, formatMoney };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HMA = api;
 })(typeof window !== 'undefined' ? window : globalThis);

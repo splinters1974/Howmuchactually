@@ -702,3 +702,13 @@ test('electric car salary sacrifice: cost a month as the percentage rises, and t
   assert.equal(E.livingWage('2027-03-31'), 12.71); assert.equal(E.livingWage('2027-04-01'), 13.21);
   close(E.sacrificeFloor({ sacrificeMonth: 550, rate: 12.71 }), 12.71 * 37.5 * 52 + 6600);
 });
+
+test('property tax steps always add up to the total, in every nation', () => {
+  const s = E.propertyTaxSteps(E.propertyTax({ price: 926000 }));
+  assert.deepEqual(s.map((x) => x.tax), [0, 2500, 33750, 100]);
+  for (const nation of ['eng', 'sco', 'wal']) for (const additional of [false, true]) for (const nonResident of [false, true]) for (const firstTime of [false, true]) for (const price of [35000, 126333, 300000, 333333, 499999, 925001, 1234567, 2000001]) {
+    const t = E.propertyTax({ nation, price, additional, nonResident, firstTime: firstTime && !additional }), x = E.propertyTaxSteps(t);
+    assert.equal(x.reduce((a, r) => a + r.tax, 0), t.tax);
+    assert.equal(x.filter((r) => !r.whole).reduce((a, r) => a + r.part, 0), price);
+  }
+});

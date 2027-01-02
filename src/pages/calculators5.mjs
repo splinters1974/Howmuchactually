@@ -83,7 +83,7 @@ function taxTable() {
   }).join('');
   const tbl = (cap, bands) => `<table class="period-table num rates-table"><caption>${cap}</caption><thead><tr><th scope="col">Part of the price</th><th scope="col">Rate</th></tr></thead><tbody>${rows(bands)}</tbody></table>`;
   return `<h2>The rates we use</h2>
-    <p>You pay each rate only on the part of the price that falls in that band, like Income Tax. Checked ${CHECKED_TAX}.</p>
+    <p>You pay each rate only on the part of the price that falls in that band, like Income Tax. So on a £926,000 home in England, only the last £1,000 is taxed at 10%, and the total is ${gbp(E.propertyTax({ price: 926000 }).tax)}. Checked ${CHECKED_TAX}.</p>
     <div class="grid grid-2">${tbl('England and Northern Ireland: Stamp Duty', T.eng.main)}${tbl('Scotland: LBTT', T.sco.main)}${tbl('Wales: LTT', T.wal.main)}${tbl('Wales: LTT higher rates (additional homes)', T.wal.higher)}</div>
     <p>First-time buyers in England and Northern Ireland pay nothing up to £300,000 and 5% from £300,001 to £500,000, but get no relief at all if the price is over £500,000. In Scotland, first-time buyers pay nothing on the first £175,000. Wales has no first-time buyer relief. Buying an additional home adds 5% of the whole price in England and Northern Ireland and 8% in Scotland. Buyers who aren't UK resident pay a further 2% in England and Northern Ireland.</p>`;
 }
@@ -125,6 +125,8 @@ calcPage({
     </fieldset>`,
   result: `${head('Moving costs')}<div class="cost-split num"><div><div class="label" data-out="tax-label">Stamp Duty</div><div class="val" data-out="tax">–</div></div><div><div class="label">Everything else</div><div class="val" data-out="rest">–</div></div></div>
     <table class="period-table num"><thead><tr><th scope="col">Cost</th><th scope="col">Amount</th></tr></thead><tbody data-out="table"></tbody></table>
+    <h2 class="side-h" data-out="bands-title">How your Stamp Duty adds up</h2>
+    <table class="period-table num" style="margin-top:6px"><thead><tr><th scope="col">Part of the price</th><th scope="col">Rate</th><th scope="col">Tax</th></tr></thead><tbody data-out="bands"></tbody></table>
     <p class="result-note" data-out="note"></p>`,
   extra: taxTable(),
   changes: `<ul><li>If you buy your new home before you've sold your old one, you'll usually pay the higher rates for an additional home. You can normally claim the extra back if you sell your old main home within three years.</li><li>Stamp Duty, LBTT and LTT are due when you complete. Your solicitor normally pays it for you, so it has to be in their account before the day.</li><li>Your deposit isn't a cost, so it isn't in our total. But the money for all of this usually has to come on top of it.</li><li>Leasehold homes often cost more in legal fees, and can come with extra charges from the freeholder.</li><li>Buying a new build, a home with land, or several homes at once can change the tax. Check gov.uk or ask your solicitor.</li></ul>`,

@@ -613,7 +613,9 @@
  },
  "moving-house": {
   "jan": {
-   "note": "That's 1.7% of the price in tax.",
+   "bands": "<tr><td>First £125,000</td><td>0%</td><td>£0</td></tr><tr><td>Next £125,000</td><td>2%</td><td>£2,500</td></tr><tr><td>Next £50,000</td><td>5%</td><td>£2,500</td></tr><tr class=\"total-row\"><td>Total</td><td></td><td>£5,000</td></tr>",
+   "bands-title": "How your Stamp Duty adds up",
+   "note": "That's 1.7% of the price in tax. Each rate only applies to its own slice of the price.",
    "rate-label": "England",
    "rest": "£8,815",
    "table": "<tr><td>Stamp Duty</td><td>£5,000</td></tr><tr><td>Solicitor for the purchase</td><td>£1,500</td></tr><tr><td>Survey</td><td>£500</td></tr><tr><td>Mortgage fees</td><td>£1,000</td></tr><tr><td>Estate agent</td><td>£3,750</td></tr><tr><td>Solicitor for the sale</td><td>£1,000</td></tr><tr><td>EPC</td><td>£65</td></tr><tr><td>Removals</td><td>£700</td></tr><tr><td>Anything else</td><td>£300</td></tr><tr class=\"total-row\"><td>Total</td><td>£13,815</td></tr>",
@@ -622,7 +624,9 @@
    "verdict": "Moving will cost you about <strong>£13,815</strong> on top of your deposit."
   },
   "now": {
-   "note": "That's 1.7% of the price in tax.",
+   "bands": "<tr><td>First £125,000</td><td>0%</td><td>£0</td></tr><tr><td>Next £125,000</td><td>2%</td><td>£2,500</td></tr><tr><td>Next £50,000</td><td>5%</td><td>£2,500</td></tr><tr class=\"total-row\"><td>Total</td><td></td><td>£5,000</td></tr>",
+   "bands-title": "How your Stamp Duty adds up",
+   "note": "That's 1.7% of the price in tax. Each rate only applies to its own slice of the price.",
    "rate-label": "England",
    "rest": "£8,815",
    "table": "<tr><td>Stamp Duty</td><td>£5,000</td></tr><tr><td>Solicitor for the purchase</td><td>£1,500</td></tr><tr><td>Survey</td><td>£500</td></tr><tr><td>Mortgage fees</td><td>£1,000</td></tr><tr><td>Estate agent</td><td>£3,750</td></tr><tr><td>Solicitor for the sale</td><td>£1,000</td></tr><tr><td>EPC</td><td>£65</td></tr><tr><td>Removals</td><td>£700</td></tr><tr><td>Anything else</td><td>£300</td></tr><tr class=\"total-row\"><td>Total</td><td>£13,815</td></tr>",

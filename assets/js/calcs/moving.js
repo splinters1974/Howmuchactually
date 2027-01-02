@@ -1,6 +1,6 @@
 /* Cost of moving house: property tax by nation plus the user's own costs */
 (function () {
-  const { kit, propertyTax } = window.HMA; const { num, bind, out, m, anyNull } = kit;
+  const { kit, propertyTax, propertyTaxSteps } = window.HMA; const { num, bind, out, m, anyNull } = kit;
   const root = document.querySelector('[data-calc]');
   const chk = (id) => root.querySelector('#' + id).checked;
   const money = (x) => m(x, { whole: true });
@@ -27,12 +27,15 @@
     out(root, 'tax', money(t.tax));
     out(root, 'rest', money(total - t.tax));
     out(root, 'table', rows.filter((r) => r[1] > 0 || r[0] === t.short).map(([l, x]) => `<tr><td>${l}</td><td>${money(x)}</td></tr>`).join('') + `<tr class="total-row"><td>Total</td><td>${money(total)}</td></tr>`);
+    const steps = propertyTaxSteps(t), pc = (r) => (Math.round(r * 1000) / 10).toLocaleString('en-GB') + '%';
+    out(root, 'bands-title', `How your ${t.short} adds up`);
+    out(root, 'bands', steps.map((x, i) => `<tr><td>${x.whole ? 'Extra on the whole price' : steps.filter((y) => !y.whole).length === 1 ? 'The whole price' : i === 0 ? `First ${money(x.part)}` : `Next ${money(x.part)}`}</td><td>${pc(x.rate)}</td><td>${money(x.tax)}</td></tr>`).join('') + `<tr class="total-row"><td>Total</td><td></td><td>${money(t.tax)}</td></tr>`);
     const notes = [];
     if (t.ftbUsed && t.ftbSaving > 0) notes.push(`First-time buyer relief saves you ${money(t.ftbSaving)}.`);
     if (ftb && !t.ftbUsed && nation === 'eng') notes.push('First-time buyer relief only applies up to £500,000, so you pay the normal rates.');
     if (ftb && nation === 'wal') notes.push("Wales doesn't have first-time buyer relief, so you pay the normal rates.");
     if (t.extraName && t.tax > 0) notes.push(`This includes the ${t.extraName}. If you're replacing your main home, you can usually claim that part back once your old home is sold, normally within three years.`);
-    if (t.tax > 0) notes.push(`That's ${(Math.round(t.effective * 1000) / 10).toLocaleString('en-GB')}% of the price in tax.`);
+    if (t.tax > 0) notes.push(`That's ${(Math.round(t.effective * 1000) / 10).toLocaleString('en-GB')}% of the price in tax. Each rate only applies to its own slice of the price${t.extra > 0 ? `, but the extra ${pc(t.extraRate)} is on all of it` : ''}.`);
     out(root, 'note', notes.join(' '));
     out(root, 'rate-label', { eng: where === 'ni' ? 'Northern Ireland' : 'England', sco: 'Scotland', wal: 'Wales' }[nation]);
   });
