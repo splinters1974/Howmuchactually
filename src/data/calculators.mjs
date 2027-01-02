@@ -301,3 +301,58 @@ export const AZ_NAMES = {
   'subscription-audit': 'Subscriptions', 'savings-tax': 'Tax on savings', 'tv-broadband': 'TV and broadband',
   'washing-machine-and-dishwasher': 'Washing machine and dishwasher'
 };
+
+// The guides page, grouped by what people need. Each guide goes in one group only, and the build stops if any is missing.
+// Small square pictures live in assets/img/guides/<guide>.webp (176 x 176).
+export const GUIDE_GROUPS = [
+  { id: 'energy', name: 'Energy bills', guides: [
+    ['january-2027-energy-price-cap', "What's changed, who it affects and what you can still do."],
+    ['100-household-energy-payment', "Who gets it, how it's paid, and the 1 March deadline."],
+    ['energy-direct-debit-gone-up', "How to check it's fair, and how to get credit back."],
+    ['is-it-cheaper-to-leave-heating-on-all-day', "For most homes, no. Why, and the exceptions."],
+    ['cost-of-cooking-christmas-dinner', "The cost for a family of six, on gas or electric."]
+  ] },
+  { id: 'work', name: 'Work, pay and tax', guides: [
+    ['how-take-home-pay-works', "Tax, National Insurance and how to check your payslip."],
+    ['side-income-tax', "Selling online, freelancing, and which limit applies to you."],
+    ['claim-tax-back-on-work-mileage', "How much you can claim, and how to go back four years."],
+    ['is-a-new-job-worth-it', "Pay after tax, the longer commute, and your time."],
+    ['made-redundant-what-youre-owed', "Redundancy pay, notice, your rights and the deadlines."],
+    ['100k-tax-trap', "Why you keep 38p in the pound, and how to win it back."]
+  ] },
+  { id: 'savings', name: 'Savings and pensions', guides: [
+    ['savings-tax-2027', "What changes in April 2027, and five ways to pay less."],
+    ['are-premium-bonds-worth-it', "What you'd really win in a typical year."],
+    ['compound-interest-start-early', "What £100 a month could grow to, whenever you start."],
+    ['claim-higher-rate-pension-tax-relief', "How to check if you're missing out, and claim it back."],
+    ['state-pension-tax-2027', "Who pays, and how the new allowance works."]
+  ] },
+  { id: 'home', name: 'Home and budget', guides: [
+    ['how-to-make-a-budget', "Start from take-home pay, and plan for the yearly bills."],
+    ['fixed-mortgage-ending', "When to lock in a rate, and what to do if it's too much."],
+    ['wrong-council-tax-band', "How to check, the evidence that works, and the risk."],
+    ['gym-membership-cost-per-visit', "Prices at the big chains, and your right to cancel."]
+  ] },
+  { id: 'family', name: 'Family', guides: [
+    ['what-nursery-really-costs', "Free hours, Tax-Free Childcare and the extra charges."],
+    ['maternity-pay-explained', "What each stage leaves you with, and how to plan."],
+    ['junior-isa-explained', "Cash or investments, and who controls the money."]
+  ] },
+  { id: 'travel', name: 'Car and travel', guides: [
+    ['is-an-electric-car-cheaper-to-run', "Home, street and rapid charging against petrol."],
+    ['lease-pcp-or-buy-car-finance-explained', "What each really costs, and handing a car back early."],
+    ['electric-car-salary-sacrifice', "What it takes from your pay, and what if you leave."],
+    ['season-ticket-or-flexi-season', "The cheapest ticket for the days you really travel."]
+  ] }
+];
+// "Worth reading now" on the guides page. Each changes by itself on the day after its until date (UK time).
+export const GUIDES_NOW = [
+  [{ id: 'january-2027-energy-price-cap', why: 'Prices went up on 1 January', until: '2027-03-31' }, { id: 'savings-tax-2027', why: 'New rates from 6 April', from: '2027-04-01' }],
+  [{ id: '100-household-energy-payment', why: 'Councils start paying on 4 January', until: '2027-03-01' }, { id: 'fixed-mortgage-ending', why: 'Is your deal ending this year?', from: '2027-03-02' }],
+  [{ id: 'claim-higher-rate-pension-tax-relief', why: 'Tax returns are due by 31 January', until: '2027-01-31' }, { id: 'state-pension-tax-2027', why: 'The rules change in April 2027', from: '2027-02-01' }]
+];
+{
+  const all = GUIDE_INDEX.map((g) => g.path.split('/')[2]), used = GUIDE_GROUPS.flatMap((g) => g.guides.map((x) => x[0]));
+  const bad = [...all.filter((x) => used.filter((y) => y === x).length !== 1), ...[...used, ...GUIDES_NOW.flat().map((x) => x.id)].filter((x) => !all.includes(x))];
+  if (bad.length) throw new Error('Guides missing from GUIDE_GROUPS, or listed twice: ' + bad.join(', '));
+}

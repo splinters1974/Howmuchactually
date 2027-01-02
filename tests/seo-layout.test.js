@@ -25,3 +25,10 @@ test('each page has one entry in seo.mjs and no two pages share a title', () => 
   const t = pages.map(([, h]) => h.match(/<title>(.*?)<\/title>/)[1]);
   assert.strictEqual(new Set(t).size, t.length);
 });
+test('the guides page lists every guide once, with its picture, and three to read now on any date', async () => {
+  const { GUIDE_INDEX, GUIDES_NOW, GUIDE_GROUPS } = await import('../src/data/calculators.mjs');
+  const h = pages.find(([f]) => f === path.join('guides', 'index.html'))[1];
+  assert.strictEqual((h.match(/data-guide="/g) || []).length, GUIDE_INDEX.length);
+  for (const [id] of GUIDE_GROUPS.flatMap((g) => g.guides)) assert.ok(fs.existsSync(path.join(root, 'assets/img/guides', id + '.webp')), id);
+  for (const day of ['2027-01-02', '2027-01-31', '2027-02-01', '2027-03-01', '2027-03-02', '2027-03-31', '2027-04-01', '2027-08-01']) for (const slot of GUIDES_NOW) assert.strictEqual(slot.filter((x) => (!x.until || day <= x.until) && (!x.from || day >= x.from)).length, 1, day);
+});
