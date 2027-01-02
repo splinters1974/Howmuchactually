@@ -43,9 +43,8 @@
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">Budget planner: where does my money go?</h1>
-      <div class="answer-box"><strong>Add up what comes in and what goes out each month, then look at the biggest three costs first.</strong> That's where any saving is worth the effort. Put in each amount the way you pay it, weekly, monthly or yearly, and we'll turn it all into monthly figures. Next to the bills our calculators cover, there's a link to work out whether you're paying too much.</div>
+      <div class="answer-box"><strong>Add up what comes in and what goes out each month, then look at the biggest three costs first.</strong> That's where any saving is worth the effort. Next to the bills our calculators cover, there's a link to work out whether you're paying too much.</div>
       <div class="page-meta"><span>Your own figures</span><span>Nothing is saved or sent anywhere</span></div>
-      
     </div>
     <img class="calc-photo" src="../../../assets/img/thumb-budget-planner.webp" alt="A couple at their dining table working through their budget with a notebook, calculator and laptop" width="408" height="304">
   </div>
@@ -57,7 +56,20 @@
     <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">A month</span><p class="verdict" data-out="verdict">You spend about <span class="warn">£181 a month</span>. Add what comes in to see what's left.</p><div class="cost-split num"><div><div class="label">In</div><div class="val" data-out="in">£0</div></div><div><div class="label">Out</div><div class="val" data-out="out">£181</div></div></div>
     <table class="period-table num"><thead><tr><th scope="col">Where it goes</th><th scope="col">A month</th><th scope="col">Share</th></tr></thead><tbody data-out="table"><tr><td>Home</td><td>£181</td><td>100%</td></tr><tr class="total-row"><td>Total out</td><td>£181</td><td>100%</td></tr></tbody></table><p class="result-note" data-out="note">Your biggest costs: gas and electricity (£181 a month).</p><noscript><p class="hint">These are the answers for the figures we start you off with. To use your own, you'll need JavaScript switched on in your browser.</p></noscript></aside>
   </div>
-  <div class="prose section" style="padding-top:56px">
+  <div class="after-result">
+    <nav class="next-calcs" aria-labelledby="next-h"><h2 id="next-h">Worth checking next</h2><ul><li><a data-ga-link="after_result" href="../../../uk/money/subscription-cost-calculator/"><strong>Which subscriptions should I cancel?</strong><span>List what you pay for, mark what you use, and see what to cancel first.</span></a></li><li><a data-ga-link="after_result" href="../../../uk/home-energy/energy-direct-debit-checker/"><strong>Is my energy Direct Debit right?</strong><span>Check whether you pay too much or too little each month, with your balance and the 2027 price cap.</span></a></li></ul></nav>
+    <section class="signup" aria-labelledby="su-h">
+    <div><h2 id="su-h">Get a heads-up before your bills go up</h2><p>One short email when something like the energy price cap is about to change: what's going up, by how much, and what you can do about it.</p></div>
+    <form name="bill-alerts" method="POST" action="/uk/thanks/" data-netlify="true" netlify-honeypot="website" data-ga-form="bill_alerts" data-ga-event="sign_up" data-ga-success="page">
+      <input type="hidden" name="form-name" value="bill-alerts"><input type="hidden" name="consent" value="bill-alerts-v1-2027-01"><input type="hidden" name="place" value="budget-planner">
+      <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <div class="signup-row"><label class="sr-only" for="su-email">Your email address</label><input id="su-email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="Your email address"><button class="btn btn-primary" type="submit">Tell me</button></div>
+      <p class="hint">Sign up and How Much Actually? will email you about changes to UK household bills. Unsubscribe whenever you like. We won't share your address. <a href="../../../uk/privacy/#alerts">How we look after it</a></p>
+    </form></section>
+  </div>
+  <div class="prose section" style="padding-top:40px">
+    
+    
     <aside class="guide-links" aria-label="Related guides"><div class="eyebrow">Our guide on this</div><a href="../../../uk/guides/how-to-make-a-budget/"><strong>How to make a budget that actually works</strong><span>Work from take-home pay, turn every bill into a monthly figure, plan for the yearly ones and cut the big three first.</span></a></aside>
     
     
@@ -69,10 +81,7 @@
     <h2 id="method">How we worked it out</h2><p>We turn every amount into a monthly figure: weekly amounts are times 52 and divided by 12, fortnightly times 26, every 4 weeks times 13, quarterly divided by 3 and yearly divided by 12. Then we add up what comes in, what goes out and what's left. Your figures stay on this page in your browser: nothing is saved or sent to us. Use the share or print buttons if you want to keep a copy.</p>
     <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.moneyhelper.org.uk/en/everyday-money/budgeting/budget-planner" rel="noopener">MoneyHelper: budget planner and budgeting help</a></li><li><a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator" rel="noopener">MoneyHelper: free debt advice locator</a></li></ul>
     <h2>Questions people ask</h2><details class="faq"><summary>How do I make a budget?</summary><p>Write down everything that comes in and everything that goes out, using your bank statements for the last couple of months. Turn it all into monthly figures, which this planner does for you, and see what's left. Then look at your biggest costs first.</p></details><details class="faq"><summary>Should I put in my pay before or after tax?</summary><p>After. Use your take-home pay, the amount that actually reaches your bank account, after tax, National Insurance, pension and any student loan.</p></details><details class="faq"><summary>What about bills I pay once a year?</summary><p>Put them in as yearly amounts. We'll show the monthly figure, and setting that aside each month means the bill isn't a shock when it arrives.</p></details><details class="faq"><summary>What if I spend more than I earn?</summary><p>Look first at the biggest costs and anything you could switch or cancel. If you're behind on bills or borrowing to get by, free debt advice from MoneyHelper, StepChange or Citizens Advice can help, and it's worth getting early.</p></details>
-    
-    <h2>You might also want to check</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/money/subscription-cost-calculator/"><h3>Which subscriptions should I cancel?</h3><p>List what you pay for, mark what you use, and see what to cancel first.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/energy-direct-debit-checker/"><h3>Is my energy Direct Debit right?</h3><p>Check whether you pay too much or too little each month, with your balance and the 2027 price cap.</p><span class="link-arrow">Take a look</span></a></div>
-    
+    <h2>What to look at next</h2><p>Expecting a rise? Work out <a href="../../../uk/money/pay-rise-take-home-calculator/">your pay increase after tax</a> before you plan around it. If money's tight, start with <a href="../../../uk/money/subscription-cost-calculator/">the subscriptions you could cancel</a>.</p>
     <nav class="sibling-links" aria-label="More calculators: Saving and pensions"><h2>More calculators like this</h2><ul><li><a href="../../../uk/money/what-would-i-save-if-i-quit/">What would I save if I quit?</a></li><li><a href="../../../uk/money/savings-and-pension-growth-calculator/">What could my savings or pension grow to?</a></li><li><a href="../../../uk/money/junior-isa-calculator/">What could a Junior ISA be worth at 18?</a></li><li><a href="../../../uk/money/premium-bonds-calculator/">What would I really win from Premium Bonds?</a></li><li><a href="../../../uk/money/savings-tax-calculator/">How much tax will I pay on my savings?</a></li><li><a href="../../../uk/money/state-pension-tax-calculator/">Will I pay tax on my State Pension?</a></li></ul><p><a href="../../../uk/money/">Money and household bills: key figures, guides and every calculator</a></p></nav>
   </div>
 </div>

@@ -43,17 +43,15 @@
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">How much do Christmas lights cost to run?</h1>
-      <div class="answer-box"><strong>Good news: modern LED Christmas lights cost pennies.</strong> A string using 10W, on for six hours a day, costs less than 2p a day. It's the old-style bulbs and big outdoor displays that add up. We've allowed for prices having gone up on 1 January, so the season total is right.</div>
+      <div class="answer-box"><strong>Good news: modern LED Christmas lights cost pennies.</strong> A string using 10W, on for six hours a day, costs less than 2p a day. It's the old-style bulbs and big outdoor displays that add up.</div>
       <div class="page-meta"><span>Prices checked 31 Dec 2026</span><span>From Ofgem's price cap</span></div>
-      <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
-  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
-  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
-</details>
     </div>
     <img class="calc-photo" src="../../../assets/img/photo-home-heating-720.webp" alt="Cosy living room in winter" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="christmas-lights">
-    <form class="card calc-panel" novalidate><p class="start-note"><strong>Don't know a figure? Leave ours in.</strong> We start you off with typical ones.</p><div class="price-set" data-area data-no-share>
+    <form class="card calc-panel" novalidate><p class="start-note"><strong>Don't know a figure? Leave ours in.</strong></p><fieldset><legend>Your lights</legend><div class="row-list" data-rows></div><button type="button" class="btn btn-ghost" data-add style="min-height:42px">Add another set</button></fieldset>
+    <fieldset><legend>When they're on</legend><div class="form-row"><div><label for="hours">Hours a day</label><div class="input-unit"><input id="hours" type="number" inputmode="decimal" min="0" step="0.5" value="6"><span>hrs</span></div></div></div>
+      <div class="form-row"><div><label for="dec">Days in December</label><div class="input-unit"><input id="dec" type="number" inputmode="decimal" min="0" step="1" value="31"><span>days</span></div></div><div><label for="jan">Days in January</label><div class="input-unit"><input id="jan" type="number" inputmode="decimal" min="0" step="1" value="6"><span>days</span></div><p class="hint field-hint">Up to Twelfth Night, when they traditionally come down</p></div></div></fieldset><div class="price-set" data-area data-no-share>
     <p class="price-set-line"><span>We're using prices for <strong data-area-summary>an average home in Great Britain, paying by Direct Debit</strong>.</span>
       <button type="button" class="link-btn" data-area-toggle aria-expanded="false" aria-controls="price-set-body">Change</button></p>
     <div class="price-set-body" id="price-set-body" hidden>
@@ -65,12 +63,19 @@
       <p class="hint" style="margin:0">Prepayment costs slightly less per unit than Direct Debit, and paying when the bill arrives costs a bit more. We'll remember your choice on this device.</p>
     </div>
     <p class="price-set-note" data-area-note hidden></p>
-  </div><fieldset><legend>Your lights</legend><div class="row-list" data-rows></div><button type="button" class="btn btn-ghost" data-add style="min-height:42px">Add another set</button></fieldset>
-    <fieldset><legend>When they're on</legend><div class="form-row"><div><label for="hours">Hours a day</label><div class="input-unit"><input id="hours" type="number" inputmode="decimal" min="0" step="0.5" value="6"><span>hrs</span></div></div></div>
-      <div class="form-row"><div><label for="dec">Days in December</label><div class="input-unit"><input id="dec" type="number" inputmode="decimal" min="0" step="1" value="31"><span>days</span></div></div><div><label for="jan">Days in January</label><div class="input-unit"><input id="jan" type="number" inputmode="decimal" min="0" step="1" value="6"><span>days</span></div><p class="hint field-hint">Up to Twelfth Night, when they traditionally come down</p></div></div></fieldset><p class="field-error" data-err aria-live="polite"></p></form>
+  </div><p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag">December at 26.32p a kWh, January at 32.69p</span><p class="verdict" data-out="verdict">About £1.34 for the whole season, so leave them on and enjoy them.</p><div class="cost-split num"><div><div class="label">Per day</div><div class="val" data-out="day">3.5p</div></div><div><div class="label">Whole season</div><div class="val" data-out="season">£1.34</div></div></div><h2 class="side-h">Cost for the whole season</h2><ul class="bars num" data-out="bars" style="margin-top:14px"><li><span>LED cluster lights, outdoor</span><span class="track" aria-hidden="true"><span class="fill" style="width:100%"></span></span><span class="v">60.7p</span></li><li><span>LED tree lights</span><span class="track" aria-hidden="true"><span class="fill" style="width:60.00000000000001%"></span></span><span class="v">36.4p</span></li><li><span>Window or mantel lights</span><span class="track" aria-hidden="true"><span class="fill" style="width:60.00000000000001%"></span></span><span class="v">36.4p</span></li></ul><noscript><p class="hint">These are the answers for the figures we start you off with. To use your own, you'll need JavaScript switched on in your browser.</p></noscript></aside>
   </div>
-  <div class="prose section" style="padding-top:56px">
+  <div class="after-result solo">
+    <nav class="next-calcs" aria-labelledby="next-h"><h2 id="next-h">Worth checking next</h2><ul><li><a data-ga-link="after_result" href="../../../uk/home-energy/cost-of-cooking-christmas-dinner/"><strong>What does Christmas dinner cost to cook?</strong><span>What the big meal costs to cook, from the turkey to the pudding.</span></a></li><li><a data-ga-link="after_result" href="../../../uk/home-energy/appliance-running-costs/"><strong>What does any appliance cost to run?</strong><span>Put in the watts from the label and how long it's on, and we'll do the rest.</span></a></li></ul></nav>
+    
+  </div>
+  <div class="prose section" style="padding-top:40px">
+    <h2 id="more">The answer in a bit more detail</h2><p>We've allowed for prices having gone up on 1 January, so the season total is right.</p>
+    <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>
     <aside class="guide-links" aria-label="Related guides"><div class="eyebrow">Our guide on this</div><a href="../../../uk/guides/cost-of-cooking-christmas-dinner/"><strong>What does Christmas dinner cost to cook?</strong><span>The energy cost of a roast for six on an electric or gas cooker, plus the lights.</span></a></aside>
     
     
@@ -78,9 +83,6 @@
     <h2 id="method">How we worked it out</h2><p>We turn the watts into kilowatts, multiply by the hours a day and the number of days, then by the price per kWh. December days are at the October to December price cap (26.32p) and January days at January's (32.69p). The wattages are typical examples, and the box or plug usually shows yours.</p>
     <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 31 Dec 2026</li><li><a href="https://www.edfenergy.com/energywise/how-much-electricity-do-christmas-lights-use" rel="noopener">EDF: modern LED lights use about 5W to 10W per 100 lights; a 24W inflatable example</a></li></ul>
     <h2>Questions people ask</h2><details class="faq"><summary>Is it safe to leave Christmas lights on overnight?</summary><p>It's best to switch them off when you go to bed or go out. A cheap plug-in timer does it for you. Older bulbs get hot, so check any old sets for damaged wires before you put them up.</p></details><details class="faq"><summary>How much more do old-style bulbs cost than LEDs?</summary><p>A lot more. LEDs use a small fraction of the electricity of the old filament bulbs for the same light, so swapping an old set for LEDs is one of the few Christmas changes that pays for itself quickly if you use them every year.</p></details>
-    
-    <h2>You might also want to check</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/cost-of-cooking-christmas-dinner/"><h3>What does Christmas dinner cost to cook?</h3><p>What the big meal costs to cook, from the turkey to the pudding.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/appliance-running-costs/"><h3>What does any appliance cost to run?</h3><p>Put in the watts from the label and how long it's on, and we'll do the rest.</p><span class="link-arrow">Take a look</span></a></div>
     
     <p><a href="../../../uk/home-energy/">Home energy costs: key figures, guides and every calculator</a></p>
   </div>

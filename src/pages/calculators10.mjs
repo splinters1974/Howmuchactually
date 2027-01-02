@@ -78,7 +78,7 @@ export const pages10 = [
       ['Do we lose the Council Tax discount if we move in together?', "Yes, if one of you gets 25% off for living alone. It ends once there are two adults in the home, unless one of you doesn't count for Council Tax, like a full-time student. Tell your council as soon as you move."],
       ['Does this work for a mortgage?', "Yes. Choose \"We have a mortgage\" and put in the monthly payment. If only one of you owns the home, it's worth agreeing in writing what the other person's payments are for, and getting legal advice if you're not sure."]
     ],
-    related: ['subscription-audit', 'pay-rise', 'moving-house']
+    related: ['budget-planner', 'moving-house', 'subscription-audit']
   });
 })()
 ];

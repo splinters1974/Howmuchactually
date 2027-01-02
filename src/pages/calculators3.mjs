@@ -17,6 +17,7 @@ calcPage({
   title: 'Is an electric car cheaper to run than petrol? UK calculator | How Much Actually?',
   description: 'Compare petrol or diesel with charging an electric car at home, on public chargers and on rapid chargers. Per mile and per year, with your own mileage and prices.',
   h1: 'Is an electric car cheaper to run than petrol?',
+  answerMax: 52,
   answer: `<strong>Usually, as long as you can charge at home.</strong> Driving 8,000 miles a year, an electric car charged mostly on your driveway costs about £840 in electricity, against about £${(Math.round(8000 / MPG.petrol * 4.54609 * FUEL.petrol / 100 / 10) * 10).toLocaleString('en-GB')} in petrol. But if you had to rely on rapid chargers, it would be about £1,870, which is more than petrol. Where you charge makes more difference than which car you buy.`,
   photo: 'thumb-ev-charging', photoAlt: 'An electric car charging on the driveway of a brick house',
   inputs: `<fieldset><legend>Your driving</legend><div class="form-row">${field('miles', 'Miles a year', 8000, 'miles', { step: 500, hint: 'Just an example. Your MOT history on gov.uk shows your real mileage.' })}</div></fieldset>
@@ -35,7 +36,7 @@ calcPage({
   method: "<p>For petrol, we divide your miles by the miles per gallon, turn gallons into litres (4.546 to the gallon) and multiply by the price per litre. For electric, we divide your miles by the miles per kWh and split that between where you charge. Charging at home includes the energy lost as heat, because your meter counts it. Public chargers only bill for what goes into the car. We've left out everything except fuel and charging.</p>" + MPG_METHOD,
   sources: ext('https://www.zapmap.com/charging-price-index/', 'Zapmap Price Index: average public charging prices, October 2026') + MPG_SOURCES.map((s) => ext(...s)).join(''),
   faq: [['Is charging at home always cheapest?', 'Almost always. Even at the price cap, charging at home is about half the price of a street charger, and EV tariffs with cheap overnight rates are cheaper still.'], ['Does this include road tax?', "No, just fuel and charging. Road tax, insurance and servicing depend on the car, so it's worth adding those separately when you compare."]],
-  related: ['home-running-costs', 'economy-7']
+  related: ['car-cost-per-mile', 'lease-pcp-buy', 'economy-7']
 }),
 
 // SUBSCRIPTIONS

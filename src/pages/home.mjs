@@ -41,7 +41,7 @@ const TOPICS = [...Object.values(HUBS).map((t) => [t.name, t.path]), ['Heating',
 
 export const home = page({
   path: 'uk/', active: '',
-  title: 'How Much Actually? Free UK cost of living & money calculators',
+  title: 'How Much Actually? Free UK bills, tax and money calculators',
   description: 'Work out the real cost of everyday life with free UK calculators for energy bills, pay, tax, savings, childcare, moving home and cars, using your own figures.',
   ogHeadline: 'Find out what things really cost.', ogKicker: 'Free UK calculators',
   scripts: ['home.js', 'start.js'],

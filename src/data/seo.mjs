@@ -8,6 +8,8 @@ const T = createRequire(import.meta.url)('../../assets/js/tariffs.js');
 const p = (x) => `${Math.round(x)}p`;
 const N = T.next;
 const BOILER = 0.85, SCOP = 2.8; // the same efficiencies the gas vs electric calculator uses
+const E = createRequire(import.meta.url)('../../assets/js/engine.js');
+const shower = (type, water) => `${Math.round(E.showerCost({ type, mins: 10, elecPence: T.next.electricity.unit, gasPence: T.next.gas.unit, water }).total * 100)}p`;
 const rise = Math.round((N.typicalAnnual / T.current.typicalAnnual - 1) * 100);
 
 export const SEO = {
@@ -32,7 +34,7 @@ export const SEO = {
     description: 'Plain-English guides with real UK figures on energy bills, tax, pensions, savings, mortgages and work. Each one links to a free calculator.'
   },
   'uk/all-calculators/': {
-    title: 'All UK cost calculators, A to Z | How Much Actually?',
+    title: 'Free UK cost calculators A-Z: bills, tax, cars and savings',
     description: 'Every free calculator in one list: energy bills and appliances, take-home pay and tax, savings, mortgages, cars and subscriptions.'
   },
 
@@ -57,7 +59,7 @@ export const SEO = {
     description: 'For most homes with a gas boiler, no. Why heating only when you need it costs less, the exceptions such as heat pumps, and what really cuts the bill.'
   },
   'uk/guides/claim-higher-rate-pension-tax-relief/': {
-    title: 'How to claim higher-rate pension tax relief (4 years back)',
+    title: 'How to claim back tax on pension contributions (40% and 45%)',
     description: "Pay 40% or 45% tax into a relief at source pension? You may be owed hundreds a year. Check whether you're owed, how much, and how to claim from HMRC."
   },
   'uk/guides/state-pension-tax-2027/': {
@@ -82,15 +84,16 @@ export const SEO = {
 
   // Home and energy calculators
   'uk/home-energy/gas-vs-electric-heating/': {
-    description: `A kWh of heat now costs about ${p(N.gas.unit / BOILER)} from a gas boiler, ${p(N.electricity.unit)} from a plug-in heater and ${p(N.electricity.unit / SCOP)} from a heat pump. Compare for your home.`
+    title: "Is gas or electric heating cheaper? UK cost calculator",
+    description: `Gas: heat costs about ${p(N.gas.unit / BOILER)} a kWh from a boiler, ${p(N.electricity.unit)} from a plug-in heater and ${p(N.electricity.unit / SCOP)} from a heat pump. Compare them for your own home with our free UK calculator.`
   },
   'uk/home-energy/electric-heater-running-costs/': {
     title: '2kW heater cost per hour UK: electric heater running costs',
     description: `A 2kW electric heater costs about ${p(2 * N.electricity.unit)} an hour at January 2027 prices. See the cost per hour, day and month for 1kW, 2kW and 3kW heaters, at your rates.`
   },
   'uk/home-energy/device-charging-cost/': {
-    title: 'How much does it cost to charge an iPad or iPhone? UK',
-    description: 'An iPad costs about a penny to charge and an iPhone about half a penny. See the cost per charge, month and year for every iPad, phone and MacBook at UK prices.'
+    title: "How much does it cost to charge an iPhone or iPad? UK",
+    description: "About half a penny for an iPhone and a penny for an iPad. Free UK calculator: the cost per charge, month and year for your phone, tablet, laptop or e-bike."
   },
   'uk/home-energy/energy-bill-increase/': {
     title: 'How much has my energy bill gone up? Free UK calculator',
@@ -100,7 +103,8 @@ export const SEO = {
     title: 'What does my home cost to run? UK energy calculator',
   },
   'uk/home-energy/fixed-vs-variable-energy/': {
-    title: 'Fixed vs variable energy tariff calculator UK',
+    title: "Should I fix my energy? Fixed vs variable UK calculator",
+    description: "Compare a fixed energy deal with the Ofgem price cap over 12 months, and see how much prices would need to rise for fixing to save you money. Free to use."
   },
   'uk/home-energy/low-standing-charge-tariff/': {
     title: 'Low or no standing charge tariff: would it save me money?',
@@ -110,18 +114,20 @@ export const SEO = {
     description: 'What an electric blanket or heated throw costs to run per hour, per night and over a winter, compared with heating the room, at UK electricity prices.'
   },
   'uk/home-energy/shower-cost/': {
-    title: 'How much does a shower cost? UK shower cost calculator',
-    description: "What 5, 10 and 15-minute showers cost with an electric shower or gas boiler, with or without a water meter, and your household's cost a month and year."
+    title: "How much does a shower cost? UK cost per shower calculator",
+    description: `A 10-minute shower costs about ${shower('e', 4.21)} electric or ${shower('g', 4.21)} on gas with a water meter, less without. Work out yours a day and a year with our free UK calculator.`
   },
   'uk/home-energy/washing-machine-and-dishwasher/': {
     title: 'Washing machine and dishwasher cost per load: UK calculator',
+    description: "What a wash costs at 20, 30 and 40°C, and whether the dishwasher beats washing up by hand. Free UK calculator with the cost per load, month and year."
   },
   'uk/home-energy/cooking-costs/': {
     title: 'Cheapest way to cook: oven, hob, microwave or air fryer?',
+    description: "What the same meal costs in an oven, on a hob, in a microwave, slow cooker or air fryer, and which is cheapest. Free UK cooking cost calculator."
   },
   'uk/home-energy/air-fryer-vs-oven/': {
     title: 'Is an air fryer cheaper than an oven? UK calculator',
-    description: 'Compare the cost of cooking the same meal in an air fryer and an oven, with your own appliance and January to March 2027 UK energy prices.'
+    description: "For one or two people, usually yes. Compare the same meal in your own air fryer and oven at January to March 2027 UK prices, and see what you'd save a year."
   },
   'uk/home-energy/is-a-heat-pump-worth-it/': {
     title: 'Is a heat pump worth it? UK running cost and payback',
@@ -133,9 +139,37 @@ export const SEO = {
     title: 'What does it cost to cook Christmas dinner? UK calculator',
   },
 
+  'uk/home-energy/economy-7/': {
+    title: "Is Economy 7 worth it? Day and night rate calculator UK",
+    description: "Economy 7 only pays if you use enough electricity at night. Find out how much you'd need, using your own bill or typical UK rates. Free, and no sign-up."
+  },
+
+  'uk/home-energy/appliance-running-costs/': {
+    title: "Appliance running cost calculator UK: cost per hour",
+    description: "Find out what any appliance costs to run per hour, day, month and year. Pick one from the list or put in its watts, at January to March 2027 UK prices. Free."
+  },
+
+  'uk/home-energy/heated-airer-vs-tumble-dryer/': {
+    description: "Free UK calculator: compare the cost per load of a heated airer, a dehumidifier and each type of tumble dryer, and see what switching would save a year."
+  },
+
+  'uk/home-energy/dehumidifier-running-costs/': {
+    description: "Most home dehumidifiers cost a few pence an hour to run. Work out yours per hour, day, month and year at January to March 2027 UK prices. Free to use."
+  },
+
+  'uk/guides/lease-pcp-or-buy-car-finance-explained/': {
+    title: "PCP vs lease vs hire purchase: what's the difference?",
+    description: "PCP or lease? The difference between PCP, leasing, hire purchase and a loan in plain English: what you pay, who owns the car, and how to compare two quotes."
+  },
+
+  'uk/car/train-commute-cost-calculator/': {
+    description: "Free UK calculator: compare day returns, Flexi Season, weekly, monthly and annual tickets for the days you really go in, and see which is cheapest for a year."
+  },
+
   // Money calculators
   'uk/money/subscription-cost-calculator/': {
     title: 'Which subscriptions should I cancel? Subscription calculator',
+    description: "List your subscriptions, mark what you actually use, and see the yearly total and how much you'd save by cancelling the rest. Free UK calculator, no sign-up."
   },
   'uk/money/tv-and-broadband-cost/': {
     title: 'What am I really paying for TV and broadband? UK calculator',
@@ -143,14 +177,15 @@ export const SEO = {
   },
   'uk/money/phone-contract-or-sim-only/': {
     title: 'Phone contract or SIM-only: which is cheaper? UK calculator',
+    description: "Is it cheaper to buy the phone and go SIM-only? Compare both over the whole contract, with price rises included. Free UK calculator, using your own quotes."
   },
   'uk/money/pay-rise-take-home-calculator/': {
-    title: 'Pay rise calculator UK: how much extra will you take home?',
-    description: 'Put in a percentage or new salary to see the real increase in your take-home pay, a month and a year, after tax, NI, pension and student loan.'
+    title: "Pay rise calculator UK: your pay increase after tax",
+    description: "Free pay increase calculator for 2026/27. Put in a percentage or new salary and see the extra you'll take home after tax, NI, pension and student loan."
   },
   'uk/money/is-a-new-job-worth-it/': {
-    title: 'Is a new job worth it? Salary and commuting cost calculator',
-    description: 'Compare a job offer with your job now: take-home pay less fuel, fares, parking and childcare, and what you gain for each extra hour of work and travel.'
+    title: "Is a new job or a longer commute worth it? UK calculator",
+    description: "Is the extra pay worth the longer commute? Free UK calculator: compare take-home pay less fuel, fares and childcare, and what you gain per extra hour."
   },
   'uk/money/savings-and-pension-growth-calculator/': {
     title: 'Compound interest calculator UK: savings and pension growth',
@@ -158,18 +193,18 @@ export const SEO = {
   },
   'uk/money/cost-of-moving-house/': {
     title: 'Cost of moving house UK: Stamp Duty and fees calculator',
-    description: 'Add up the full cost of moving: Stamp Duty (or LBTT and LTT), solicitor, survey, estate agent, mortgage fees and removals, for all four UK nations.'
+    description: "Add up what moving will really cost: Stamp Duty (or LBTT and LTT), solicitor, survey, estate agent and removals. Free calculator for all four UK nations."
   },
   'uk/money/mortgage-overpayment-calculator/': {
     title: 'Mortgage repayment and overpayment calculator UK',
   },
   'uk/money/mortgage-rate-rise-calculator/': {
     title: 'How much will my mortgage go up? UK calculator',
-    description: 'See your new monthly payment when your fixed deal ends, your tracker rate rises or you move to the standard variable rate, and the extra over a year.'
+    description: "See your new monthly payment when your fixed deal ends or your tracker goes up, and the extra you'd pay over a year. Free UK calculator, no sign-up needed."
   },
   'uk/money/savings-tax-calculator/': {
     title: 'Savings tax calculator UK: tax on interest from April 2027',
-    description: 'See the tax on your savings interest now and at the new 24% rate from April 2027, what your Personal Savings Allowance covers and what an ISA would save.'
+    description: "Working or retired, see the tax on your savings interest now and at the new 24% rate from April 2027, and what your Personal Savings Allowance covers. Free."
   },
   'uk/money/state-pension-tax-calculator/': {
     description: 'From April 2027 the full new State Pension is above the £12,570 Personal Allowance. See what tax you would pay, including the new Pension Tax Allowance.'
@@ -182,7 +217,7 @@ export const SEO = {
   },
   'uk/car/lease-pcp-or-buy/': {
     title: 'Is PCP worth it? Compare PCP, leasing and buying a car',
-    description: 'Is PCP worth it? See when it is and when it is not, with a worked example, then compare your own quotes for PCP, a lease, hire purchase and cash.'
+    description: "Is PCP worth it? Sometimes, if the interest rate is low. See a £30,000 car paid for four ways, then compare your own PCP, lease and loan quotes for free."
   },
   'uk/car/car-cost-per-mile/': {
     title: 'What does my car cost per mile? UK running cost calculator',
@@ -196,7 +231,6 @@ export const SEO = {
   "uk/guides/how-to-make-a-budget/": { title: "How to make a budget that works, in half an hour", description: "A simple way to make a household budget: start from take-home pay, count the yearly bills most people forget, and cut the biggest costs first." },
   "uk/guides/is-an-electric-car-cheaper-to-run/": { title: "Is an electric car cheaper to run than petrol? UK 2027", description: "Usually yes if you can charge at home, and often no if you rely on rapid chargers. What each mile costs, and what else to weigh up before you switch." },
   "uk/guides/junior-isa-explained/": { title: "Junior ISA explained: is one right for your child?", description: "How a Junior ISA works, cash or investments, what £50 a month could be worth at 18, who controls the money, and when ordinary savings are the better choice." },
-  "uk/guides/lease-pcp-or-buy-car-finance-explained/": { title: "Car finance explained: PCP vs lease vs hire purchase", description: "The difference between PCP, leasing, hire purchase and a loan in plain English: what you pay, who owns the car, the catches, and how to compare two quotes." },
   "uk/guides/made-redundant-what-youre-owed/": { title: "Made redundant? What you're owed and what to do first", description: "Redundancy pay, notice, holiday pay and tax if you're made redundant in England, Wales or Scotland, with worked examples and the time limits to know about." },
   "uk/guides/maternity-pay-explained/": { title: "Maternity pay explained: how much you'll get in 2026/27", description: "Statutory Maternity Pay is 90% of your pay for 6 weeks, then £194.32 a week for 33. What that leaves after tax, who qualifies and how to plan for the drop." },
   "uk/guides/season-ticket-or-flexi-season/": { title: "Season ticket, Flexi Season or day tickets: which is best?", description: "How to find the cheapest train ticket for the days you really travel, when a Flexi Season beats an annual, the refund rule to know, and fares from March 2027." },
@@ -209,7 +243,6 @@ export const SEO = {
   "uk/money/nursery-costs-calculator/": { title: "Nursery cost calculator: after free hours and tax help", description: "What nursery will really cost you a month after 30 free hours and Tax-Free Childcare in England, and how much of your take-home pay is left at the end." },
   "uk/money/redundancy-pay-calculator/": { title: "Redundancy pay calculator UK 2026/27: what you're owed" },
   "uk/money/take-home-pay-calculator/": { title: "Take-home pay calculator UK 2026/27: after tax and NI", description: "Your pay after Income Tax, National Insurance, pension and student loan, a month and a year, for England, Wales, Northern Ireland or Scotland. 2026/27 rates." },
-  "uk/car/train-commute-cost-calculator/": { description: "Compare day returns, Flexi Season, weekly, monthly and annual tickets for the days you really go in, and see which is cheapest over a year of commuting." },
   "uk/home-energy/are-solar-panels-worth-it/": { title: "Are solar panels worth it? UK payback calculator", description: "How long solar panels and a battery take to pay for themselves in a home like yours, what you'd save a year, and what you're paid for the spare power." },
   "uk/money/budget-planner/": { description: "Free UK budget planner. Put in what comes in and goes out, weekly, monthly or yearly, and see what's left and where it all goes. Nothing leaves your device." },
   "uk/money/council-tax-band-checker/": { description: "Estimate the council tax band your home should be in from its value today, and see whether it's worth challenging. For England, Scotland and Wales." },

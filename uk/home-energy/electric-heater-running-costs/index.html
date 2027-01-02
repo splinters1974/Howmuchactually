@@ -43,29 +43,13 @@
   <div class="calc-hero with-photo">
     <div>
       <h1 class="calc-h1">How much does an electric heater cost to run?</h1>
-      <div class="answer-box"><strong>A typical 2kW heater costs about 65p an hour to run at January to March prices, up from 53p before 1 January.</strong> It doesn't really matter what type it is. Every plug-in heater turns electricity into heat just as efficiently, so the cost comes down to its wattage and how long you have it on.</div>
+      <div class="answer-box"><strong>A typical 2kW heater costs about 65p an hour to run at January to March prices, up from 53p before 1 January.</strong> It doesn't really matter what type it is.</div>
       <div class="page-meta"><span>Prices checked 31 Dec 2026</span><span>From Ofgem's price cap</span></div>
-      <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
-  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
-  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
-</details>
     </div>
     <img class="calc-photo" src="../../../assets/img/thumb-thermostat.webp" alt="Hand adjusting a wall thermostat" width="408" height="304">
   </div>
   <div class="calc-layout" data-calc="electric-heater-running-costs">
-    <form class="card calc-panel" novalidate><p class="start-note"><strong>Don't know a figure? Leave ours in.</strong> We start you off with typical ones.</p><div class="price-set" data-area data-no-share>
-    <p class="price-set-line"><span>We're using prices for <strong data-area-summary>an average home in Great Britain, paying by Direct Debit</strong>.</span>
-      <button type="button" class="link-btn" data-area-toggle aria-expanded="false" aria-controls="price-set-body">Change</button></p>
-    <div class="price-set-body" id="price-set-body" hidden>
-      <p class="hint" style="margin:0 0 4px">Energy prices vary a little depending on where you live and how you pay, so this makes the answer closer to your bill.</p>
-      <div class="form-row">
-        <div><label for="area-region">Where do you live?</label><select id="area-region"><option value="gb">Not sure (use the GB average)</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select></div>
-        <div><label for="area-pay">How do you pay for your energy?</label><select id="area-pay"><option value="dd">By Direct Debit</option><option value="sc">When the bill arrives</option><option value="pp">With a prepayment meter</option></select></div>
-      </div>
-      <p class="hint" style="margin:0">Prepayment costs slightly less per unit than Direct Debit, and paying when the bill arrives costs a bit more. We'll remember your choice on this device.</p>
-    </div>
-    <p class="price-set-note" data-area-note hidden></p>
-  </div><fieldset class="rate-field" data-rate="rate" data-fuel="electricity">
+    <form class="card calc-panel" novalidate><p class="start-note"><strong>Don't know a figure? Leave ours in.</strong></p><fieldset class="rate-field" data-rate="rate" data-fuel="electricity">
     <legend>Your electricity price</legend>
     <div class="segmented" role="radiogroup">
       <input type="radio" name="rate" id="rate-now" value="current" checked><label for="rate-now"><span class="seg-t">Oct–Dec</span> <span class="seg-p" data-rl="current" data-fuel="electricity">26.32p</span></label>
@@ -95,10 +79,38 @@
       </div>
       <label class="check"><input type="checkbox" id="thermo"> It has a thermostat that switches it on and off</label>
       <p class="hint" style="margin:0">If you tick this, we'll assume it's running at full power about 60% of the time. That's our best guess, and the real figure depends on how cold the room is and how well it holds heat.</p>
-    </fieldset><p class="field-error" data-err aria-live="polite"></p></form>
+    </fieldset><div class="price-set" data-area data-no-share>
+    <p class="price-set-line"><span>We're using prices for <strong data-area-summary>an average home in Great Britain, paying by Direct Debit</strong>.</span>
+      <button type="button" class="link-btn" data-area-toggle aria-expanded="false" aria-controls="price-set-body">Change</button></p>
+    <div class="price-set-body" id="price-set-body" hidden>
+      <p class="hint" style="margin:0 0 4px">Energy prices vary a little depending on where you live and how you pay, so this makes the answer closer to your bill.</p>
+      <div class="form-row">
+        <div><label for="area-region">Where do you live?</label><select id="area-region"><option value="gb">Not sure (use the GB average)</option><option value="10">East Midlands</option><option value="9">Eastern England</option><option value="7">London</option><option value="6">Merseyside and Northern Wales</option><option value="1">North Eastern England</option><option value="0">North Western England</option><option value="3">Northern Scotland</option><option value="8">South Eastern England</option><option value="12">South Western England</option><option value="4">Southern England</option><option value="5">Southern Scotland</option><option value="13">Southern Wales</option><option value="11">West Midlands</option><option value="2">Yorkshire</option><option value="ni">Northern Ireland</option></select></div>
+        <div><label for="area-pay">How do you pay for your energy?</label><select id="area-pay"><option value="dd">By Direct Debit</option><option value="sc">When the bill arrives</option><option value="pp">With a prepayment meter</option></select></div>
+      </div>
+      <p class="hint" style="margin:0">Prepayment costs slightly less per unit than Direct Debit, and paying when the bill arrives costs a bit more. We'll remember your choice on this device.</p>
+    </div>
+    <p class="price-set-note" data-area-note hidden></p>
+  </div><p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result"><span class="tag" data-out="rate-label">At 26.32p/kWh</span><p class="verdict" data-out="verdict">That's £2.62 a day, or about £79.33 a month while you're using it.</p><div class="cost-split num"><div><div class="label">Per hour</div><div class="val" data-out="hour">65.4p</div></div><div><div class="label">This winter</div><div class="val" data-out="season">£476</div></div></div><table class="period-table num"><thead><tr><th scope="col"><span class="sr-only">How often</span></th><th scope="col">Cost</th></tr></thead><tbody data-out="table"><tr><td>Per hour</td><td>65.4p</td></tr><tr><td>Per day</td><td>£2.62</td></tr><tr><td>Per week</td><td>£18.31</td></tr><tr><td>Per month</td><td>£79.33</td></tr><tr><td>Winter (26 weeks)</td><td>£475.97</td></tr></tbody></table><noscript><p class="hint">These are the answers for the figures we start you off with. To use your own, you'll need JavaScript switched on in your browser.</p></noscript></aside>
   </div>
-  <div class="prose section" style="padding-top:56px">
+  <div class="after-result">
+    <nav class="next-calcs" aria-labelledby="next-h"><h2 id="next-h">Worth checking next</h2><ul><li><a data-ga-link="after_result" href="../../../uk/home-energy/gas-vs-electric-heating/"><strong>Is gas or electric heating cheaper?</strong><span>Compare a gas boiler, a plug-in heater and a heat pump for the same amount of heat.</span></a></li><li><a data-ga-link="after_result" href="../../../uk/home-energy/electric-blanket-running-costs/"><strong>Electric blanket or heating the room?</strong><span>What each costs for an evening, and over a whole winter.</span></a></li></ul></nav>
+    <section class="signup" aria-labelledby="su-h">
+    <div><h2 id="su-h">Get a heads-up before your bills go up</h2><p>One short email when something like the energy price cap is about to change: what's going up, by how much, and what you can do about it.</p></div>
+    <form name="bill-alerts" method="POST" action="/uk/thanks/" data-netlify="true" netlify-honeypot="website" data-ga-form="bill_alerts" data-ga-event="sign_up" data-ga-success="page">
+      <input type="hidden" name="form-name" value="bill-alerts"><input type="hidden" name="consent" value="bill-alerts-v1-2027-01"><input type="hidden" name="place" value="electric-heater-running-costs">
+      <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <div class="signup-row"><label class="sr-only" for="su-email">Your email address</label><input id="su-email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="Your email address"><button class="btn btn-primary" type="submit">Tell me</button></div>
+      <p class="hint">Sign up and How Much Actually? will email you about changes to UK household bills. Unsubscribe whenever you like. We won't share your address. <a href="../../../uk/privacy/#alerts">How we look after it</a></p>
+    </form></section>
+  </div>
+  <div class="prose section" style="padding-top:40px">
+    <h2 id="more">The answer in a bit more detail</h2><p>Every plug-in heater turns electricity into heat just as efficiently, so the cost comes down to its wattage and how long you have it on.</p>
+    <details class="explain"><summary>New to kWh and standing charges? Here's the short version</summary>
+  <p>Energy is sold in <strong>kilowatt hours (kWh)</strong>. One kWh is the electricity a 1,000-watt appliance uses in an hour, so a 2,000W heater uses 2 kWh every hour it's on. Your <strong>unit rate</strong> is what you pay for each kWh, for example 26.32p.</p>
+  <p>On top of that there's a <strong>standing charge</strong>, a set amount you pay every day whatever you use, to cover keeping your home connected. Both are on your bill.</p>
+</details>
     <aside class="guide-links" aria-label="Related guides"><div class="eyebrow">Our guide on this</div><a href="../../../uk/guides/is-it-cheaper-to-leave-heating-on-all-day/"><strong>Is it cheaper to leave the heating on all day?</strong><span>For most homes with a boiler, no. Why, the exceptions, and what really cuts the bill.</span></a></aside>
     
     <h2 id="example">A worked example</h2><p>A 2,000W fan heater is on for four hours a day, every day. That's at the price cap rates for January to March 2027.</p><p class="worked-answer"><span>The answer</span>That's £2.62 a day, or about £79.33 a month while you're using it.</p><h3>Cost by size of heater</h3><p>These use the price cap rate from 1 January 2027 (32.69p a kWh for electricity). The month is 30 days at four hours a day on full power. A heater with a thermostat usually costs less, because it switches off once the room is warm.</p>
@@ -109,9 +121,6 @@
     <h2 id="method">How we worked it out</h2><p>We multiply the heater's power in kilowatts by the hours it's on. If you tick the thermostat box, we assume it's only drawing power 60% of the time, which is an estimate. Then we multiply by your price per kWh. The winter figure is the daily cost times the days a week times the weeks you use it.</p>
     <h2 id="sources">Where our figures come from</h2><ul><li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked 31 Dec 2026</li></ul>
     <h2>Questions people ask</h2><details class="faq"><summary>How much does a 2kW heater cost per hour?</summary><p>About 65p an hour on full power, at the January to March price cap average. It was 53p until 31 December. A 1kW heater costs half that (33p an hour) and a 3kW heater 98p. With a thermostat it often costs less, because it switches off once the room is warm.</p></details><details class="faq"><summary>How much does electric heating cost a month?</summary><p>Running a 2kW heater for 4 hours a day costs about £78 a month, up from £63 at December's prices. A 3kW heater for the same time costs about £118. Put your own hours and days into the calculator above to see yours.</p></details><details class="faq"><summary>What is the cheapest electric heater to run?</summary><p>The one with the lowest wattage that still keeps you comfortable, on for as little time as you can manage. Plug-in heaters are all equally good at turning electricity into heat, so there's no magic model that's cheaper per hour of warmth.</p></details><details class="faq"><summary>Is an oil-filled radiator cheaper than a fan heater?</summary><p>Only because most of them use fewer watts. A 1.5kW oil-filled radiator costs less an hour than a 2kW fan heater, but it may take longer to warm the room up.</p></details>
-    
-    <h2>You might also want to check</h2>
-    <div class="grid grid-2" style="margin-top:8px"><a class="card tool-card" href="../../../uk/home-energy/gas-vs-electric-heating/"><h3>Is gas or electric heating cheaper?</h3><p>Compare a gas boiler, a plug-in heater and a heat pump for the same amount of heat.</p><span class="link-arrow">Take a look</span></a><a class="card tool-card" href="../../../uk/home-energy/electric-blanket-running-costs/"><h3>Electric blanket or heating the room?</h3><p>What each costs for an evening, and over a whole winter.</p><span class="link-arrow">Take a look</span></a></div>
     <h2>What to look at next</h2><p>If you've got gas central heating as well, see <a href="../../../uk/home-energy/gas-vs-electric-heating/">which is cheaper for your home</a>. To warm yourself rather than the room, <a href="../../../uk/home-energy/electric-blanket-running-costs/">an electric blanket</a> costs far less.</p>
     <p><a href="../../../uk/home-energy/">Home energy costs: key figures, guides and every calculator</a></p>
   </div>

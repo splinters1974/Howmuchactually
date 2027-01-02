@@ -116,7 +116,7 @@ const CONSENT = 'bill-alerts-v1-2027-01';
 export function signup(L, place) {
   if (!SIGNUP) return '';
   return `<section class="signup" aria-labelledby="su-h">
-    <div><h2 id="su-h">Get a heads-up before your bills go up</h2><p>One short email, only when it matters.</p></div>
+    <div><h2 id="su-h">Get a heads-up before your bills go up</h2><p>One short email when something like the energy price cap is about to change: what's going up, by how much, and what you can do about it.</p></div>
     <form name="bill-alerts" method="POST" action="/uk/thanks/" data-netlify="true" netlify-honeypot="website" data-ga-form="bill_alerts" data-ga-event="sign_up" data-ga-success="page">
       <input type="hidden" name="form-name" value="bill-alerts"><input type="hidden" name="consent" value="${CONSENT}"><input type="hidden" name="place" value="${place}">
       <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
@@ -206,12 +206,37 @@ const EXPLAIN = `<details class="explain"><summary>New to kWh and standing charg
 // Plain text for structured data: no tags, no entities
 const strip = (h) => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
+// The answer box stays short so the calculator is on screen sooner. The first bold line always stays, whole sentences follow up to
+// about 48 words (o.answerMax allows more where a warning has to stay at the top), and the rest goes straight under the calculator. "Put in your own figures" lines are dropped: the form is right there.
+const ASK = /^(Put in |Put its |Tell us |Pick |Answer four |Answer a few |Change the cooking |List what |Got a quote )/;
+const words = (h) => strip(h).split(' ').filter(Boolean).length;
+export function splitAnswer(answer, max = 48) {
+  const m = answer.match(/^(<strong>[\s\S]*?<\/strong>)\s*([\s\S]*)$/);
+  if (!m) return [answer, ''];
+  const rest = m[2].split(/(?<=[.?!])\s+(?=[A-Z£<])/).filter((s) => s && !ASK.test(strip(s)));
+  const top = [m[1]]; let n = words(m[1]);
+  while (rest.length && n + words(rest[0]) <= max) { n += words(rest[0]); top.push(rest.shift()); }
+  return [top.join(' '), rest.join(' ')];
+}
+
+// Straight after the result: two or three calculators that follow on from it, and the bill alerts box on pages about household bills
+const ALERTS = ['tv-broadband', 'phone-contract', 'budget-planner', 'subscription-audit', 'council-tax-band', 'bill-split', 'mortgage-rate-rise'];
+function afterResult(L, c, related) {
+  const next = related.slice(0, 3).map((id) => CALCS.find((x) => x.id === id)).filter(Boolean);
+  const box = SIGNUP && c.id !== 'christmas-lights' && c.id !== 'christmas-dinner' && (c.area === 'home-energy' || ALERTS.includes(c.id)) ? signup(L, c.id) : '';
+  return `<div class="after-result${box ? '' : ' solo'}">
+    <nav class="next-calcs" aria-labelledby="next-h"><h2 id="next-h">Worth checking next</h2><ul>${next.map((x) => `<li><a data-ga-link="after_result" href="${L(x.path)}"><strong>${x.q}</strong><span>${x.short}</span></a></li>`).join('')}</ul></nav>
+    ${box}
+  </div>`;
+}
+
 // One line at the top of the form, so nobody gives up for want of a figure. Pages that start blank don't get it.
 const NO_START = ['energy-payment', 'budget-planner', 'subscription-audit', 'habit-savings', 'council-tax-band', 'side-income'];
-const startNote = (o, c) => NO_START.includes(c.id) ? '' : `<p class="start-note">${c.area === 'home-energy' ? "<strong>Don't know a figure? Leave ours in.</strong> We start you off with typical ones." : "<strong>Don't know a figure? Leave ours in.</strong> We've filled in an example, so just change what you know."}</p>`;
+const startNote = (o, c) => NO_START.includes(c.id) ? '' : `<p class="start-note"><strong>Don't know a figure? Leave ours in.</strong></p>`;
 
 export function calcPage(o) {
-  const c = o.calc;
+  const c = o.calc, [answer, more] = splitAnswer(o.answer, o.answerMax), setting = o.areaBar !== false ? priceSetting() : '';
+  const regionFirst = c.id === 'energy-bill-increase'; // the answer there depends most on where you live, so ask that first
   return page({
     path: c.path, title: o.title, description: o.description, active: o.active || AREAS[c.area].nav, scripts: [o.script], festive: !!o.festive,
     crumbs: [['Home', 'uk/'], [AREAS[c.area].name, AREAS[c.area].path], [o.crumb, c.path]],
@@ -223,17 +248,19 @@ export function calcPage(o) {
   <div class="calc-hero${o.photo ? ' with-photo' : ''}">
     <div>
       <h1 class="calc-h1">${o.h1}</h1>
-      <div class="answer-box">${o.answer}</div>
+      <div class="answer-box">${answer}</div>
       <div class="page-meta">${o.meta || `<span>Prices checked ${CHECKED}</span><span>From Ofgem's price cap</span>`}${o.metaNote ? `<span>${o.metaNote}</span>` : ''}</div>
-      ${c.area === 'money' || o.explain === false ? '' : EXPLAIN}
     </div>
     ${o.photo ? `<img class="calc-photo${o.photoOnPhones ? ' on-phones' : ''}" src="${L('assets/img/' + o.photo + '.webp')}" alt="${o.photoAlt}" width="408" height="304">` : ''}
   </div>
   <div class="calc-layout" data-calc="${c.id}">
-    <form class="card calc-panel" novalidate>${startNote(o, c)}${o.areaBar !== false ? priceSetting() : ''}${o.inputs}<p class="field-error" data-err aria-live="polite"></p></form>
+    <form class="card calc-panel" novalidate>${startNote(o, c)}${regionFirst ? setting : ''}${o.inputs}${regionFirst ? '' : setting}<p class="field-error" data-err aria-live="polite"></p></form>
     <aside class="card result-card" aria-live="polite" aria-label="Result">${fillResults(c.id, o.result)}<noscript><p class="hint">These are the answers for the figures we start you off with. To use your own, you'll need JavaScript switched on in your browser.</p></noscript></aside>
   </div>
-  <div class="prose section" style="padding-top:56px">
+  ${afterResult(L, c, o.related || [])}
+  <div class="prose section" style="padding-top:40px">
+    ${more ? `<h2 id="more">The answer in a bit more detail</h2><p>${more}</p>` : ''}
+    ${c.area === 'money' || o.explain === false ? '' : EXPLAIN}
     ${guideLinks(L, c.id)}
     ${o.extra || ''}
     ${workedExample(o, c)}
@@ -241,11 +268,8 @@ export function calcPage(o) {
     <h2 id="method">How we worked it out</h2>${o.method}
     <h2 id="sources">Where our figures come from</h2><ul>${(o.ofgem ?? c.area !== 'money') === false ? '' : `<li><a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" rel="noopener">Ofgem: energy price cap unit rates and standing charges</a>, checked ${CHECKED}</li>`}${o.sources || ''}</ul>
     ${o.faq ? `<h2>Questions people ask</h2>${o.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}` : ''}
-    ${['energy-bill-increase', 'fixed-vs-variable-tariff'].includes(c.id) ? signup(L, c.id) : ''}
-    <h2>You might also want to check</h2>
-    <div class="grid grid-2" style="margin-top:8px">${(o.related || []).map((id) => relatedCard(L, id)).join('')}</div>
     ${nextSteps(L, c.id)}
-    ${siblingLinks(L, c, o.related || [])}
+    ${siblingLinks(L, c, (o.related || []).slice(0, 3))}
   </div>
 </div>`
   });
